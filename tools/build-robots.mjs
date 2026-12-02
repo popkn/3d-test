@@ -26,6 +26,7 @@ const ROBOTS = {
   mechlab: async () => (await imp('src/mechlab/assemble.js')).SERVO_PART_IDS,
   motorlab: async () => (await imp('src/mechlab/assemble.js')).MOTOR_PART_IDS,
   dualservo: async () => (await imp('src/dualservo/assemble.js')).DUAL_SERVO_PART_IDS,
+  engine: async () => (await imp('src/engine/assembly.js')).ENGINE_PART_IDS,
 };
 
 rmSync(gen, { recursive: true, force: true });

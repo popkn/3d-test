@@ -1,0 +1,315 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1188" viewBox="0 0 1680 1188" font-family="Noto Sans KR, Pretendard, DejaVu Sans, sans-serif">
+<defs>
+  <pattern id="hatch45" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="7" stroke="#334155" stroke-width="0.9"/>
+  </pattern>
+  <pattern id="hatchMetal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+    <line x1="0" y1="0" x2="0" y2="6" stroke="#475569" stroke-width="0.8"/>
+  </pattern>
+  <pattern id="hatchPlastic" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="9" stroke="#64748b" stroke-width="0.7" stroke-dasharray="3,2"/>
+  </pattern>
+  <pattern id="gridFine" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.45"/>
+  </pattern>
+  <marker id="arr" viewBox="0 0 10 6" refX="10" refY="3" markerWidth="8" markerHeight="5" orient="auto-start-reverse">
+    <path d="M0,0 L10,3 L0,6 Z" fill="#1e3a8a"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 10 6" refX="10" refY="3" markerWidth="8" markerHeight="5" orient="auto-start-reverse">
+    <path d="M0,0 L10,3 L0,6 Z" fill="#dc2626"/>
+  </marker>
+  <marker id="dot" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5">
+    <circle cx="3" cy="3" r="2.2" fill="#0f172a"/>
+  </marker>
+</defs>
+<rect width="1680" height="1188" fill="#fcfcfd"/>
+<rect x="18" y="18" width="1644" height="1152" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+<rect x="40" y="40" width="1600" height="1108" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+<text x="140.0" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1</text>
+<text x="140.0" y="1163" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1</text>
+<text x="340.0" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">2</text>
+<text x="340.0" y="1163" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">2</text>
+<line x1="240.0" y1="18" x2="240.0" y2="40" stroke="#0f172a" stroke-width="0.9"/>
+<line x1="240.0" y1="1148" x2="240.0" y2="1170" stroke="#0f172a" stroke-width="0.9"/>
+<text x="540.0" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">3</text>
+<text x="540.0" y="1163" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">3</text>
+<line x1="440.0" y1="18" x2="440.0" y2="40" stroke="#0f172a" stroke-width="0.9"/>
+<line x1="440.0" y1="1148" x2="440.0" y2="1170" stroke="#0f172a" stroke-width="0.9"/>
+<text x="740.0" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">4</text>
+<text x="740.0" y="1163" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">4</text>
+<line x1="640.0" y1="18" x2="640.0" y2="40" stroke="#0f172a" stroke-width="0.9"/>
+<line x1="640.0" y1="1148" x2="640.0" y2="1170" stroke="#0f172a" stroke-width="0.9"/>
+<text x="940.0" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">5</text>
+<text x="940.0" y="1163" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">5</text>
+<line x1="840.0" y1="18" x2="840.0" y2="40" stroke="#0f172a" stroke-width="0.9"/>
+<line x1="840.0" y1="1148" x2="840.0" y2="1170" stroke="#0f172a" stroke-width="0.9"/>
+<text x="1140.0" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">6</text>
+<text x="1140.0" y="1163" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">6</text>
+<line x1="1040.0" y1="18" x2="1040.0" y2="40" stroke="#0f172a" stroke-width="0.9"/>
+<line x1="1040.0" y1="1148" x2="1040.0" y2="1170" stroke="#0f172a" stroke-width="0.9"/>
+<text x="1340.0" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">7</text>
+<text x="1340.0" y="1163" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">7</text>
+<line x1="1240.0" y1="18" x2="1240.0" y2="40" stroke="#0f172a" stroke-width="0.9"/>
+<line x1="1240.0" y1="1148" x2="1240.0" y2="1170" stroke="#0f172a" stroke-width="0.9"/>
+<text x="1540.0" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">8</text>
+<text x="1540.0" y="1163" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">8</text>
+<line x1="1440.0" y1="18" x2="1440.0" y2="40" stroke="#0f172a" stroke-width="0.9"/>
+<line x1="1440.0" y1="1148" x2="1440.0" y2="1170" stroke="#0f172a" stroke-width="0.9"/>
+<text x="29" y="136.3" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">A</text>
+<text x="1651" y="136.3" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">A</text>
+<text x="29" y="321.0" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">B</text>
+<text x="1651" y="321.0" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">B</text>
+<line x1="18" y1="224.7" x2="40" y2="224.7" stroke="#0f172a" stroke-width="0.9"/>
+<line x1="1640" y1="224.7" x2="1662" y2="224.7" stroke="#0f172a" stroke-width="0.9"/>
+<text x="29" y="505.7" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">C</text>
+<text x="1651" y="505.7" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">C</text>
+<line x1="18" y1="409.3" x2="40" y2="409.3" stroke="#0f172a" stroke-width="0.9"/>
+<line x1="1640" y1="409.3" x2="1662" y2="409.3" stroke="#0f172a" stroke-width="0.9"/>
+<text x="29" y="690.3" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">D</text>
+<text x="1651" y="690.3" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">D</text>
+<line x1="18" y1="594.0" x2="40" y2="594.0" stroke="#0f172a" stroke-width="0.9"/>
+<line x1="1640" y1="594.0" x2="1662" y2="594.0" stroke="#0f172a" stroke-width="0.9"/>
+<text x="29" y="875.0" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">E</text>
+<text x="1651" y="875.0" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">E</text>
+<line x1="18" y1="778.7" x2="40" y2="778.7" stroke="#0f172a" stroke-width="0.9"/>
+<line x1="1640" y1="778.7" x2="1662" y2="778.7" stroke="#0f172a" stroke-width="0.9"/>
+<text x="29" y="1059.7" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">F</text>
+<text x="1651" y="1059.7" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">F</text>
+<line x1="18" y1="963.3" x2="40" y2="963.3" stroke="#0f172a" stroke-width="0.9"/>
+<line x1="1640" y1="963.3" x2="1662" y2="963.3" stroke="#0f172a" stroke-width="0.9"/>
+<line x1="840.0" y1="18" x2="840.0" y2="48" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="840.0" y1="1140" x2="840.0" y2="1170" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="18" y1="594.0" x2="48" y2="594.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="1632" y1="594.0" x2="1662" y2="594.0" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="40" y="40" width="1600" height="34" fill="#0f172a"/>
+<text x="54" y="62" font-size="14" font-weight="800" fill="#f8fafc">ROBO-ENGINE I2-OHC  |  기구학 벡터 선도 · 720° 4행정 타이밍 및 OHC 밸브 리프트 차트</text>
+<text x="1626" y="61" text-anchor="end" font-size="11" fill="#93c5fd">0.000000 mm Closed-Loop Accuracy across 145 Verified Poses (0° ~ 720°)</text>
+<rect x="1140" y="1022" width="500" height="126" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="1140" y1="1056" x2="1640" y2="1056" stroke="#0f172a" stroke-width="1.1"/>
+<line x1="1140" y1="1090" x2="1640" y2="1090" stroke="#0f172a" stroke-width="1.1"/>
+<line x1="1140" y1="1120" x2="1640" y2="1120" stroke="#0f172a" stroke-width="1.1"/>
+<line x1="1285" y1="1090" x2="1285" y2="1148" stroke="#0f172a" stroke-width="1.0"/>
+<line x1="1425" y1="1090" x2="1425" y2="1148" stroke="#0f172a" stroke-width="1.0"/>
+<line x1="1540" y1="1090" x2="1540" y2="1148" stroke="#0f172a" stroke-width="1.0"/>
+<text x="1150" y="1035" font-size="8.2" fill="#64748b">PROJECT / ASSEMBLY SYSTEM</text>
+<text x="1150" y="1050" font-size="12" font-weight="800" fill="#0f172a">ROBOROBO KIT 7 · 직렬 2기통 4행정 OHC 엔진 로봇</text>
+<text x="1150" y="1068" font-size="8.2" fill="#64748b">DRAWING TITLE</text>
+<text x="1150" y="1083" font-size="9.6" font-weight="800" fill="#1e3a8a">KINEMATIC ANALYSIS &amp; 720° 4-STROKE TIMING DIAGRAM — 기구학 벡터 선도 · 720° 4행정 타이밍 및 OHC 밸브 리프트 차트</text>
+<text x="1148" y="1101" font-size="7.8" fill="#64748b">DWG NO.</text>
+<text x="1148" y="1115" font-size="10.8" font-weight="700" fill="#0f172a">DWG-ENG-003</text>
+<text x="1293" y="1101" font-size="7.8" fill="#64748b">SCALE / UNITS</text>
+<text x="1293" y="1115" font-size="10.5" font-weight="700" fill="#0f172a">ANALYTICAL (mm)</text>
+<text x="1432" y="1101" font-size="7.8" fill="#64748b">3RD ANGLE</text>
+<circle cx="1462" cy="1109" r="6.8" fill="none" stroke="#0f172a" stroke-width="1.1"/>
+<circle cx="1462" cy="1109" r="3.4" fill="none" stroke="#0f172a" stroke-width="1.0"/>
+<line x1="1452" y1="1109" x2="1500" y2="1109" stroke="#dc2626" stroke-width="0.6" stroke-dasharray="5,2,1,2"/>
+<line x1="1462" y1="1100" x2="1462" y2="1118" stroke="#dc2626" stroke-width="0.6" stroke-dasharray="5,2,1,2"/>
+<polygon points="1475,1105 1493,1102 1493,1116 1475,1113" fill="none" stroke="#0f172a" stroke-width="1.1"/>
+<text x="1548" y="1101" font-size="7.8" fill="#64748b">SHEET</text>
+<text x="1548" y="1115" font-size="11.2" font-weight="800" fill="#0f172a">3 / 5</text>
+<text x="1148" y="1131" font-size="7.8" fill="#64748b">GENERAL TOLERANCE</text>
+<text x="1148" y="1143" font-size="8.8" font-weight="700" fill="#0f172a">LIN ±0.10 · ANG ±0.5°</text>
+<text x="1293" y="1131" font-size="7.8" fill="#64748b">KINEMATIC / OBB AUDIT</text>
+<text x="1293" y="1143" font-size="8.5" font-weight="800" fill="#15803d">0.000mm · 0 COL · 9×2T</text>
+<text x="1432" y="1131" font-size="7.8" fill="#64748b">STANDARD</text>
+<text x="1432" y="1143" font-size="8.8" font-weight="700" fill="#0f172a">KS B 0001 / ISO 128</text>
+<text x="1548" y="1131" font-size="7.8" fill="#64748b">REV / SIZE</text>
+<text x="1548" y="1143" font-size="9.5" font-weight="800" fill="#1e3a8a">REV A · A3</text>
+<rect x="54" y="88" width="382" height="385" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<rect x="54" y="88" width="382" height="38" fill="#1e293b"/>
+<text x="66" y="104" font-size="11" font-weight="800" fill="#ffffff">PHASE 1 · 0° (TDC)</text>
+<text x="66" y="119" font-size="9.5" fill="#93c5fd">#1 폭발(RED) / #2 흡입끝</text>
+<circle cx="180.2" cy="411.8" r="16.2" fill="none" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4,2"/>
+<circle cx="309.8" cy="411.8" r="16.2" fill="none" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4,2"/>
+<line x1="228.8" y1="372.3" x2="228.8" y2="289.7" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/>
+<line x1="261.2" y1="372.3" x2="261.2" y2="289.7" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/>
+<line x1="180.2" y1="395.6" x2="309.8" y2="395.6" stroke="#f59e0b" stroke-width="5.0" stroke-linecap="round"/>
+<line x1="228.8" y1="395.6" x2="228.8" y2="330.8" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="261.2" y1="395.6" x2="261.2" y2="330.8" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="180.2" y1="266.0" x2="179.1" y2="233.6" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="309.8" y1="266.0" x2="310.9" y2="233.6" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="179.1" y1="233.6" x2="245.0" y2="162.2" stroke="#7c3aed" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="310.9" y1="233.6" x2="245.0" y2="162.2" stroke="#9333ea" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="180.2" cy="395.6" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="309.8" cy="395.6" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="228.8" cy="395.6" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="261.2" cy="395.6" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="228.8" cy="330.8" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="261.2" cy="330.8" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="179.1" cy="233.6" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="310.9" cy="233.6" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="245.0" cy="162.2" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="228.8" cy="302.6" r="8" fill="#ef4444" fill-opacity="0.35" stroke="#dc2626" stroke-width="1.5"/>
+<text x="228.8" y="292.6" text-anchor="middle" font-size="8.5" font-weight="900" fill="#dc2626">IGN #1</text>
+<text x="66" y="462" font-size="9.5" font-weight="700" fill="#0f172a">H1=110.6mm · S1=92° S2=88° · C_cam=(+0.0,214.7)</text>
+<rect x="452" y="88" width="382" height="385" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<rect x="452" y="88" width="382" height="38" fill="#1e293b"/>
+<text x="464" y="104" font-size="11" font-weight="800" fill="#ffffff">PHASE 2 · 90° (MID)</text>
+<text x="464" y="119" font-size="9.5" fill="#93c5fd">#1 팽창 / #2 압축</text>
+<circle cx="578.2" cy="411.8" r="16.2" fill="none" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4,2"/>
+<circle cx="707.8" cy="411.8" r="16.2" fill="none" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4,2"/>
+<line x1="626.8" y1="372.3" x2="626.8" y2="289.7" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/>
+<line x1="659.2" y1="372.3" x2="659.2" y2="289.7" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/>
+<line x1="594.4" y1="411.8" x2="724.0" y2="411.8" stroke="#f59e0b" stroke-width="5.0" stroke-linecap="round"/>
+<line x1="643.0" y1="411.8" x2="626.8" y2="349.1" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="675.4" y1="411.8" x2="659.2" y2="349.1" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="578.2" y1="266.0" x2="577.1" y2="233.6" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="707.8" y1="266.0" x2="690.6" y2="238.6" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="577.1" y1="233.6" x2="637.3" y2="157.3" stroke="#7c3aed" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="690.6" y1="238.6" x2="637.3" y2="157.3" stroke="#9333ea" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="594.4" cy="411.8" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="724.0" cy="411.8" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="643.0" cy="411.8" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="675.4" cy="411.8" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="626.8" cy="349.1" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="659.2" cy="349.1" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="577.1" cy="233.6" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="690.6" cy="238.6" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="637.3" cy="157.3" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<text x="464" y="462" font-size="9.5" font-weight="700" fill="#0f172a">H1=99.3mm · S1=92° S2=122° · C_cam=(-3.5,217.7)</text>
+<rect x="850" y="88" width="382" height="385" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<rect x="850" y="88" width="382" height="38" fill="#1e293b"/>
+<text x="862" y="104" font-size="11" font-weight="800" fill="#ffffff">PHASE 3 · 270° (EXH)</text>
+<text x="862" y="119" font-size="9.5" fill="#93c5fd">#1 배기 밸브 최대 개방</text>
+<circle cx="976.2" cy="411.8" r="16.2" fill="none" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4,2"/>
+<circle cx="1105.8" cy="411.8" r="16.2" fill="none" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4,2"/>
+<line x1="1024.8" y1="372.3" x2="1024.8" y2="289.7" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/>
+<line x1="1057.2" y1="372.3" x2="1057.2" y2="289.7" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/>
+<line x1="960.0" y1="411.8" x2="1089.6" y2="411.8" stroke="#f59e0b" stroke-width="5.0" stroke-linecap="round"/>
+<line x1="1008.6" y1="411.8" x2="1024.8" y2="349.1" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="1041.0" y1="411.8" x2="1057.2" y2="349.1" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="976.2" y1="266.0" x2="991.7" y2="237.6" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="1105.8" y1="266.0" x2="1106.9" y2="233.6" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="991.7" y1="237.6" x2="1046.6" y2="157.4" stroke="#7c3aed" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="1106.9" y1="233.6" x2="1046.6" y2="157.4" stroke="#9333ea" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="960.0" cy="411.8" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="1089.6" cy="411.8" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="1008.6" cy="411.8" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="1041.0" cy="411.8" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="1024.8" cy="349.1" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="1057.2" cy="349.1" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="991.7" cy="237.6" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="1106.9" cy="233.6" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="1046.6" cy="157.4" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<text x="862" y="462" font-size="9.5" font-weight="700" fill="#0f172a">H1=99.3mm · S1=61° S2=88° · C_cam=(+3.5,217.7)</text>
+<rect x="1248" y="88" width="382" height="385" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<rect x="1248" y="88" width="382" height="38" fill="#1e293b"/>
+<text x="1260" y="104" font-size="11" font-weight="800" fill="#ffffff">PHASE 4 · 450° (INT)</text>
+<text x="1260" y="119" font-size="9.5" fill="#93c5fd">#1 흡입 · #2 배기 교대</text>
+<circle cx="1374.2" cy="411.8" r="16.2" fill="none" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4,2"/>
+<circle cx="1503.8" cy="411.8" r="16.2" fill="none" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4,2"/>
+<line x1="1422.8" y1="372.3" x2="1422.8" y2="289.7" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/>
+<line x1="1455.2" y1="372.3" x2="1455.2" y2="289.7" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/>
+<line x1="1390.4" y1="411.8" x2="1520.0" y2="411.8" stroke="#f59e0b" stroke-width="5.0" stroke-linecap="round"/>
+<line x1="1439.0" y1="411.8" x2="1422.8" y2="349.1" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="1471.4" y1="411.8" x2="1455.2" y2="349.1" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="1374.2" y1="266.0" x2="1391.4" y2="238.6" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="1503.8" y1="266.0" x2="1504.9" y2="233.6" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="1391.4" y1="238.6" x2="1444.7" y2="157.3" stroke="#7c3aed" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="1504.9" y1="233.6" x2="1444.7" y2="157.3" stroke="#9333ea" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="1390.4" cy="411.8" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="1520.0" cy="411.8" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="1439.0" cy="411.8" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="1471.4" cy="411.8" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="1422.8" cy="349.1" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="1455.2" cy="349.1" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="1391.4" cy="238.6" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="1504.9" cy="233.6" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="1444.7" cy="157.3" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
+<text x="1260" y="462" font-size="9.5" font-weight="700" fill="#0f172a">H1=99.3mm · S1=58° S2=88° · C_cam=(+3.5,217.7)</text>
+<rect x="54" y="492" width="1068" height="636" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+<rect x="54" y="492" width="1068" height="28" fill="#0f172a"/>
+<text x="68" y="511" font-size="11.5" font-weight="800" fill="#ffffff">720° 4-STROKE KINEMATIC &amp; COUPLED OHC VALVE TIMING DIAGRAM (크랭크 2회전 전 구간)</text>
+<line x1="130.0" y1="536" x2="130.0" y2="1084" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="4,3"/>
+<text x="130.0" y="1106" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">0°</text>
+<line x1="249.5" y1="536" x2="249.5" y2="1084" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="4,3"/>
+<text x="249.5" y="1106" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">90°</text>
+<line x1="369.0" y1="536" x2="369.0" y2="1084" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="4,3"/>
+<text x="369.0" y="1106" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">180°</text>
+<line x1="488.5" y1="536" x2="488.5" y2="1084" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="4,3"/>
+<text x="488.5" y="1106" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">270°</text>
+<line x1="608.0" y1="536" x2="608.0" y2="1084" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="4,3"/>
+<text x="608.0" y="1106" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">360°</text>
+<line x1="727.5" y1="536" x2="727.5" y2="1084" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="4,3"/>
+<text x="727.5" y="1106" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">450°</text>
+<line x1="847.0" y1="536" x2="847.0" y2="1084" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="4,3"/>
+<text x="847.0" y="1106" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">540°</text>
+<line x1="966.5" y1="536" x2="966.5" y2="1084" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="4,3"/>
+<text x="966.5" y="1106" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">630°</text>
+<line x1="1086.0" y1="536" x2="1086.0" y2="1084" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="4,3"/>
+<text x="1086.0" y="1106" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">720°</text>
+<text x="608.0" y="1122" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">CRANKSHAFT ROTATION ANGLE θ (0° ~ 720° · 2 REVOLUTIONS = 1 COMPLETE 4-STROKE CYCLE)</text>
+<rect x="130" y="548" width="956" height="164" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.9"/>
+<text x="138" y="564" font-size="10" font-weight="800" fill="#1d4ed8">PISTON DISPLACEMENT H1=H2 (90.6 ~ 110.6 mm · STROKE 20.0 mm)</text>
+<polyline points="130.0,569.4 136.6,569.7 143.3,570.6 149.9,572.1 156.6,574.2 163.2,576.8 169.8,579.9 176.5,583.5 183.1,587.5 189.8,591.9 196.4,596.6 203.0,601.7 209.7,607.0 216.3,612.4 222.9,618.0 229.6,623.7 236.2,629.3 242.9,635.0 249.5,640.5 256.1,646.0 262.8,651.2 269.4,656.3 276.1,661.2 282.7,665.7 289.3,670.0 296.0,674.0 302.6,677.7 309.2,681.1 315.9,684.1 322.5,686.8 329.2,689.1 335.8,691.1 342.4,692.7 349.1,694.0 355.7,694.9 362.4,695.4 369.0,695.6 375.6,695.4 382.3,694.9 388.9,694.0 395.6,692.7 402.2,691.1 408.8,689.1 415.5,686.8 422.1,684.1 428.8,681.1 435.4,677.7 442.0,674.0 448.7,670.0 455.3,665.7 461.9,661.2 468.6,656.3 475.2,651.2 481.9,646.0 488.5,640.5 495.1,635.0 501.8,629.3 508.4,623.7 515.1,618.0 521.7,612.4 528.3,607.0 535.0,601.7 541.6,596.6 548.2,591.9 554.9,587.5 561.5,583.5 568.2,579.9 574.8,576.8 581.4,574.2 588.1,572.1 594.7,570.6 601.4,569.7 608.0,569.4 614.6,569.7 621.3,570.6 627.9,572.1 634.6,574.2 641.2,576.8 647.8,579.9 654.5,583.5 661.1,587.5 667.8,591.9 674.4,596.6 681.0,601.7 687.7,607.0 694.3,612.4 700.9,618.0 707.6,623.7 714.2,629.3 720.9,635.0 727.5,640.5 734.1,646.0 740.8,651.2 747.4,656.3 754.1,661.2 760.7,665.7 767.3,670.0 774.0,674.0 780.6,677.7 787.2,681.1 793.9,684.1 800.5,686.8 807.2,689.1 813.8,691.1 820.4,692.7 827.1,694.0 833.7,694.9 840.4,695.4 847.0,695.6 853.6,695.4 860.3,694.9 866.9,694.0 873.6,692.7 880.2,691.1 886.8,689.1 893.5,686.8 900.1,684.1 906.8,681.1 913.4,677.7 920.0,674.0 926.7,670.0 933.3,665.7 939.9,661.2 946.6,656.3 953.2,651.2 959.9,646.0 966.5,640.5 973.1,635.0 979.8,629.3 986.4,623.7 993.1,618.0 999.7,612.4 1006.3,607.0 1013.0,601.7 1019.6,596.6 1026.2,591.9 1032.9,587.5 1039.5,583.5 1046.2,579.9 1052.8,576.8 1059.4,574.2 1066.1,572.1 1072.7,570.6 1079.4,569.7 1086.0,569.4" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+<text x="122" y="560" text-anchor="end" font-size="9" fill="#334155">110.6</text>
+<text x="122" y="708" text-anchor="end" font-size="9" fill="#334155">90.6</text>
+<rect x="130" y="732" width="956" height="190" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.9"/>
+<text x="138" y="748" font-size="10" font-weight="800" fill="#7c3aed">COUPLED DUAL-SERVO OHC VALVE LIFT — SERVO #1 (RED) · SERVO #2 (ORANGE) · 5-BAR BRIDGE C_cam (PURPLE)</text>
+<polyline points="130.0,908.0 136.6,908.0 143.3,908.0 149.9,908.0 156.6,908.0 163.2,908.0 169.8,908.0 176.5,908.0 183.1,908.0 189.8,908.0 196.4,908.0 203.0,908.0 209.7,908.0 216.3,908.0 222.9,908.0 229.6,908.0 236.2,908.0 242.9,908.0 249.5,908.0 256.1,908.0 262.8,908.0 269.4,908.0 276.1,908.0 282.7,908.0 289.3,908.0 296.0,908.0 302.6,908.0 309.2,908.0 315.9,908.0 322.5,908.0 329.2,908.0 335.8,908.0 342.4,908.0 349.1,908.0 355.7,908.0 362.4,908.0 369.0,908.0 375.6,903.4 382.3,896.1 388.9,887.1 395.6,877.1 402.2,866.5 408.8,855.5 415.5,844.4 422.1,833.3 428.8,822.7 435.4,812.6 442.0,803.2 448.7,794.7 455.3,787.2 461.9,781.0 468.6,776.0 475.2,772.3 481.9,770.1 488.5,769.4 495.1,770.1 501.8,772.3 508.4,776.0 515.1,781.0 521.7,787.2 528.3,794.7 535.0,803.2 541.6,812.6 548.2,822.7 554.9,833.3 561.5,844.4 568.2,855.5 574.8,866.5 581.4,877.1 588.1,887.1 594.7,896.1 601.4,903.4 608.0,908.0 614.6,902.9 621.3,894.7 627.9,884.8 634.6,873.7 641.2,861.9 647.8,849.6 654.5,837.3 661.1,825.1 667.8,813.2 674.4,802.0 681.0,791.5 687.7,782.1 694.3,773.8 700.9,766.8 707.6,761.3 714.2,757.3 720.9,754.8 727.5,754.0 734.1,754.8 740.8,757.3 747.4,761.3 754.1,766.8 760.7,773.8 767.3,782.1 774.0,791.5 780.6,802.0 787.2,813.2 793.9,825.1 800.5,837.3 807.2,849.6 813.8,861.9 820.4,873.7 827.1,884.8 833.7,894.7 840.4,902.9 847.0,908.0 853.6,908.0 860.3,908.0 866.9,908.0 873.6,908.0 880.2,908.0 886.8,908.0 893.5,908.0 900.1,908.0 906.8,908.0 913.4,908.0 920.0,908.0 926.7,908.0 933.3,908.0 939.9,908.0 946.6,908.0 953.2,908.0 959.9,908.0 966.5,908.0 973.1,908.0 979.8,908.0 986.4,908.0 993.1,908.0 999.7,908.0 1006.3,908.0 1013.0,908.0 1019.6,908.0 1026.2,908.0 1032.9,908.0 1039.5,908.0 1046.2,908.0 1052.8,908.0 1059.4,908.0 1066.1,908.0 1072.7,908.0 1079.4,908.0 1086.0,908.0" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+<polyline points="130.0,908.0 136.6,902.9 143.3,894.7 149.9,884.8 156.6,873.7 163.2,861.9 169.8,849.6 176.5,837.3 183.1,825.1 189.8,813.2 196.4,802.0 203.0,791.5 209.7,782.1 216.3,773.8 222.9,766.8 229.6,761.3 236.2,757.3 242.9,754.8 249.5,754.0 256.1,754.8 262.8,757.3 269.4,761.3 276.1,766.8 282.7,773.8 289.3,782.1 296.0,791.5 302.6,802.0 309.2,813.2 315.9,825.1 322.5,837.3 329.2,849.6 335.8,861.9 342.4,873.7 349.1,884.8 355.7,894.7 362.4,902.9 369.0,908.0 375.6,908.0 382.3,908.0 388.9,908.0 395.6,908.0 402.2,908.0 408.8,908.0 415.5,908.0 422.1,908.0 428.8,908.0 435.4,908.0 442.0,908.0 448.7,908.0 455.3,908.0 461.9,908.0 468.6,908.0 475.2,908.0 481.9,908.0 488.5,908.0 495.1,908.0 501.8,908.0 508.4,908.0 515.1,908.0 521.7,908.0 528.3,908.0 535.0,908.0 541.6,908.0 548.2,908.0 554.9,908.0 561.5,908.0 568.2,908.0 574.8,908.0 581.4,908.0 588.1,908.0 594.7,908.0 601.4,908.0 608.0,908.0 614.6,908.0 621.3,908.0 627.9,908.0 634.6,908.0 641.2,908.0 647.8,908.0 654.5,908.0 661.1,908.0 667.8,908.0 674.4,908.0 681.0,908.0 687.7,908.0 694.3,908.0 700.9,908.0 707.6,908.0 714.2,908.0 720.9,908.0 727.5,908.0 734.1,908.0 740.8,908.0 747.4,908.0 754.1,908.0 760.7,908.0 767.3,908.0 774.0,908.0 780.6,908.0 787.2,908.0 793.9,908.0 800.5,908.0 807.2,908.0 813.8,908.0 820.4,908.0 827.1,908.0 833.7,908.0 840.4,908.0 847.0,908.0 853.6,903.4 860.3,896.1 866.9,887.1 873.6,877.1 880.2,866.5 886.8,855.5 893.5,844.4 900.1,833.3 906.8,822.7 913.4,812.6 920.0,803.2 926.7,794.7 933.3,787.2 939.9,781.0 946.6,776.0 953.2,772.3 959.9,770.1 966.5,769.4 973.1,770.1 979.8,772.3 986.4,776.0 993.1,781.0 999.7,787.2 1006.3,794.7 1013.0,803.2 1019.6,812.6 1026.2,822.7 1032.9,833.3 1039.5,844.4 1046.2,855.5 1052.8,866.5 1059.4,877.1 1066.1,887.1 1072.7,896.1 1079.4,903.4 1086.0,908.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="7,3"/>
+<polyline points="130.0,884.7 136.6,886.0 143.3,888.0 149.9,890.3 156.6,892.7 163.2,895.1 169.8,897.3 176.5,899.2 183.1,900.9 189.8,902.4 196.4,903.5 203.0,904.4 209.7,905.0 216.3,905.4 222.9,905.7 229.6,905.8 236.2,905.9 242.9,905.9 249.5,905.9 256.1,905.9 262.8,905.9 269.4,905.8 276.1,905.7 282.7,905.4 289.3,905.0 296.0,904.4 302.6,903.5 309.2,902.4 315.9,900.9 322.5,899.2 329.2,897.3 335.8,895.1 342.4,892.7 349.1,890.3 355.7,888.0 362.4,886.0 369.0,884.7 375.6,885.9 382.3,887.7 388.9,889.8 395.6,892.0 402.2,894.2 408.8,896.2 415.5,898.1 422.1,899.8 428.8,901.3 435.4,902.4 442.0,903.4 448.7,904.1 455.3,904.7 461.9,905.1 468.6,905.3 475.2,905.5 481.9,905.6 488.5,905.6 495.1,905.6 501.8,905.5 508.4,905.3 515.1,905.1 521.7,904.7 528.3,904.1 535.0,903.4 541.6,902.4 548.2,901.3 554.9,899.8 561.5,898.1 568.2,896.2 574.8,894.2 581.4,892.0 588.1,889.8 594.7,887.7 601.4,885.9 608.0,884.7 614.6,886.0 621.3,888.0 627.9,890.3 634.6,892.7 641.2,895.1 647.8,897.3 654.5,899.2 661.1,900.9 667.8,902.4 674.4,903.5 681.0,904.4 687.7,905.0 694.3,905.4 700.9,905.7 707.6,905.8 714.2,905.9 720.9,905.9 727.5,905.9 734.1,905.9 740.8,905.9 747.4,905.8 754.1,905.7 760.7,905.4 767.3,905.0 774.0,904.4 780.6,903.5 787.2,902.4 793.9,900.9 800.5,899.2 807.2,897.3 813.8,895.1 820.4,892.7 827.1,890.3 833.7,888.0 840.4,886.0 847.0,884.7 853.6,885.9 860.3,887.7 866.9,889.8 873.6,892.0 880.2,894.2 886.8,896.2 893.5,898.1 900.1,899.8 906.8,901.3 913.4,902.4 920.0,903.4 926.7,904.1 933.3,904.7 939.9,905.1 946.6,905.3 953.2,905.5 959.9,905.6 966.5,905.6 973.1,905.6 979.8,905.5 986.4,905.3 993.1,905.1 999.7,904.7 1006.3,904.1 1013.0,903.4 1019.6,902.4 1026.2,901.3 1032.9,899.8 1039.5,898.1 1046.2,896.2 1052.8,894.2 1059.4,892.0 1066.1,889.8 1072.7,887.7 1079.4,885.9 1086.0,884.7" fill="none" stroke="#7c3aed" stroke-width="2.0"/>
+<text x="122" y="756" text-anchor="end" font-size="9" fill="#334155">100%</text>
+<text x="122" y="910" text-anchor="end" font-size="9" fill="#334155">0%</text>
+<text x="120" y="973" text-anchor="end" font-size="10" font-weight="800" fill="#0f172a">CYL #1</text>
+<rect x="130.0" y="947" width="239.0" height="42" fill="#fecaca" stroke="#0f172a" stroke-width="1.1"/>
+<text x="249.5" y="972" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">폭발 (POWER)</text>
+<rect x="369.0" y="947" width="239.0" height="42" fill="#fed7aa" stroke="#0f172a" stroke-width="1.1"/>
+<text x="488.5" y="972" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9a3412">배기 (EXHAUST)</text>
+<rect x="608.0" y="947" width="239.0" height="42" fill="#bfdbfe" stroke="#0f172a" stroke-width="1.1"/>
+<text x="727.5" y="972" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">흡입 (INTAKE)</text>
+<rect x="847.0" y="947" width="239.0" height="42" fill="#e9d5ff" stroke="#0f172a" stroke-width="1.1"/>
+<text x="966.5" y="972" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6b21a8">압축 (COMPRESS)</text>
+<text x="120" y="1031" text-anchor="end" font-size="10" font-weight="800" fill="#0f172a">CYL #2</text>
+<rect x="608.0" y="1005" width="239.0" height="42" fill="#fecaca" stroke="#0f172a" stroke-width="1.1"/>
+<text x="727.5" y="1030" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">폭발 (POWER)</text>
+<rect x="847.0" y="1005" width="239.0" height="42" fill="#fed7aa" stroke="#0f172a" stroke-width="1.1"/>
+<text x="966.5" y="1030" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9a3412">배기 (EXHAUST)</text>
+<rect x="130.0" y="1005" width="239.0" height="42" fill="#bfdbfe" stroke="#0f172a" stroke-width="1.1"/>
+<text x="249.5" y="1030" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">흡입 (INTAKE)</text>
+<rect x="369.0" y="1005" width="239.0" height="42" fill="#e9d5ff" stroke="#0f172a" stroke-width="1.1"/>
+<text x="488.5" y="1030" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6b21a8">압축 (COMPRESS)</text>
+<line x1="130.0" y1="937" x2="130.0" y2="1064" stroke="#dc2626" stroke-width="2.2"/>
+<text x="136.0" y="943" font-size="9.5" font-weight="900" fill="#dc2626">⚡ #1 IGN (RED)</text>
+<line x1="608.0" y1="937" x2="608.0" y2="1064" stroke="#ea580c" stroke-width="2.2"/>
+<text x="614.0" y="943" font-size="9.5" font-weight="900" fill="#ea580c">⚡ #2 IGN (ORANGE)</text>
+<rect x="1140" y="492" width="500" height="512" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+<rect x="1140" y="492" width="500" height="28" fill="#15803d"/>
+<text x="1154" y="511" font-size="11.5" font-weight="800" fill="#ffffff">ANALYTICAL KINEMATIC AUDIT (기구학 정밀 검증표)</text>
+<rect x="1148" y="528" width="484" height="35" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="1158" y="550" font-size="10" font-weight="700" fill="#334155">엔진 형식</text>
+<text x="1355" y="550" font-size="10" font-weight="800" fill="#0f172a">직렬 2기통 360° 병렬 트윈 4행정 OHC</text>
+<rect x="1148" y="567" width="484" height="35" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="1158" y="589" font-size="10" font-weight="700" fill="#334155">하부 크랭크 반경 / 행정</text>
+<text x="1355" y="589" font-size="10" font-weight="800" fill="#0f172a">R = 10.0 mm  /  Stroke = 20.0 mm</text>
+<rect x="1148" y="606" width="484" height="35" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="1158" y="628" font-size="10" font-weight="700" fill="#334155">커플링 타이밍 로드</text>
+<text x="1355" y="628" font-size="10" font-weight="800" fill="#0f172a">L = 80.0 mm (DC #1 ↔ DC #2 물리 직결)</text>
+<rect x="1148" y="645" width="484" height="35" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="1158" y="667" font-size="10" font-weight="700" fill="#334155">커넥팅 로드 길이 (λ=R/L)</text>
+<text x="1355" y="667" font-size="10" font-weight="800" fill="#0f172a">L = 40.0 mm  (λ = 0.250 · 저진동비)</text>
+<rect x="1148" y="684" width="484" height="35" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="1158" y="706" font-size="10" font-weight="700" fill="#334155">상부 OHC 5절 브릿지</text>
+<text x="1355" y="706" font-size="10" font-weight="800" fill="#0f172a">R = 20.0 mm × 2, L = 60.0 mm × 2 (물리 직결)</text>
+<rect x="1148" y="723" width="484" height="35" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="1158" y="745" font-size="10" font-weight="700" fill="#334155">서보 #1 / #2 작동각 범위</text>
+<text x="1355" y="745" font-size="10" font-weight="800" fill="#0f172a">S1: 58° ~ 92°  /  S2: 88° ~ 122°</text>
+<rect x="1148" y="762" width="484" height="35" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="1158" y="784" font-size="10" font-weight="700" fill="#334155">720° 4행정 검증 포즈 수</text>
+<text x="1355" y="784" font-size="10" font-weight="800" fill="#0f172a">145 poses (2D) + 24 poses (3D OBB)</text>
+<rect x="1148" y="801" width="484" height="35" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="1158" y="823" font-size="10" font-weight="700" fill="#334155">하부 폐루프 최대 오차</text>
+<text x="1355" y="823" font-size="10" font-weight="800" fill="#15803d">0.000000 mm  (PASS &lt; 0.001 mm)</text>
+<rect x="1148" y="840" width="484" height="35" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="1158" y="862" font-size="10" font-weight="700" fill="#334155">상부 5절 OHC 최대 오차</text>
+<text x="1355" y="862" font-size="10" font-weight="800" fill="#15803d">0.000000 mm  (PASS &lt; 0.001 mm)</text>
+<rect x="1148" y="879" width="484" height="35" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="1158" y="901" font-size="10" font-weight="700" fill="#334155">후크 S35 접촉 부품 수</text>
+<text x="1355" y="901" font-size="10" font-weight="800" fill="#15803d">전 9개 n = 2 (2장 면 밀착 100%)</text>
+<rect x="1148" y="918" width="484" height="35" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="1158" y="940" font-size="10" font-weight="700" fill="#334155">점화 등간격 타이밍</text>
+<text x="1355" y="940" font-size="10" font-weight="800" fill="#0f172a">360° 균등 점화 (#1 @0°, #2 @360°)</text>
+<rect x="1148" y="957" width="484" height="35" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="1158" y="979" font-size="10" font-weight="700" fill="#334155">전선 / 헛바퀴 수량</text>
+<text x="1355" y="979" font-size="10" font-weight="800" fill="#15803d">0개 / 0개 (규칙 2.5 · 10.8 100% 준수)</text>
+</svg>
