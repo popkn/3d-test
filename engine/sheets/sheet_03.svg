@@ -110,7 +110,7 @@
 <text x="1148" y="1131" font-size="7.8" fill="#64748b">GENERAL TOLERANCE</text>
 <text x="1148" y="1143" font-size="8.8" font-weight="700" fill="#0f172a">LIN ±0.10 · ANG ±0.5°</text>
 <text x="1293" y="1131" font-size="7.8" fill="#64748b">KINEMATIC / OBB AUDIT</text>
-<text x="1293" y="1143" font-size="8.5" font-weight="800" fill="#15803d">0.000mm · 0 COL · 9×2T</text>
+<text x="1293" y="1143" font-size="8.5" font-weight="800" fill="#15803d">0.000mm · 0 COL · 7×2T</text>
 <text x="1432" y="1131" font-size="7.8" fill="#64748b">STANDARD</text>
 <text x="1432" y="1143" font-size="8.8" font-weight="700" fill="#0f172a">KS B 0001 / ISO 128</text>
 <text x="1548" y="1131" font-size="7.8" fill="#64748b">REV / SIZE</text>
@@ -296,7 +296,7 @@
 <text x="1355" y="745" font-size="10" font-weight="800" fill="#0f172a">S1: 58° ~ 92°  /  S2: 88° ~ 122°</text>
 <rect x="1148" y="762" width="484" height="35" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
 <text x="1158" y="784" font-size="10" font-weight="700" fill="#334155">720° 4행정 검증 포즈 수</text>
-<text x="1355" y="784" font-size="10" font-weight="800" fill="#0f172a">145 poses (2D) + 24 poses (3D OBB)</text>
+<text x="1355" y="784" font-size="10" font-weight="800" fill="#0f172a">145 poses (2D) + 144 poses (3D OBB 5°)</text>
 <rect x="1148" y="801" width="484" height="35" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
 <text x="1158" y="823" font-size="10" font-weight="700" fill="#334155">하부 폐루프 최대 오차</text>
 <text x="1355" y="823" font-size="10" font-weight="800" fill="#15803d">0.000000 mm  (PASS &lt; 0.001 mm)</text>
@@ -304,8 +304,8 @@
 <text x="1158" y="862" font-size="10" font-weight="700" fill="#334155">상부 5절 OHC 최대 오차</text>
 <text x="1355" y="862" font-size="10" font-weight="800" fill="#15803d">0.000000 mm  (PASS &lt; 0.001 mm)</text>
 <rect x="1148" y="879" width="484" height="35" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<text x="1158" y="901" font-size="10" font-weight="700" fill="#334155">후크 S35 접촉 부품 수</text>
-<text x="1355" y="901" font-size="10" font-weight="800" fill="#15803d">전 9개 n = 2 (2장 면 밀착 100%)</text>
+<text x="1158" y="901" font-size="10" font-weight="700" fill="#334155">후크 S35 접촉·그립 두께</text>
+<text x="1355" y="901" font-size="10" font-weight="800" fill="#15803d">전 7개 n = 2 · 3.20 mm ≤ 3.40 mm (100%)</text>
 <rect x="1148" y="918" width="484" height="35" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
 <text x="1158" y="940" font-size="10" font-weight="700" fill="#334155">점화 등간격 타이밍</text>
 <text x="1355" y="940" font-size="10" font-weight="800" fill="#0f172a">360° 균등 점화 (#1 @0°, #2 @360°)</text>

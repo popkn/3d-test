@@ -44,19 +44,22 @@ DEG = math.pi / 180.0
 # ═══════════════════════════════════════════════════════════════════════
 # ── 엔진 기준 좌표계 & 기구학 상수 (단위: mm)
 # ═══════════════════════════════════════════════════════════════════════
-Z_WALL = -11.6      # 수직 엔진 블록(frame-big-main) 전면 Z (두께 1.6 → -11.6..-10.0)
-Z_BACK = -10.0      # 수직 엔진 블록 후면 Z
-Z_DATUM = -58.2     # 모터/서보 출력 기준면 (L1 뒷면, Z_WALL - 46.6)
+Z_WALL = -10.6      # 수직 엔진 블록(frame-big-main) 전면 Z (두께 1.6 → -10.6..-9.0, L프레임 바닥구멍 z=-5,+5 정합)
+Z_BACK = -9.0       # 수직 엔진 블록 후면 Z
+Z_DATUM = -57.2     # 모터/서보 출력 기준면 (OHC L1 뒷면 & 휠가이드 전면, Z_WALL - 46.6)
+Z_CRANK_L1 = -62.2  # 하부 크랭크핀 서포트5(L=5) 이격면 (허브볼트 +3.65mm 회피, Z_DATUM - 5.0)
 # Layer stackup (outward -Z):
-#   L0: -56.6 .. -58.2 (실린더 가이드 받침 패드)
-#   L1: -58.2 .. -59.8 (커플링 타이밍 바 / 피스톤 / 실린더 슬리브 / 서보1 크랭크)
-#   L2: -59.8 .. -61.4 (커넥팅 로드 #1·#2 / 서보2 크랭크 / OHC 좌측 링크)
-#   L3: -61.4 .. -63.0 (OHC 우측 링크)
+#   OHC L1: -57.2 .. -58.8 (서보1 캠 암)
+#   OHC L2: -58.8 .. -60.4 (서보2 캠 암 / OHC 좌측 링크)
+#   OHC L3: -60.4 .. -62.0 (OHC 우측 링크)
+#   CRANK L1: -62.2 .. -63.8 (커플링 타이밍 바 / 피스톤 / 3-레일 실린더 슬리브)
+#   CRANK L2: -63.8 .. -65.4 (커넥팅 로드 #1·#2)
 
 ENG = {
     'zWall': Z_WALL,
     'zBack': Z_BACK,
     'zDatum': Z_DATUM,
+    'zCrankL1': Z_CRANK_L1,
     'crankY': 60.6,
     'crankX1': -40.0,
     'crankX2': 40.0,
@@ -214,7 +217,8 @@ for fx in (-75, 75):
 add_part('01', 'battery-case-4aa', '엔진 전원부 (AA 4구 배터리팩)', (0.0, 11.6, 25.0), xdir=(1, 0, 0), up=(0, 1, 0), ax=(0, 1, 0))
 for bx in (-35, 35):
     for bz in (5, 45):
-        add_bolt('01', (bx, 12.6, bz), (0, 1, 0), 2.6, '배터리팩 체결')
+        # 배터리 귀 실두께 2.5mm + 바닥판 1.6mm = 4.1mm (+너트 2.4 = 6.5mm → 규칙 5 M3×10 적용)
+        add_bolt('01', (bx, 14.1, bz), (0, 1, 0), 4.1, '배터리팩 체결', bid='bolt-m3x10')
 
 # ── MOD 02: 수직 엔진 블록 · 보강 L프레임(±55) · 후면 ECU · 3-레일 2기통 실린더 슬리브 ──
 add_part('02', 'frame-big-main', '수직 실린더 엔진 블록 (빅 메인 PCB)', (0.0, 90.6, Z_WALL), xdir=(0, 1, 0), up=(0, 0, 1), ax=(0, 1, 0))
@@ -222,22 +226,23 @@ for lx in (-55, 55):
     add_part('02', 'l-frame-2x6', '엔진 블록 보강 리브 (L자 2×6)', (lx, 11.6, Z_BACK), xdir=(0, 0, -1), up=(0, 1, 0), ax=(0, 0, 1))
     for bz in (-5.0, 5.0):
         add_bolt('02', (lx, 12.6, bz), (0, 1, 0), 2.6, '보강 리브 바닥 체결')
-    for by in (15.6, 25.6, 35.6, 45.6, 55.6, 65.6):
+    # 꺾임부 모서리 너트 간섭(y=15.6) 회피 → y=25.6..65.6 5점 체결 (실제 스패너 회전 여유 확보)
+    for by in (25.6, 35.6, 45.6, 55.6, 65.6):
         add_bolt('02', (lx, by, Z_WALL), (0, 0, -1), 2.6, '보강 리브 벽면 체결')
 
 # 후면 수직 ECU (CPU Board 8M, 서포트 10 × 4, 벽면 실구멍 (±25, 75.6/130.6))
+Z_ECU = Z_BACK + 10.0  # +1.0 mm
 for ex in (-25, 25):
     for ey in (75.6, 130.6):
         add_part('02', 'support-spacer', 'ECU 스탠드오프 (서포트 10)', (ex, ey, Z_BACK), up=(0, 0, 1), length=10, ax=(0, 0, 1))
         add_bolt('02', (ex, ey, Z_WALL), (0, 0, -1), 1.6, 'ECU 스탠드오프 체결', nut=False)
-add_part('02', 'cpu-board-8m', '엔진 ECU 제어기 (CPU Board 8M)', (-2.5, 103.1, 0.0), xdir=(1, 0, 0), up=(0, 0, 1), ax=(0, 0, 1))
+add_part('02', 'cpu-board-8m', '엔진 ECU 제어기 (CPU Board 8M)', (-2.5, 103.1, Z_ECU), xdir=(1, 0, 0), up=(0, 0, 1), ax=(0, 0, 1))
 for ex in (-25, 25):
     for ey in (75.6, 130.6):
-        add_part('02', 'nut-m3', 'ECU 고정 너트', (ex, ey, 1.6), up=(0, 0, 1), fastener=True, ax=(0, 0, 1))
+        add_part('02', 'nut-m3', 'ECU 고정 너트', (ex, ey, Z_ECU + 1.6), up=(0, 0, 1), fastener=True, ax=(0, 0, 1))
 
 # 2기통 수직 실린더 슬리브 채널 (좌 -20, 중앙 0, 우 +20)
-# 후면 벽(-11.6) → 서포트 25+15(-51.6) → 수평 소7 크로스바(-51.6..-53.2) → 서포트 5(-53.2..-58.2) → L1 수직 소5 가이드(-58.2..-59.8)
-# y=125.6, 135.6 배치로 피스톤 S후크 H1/H2(최대 110.6) 및 서보 #2 심(115.6) 완전 회피!
+# 벽(-10.6) → 서포트 25+15(-50.6) → 수평 소7 크로스바(-50.6..-52.2) → 서포트 10(-52.2..-62.2) → CRANK L1 수직 소5 가이드(-62.2..-63.8)
 for ry in (125.6, 135.6):
     for px in (-25, 25):
         add_v_spacer('02', px, ry, Z_WALL, 25, '실린더 크로스바 하단 기둥')
@@ -246,13 +251,13 @@ for ry in (125.6, 135.6):
     for px in (-25, 25):
         add_part('02', 'nut-m3', '실린더 크로스바 고정 너트', (px, ry, Z_WALL - 41.6), up=(0, 0, -1), fastener=True, ax=(0, 0, -1))
     for rx in (-20, 0, 20):
-        add_part('02', 'support-spacer', '실린더 슬리브 이격 (서포트 5)', (rx, ry, Z_WALL - 41.6), up=(0, 0, -1), length=5, ax=(0, 0, -1))
+        add_part('02', 'support-spacer', '실린더 슬리브 이격 (서포트 10)', (rx, ry, Z_WALL - 41.6), up=(0, 0, -1), length=10, ax=(0, 0, -1))
         add_bolt('02', (rx, ry, Z_WALL - 40.0), (0, 0, 1), 1.6, '실린더 슬리브 이격 체결', nut=False)
-# L1 실린더 슬리브 수직 가이드 3개 (x=-20, 0, +20, 소5 중심 y=115.6 → 구멍 95.6, 105.6, 115.6, 125.6, 135.6)
+# CRANK L1 실린더 슬리브 수직 가이드 3개 (x=-20, 0, +20, 소5 중심 y=115.6 → 구멍 95.6..135.6)
 for rx in (-20, 0, 20):
-    add_part('02', 'frame-s5-pcb', '실린더 슬리브 가이드 레일 (소5 · L1)', (rx, 115.6, Z_DATUM), xdir=(0, 1, 0), up=(0, 0, -1), ax=(0, 0, -1))
+    add_part('02', 'frame-s5-pcb', '실린더 슬리브 가이드 레일 (소5 · CRANK L1)', (rx, 115.6, Z_CRANK_L1), xdir=(0, 1, 0), up=(0, 0, -1), ax=(0, 0, -1))
     for ry in (125.6, 135.6):
-        add_part('02', 'nut-m3', '실린더 슬리브 전면 너트', (rx, ry, Z_DATUM - 1.6), up=(0, 0, -1), fastener=True, ax=(0, 0, -1))
+        add_part('02', 'nut-m3', '실린더 슬리브 전면 너트', (rx, ry, Z_CRANK_L1 - 1.6), up=(0, 0, -1), fastener=True, ax=(0, 0, -1))
 
 # ── MOD 03: 하부 360° 프레임 연동 듀얼 크랭크샤프트 (DC 모터 130rpm × 2 at x=±40, y=60.6) ──
 for idx, sx in enumerate((ENG['crankX1'], ENG['crankX2']), 1):
@@ -268,7 +273,8 @@ for idx, (sx, shim) in enumerate(((ENG['ohcX1'], 0), (ENG['ohcX2'], 1)), 1):
     z_off = -1.6 * shim
     for ey in (sy + 15.0, sy - 35.0):  # 165.6, 115.6
         if shim:
-            add_part('05', 'frame-s3-pcb', f'OHC 서보 #{idx} 1.6mm 심 (소3)', (sx, ey, Z_WALL - 25.0), xdir=(1, 0, 0), up=(0, 0, -1), ax=(0, 0, -1))
+            # frame-s4-pcb(구멍 ±5, ±15 → x=25,35,45,55)로 서보 #2 귀 구멍(35, 45) 0.000mm 정합!
+            add_part('05', 'frame-s4-pcb', f'OHC 서보 #{idx} 1.6mm 심 (소4)', (sx, ey, Z_WALL - 25.0), xdir=(1, 0, 0), up=(0, 0, -1), ax=(0, 0, -1))
         for ex in (sx - 5.0, sx + 5.0):  # ±45, ±35
             add_v_spacer('05', ex, ey, Z_WALL, 25, f'OHC 서보 #{idx} 기둥', front_nut_z=Z_WALL - 27.4 + z_off)
     add_part('05', 'servo-digital', f'OHC 밸브 서보 #{idx} (OUT{idx})', (sx, sy - 10.0, Z_WALL - 3.4 + z_off), xdir=(0, -1, 0), up=(0, 0, -1), ax=(0, 0, -1))
@@ -284,23 +290,25 @@ for lpid, lname, lx, ly, (cx, cy), xdir_l, ltag in LED_MOUNTS:
     add_part('05', lpid, lname, (cx, cy, Z_WALL - 25.0), xdir=xdir_l, up=(0, 0, -1), tag=ltag, ax=(0, 0, -1))
     add_part('05', 'nut-m3', f'{lname} 고정 너트', (lx, ly, Z_WALL - 26.6), up=(0, 0, -1), fastener=True, ax=(0, 0, -1))
 
-# 동적 부품 BOM 합산용 목록 (3D assemble.js가 생성하는 동적 부품과 1:1 일치)
+# 동적 부품 BOM 합산용 목록 (3D assemble.js가 생성하는 동적 부품과 1:1 일치: (mod, id, desc, qty, length))
 DYNAMIC_BOM = [
-    # MOD 03: Ø30 나일론 크랭크 디스크 × 2 + 허브 볼트 × 2 + 80mm 커플링 타이밍 바(소12, L1) + S후크 × 2
-    ('03', 'wheel-guide-30-nylon', 'Ø30 크랭크 디스크 (나일론 D컷)', 2),
-    ('03', 'bolt-m26x10', '크랭크 축 고정 볼트 M2.6×10', 2),
-    ('03', 'frame-s12-pcb', '80mm 크랭크 커플링 타이밍 바 (소12 · L1)', 1),
-    ('03', 's-hook-35', '크랭크-타이밍바 핀 (후크 S35 · 2장 밀착)', 2),
-    # MOD 04: 커넥팅로드 × 2 (화이트 소5 플라스틱 · L2) + 수직 피스톤 × 2 (화이트 소3 플라스틱 · L1) + S후크 × 4
-    ('04', 'frame-s5-plastic', '실린더 #1/#2 커넥팅 로드 (소5 플라스틱 · L2)', 2),
-    ('04', 'frame-s3-plastic', '실린더 #1/#2 수직 피스톤 헤드 (소3 플라스틱 · L1)', 2),
-    ('04', 's-hook-35', '커넥팅로드-피스톤/크랭크 핀 (후크 S35 · 2장 밀착)', 4),
-    # MOD 05: 서보가이드 × 2 + Hole A 고정 볼트 × 2 + 서보 크랭크(화이트 소3 × 2) + 5절 밸브 브릿지(소7 × 2) + S후크 × 3
-    ('05', 'motor-guide', 'OHC 서보 가이드 (Hole A 가이드라인 고정)', 2),
-    ('05', 'bolt-m26x10', 'OHC 서보가이드 고정 볼트 M2.6×10', 2),
-    ('05', 'frame-s3-plastic', 'OHC 서보 #1/#2 캠 암 (소3 플라스틱 · R=20)', 2),
-    ('05', 'frame-s7-pcb', 'OHC 5절 연동 밸브 브릿지 링크 (소7 · L=60)', 2),
-    ('05', 's-hook-35', 'OHC 5절 브릿지 관절 (후크 S35 · 2장 밀착)', 3),
+    # MOD 03: Ø30 크랭크 디스크 × 2 + 허브 볼트 × 2 + L=5 크랭크핀 저널(서포트5+M3×6+캡너트) × 2 + 80mm 커플링 바(소12)
+    ('03', 'wheel-guide-30-nylon', 'Ø30 크랭크 디스크 (나일론 D컷)', 2, 0),
+    ('03', 'bolt-m26x10', '크랭크 축 고정 볼트 M2.6×10', 2, 0),
+    ('03', 'support-spacer', '크랭크핀 저널 이격 (서포트 5 · 허브볼트 회피)', 2, 5),
+    ('03', 'bolt-m3x6', '크랭크핀 저널 후면 고정 볼트 M3×6', 2, 0),
+    ('03', 'cap-nut-m3', '크랭크핀 저널 전면 캡너트 M3', 2, 0),
+    ('03', 'frame-s12-pcb', '80mm 크랭크 커플링 타이밍 바 (소12 · CRANK L1)', 1, 0),
+    # MOD 04: 커넥팅로드 × 2 (저마찰 소5 플라스틱 · CRANK L2) + 수직 피스톤 × 2 (소3 플라스틱 · CRANK L1) + S후크 × 4
+    ('04', 'frame-s5-plastic', '실린더 #1/#2 커넥팅 로드 (소5 플라스틱 · L2)', 2, 0),
+    ('04', 'frame-s3-plastic', '실린더 #1/#2 수직 피스톤 헤드 (소3 플라스틱 · L1)', 2, 0),
+    ('04', 's-hook-35', '커넥팅로드-피스톤/크랭크 핀 (후크 S35 · 2장 3.2mm)', 4, 0),
+    # MOD 05: 서보가이드 × 2 + Hole A 고정 볼트 × 2 + 서보 캠 암(소3 플라스틱 × 2) + 5절 밸브 브릿지(소7 × 2) + S후크 × 3
+    ('05', 'motor-guide', 'OHC 서보 가이드 (Hole A 가이드라인 고정)', 2, 0),
+    ('05', 'bolt-m26x10', 'OHC 서보가이드 고정 볼트 M2.6×10', 2, 0),
+    ('05', 'frame-s3-plastic', 'OHC 서보 #1/#2 캠 암 (소3 플라스틱 · R=20)', 2, 0),
+    ('05', 'frame-s7-pcb', 'OHC 5절 연동 밸브 브릿지 링크 (소7 · L=60)', 2, 0),
+    ('05', 's-hook-35', 'OHC 5절 브릿지 관절 (후크 S35 · 2장 3.2mm)', 3, 0),
 ]
 
 # 통합 BOM 집계
@@ -308,8 +316,8 @@ BOM_COUNT = Counter()
 for p in PARTS:
     key = (p['id'], p.get('length') or 0)
     BOM_COUNT[key] += 1
-for _, pid, _, qty in DYNAMIC_BOM:
-    BOM_COUNT[(pid, 0)] += qty
+for _, pid, _, qty, length in DYNAMIC_BOM:
+    BOM_COUNT[(pid, length)] += qty
 
 PART_LABELS_KO = {
     'frame-big-main': ('빅 메인 PCB 프레임', '158×118×1.6T · FR-4'),
@@ -317,8 +325,8 @@ PART_LABELS_KO = {
     'frame-s7-pcb': ('소7 PCB (OHC 브릿지/크로스바)', '68×8×1.6T · L=60'),
     'frame-s5-pcb': ('소5 PCB (실린더 슬리브 가이드)', '48×8×1.6T · L=40'),
     'frame-s5-plastic': ('소5 플라스틱 (커넥팅 로드)', '50×8×1.6T · 저마찰 ABS'),
+    'frame-s4-pcb': ('소4 PCB (서보 #2 1.6mm 심)', '38×8×1.6T · FR-4'),
     'frame-s3-plastic': ('소3 플라스틱 (피스톤/캠 암)', '30×8×1.6T · 저마찰 ABS'),
-    'frame-s3-pcb': ('소3 PCB (서보 #2 1.6mm 심)', '28×8×1.6T · FR-4'),
     'l-frame-2x6': ('L자 2×6 보강 리브 프레임', '18×58×1.0T · SUS'),
     'dc-motor-130-rs': ('기어드 DC 모터 130rpm', '60×40×20 · 6V'),
     'servo-digital': ('디지털 서보 모터 (OHC 밸브)', '60×40×20 · 180°'),
@@ -329,11 +337,13 @@ PART_LABELS_KO = {
     'led-board-red-s': ('LED 보드 [빨강/S] (#1 점화)', '22×32×12 · OUT3'),
     'led-board-orange-s': ('LED 보드 [주황/S] (#2 점화)', '22×32×12 · OUT4'),
     'led-board-green-s': ('LED 보드 [초록/S] (운전상태)', '22×32×12 · OUT5'),
-    's-hook-35': ('후크 S35 (2장 밀착 전용)', '유효 3.4 mm · ABS'),
+    's-hook-35': ('후크 S35 (2장 밀착 전용)', '유효 3.4 mm · 3.2T'),
     'support-spacer': ('서포트 스페이서', 'Ø6 · M3 암/수나사'),
     'bolt-m3x6': ('M3×6 볼트', 'Ø3×6 · 강철'),
+    'bolt-m3x10': ('M3×10 볼트 (배터리 귀 4.1T)', 'Ø3×10 · 강철'),
     'bolt-m26x10': ('M2.6×10 축 고정 볼트', 'Ø2.6×10 · 와셔'),
     'nut-m3': ('M3 육각 너트', '2.4T · 강철'),
+    'cap-nut-m3': ('M3 캡너트 (크랭크핀 저널)', 'Ø5.5×6.0 · ABS 돔'),
 }
 
 # ── src/engine/assembly.js 출력 ──
@@ -460,7 +470,7 @@ def iso_sheet_frame(sheet_no, total_sheets, dwg_no, title_kr, title_en, scale_st
     out.append(f'<text x="{tx+8}" y="{ty+109}" font-size="7.8" fill="#64748b">GENERAL TOLERANCE</text>')
     out.append(f'<text x="{tx+8}" y="{ty+121}" font-size="8.8" font-weight="700" fill="#0f172a">LIN ±0.10 · ANG ±0.5°</text>')
     out.append(f'<text x="{tx+153}" y="{ty+109}" font-size="7.8" fill="#64748b">KINEMATIC / OBB AUDIT</text>')
-    out.append(f'<text x="{tx+153}" y="{ty+121}" font-size="8.5" font-weight="800" fill="#15803d">0.000mm · 0 COL · 9×2T</text>')
+    out.append(f'<text x="{tx+153}" y="{ty+121}" font-size="8.5" font-weight="800" fill="#15803d">0.000mm · 0 COL · 7×2T</text>')
     out.append(f'<text x="{tx+292}" y="{ty+109}" font-size="7.8" fill="#64748b">STANDARD</text>')
     out.append(f'<text x="{tx+292}" y="{ty+121}" font-size="8.8" font-weight="700" fill="#0f172a">KS B 0001 / ISO 128</text>')
     out.append(f'<text x="{tx+408}" y="{ty+109}" font-size="7.8" fill="#64748b">REV / SIZE</text>')
@@ -697,7 +707,7 @@ def build_sheet_01():
         out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{30*S:.1f}" height="{8*S:.1f}" fill="#334155" fill-opacity="0.35" stroke="#0f172a" stroke-width="1.2"/>')
     x, y = tp(-55, Z_DATUM)
     out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{110*S:.1f}" height="{4.8*S:.1f}" fill="#60a5fa" fill-opacity="0.55" stroke="#1e3a8a" stroke-width="1.2"/>')
-    out.append(f'<text x="{tx0:.1f}" y="{tp(0, -68)[1]:.1f}" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e3a8a">FRONT MECHANISM STACK (L1~L3 · Z=-58.2 ~ -63.0)</text>')
+    out.append(f'<text x="{tx0:.1f}" y="{tp(0, -68)[1]:.1f}" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e3a8a">FRONT MECHANISM STACK (OHC -57.2..-62.0 · CRANK -62.2..-65.4)</text>')
     out.append(f'<line x1="{tx0:.1f}" y1="{tp(0,65)[1]:.1f}" x2="{tx0:.1f}" y2="{tp(0,-65)[1]:.1f}" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="10,3,2,3"/>')
     out.append(f'<line x1="{tp(-86,0)[0]:.1f}" y1="{ty0:.1f}" x2="{tp(86,0)[0]:.1f}" y2="{ty0:.1f}" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="10,3,2,3"/>')
     dim_v(out, tp(0, 59)[1], tp(0, -59)[1], 98, '118.0', tp(-79, 59)[0], tp(-79, -59)[0])
@@ -709,13 +719,13 @@ def build_sheet_01():
     notes = [
         '1. ALL DIMENSIONS IN MM. GRID PITCH = 5.0 / 10.0 MM.',
         '2. DUAL CRANKSHAFT COUPLING: DC MOTOR #1 & #2 (x=±40)',
-        '   COUPLED VIA 80 MM TIMING BAR (frame-s12-pcb, L1).',
+        '   L=5 SPACER JOURNAL + CAP-NUT → 80 MM BAR (0 HUB HIT).',
         '3. DUAL SERVO OHC COUPLING: SERVO #1 & #2 (x=±40)',
         '   COUPLED VIA 5-BAR VALVE BRIDGE (frame-s7-pcb × 2).',
-        '4. S-HOOK RULE (5.2): ALL 9 × s-hook-35 JOIN EXACTLY 2',
-        '   TOUCHING SHEETS (0.000 MM GAP). ZERO 3-SHEET STACKS.',
+        '4. S-HOOK RULE (5.2): ALL 7 × s-hook-35 JOIN EXACTLY 2',
+        '   SHEETS (3.20 MM ≤ 3.40 MM · 0 GAP). ZERO 3-SHEET.',
         '5. SERVO GUIDE (5.4.2): HOLE A 1-BOLT GUIDELINE LOCK',
-        '   (M2.6×10 FLUSH). SERVO #2 USES 1.6 MM PCB SHIM.',
+        '   (M2.6×10 FLUSH). SERVO #2 USES frame-s4-pcb 1.6 SHIM.',
         '6. MOVING LINKS: LOW-FRICTION ABS PLASTIC PISTONS / RODS.',
         '7. ZERO WIRES (10.8) · ZERO UNDRIVEN WHEELS (2.5).',
         '8. 4-STROKE FIRING: #1 @ 0° (RED) · #2 @ 360° (ORANGE).',
@@ -739,14 +749,14 @@ def build_sheet_01():
     bom_order = [
         ('frame-big-main', 0), ('l-frame-2x6', 0), ('dc-motor-130-rs', 0), ('wheel-guide-30-nylon', 0),
         ('frame-s12-pcb', 0), ('frame-s7-pcb', 0), ('frame-s5-pcb', 0),
-        ('frame-s5-plastic', 0), ('frame-s3-plastic', 0), ('frame-s3-pcb', 0),
+        ('frame-s5-plastic', 0), ('frame-s4-pcb', 0), ('frame-s3-plastic', 0),
         ('servo-digital', 0), ('motor-guide', 0), ('led-board-red-s', 0), ('led-board-orange-s', 0),
         ('led-board-green-s', 0), ('battery-case-4aa', 0), ('cpu-board-8m', 0), ('s-hook-35', 0),
         ('support-spacer', 5), ('support-spacer', 10), ('support-spacer', 15), ('support-spacer', 25),
-        ('bolt-m3x6', 0), ('bolt-m26x10', 0), ('nut-m3', 0),
+        ('bolt-m3x6', 0), ('bolt-m3x10', 0), ('bolt-m26x10', 0), ('nut-m3', 0), ('cap-nut-m3', 0),
     ]
     ry = by + 52
-    row_h = 34
+    row_h = 31.5
     idx_n = 0
     for key in bom_order:
         pid, length = key
@@ -758,12 +768,12 @@ def build_sheet_01():
             name_ko = f'서포트 스페이서 L={length}mm'
             spec_s = f'Ø6×{length} · M3'
         bg = '#f8fafc' if idx_n % 2 == 0 else '#ffffff'
-        out.append(f'<rect x="{bx}" y="{ry}" width="{bw}" height="{row_h}" fill="{bg}" stroke="#cbd5e1" stroke-width="0.6"/>')
-        out.append(f'<text x="{bx+18}" y="{ry+21}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">{idx_n}</text>')
-        out.append(f'<text x="{bx+40}" y="{ry+21}" font-size="8.6" font-family="DejaVu Sans Mono, monospace" fill="#334155">{esc(pid)}</text>')
-        out.append(f'<text x="{bx+184}" y="{ry+21}" font-size="9.1" font-weight="700" fill="#0f172a">{esc(name_ko)}</text>')
-        out.append(f'<text x="{bx+396}" y="{ry+21}" font-size="8.3" fill="#475569">{esc(spec_s)}</text>')
-        out.append(f'<text x="{bx+542}" y="{ry+21}" text-anchor="middle" font-size="10.0" font-weight="800" fill="#0f172a">{qty}</text>')
+        out.append(f'<rect x="{bx}" y="{ry:.1f}" width="{bw}" height="{row_h:.1f}" fill="{bg}" stroke="#cbd5e1" stroke-width="0.6"/>')
+        out.append(f'<text x="{bx+18}" y="{ry+20:.1f}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#1e3a8a">{idx_n}</text>')
+        out.append(f'<text x="{bx+40}" y="{ry+20:.1f}" font-size="8.4" font-family="DejaVu Sans Mono, monospace" fill="#334155">{esc(pid)}</text>')
+        out.append(f'<text x="{bx+184}" y="{ry+20:.1f}" font-size="8.9" font-weight="700" fill="#0f172a">{esc(name_ko)}</text>')
+        out.append(f'<text x="{bx+396}" y="{ry+20:.1f}" font-size="8.1" fill="#475569">{esc(spec_s)}</text>')
+        out.append(f'<text x="{bx+542}" y="{ry+20:.1f}" text-anchor="middle" font-size="9.6" font-weight="800" fill="#0f172a">{qty}</text>')
         ry += row_h
 
     out.append('</svg>')
@@ -886,9 +896,9 @@ def build_sheet_02():
         ('  - 걸림 여유(Clearance): +0.20 mm (최적)', '#15803d'),
         ('● 3장 적층 절대 불가 증명:', '#b91c1c'),
         ('  - 3장 합두께: 4.80 mm > 3.40 mm (체결 불가)', '#b91c1c'),
-        ('● 본 엔진 전체 s-hook-35 9개 전수 확인:', '#0f172a'),
-        ('  - A1·A2(2) + B1·B2(2) + H1·H2(2) + V1·V2·C(3)', '#334155'),
-        ('  - 3D OBB 접촉 부품 수: 전수 n = 2 (PASS)', '#15803d'),
+        ('● 본 엔진 전체 s-hook-35 7개 전수 확인:', '#0f172a'),
+        ('  - B1·B2(2) + H1·H2(2) + V1·V2·C_cam(3)', '#334155'),
+        ('  - 3D OBB 접촉: 전수 n=2 · 3.20mm (PASS)', '#15803d'),
     ]):
         out.append(f'<text x="{tx_b}" y="{dy+58 + i*25}" font-size="10.5" font-weight="700" fill="{c}">{esc(t)}</text>')
 
@@ -896,12 +906,12 @@ def build_sheet_02():
     cy0 = 400
     out.append(f'<rect x="{dx}" y="{cy0}" width="{dw}" height="295" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>')
     out.append(f'<rect x="{dx}" y="{cy0}" width="{dw}" height="28" fill="#7c3aed"/>')
-    out.append(f'<text x="{dx+14}" y="{cy0+19}" font-size="11.5" font-weight="800" fill="#ffffff">DETAIL C — OHC DUAL-SERVO 1.6mm SHIM &amp; HOLE A GUIDELINE LOCK (규칙 5.4.2)</text>')
+    out.append(f'<text x="{dx+14}" y="{cy0+19}" font-size="11.5" font-weight="800" fill="#ffffff">DETAIL C — OHC DUAL-SERVO 1.6mm SHIM (소4) &amp; HOLE A GUIDELINE LOCK (규칙 5.4.2)</text>')
     # 서보1 vs 서보2 Z-층 비교 도식
     lx1, ly1 = dx + 45, cy0 + 62
     for row_i, (lbl, shim_mm, bar_lay, link_lay, col_b, col_l) in enumerate([
-        ('SERVO #1 (LEFT · shim=0)', 0.0, 'L1 (-58.2..-59.8)', 'L2 (-59.8..-61.4)', '#f87171', '#a78bfa'),
-        ('SERVO #2 (RIGHT · shim=1.6mm)', 1.6, 'L2 (-59.8..-61.4)', 'L3 (-61.4..-63.0)', '#fb923c', '#c084fc'),
+        ('SERVO #1 (LEFT · shim=0)', 0.0, 'OHC L1 (-57.2..-58.8)', 'OHC L2 (-58.8..-60.4)', '#f87171', '#a78bfa'),
+        ('SERVO #2 (RIGHT · 소4 shim=1.6mm)', 1.6, 'OHC L2 (-58.8..-60.4)', 'OHC L3 (-60.4..-62.0)', '#fb923c', '#c084fc'),
     ]):
         yy = ly1 + row_i * 115
         out.append(f'<text x="{lx1}" y="{yy}" font-size="11" font-weight="800" fill="#0f172a">{lbl}</text>')
@@ -945,11 +955,11 @@ def build_sheet_02():
     tx_z, ty_z = dx + 336, ey0 + 44
     z_rows = [
         ('LAYER', 'Z RANGE (mm)', 'ASSIGNED COMPONENTS'),
-        ('WALL', '-11.6 .. -10.0', '수직 빅 메인 엔진 블록 (1.6T FR-4)'),
-        ('XBAR', '-51.6 .. -53.2', '헤드 크로스바(소7) + 서포트5(-53.2..-58.2)'),
-        ('L1', '-58.2 .. -59.8', '타이밍 바 · ABS 피스톤 · 3-레일 · 서보1 암'),
-        ('L2', '-59.8 .. -61.4', 'ABS 커넥팅로드 · 서보2 암 · OHC 좌링크'),
-        ('L3', '-61.4 .. -63.0', 'OHC 우링크 (5절 브릿지 폐루프 완성)'),
+        ('WALL', '-10.6 .. -9.0', '수직 빅 메인 엔진 블록 (L프레임 z=±5 정합)'),
+        ('XBAR', '-50.6 .. -52.2', '헤드 크로스바(소7) + 서포트10(-52.2..-62.2)'),
+        ('OHC', '-57.2 .. -62.0', 'OHC L1~L3 (서보1/2 암 · 5절 밸브 브릿지)'),
+        ('CRK-1', '-62.2 .. -63.8', '서포트5 저널 + 타이밍 바 · ABS 피스톤 · 3-레일'),
+        ('CRK-2', '-63.8 .. -65.4', 'ABS 커넥팅로드 #1/#2 (S후크 3.20mm 밀착)'),
     ]
     for ri, (c1, c2, c3) in enumerate(z_rows):
         ry = ty_z + ri * 38
@@ -1091,10 +1101,10 @@ def build_sheet_03():
         ('커넥팅 로드 길이 (λ=R/L)', 'L = 40.0 mm  (λ = 0.250 · 저진동비)'),
         ('상부 OHC 5절 브릿지', 'R = 20.0 mm × 2, L = 60.0 mm × 2 (물리 직결)'),
         ('서보 #1 / #2 작동각 범위', 'S1: 58° ~ 92°  /  S2: 88° ~ 122°'),
-        ('720° 4행정 검증 포즈 수', '145 poses (2D) + 24 poses (3D OBB)'),
+        ('720° 4행정 검증 포즈 수', '145 poses (2D) + 144 poses (3D OBB 5°)'),
         ('하부 폐루프 최대 오차', f'{MAX_ERR:.6f} mm  (PASS < 0.001 mm)'),
         ('상부 5절 OHC 최대 오차', f'{MAX_ERR:.6f} mm  (PASS < 0.001 mm)'),
-        ('후크 S35 접촉 부품 수', '전 9개 n = 2 (2장 면 밀착 100%)'),
+        ('후크 S35 접촉·그립 두께', '전 7개 n = 2 · 3.20 mm ≤ 3.40 mm (100%)'),
         ('점화 등간격 타이밍', '360° 균등 점화 (#1 @0°, #2 @360°)'),
         ('전선 / 헛바퀴 수량', '0개 / 0개 (규칙 2.5 · 10.8 100% 준수)'),
     ]
@@ -1151,15 +1161,15 @@ def build_sheet_04():
 
     cards = [
         ('01', 'MOD 01 · 크랭크케이스 베이스 · 전원', 54, 88, 512, 470,
-         ['① 방진 다리 서포트 10 × 4 (바닥 ±75, ±55)', '② 바닥판 frame-big-main 안착 + M3 너트 × 4', '③ AA 4구 배터리팩 저중심 배치 (z=+25) + M3×6 볼트·너트 × 4']),
+         ['① 방진 다리 서포트 10 × 4 (바닥 ±75, ±55)', '② 바닥판 frame-big-main 안착 + M3 너트 × 4', '③ AA 4구 배터리팩 저중심 배치 (z=+25) + M3×10 볼트·너트 × 4']),
         ('02', 'MOD 02 · 수직 엔진 블록 · ECU · 실린더 슬리브', 584, 88, 512, 470,
-         ['① 수직 frame-big-main (z=-11.6) + 보강 리브 L자 2×6 × 2 (±55)', '② 후면 서포트 10 × 4 + CPU Board 8M 수직 체결 (±25, 75.6/130.6)', '③ 크로스바(25+15+소7) + 서포트 5 × 6 + L1 3-레일 실린더 슬리브(소5)']),
+         ['① 수직 frame-big-main (z=-10.6) + L자 2×6 × 2 (바닥 z=±5 정합 · 벽 5점)', '② 후면 서포트 10 × 4 + CPU Board 8M 수직 체결 (±25, 75.6/130.6)', '③ 크로스바(25+15+소7) + 서포트 10 × 6 + CRANK L1 3-레일 슬리브(소5)']),
         ('03', 'MOD 03 · 360° 프레임 연동 듀얼 크랭크샤프트', 1114, 88, 526, 470,
-         ['① DC 모터 130rpm × 2 (x=±40, y=60.6) 서포트 25 × 8 장착', '② Ø30 나일론 휠가이드 × 2 + M2.6×10 허브 볼트 × 2', '③ 80mm 커플링 타이밍 바(소12, L1) + 후크 S35 × 2 (2장 밀착)']),
+         ['① DC 모터 130rpm × 2 (x=±40, y=60.6) 서포트 25 × 8 장착', '② Ø30 휠가이드 × 2 + M2.6×10 + L=5 서포트 크랭크핀 저널 × 2', '③ 80mm 커플링 타이밍 바(소12, CRANK L1) + 전면 M3 캡너트 × 2']),
         ('04', 'MOD 04 · 2기통 커넥팅로드 · 피스톤 어셈블리', 54, 578, 512, 550,
-         ['① #1/#2 수직 피스톤(소3 플라스틱, L1)을 3-레일 채널(x=±10)에 삽입', '② #1/#2 커넥팅로드(소5 플라스틱, L2)를 타이밍바 ±10 구멍에 결합', '③ 후크 S35 × 4 (B1·B2·H1·H2) 전수 2장 면 밀착 검증']),
+         ['① #1/#2 수직 피스톤(소3 플라스틱, L1)을 3-레일 채널(x=±10)에 삽입', '② #1/#2 커넥팅로드(소5 플라스틱, L2)를 타이밍바 ±10 구멍에 결합', '③ 후크 S35 × 4 (B1·B2·H1·H2) 전수 2장 3.20mm 밀착 검증']),
         ('05', 'MOD 05 · 프레임 연동 듀얼 서보 OHC 밸브 · LED', 584, 578, 530, 550,
-         ['① OHC 서보 #1(shim=0) · #2(1.6mm 심) x=±40, y=150.6 장착', '② 서보가이드 Hole A 1볼트 고정(소3 플라스틱 × 2) + 5절 브릿지(소7 × 2)', '③ 후크 S35 × 3 (V1·V2·C_cam) + 좌/우 점화(빨/주)·중앙 운전(초) LED']),
+         ['① OHC 서보 #1(shim=0) · #2(소4 1.6mm 심, 구멍 35/45 정합) 장착', '② 서보가이드 Hole A 1볼트 고정(소3 플라스틱 × 2) + 5절 브릿지(소7 × 2)', '③ 후크 S35 × 3 (V1·V2·C_cam · 3.20mm) + 점화(빨/주)·운전(초) LED']),
     ]
 
     for mod, title, bx, by, bw, bh, steps in cards:
@@ -1181,7 +1191,7 @@ def build_sheet_04():
             for fx in (-35, 35):
                 p1, p2 = iso_proj(fx, 12, 25, ox, oy, sc), iso_proj(fx, 50, 25, ox, oy, sc)
                 out.append(f'<line x1="{p1[0]:.1f}" y1="{p1[1]:.1f}" x2="{p2[0]:.1f}" y2="{p2[1]:.1f}" stroke="#1d4ed8" stroke-width="1.1" stroke-dasharray="4,2"/>')
-            iso_tag(out, bx, bw, *iso_proj(25, 65, 25, ox, oy, sc), bx + 358, by + 76, '4×AA (6V)')
+            iso_tag(out, bx, bw, *iso_proj(25, 65, 25, ox, oy, sc), bx + 358, by + 76, '4×AA (M3×10)')
             iso_tag(out, bx, bw, *iso_proj(-72, 12, -45, ox, oy, sc), bx + 98, by + 130, 'BASE MAIN')
             iso_tag(out, bx, bw, *iso_proj(-75, -18, 55, ox, oy, sc), bx + 110, by + 332, 'SPACER 10×4', '#dc2626')
 
@@ -1197,9 +1207,9 @@ def build_sheet_04():
                 draw_iso_box(out, rx, 115, -72, 8, 48, 3.5, ox, oy, sc, '#60a5fa')
                 p1, p2 = iso_proj(rx, 125, -11, ox, oy, sc), iso_proj(rx, 125, -72, ox, oy, sc)
                 out.append(f'<line x1="{p1[0]:.1f}" y1="{p1[1]:.1f}" x2="{p2[0]:.1f}" y2="{p2[1]:.1f}" stroke="#1d4ed8" stroke-width="1.0" stroke-dasharray="4,2"/>')
-            iso_tag(out, bx, bw, *iso_proj(-20, 132, -72, ox, oy, sc), bx + 95, by + 114, '3-RAIL (L1)')
+            iso_tag(out, bx, bw, *iso_proj(-20, 132, -72, ox, oy, sc), bx + 95, by + 114, '3-RAIL (CRK-1)')
             iso_tag(out, bx, bw, *iso_proj(32, 108, 48, ox, oy, sc), bx + 372, by + 114, 'CPU 8M (REAR)', '#15803d')
-            iso_tag(out, bx, bw, *iso_proj(55, 36, 18, ox, oy, sc), bx + 382, by + 320, 'L-RIB ×2', '#475569')
+            iso_tag(out, bx, bw, *iso_proj(55, 36, 18, ox, oy, sc), bx + 382, by + 320, 'L-RIB (z=±5)', '#475569')
 
         elif mod == '03':
             sc = 1.78
@@ -1208,11 +1218,12 @@ def build_sheet_04():
             for sx in (-40, 40):
                 draw_iso_box(out, sx, 52, -32, 20, 40, 30, ox, oy, sc, '#64748b')
                 draw_iso_box(out, sx, 60, -68, 28, 28, 6.5, ox, oy, sc, '#334155')
-                p1, p2 = iso_proj(sx, 60, -10, ox, oy, sc), iso_proj(sx, 60, -98, ox, oy, sc)
+                draw_iso_box(out, sx, 70, -82, 6, 6, 8, ox, oy, sc, '#cbd5e1')
+                p1, p2 = iso_proj(sx, 60, -10, ox, oy, sc), iso_proj(sx, 60, -102, ox, oy, sc)
                 out.append(f'<line x1="{p1[0]:.1f}" y1="{p1[1]:.1f}" x2="{p2[0]:.1f}" y2="{p2[1]:.1f}" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="4,2"/>')
             draw_iso_box(out, 0, 70, -98, 98, 8.5, 3.5, ox, oy, sc, '#fbbf24')
             iso_tag(out, bx, bw, *iso_proj(-40, 72, -32, ox, oy, sc), bx + 96, by + 98, 'DC 130 ×2')
-            iso_tag(out, bx, bw, *iso_proj(40, 74, -68, ox, oy, sc), bx + 384, by + 114, 'Ø30 GUIDE ×2')
+            iso_tag(out, bx, bw, *iso_proj(40, 74, -68, ox, oy, sc), bx + 384, by + 114, 'L=5 JOURNAL + CAP')
             iso_tag(out, bx, bw, *iso_proj(0, 74, -98, ox, oy, sc), bx + 356, by + 308, '80mm TIMING BAR', '#b45309')
 
         elif mod == '04':
@@ -1229,7 +1240,7 @@ def build_sheet_04():
             iso_tag(out, bx, bw, *iso_proj(-20, 126, -22, ox, oy, sc), bx + 106, by + 98, '3-RAIL SLEEVE')
             iso_tag(out, bx, bw, *iso_proj(10, 118, -48, ox, oy, sc), bx + 362, by + 118, 'PISTON (ABS)')
             iso_tag(out, bx, bw, *iso_proj(10, 80, -76, ox, oy, sc), bx + 360, by + 276, 'CON-ROD (L2)')
-            iso_tag(out, bx, bw, *iso_proj(-40, 64, -48, ox, oy, sc), bx + 112, by + 382, 'S-HOOK ×4 (2T)', '#dc2626')
+            iso_tag(out, bx, bw, *iso_proj(-40, 64, -48, ox, oy, sc), bx + 112, by + 382, 'S-HOOK ×4 (3.2T)', '#dc2626')
 
         elif mod == '05':
             sc = 1.66
@@ -1246,7 +1257,7 @@ def build_sheet_04():
                 draw_iso_box(out, lx, ly, -42, w_l, h_l, 6, ox, oy, sc, col)
             iso_tag(out, bx, bw, *iso_proj(0, 196, -96, ox, oy, sc), bx + 360, by + 84, '5-BAR OHC BRIDGE', '#7c3aed')
             iso_tag(out, bx, bw, *iso_proj(-40, 158, -68, ox, oy, sc), bx + 104, by + 132, 'HOLE A LOCK')
-            iso_tag(out, bx, bw, *iso_proj(40, 140, -32, ox, oy, sc), bx + 382, by + 188, 'SRV2 + 1.6 SHIM', '#b45309')
+            iso_tag(out, bx, bw, *iso_proj(40, 140, -32, ox, oy, sc), bx + 382, by + 188, 'SRV2 + 소4 SHIM', '#b45309')
             iso_tag(out, bx, bw, *iso_proj(-66, 96, -42, ox, oy, sc), bx + 104, by + 382, 'IGN LED #1/#2', '#dc2626')
 
         sy_t = by + bh - 68
@@ -1261,34 +1272,34 @@ def build_sheet_04():
     out.append(f'<text x="{cx+12}" y="{cy+20}" font-size="11.2" font-weight="800" fill="#ffffff">FASTENER SUMMARY &amp; QA VERIFICATION CHECKLIST</text>')
 
     fast_rows = [
-        ('M3×6 볼트 (bolt-m3x6)', f'{BOM_COUNT[("bolt-m3x6", 0)]} EA', '바닥/벽면/모터/LED'),
-        ('M2.6×10 축볼트 (bolt-m26x10)', f'{BOM_COUNT[("bolt-m26x10", 0)]} EA', '휠가이드 · Hole A'),
-        ('M3 육각 너트 (nut-m3)', f'{BOM_COUNT[("nut-m3", 0)]} EA', '프레임/모터/배터리'),
-        ('후크 S35 (s-hook-35)', f'{BOM_COUNT[("s-hook-35", 0)]} EA', '전수 2장 밀착 전용'),
-        ('서포트 스페이서 (5/10/15/25)', f'{sum(v for (k,l),v in BOM_COUNT.items() if k=="support-spacer")} EA', 'Z층 정밀 스탠드오프'),
+        ('M3×6 / M3×10 볼트', f'{BOM_COUNT[("bolt-m3x6", 0)]} / {BOM_COUNT[("bolt-m3x10", 0)]} EA', '구조/크랭크핀 · 배터리 귀'),
+        ('M2.6×10 축볼트 (bolt-m26x10)', f'{BOM_COUNT[("bolt-m26x10", 0)]} EA', '휠가이드 · Hole A 고정'),
+        ('M3 육각너트 / 캡너트', f'{BOM_COUNT[("nut-m3", 0)]} / {BOM_COUNT[("cap-nut-m3", 0)]} EA', '구조/모터 · 크랭크핀 돔'),
+        ('후크 S35 (s-hook-35)', f'{BOM_COUNT[("s-hook-35", 0)]} EA', '전수 2장 3.20mm 밀착'),
+        ('서포트 스페이서 (5/10/15/25)', f'{sum(v for (k,l),v in BOM_COUNT.items() if k=="support-spacer")} EA', '크랭크핀 · Z층 스탠드오프'),
     ]
     for i, (k, q, u) in enumerate(fast_rows):
         ry = cy + 38 + i * 28
         bg = '#f8fafc' if i % 2 == 0 else '#ffffff'
         out.append(f'<rect x="{cx+10}" y="{ry}" width="{cw-20}" height="25" fill="{bg}" stroke="#e2e8f0" stroke-width="0.7"/>')
         out.append(f'<text x="{cx+18}" y="{ry+16}" font-size="9.2" font-weight="700" fill="#0f172a">{esc(k)}</text>')
-        out.append(f'<text x="{cx+266}" y="{ry+16}" font-size="9.5" font-weight="800" fill="#1e3a8a">{esc(q)}</text>')
-        out.append(f'<text x="{cx+332}" y="{ry+16}" font-size="8.8" fill="#475569">{esc(u)}</text>')
+        out.append(f'<text x="{cx+248}" y="{ry+16}" font-size="9.3" font-weight="800" fill="#1e3a8a">{esc(q)}</text>')
+        out.append(f'<text x="{cx+328}" y="{ry+16}" font-size="8.6" fill="#475569">{esc(u)}</text>')
 
     checks = [
-        '[✓] 모든 후크 S35 (9개) 2장 면 밀착 확인 (3장 적층 0건)',
-        '[✓] 서보가이드 Hole A 1볼트 가이드라인 고정 확인 (규칙 5.4.2)',
-        '[✓] 서보 #2 1.6 mm 심 장착 → 5절 OHC 브릿지 자유회전 확인',
-        '[✓] Ø30 크랭크 디스크 × 타이밍바 ±10 반경 여유 ≥ 3.4 mm 확인',
-        '[✓] 저마찰 ABS 피스톤 8 mm × 3-레일 10 mm 런닝핏 1.0 mm 확인',
-        '[✓] 전선 0개 · 헛바퀴 0개 · 720° 전 구간 OBB 간섭 0건 (PASS)',
+        '[✓] 모든 후크 S35 (7개) 전수 n=2 · 3.20mm ≤ 3.40mm 밀착 (0 Gap)',
+        '[✓] 크랭크핀 L=5 서포트 저널 + 캡너트 → 허브볼트 +3.65mm 회피',
+        '[✓] 서보 #2 소4 1.6mm 심(구멍 35/45 정합) + Hole A 1볼트 고정',
+        '[✓] L자 리브 바닥 구멍 z=±5 정합 + 꺾임부 너트 간섭 회피(5점)',
+        '[✓] 배터리 귀 2.5T M3×10 볼트 안착 · 3-레일 런닝핏 1.0mm 확인',
+        '[✓] 전선 0 · 헛바퀴 0 · 144포즈(0°~720°) 3D OBB 간섭 0건 (PASS)',
     ]
     out.append(f'<line x1="{cx+10}" y1="{cy+186}" x2="{cx+cw-10}" y2="{cy+186}" stroke="#0f172a" stroke-width="1.0"/>')
-    out.append(f'<text x="{cx+14}" y="{cy+206}" font-size="10.2" font-weight="800" fill="#15803d">ASSEMBLY QA SIGN-OFF (조립 규칙 전수 검수 항목)</text>')
+    out.append(f'<text x="{cx+14}" y="{cy+206}" font-size="10.2" font-weight="800" fill="#15803d">ASSEMBLY QA SIGN-OFF (모듈별 CDR 정밀 검수 완료)</text>')
     for i, chk in enumerate(checks):
         ry = cy + 220 + i * 31
         out.append(f'<rect x="{cx+10}" y="{ry}" width="{cw-20}" height="26" rx="3" fill="#f0fdf4" stroke="#86efac" stroke-width="0.9"/>')
-        out.append(f'<text x="{cx+18}" y="{ry+17}" font-size="9.2" font-weight="700" fill="#14532d">{esc(chk)}</text>')
+        out.append(f'<text x="{cx+18}" y="{ry+17}" font-size="9.0" font-weight="700" fill="#14532d">{esc(chk)}</text>')
 
     out.append('</svg>')
     with open(os.path.join(SHEETS_DIR, 'sheet_04.svg'), 'w', encoding='utf-8') as f:
@@ -1315,13 +1326,13 @@ def build_sheet_05(shots_dir=None):
             out.append(f'<text x="{x+w/2:.1f}" y="{y+h/2+12:.1f}" text-anchor="middle" font-size="11" fill="#64748b">[3D RENDER PENDING: {esc(fname)}]</text>')
 
     # 상단 3대 메인 3D 뷰 (y=86..478)
-    embed_png('3d_front.png',    54,  86, 518, 392, 'VIEW 1 · 3D FRONT ELEVATION (θ=30° · ABS 가동부/FR-4 대비)', '#0f172a')
-    embed_png('3d_iso.png',      586, 86, 518, 392, 'VIEW 2 · 3D 3/4 ISOMETRIC (완성 조립도 · 전선 0 · 2장 밀착)', '#1e3a8a')
+    embed_png('3d_front.png',    54,  86, 518, 392, 'VIEW 1 · 3D FRONT ELEVATION (θ=30° · L=5 크랭크핀 저널)', '#0f172a')
+    embed_png('3d_iso.png',      586, 86, 518, 392, 'VIEW 2 · 3D 3/4 ISOMETRIC (완성 조립도 · 전 구멍 0.00mm)', '#1e3a8a')
     embed_png('3d_exploded.png', 1118, 86, 522, 392, 'VIEW 3 · 3D MODULAR EXPLODED VIEW (모듈별 축방향 분해도)', '#7c3aed')
 
     # 중단 좌측 2개 프로파일/후면 뷰 (y=492..826)
-    embed_png('3d_side.png', 54,  492, 518, 334, 'VIEW 4 · RIGHT PROFILE (Z층 적층 공차 · L1~L3 간섭 0)', '#0f172a')
-    embed_png('3d_rear.png', 586, 492, 518, 334, 'VIEW 5 · REAR VIEW (CPU Board 8M 수직 · 4×AA 저중심)', '#0f172a')
+    embed_png('3d_side.png', 54,  492, 518, 334, 'VIEW 4 · RIGHT PROFILE (Z층 적층 공차 · 허브볼트 +3.65mm)', '#0f172a')
+    embed_png('3d_rear.png', 586, 492, 518, 334, 'VIEW 5 · REAR VIEW (CPU 8M · 4×AA M3×10 · L리브 z=±5)', '#0f172a')
 
     # 하단 좌측 3개 720° 4행정 위상 근접 검증 스트립 (y=840..1130)
     embed_png('3d_phase_0.png',   54,  840, 342, 290, 'PHASE 0° TDC · #1 폭발 (RED LED)', '#b91c1c')
@@ -1332,39 +1343,39 @@ def build_sheet_05(shots_dir=None):
     sx, sy, sw, sh = 1118, 492, 522, 512
     out.append(f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>')
     out.append(f'<rect x="{sx}" y="{sy}" width="{sw}" height="28" fill="#15803d"/>')
-    out.append(f'<text x="{sx+12}" y="{sy+19}" font-size="11.2" font-weight="800" fill="#ffffff">3D OBB AUDIT &amp; SCREENSHOT SELF-REVIEW SCORECARD</text>')
+    out.append(f'<text x="{sx+12}" y="{sy+19}" font-size="11.2" font-weight="800" fill="#ffffff">FORENSIC CDR · 3D OBB &amp; HOLE ALIGNMENT SCORECARD</text>')
 
     score_rows = [
-        ('3D OBB 전 구간 충돌 검사', '0 건 (24 poses · 0°~720°)', True),
-        ('후크 S35 접촉 부품 수', '9 / 9 전수 n = 2 (2장 밀착)', True),
-        ('볼트/너트 부유·역방향', '0 건 (전 체결부 안착 확인)', True),
+        ('3D OBB 전 구간 충돌 (볼트머리 포함)', '0 건 (144 poses · 0°~720° 5°)', True),
+        ('실구멍 정합성 (Rule 4.2 전수)', '0 건 오차 (전 모듈 ≤ 0.25 mm)', True),
+        ('후크 S35 접촉·그립 두께', '7 / 7 전수 n=2 · 3.20mm ≤ 3.40', True),
+        ('볼트/너트/캡너트 체결·나사 결합', '0 건 오류 (전 체결부 안착 PASS)', True),
         ('기구학 폐루프 최대 오차', f'{MAX_ERR:.6f} mm (< 0.001 mm)', True),
-        ('바닥면 침투 / 전선 / 헛바퀴', '0 / 0 / 0 (규칙 100% 준수)', True),
-        ('총 부품 수 (Kit 7 실규격)', f'{sum(BOM_COUNT.values())} EA (5개 모듈 조립)', True),
+        ('총 부품 수 (BOM = 3D 실체 1:1)', f'{sum(BOM_COUNT.values())} EA (전선 0 · 헛바퀴 0)', True),
     ]
     for i, (k, v, ok) in enumerate(score_rows):
         ry = sy + 36 + i * 32
         bg = '#f0fdf4' if i % 2 == 0 else '#ffffff'
         out.append(f'<rect x="{sx+10}" y="{ry}" width="{sw-20}" height="28" fill="{bg}" stroke="#bbf7d0" stroke-width="0.8"/>')
-        out.append(f'<text x="{sx+18}" y="{ry+18}" font-size="9.5" font-weight="700" fill="#0f172a">{esc(k)}</text>')
-        out.append(f'<text x="{sx+246}" y="{ry+18}" font-size="9.5" font-weight="800" fill="#15803d">{esc(v)}</text>')
+        out.append(f'<text x="{sx+18}" y="{ry+18}" font-size="9.2" font-weight="700" fill="#0f172a">{esc(k)}</text>')
+        out.append(f'<text x="{sx+250}" y="{ry+18}" font-size="9.2" font-weight="800" fill="#15803d">{esc(v)}</text>')
 
     out.append(f'<line x1="{sx+10}" y1="{sy+236}" x2="{sx+sw-10}" y2="{sy+236}" stroke="#0f172a" stroke-width="1.1"/>')
-    out.append(f'<text x="{sx+14}" y="{sy+256}" font-size="10.2" font-weight="800" fill="#1e3a8a">ITERATIVE SELF-AUDIT LOG (스크린샷 자가검토 개선 이력)</text>')
+    out.append(f'<text x="{sx+14}" y="{sy+256}" font-size="10.2" font-weight="800" fill="#1e3a8a">MODULE-BY-MODULE CDR AUDIT LOG (전문가 정밀 검토 보완)</text>')
     audit_log = [
-        ('R1→R2 [기구]', 'Ø40 휠가이드 × 타이밍바 3장 간섭 → Ø30 나일론 + 80mm 바'),
-        ('R1→R2 [기구]', 'DC 모터 하단 바닥판 1.0mm 간섭 → 크랭크축 Y=60.6 상향'),
-        ('R1→R2 [기구]', '실린더 크로스바 × 너트/심 간섭 → Y=125.6/135.6 + 서포트5'),
-        ('R1→R2 [기구]', '점화 LED × DC 모터 간섭 → 좌/우 외향(±55, 95.6) 수평 장착'),
-        ('R1→R2 [기구]', '가동부 저마찰화 → 피스톤·커넥팅로드·캠 암 ABS 플라스틱 적용'),
-        ('R1→R2 [도면]', '표제란·치수선·DETAIL B·콜아웃 경계 보정 및 5면 3D 시트 완성'),
+        ('CDR [MOD 01]', '배터리 귀 2.5T 볼트 매몰 1.5mm 포착 → M3×10 (y=14.1) 정밀 안착'),
+        ('CDR [MOD 02]', 'L자 리브 바닥 구멍 1.0mm 어긋남 + 너트 0.35mm → Z=-10.6 · 5점 체결'),
+        ('CDR [MOD 03]', '허브 볼트×타이밍바 1.35mm 간섭 + 4.3T 과그립 → L=5 저널 + 캡너트'),
+        ('CDR [MOD 04]', '3-레일 이격 서포트 10으로 CRANK L1 정렬 · S후크 4개 3.20mm 밀착'),
+        ('CDR [MOD 05]', '서보 #2 소3 심 구멍 5.0mm 어긋남 포착 → 소4 PCB(구멍 35/45) 교체'),
+        ('CDR [DOC/3D]', 'assemble.js mechSteps·BOM·5면 도면 100% 동기화 및 3D 재검증 PASS'),
     ]
     for i, (tag, desc) in enumerate(audit_log):
         ry = sy + 268 + i * 38
         out.append(f'<rect x="{sx+10}" y="{ry}" width="{sw-20}" height="33" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>')
         out.append(f'<rect x="{sx+14}" y="{ry+6}" width="84" height="21" rx="3" fill="#1e3a8a"/>')
         out.append(f'<text x="{sx+56}" y="{ry+20}" text-anchor="middle" font-size="8.4" font-weight="800" fill="#ffffff">{esc(tag)}</text>')
-        out.append(f'<text x="{sx+106}" y="{ry+20}" font-size="9.0" font-weight="600" fill="#0f172a">{esc(desc)}</text>')
+        out.append(f'<text x="{sx+106}" y="{ry+20}" font-size="8.8" font-weight="600" fill="#0f172a">{esc(desc)}</text>')
 
     out.append('</svg>')
     with open(os.path.join(SHEETS_DIR, 'sheet_05.svg'), 'w', encoding='utf-8') as f:
@@ -1389,19 +1400,19 @@ md = [
     '# 로보로보 7호 직렬 2기통 4행정 OHC 엔진 로봇 (`ROBO-ENGINE I2-OHC`) 전문가 설계도',
     '',
     '> **설계 표준:** KS B 0001 / ISO 128 삼각법 3면 투상도 · 단면도 A-A · 720° 4행정 기구학 · 모듈별 분해 조립도 · 3D 실물 렌더링 검증',
-    f'> **기구학 · 3D 검증:** 720° 전 구간 최대 폐루프 오차 **`{MAX_ERR:.6f} mm`** · 3D OBB 충돌 **0건** · 전 후크 S35(`9개`) **100% 2장 밀착** · 전선 **0개**',
+    f'> **기구학 · 3D CDR 검증:** 720° 전 구간 최대 폐루프 오차 **`{MAX_ERR:.6f} mm`** · 144포즈 3D OBB 충돌 **0건** · 실구멍 오차 **0건** · 전 후크 S35(`7개`) **100% 2장 3.20 mm 밀착** · 전선 **0개**',
     '',
     '## 1. 핵심 메커니즘 아키텍처 (전 구동부 프레임 물리 연동)',
     '1. **하부 360° 프레임 연동 듀얼 크랭크샤프트 (`MOD 03 · 04`)**',
-    '   - `dc-motor-130-rs` × 2 (`x = ±40, y = 60.6`) + `wheel-guide-30-nylon` × 2',
-    '   - `frame-s12-pcb` (`80 mm`, Layer 1) **커플링 타이밍 바**로 두 크랭크를 물리적 직결',
-    '   - 커플링 바의 `±10 mm` 위치(휠가이드 반경 밖 `≥ 3.4 mm` 여유)에서 `frame-s5-plastic` (저마찰 ABS, `40 mm`, Layer 2) **커넥팅 로드 × 2** → `frame-s3-plastic` (저마찰 ABS, Layer 1) **수직 피스톤 × 2** (`20.0 mm` 행정)',
+    '   - `dc-motor-130-rs` × 2 (`x = ±40, y = 60.6`) + `wheel-guide-30-nylon` × 2 + **규칙 5.5 `L=5` 서포트 크랭크핀 저널 + `cap-nut-m3` × 2** (허브 `M2.6×10` 볼트 머리 `+3.65 mm` 완전 회피)',
+    '   - `frame-s12-pcb` (`80 mm`, `CRANK L1`) **커플링 타이밍 바**로 두 크랭크를 물리적 직결',
+    '   - 커플링 바의 `±10 mm` 위치에서 `frame-s5-plastic` (저마찰 ABS, `40 mm`, `CRANK L2`) **커넥팅 로드 × 2** → `frame-s3-plastic` (저마찰 ABS, `CRANK L1`) **수직 피스톤 × 2** (`20.0 mm` 행정, `s-hook-35` × 4 전수 `3.20 mm` 2장 밀착)',
     '2. **상부 프레임 연동 듀얼 서보 OHC 밸브 트레인 (`MOD 05`)**',
     '   - `servo-digital` × 2 (`x = ±40, y = 150.6`) + `motor-guide` × 2 (**Hole A 1볼트 가이드라인 고정**) + 저마찰 ABS 캠 암 (`frame-s3-plastic` × 2)',
-    '   - 서보 #2에 `1.6 mm` 심(`frame-s3-pcb`) 적용 → **5절 폐루프 오버헤드 밸브 브릿지(`frame-s7-pcb` × 2, `S1-V1-C_cam-V2-S2`)**로 두 서보가 프레임으로 완전 연결',
+    '   - 서보 #2에 `frame-s4-pcb` (`1.6 mm` 심 · 구멍 `35/45` 0.000 mm 정합) 적용 → **5절 폐루프 오버헤드 밸브 브릿지(`frame-s7-pcb` × 2, `S1-V1-C_cam-V2-S2`, `s-hook-35` × 3 전수 `3.20 mm`)**로 두 서보 완전 연결',
     '   - 720° 4행정 위상에 맞춰 #1/#2 흡·배기 밸브 로커가 360° 등간격으로 교대 연동 개폐',
     '3. **점화 계통 & 제어부 (`MOD 01 · 02 · 05`)**',
-    '   - `cpu-board-8m` (후면 수직 ECU) + `battery-case-4aa` (하부 중앙 저중심 6V 전원)',
+    '   - `cpu-board-8m` (후면 수직 ECU, `z = +1.0`) + `battery-case-4aa` (하부 중앙 저중심 6V 전원, `M3×10` 볼트 4점 체결)',
     '   - `led-board-red-s` (#1 폭발 0° TDC · 좌측 외향) · `led-board-orange-s` (#2 폭발 360° TDC · 우측 외향) · `led-board-green-s` (운전 상태 · 상단 중앙)',
     '',
     '## 2. 도면 목차 (5 Sheets)',

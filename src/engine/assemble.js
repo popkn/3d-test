@@ -110,16 +110,16 @@ function makePart(mods, pid, name, o, xdir, up, length, extra = {}) {
   return { g, handles: m.handles || null };
 }
 
-function placeBarV(holder, pA, pB, layer, h0) {
+function placeBarV(holder, pA, pB, layer, h0, zBase = ENG.zDatum) {
   const dx = pB[0] - pA[0], dy = pB[1] - pA[1];
   const len = Math.hypot(dx, dy) || 1;
   const ux = dx / len, uy = dy / len;
-  holder.position.set(pA[0] - h0 * ux, pA[1] - h0 * uy, ENG.zDatum - 1.6 * (layer - 1));
+  holder.position.set(pA[0] - h0 * ux, pA[1] - h0 * uy, zBase - 1.6 * (layer - 1));
   setBasis(holder, [ux, uy, 0], [0, 0, -1]);
 }
 
-function placeHookV(holder, pt, topLayer) {
-  holder.position.set(pt[0], pt[1], ENG.zDatum - 1.6 * topLayer);
+function placeHookV(holder, pt, topLayer, zBase = ENG.zDatum) {
+  holder.position.set(pt[0], pt[1], zBase - 1.6 * topLayer);
   setBasis(holder, [1, 0, 0], [0, 0, -1]);
 }
 
@@ -155,27 +155,32 @@ export async function buildEngine(loadPart, onProgress) {
     if (p.tag && handles?.led) ledHandles[p.tag] = handles.led;
   }
 
-  // 2. MOD 03 동적부: 듀얼 크랭크 디스크(wheel-guide-30-nylon × 2) + 80mm 커플링 타이밍 바(소12, L1) + S후크 × 2
+  // 2. MOD 03 동적부: 듀얼 크랭크 디스크(Ø30) + 허브 볼트 + L=5 서포트 크랭크핀 저널(허브볼트 +3.65mm 회피) + 80mm 커플링 바
   const makeCrankDisk = (sx, label) => {
     const pv = new THREE.Group();
     pv.position.set(sx, ENG.crankY, ENG.zDatum);
     root.add(pv);
     const wg = makePart(mods, 'wheel-guide-30-nylon', `${label} Ø30 크랭크 디스크`, [0, 0, 0.3], [1, 0, 0], [0, 0, 1], null, { ax: [0, 0, -1] }).g;
     const bt = makePart(mods, 'bolt-m26x10', `${label} 허브 축 볼트`, [0, 0, 10.0], null, [0, 0, -1], null, { fastener: true, ax: [0, 0, -1] }).g;
-    pv.add(wg, bt);
+    // 규칙 5.5 크랭크핀 저널: [+10, 0] 구멍에 후면 M3×6 볼트 → 서포트 5(L=5) → 커플링 바(zCrankL1) → 전면 M3 캡너트
+    const pinSp = makePart(mods, 'support-spacer', `${label} 크랭크핀 저널 (서포트 5)`, [ENG.crankR, 0, 0], null, [0, 0, -1], 5, { ax: [0, 0, -1] }).g;
+    const pinBt = makePart(mods, 'bolt-m3x6', `${label} 크랭크핀 후면 볼트`, [ENG.crankR, 0, -3.3], null, [0, 0, 1], null, { fastener: true, ax: [0, 0, 1] }).g;
+    const pinCap = makePart(mods, 'cap-nut-m3', `${label} 크랭크핀 캡너트`, [ENG.crankR, 0, -12.6], null, [0, 0, 1], null, { fastener: true, ax: [0, 0, -1] }).g;
+    pv.add(wg, bt, pinSp, pinBt, pinCap);
     push('03', wg);
     push('03', bt);
+    push('03', pinSp);
+    push('03', pinBt);
+    push('03', pinCap);
     return pv;
   };
   const crank1 = makeCrankDisk(ENG.crankX1, '크랭크 #1');
   const crank2 = makeCrankDisk(ENG.crankX2, '크랭크 #2');
 
-  const coupleBar = push('03', makePart(mods, 'frame-s12-pcb', '80mm 크랭크 커플링 타이밍 바 (소12 · L1)', [0, 0, 0], [1, 0, 0], [0, 0, -1], null, { ax: [0, 0, -1] }).g);
-  const hookA1 = push('03', makePart(mods, 's-hook-35', '크랭크 #1 타이밍 핀 (후크 S35)', [0, 0, 0], [1, 0, 0], [0, 0, -1], null, { fastener: true, ax: [0, 0, -1] }).g);
-  const hookA2 = push('03', makePart(mods, 's-hook-35', '크랭크 #2 타이밍 핀 (후크 S35)', [0, 0, 0], [1, 0, 0], [0, 0, -1], null, { fastener: true, ax: [0, 0, -1] }).g);
-  root.add(coupleBar, hookA1, hookA2);
+  const coupleBar = push('03', makePart(mods, 'frame-s12-pcb', '80mm 크랭크 커플링 타이밍 바 (소12 · CRANK L1)', [0, 0, 0], [1, 0, 0], [0, 0, -1], null, { ax: [0, 0, -1] }).g);
+  root.add(coupleBar);
 
-  // 3. MOD 04 동적부: 2기통 수직 피스톤(화이트 소3 플라스틱 · L1) + 커넥팅 로드(화이트 소5 플라스틱 · L2) + S후크 × 4
+  // 3. MOD 04 동적부: 2기통 수직 피스톤(저마찰 소3 플라스틱 · CRANK L1) + 커넥팅 로드(소5 플라스틱 · CRANK L2) + S후크 × 4 (전수 3.20mm)
   const piston1 = push('04', makePart(mods, 'frame-s3-plastic', '#1 수직 피스톤 헤드 (소3 플라스틱 · L1)', [0, 0, 0], [0, 1, 0], [0, 0, -1], null, { ax: [0, 0, -1] }).g);
   const piston2 = push('04', makePart(mods, 'frame-s3-plastic', '#2 수직 피스톤 헤드 (소3 플라스틱 · L1)', [0, 0, 0], [0, 1, 0], [0, 0, -1], null, { ax: [0, 0, -1] }).g);
   const rod1 = push('04', makePart(mods, 'frame-s5-plastic', '#1 실린더 커넥팅 로드 (소5 플라스틱 · L2)', [0, 0, 0], [1, 0, 0], [0, 0, -1], null, { ax: [0, 0, -1] }).g);
@@ -218,24 +223,23 @@ export async function buildEngine(loadPart, onProgress) {
     const r = solveEngine(curDeg);
     lastSol = r;
     const p = r.pts;
+    const zC = ENG.zCrankL1;
 
     crank1.rotation.z = r.crankRad;
     crank2.rotation.z = r.crankRad;
-    placeBarV(coupleBar, p.A1, p.A2, 1, -45);
-    placeHookV(hookA1, p.A1, 1);
-    placeHookV(hookA2, p.A2, 1);
+    placeBarV(coupleBar, p.A1, p.A2, 1, -45, zC);
 
-    piston1.position.set(p.H1[0], p.H1[1], ENG.zDatum);
+    piston1.position.set(p.H1[0], p.H1[1], zC);
     setBasis(piston1, [0, 1, 0], [0, 0, -1]);
-    piston2.position.set(p.H2[0], p.H2[1], ENG.zDatum);
+    piston2.position.set(p.H2[0], p.H2[1], zC);
     setBasis(piston2, [0, 1, 0], [0, 0, -1]);
 
-    placeBarV(rod1, p.B1, p.H1, 2, -20);
-    placeBarV(rod2, p.B2, p.H2, 2, -20);
-    placeHookV(hookB1, p.B1, 2);
-    placeHookV(hookB2, p.B2, 2);
-    placeHookV(hookH1, p.H1, 2);
-    placeHookV(hookH2, p.H2, 2);
+    placeBarV(rod1, p.B1, p.H1, 2, -20, zC);
+    placeBarV(rod2, p.B2, p.H2, 2, -20, zC);
+    placeHookV(hookB1, p.B1, 2, zC);
+    placeHookV(hookB2, p.B2, 2, zC);
+    placeHookV(hookH1, p.H1, 2, zC);
+    placeHookV(hookH2, p.H2, 2, zC);
 
     ohcHub1.rotation.z = r.a1;
     ohcHub2.rotation.z = r.a2;
@@ -257,9 +261,9 @@ export async function buildEngine(loadPart, onProgress) {
 
   const count = Object.values(order).reduce((s, arr) => s + arr.length, 0);
   const mechSteps = [
-    { h: coupleBar, title: '360° 크랭크 커플링 타이밍 바', note: 'DC 모터 #1·#2의 Ø40 휠가이드를 60mm 소7 프레임(L1)으로 물리 직결해 동기 회전' },
-    { h: rod1, title: '2기통 커넥팅로드 · 피스톤', note: '타이밍 바 ±15 구멍에서 L2 커넥팅로드 → L1 수직 피스톤으로 20mm 직선 왕복 변환 (S후크 2장 밀착)' },
-    { h: ohcLink1, title: '프레임 연동 듀얼 서보 5절 OHC 밸브 브릿지', note: '서보 #1(L1)과 서보 #2(1.6mm 심 L2)를 5절 폐루프 브릿지로 연결해 720° 4행정 밸브 개폐 연동' },
+    { h: coupleBar, title: '360° 크랭크 커플링 타이밍 바', note: 'DC 모터 #1·#2의 Ø30 휠가이드에 L=5 서포트 크랭크핀 저널과 캡너트를 결합해 80mm 소12 타이밍 바(L1)를 허브 볼트 간섭 없이 360° 동기 회전' },
+    { h: rod1, title: '2기통 커넥팅로드 · 피스톤', note: '타이밍 바 ±10 구멍에서 저마찰 ABS 커넥팅로드(L2) → 수직 피스톤(L1)으로 20mm 직선 왕복 변환 (전 S후크 3.20mm 2장 밀착)' },
+    { h: ohcLink1, title: '프레임 연동 듀얼 서보 5절 OHC 밸브 브릿지', note: '서보 #1(L1)과 서보 #2(소4 1.6mm 심 · L2)를 Hole A 1볼트 고정 후 5절 폐루프 브릿지로 직결해 720° 4행정 밸브 개폐 연동' },
   ];
 
   return {
