@@ -1,9 +1,8 @@
 import * as THREE from 'three';
 import { STATIC_PARTS, ENG, ENGINE_PART_IDS, SHEETS } from './assembly.js';
 
-// 로보로보 7호 60° V6 6기통 400RPM 4행정 엔진 로봇 (ROBO-V6 400R)
-// 6×DC 400RPM + 6×노란 Ø40 크랭크(120° 등간격) + 6×커넥팅로드(L1) + 6×3D 스테인리스 피스톤(L2)
-// 12×120° L자 60° V-뱅크 오픈 실린더 블록 + 듀얼 실린더 헤드/밸브커버 + V-밸리 인테이크 + 배기 헤더 + 점화 LED 4기
+// 로보로보 7호 60° V6 6기통 400RPM 4행정 엔진 로봇 (ROBO-V6 400R · Grounded 4-Bar Rocker)
+// 모든 6개 피스톤/펌프가 V-밸리 상단 고정 회전축 G=(±15, 173.4)에 물리적 직결된 진짜 1-DOF 그라쇼프 4절 링크!
 const DEG = Math.PI / 180;
 const SQRT3_2 = Math.sqrt(3) / 2;
 const UP_Y = new THREE.Vector3(0, 1, 0);
@@ -22,8 +21,17 @@ function strokeLabel(phaseDeg) {
   return '압축';
 }
 
+function circleInter(x1, y1, r1, x2, y2, r2, sgn) {
+  const dx = x2 - x1, dy = y2 - y1;
+  const d = Math.hypot(dx, dy);
+  if (d < 1e-9 || d > r1 + r2 + 1e-5 || d < Math.abs(r1 - r2) - 1e-5) return [x1, y1];
+  const a = (r1 * r1 - r2 * r2 + d * d) / (2 * d);
+  const h = Math.sqrt(Math.max(0, r1 * r1 - a * a));
+  return [x1 + (a * dx) / d - (sgn * h * dy) / d, y1 + (a * dy) / d + (sgn * h * dx) / d];
+}
+
 export function solveEngine(deg720) {
-  const { crankX, crankY, crankR: R, rodL: L, cylinders } = ENG;
+  const { crankX, crankY, crankR: R, rodL: L, pivotX, pivotY, rockerL: Lr, cylinders } = ENG;
   const cyls = [];
   let maxErr = 0;
   for (const c of cylinders) {
@@ -32,20 +40,33 @@ export function solveEngine(deg720) {
     const phi = p * DEG;
     const cx = c.side * crankX;
     const cy = crankY;
+    const gx = c.side * pivotX;
+    const gy = pivotY;
     const ps = R * Math.cos(phi);
     const pd = R * Math.sin(phi);
     const px = cx + ps * u[0] + pd * n[0];
     const py = cy + ps * u[1] + pd * n[1];
-    const sH = ps + Math.sqrt(Math.max(0, L * L - pd * pd));
-    const hx = cx + sH * u[0];
-    const hy = cy + sH * u[1];
-    const err = Math.abs(Math.hypot(hx - px, hy - py) - L);
+
+    // 1-DOF 그라쇼프 4절 링크 교점 H (외측 브랜치)
+    const h1 = circleInter(px, py, L, gx, gy, Lr, +1);
+    const h2 = circleInter(px, py, L, gx, gy, Lr, -1);
+    const H = (c.side * h1[0] > c.side * h2[0]) ? h1 : h2;
+    const [hx, hy] = H;
+    const rdx = (hx - gx) / Lr, rdy = (hy - gy) / Lr;
+    const rux = -c.side * rdy, ruy = c.side * rdx;
+
+    const sH = (hx - cx) * u[0] + (hy - cy) * u[1];
+    const err = Math.max(
+      Math.abs(Math.hypot(hx - px, hy - py) - L),
+      Math.abs(Math.hypot(hx - gx, hy - gy) - Lr),
+    );
     if (err > maxErr) maxErr = err;
     const spark = (p < 26 || p > 694) ? 1 : 0;
     cyls.push({
       idx: c.idx, bay: c.bay, side: c.side, phase720: p,
       crankRad: Math.atan2(py - cy, px - cx),
-      C: [cx, cy], P: [px, py], H: [hx, hy], u, n, sH,
+      C: [cx, cy], P: [px, py], G: [gx, gy], H: [hx, hy],
+      rDir: [rdx, rdy], rUp: [rux, ruy], sH,
       stroke: strokeLabel(p), spark,
     });
   }
@@ -131,7 +152,7 @@ export async function buildEngine(loadPart, onProgress) {
 
   const ledHandles = { sparkBay0: null, sparkBay1: null, sparkBay2: null, status: null };
 
-  // 1. 정적 부품 (MOD 01, 02, 03 모터, 05 60° V-뱅크 · 헤드 · 인테이크 · 배기 · LED)
+  // 1. 정적 부품 (MOD 01, 02, 03 모터, 04 고정 회전축 G 페데스탈/베어링, 05 60° V-뱅크 · 헤드 · 배기 · LED)
   for (const p of STATIC_PARTS) {
     const { g, handles } = makePart(mods, p.id, p.n, p.o, p.xdir, p.up, p.length, { fastener: p.fastener, ax: p.ax });
     root.add(g);
@@ -139,18 +160,18 @@ export async function buildEngine(loadPart, onProgress) {
     if (p.tag && handles?.led) ledHandles[p.tag] = handles.led;
   }
 
-  // 2. MOD 03 & MOD 04 동적부: 6기통 노란 Ø40 크랭크 + 규칙 5.5 크랭크핀 + 커넥팅로드 + 3D 스테인리스 피스톤
+  // 2. MOD 03 & MOD 04 동적부: 6기통 노란 Ø40 크랭크 + 커넥팅로드(L1) + 고정 회전축 G 로커 펌프(L2) + 3D 스테인리스 피스톤 크라운
   const dynCyls = [];
   for (const c of ENG.cylinders) {
     const zw = ENG.zBays[c.bay];
-    const zWg = zw + ENG.zWgOff;     // zw - 46.6
-    const zCrk1 = zw + ENG.zCrk1Off; // zw - 51.6
-    const zCrk2 = zw + ENG.zCrk2Off; // zw - 53.2
+    const zWg = zw + ENG.zWgOff;     // zw - 46.4
+    const zCrk1 = zw + ENG.zCrk1Off; // zw - 51.4
+    const zCrk2 = zw + ENG.zCrk2Off; // zw - 53.0 (고정 회전축 G 서포트 5 끝단과 0.0000mm 정합!)
     const cx = c.side * ENG.crankX;
     const cy = ENG.crankY;
     const tag = `#${c.idx} (${c.side < 0 ? '좌' : '우'})`;
 
-    // MOD 03: 크랭크 피벗 (노란 Ø40 휠가이드 + 중심 M2.6 허브볼트 + r=10 서포트 5 + 후면 M3×6 + 전면 캡너트)
+    // MOD 03: 노란 Ø40 크랭크 피벗 + 허브볼트 + 규칙 5.5 L=5 크랭크핀 저널 + 후면 볼트 + 전면 캡너트
     const pv = new THREE.Group();
     pv.position.set(cx, cy, zWg);
     root.add(pv);
@@ -171,12 +192,12 @@ export async function buildEngine(loadPart, onProgress) {
     push('03', pinBt);
     push('03', pinCap);
 
-    // MOD 04: 커넥팅로드(소7, L1) + 피스톤 스커트(소4 플라스틱, L2) + S후크(2장 밀착) + 3D 스테인리스 크라운(L자 6×6) + 체결볼트/돔
+    // MOD 04: 커넥팅로드(L1) + 고정 회전축 G 로커 펌프 암(L2) + S후크(2장 밀착) + L자 6×6 3D 크라운 + 체결볼트/돔
     const rod = push('04', makePart(mods, 'frame-s7-pcb', `실린더 ${tag} 커넥팅로드 (소7 · L1)`,
       [0, 0, 0], [1, 0, 0], [0, 0, -1], null, { ax: [0, 0, -1] }).g);
-    const skirt = push('04', makePart(mods, 'frame-s4-plastic', `실린더 ${tag} 피스톤 스커트 (소4 ABS · L2)`,
+    const rocker = push('04', makePart(mods, 'frame-s7-pcb', `실린더 ${tag} 고정 회전축 로커 펌프 (소7 · L2)`,
       [0, 0, 0], [1, 0, 0], [0, 0, -1], null, { ax: [0, 0, -1] }).g);
-    const hook = push('04', makePart(mods, 's-hook-35', `실린더 ${tag} 손목핀 (후크 S35 · 2장 밀착)`,
+    const hook = push('04', makePart(mods, 's-hook-35', `실린더 ${tag} 손목핀 H (후크 S35 · 2장 밀착)`,
       [0, 0, 0], [1, 0, 0], [0, 0, -1], null, { fastener: true, ax: [0, 0, -1] }).g);
     const crown = push('04', makePart(mods, 'l-frame-6x6', `실린더 ${tag} 3D 스테인리스 피스톤 크라운 (L자 6×6)`,
       [0, 0, 0], [1, 0, 0], [0, 0, 1], null, { ax: [0, 0, 1] }).g);
@@ -192,9 +213,9 @@ export async function buildEngine(loadPart, onProgress) {
       [0, 0, 0], null, [0, -1, 0], null, { fastener: true, ax: [0, -1, 0] }).g);
     const domeCap = push('04', makePart(mods, 'cap-nut-m3', `실린더 ${tag} 피스톤 크라운 돔 캡너트`,
       [0, 0, 0], null, [0, -1, 0], null, { fastener: true, ax: [0, 1, 0] }).g);
-    root.add(rod, skirt, hook, crown, crBolt1, crNut1, crBolt2, crNut2, domeBt, domeCap);
+    root.add(rod, rocker, hook, crown, crBolt1, crNut1, crBolt2, crNut2, domeBt, domeCap);
 
-    dynCyls.push({ c, zCrk1, zCrk2, pv, rod, skirt, hook, crown, crBolt1, crNut1, crBolt2, crNut2, domeBt, domeCap });
+    dynCyls.push({ c, zCrk1, zCrk2, pv, rod, rocker, hook, crown, crBolt1, crNut1, crBolt2, crNut2, domeBt, domeCap });
   }
 
   let curDeg = 30;
@@ -207,40 +228,45 @@ export async function buildEngine(loadPart, onProgress) {
     for (let i = 0; i < dynCyls.length; i++) {
       const dc = dynCyls[i];
       const st = r.cyls[i];
+      const [gx, gy] = st.G;
       const [hx, hy] = st.H;
-      const [ux, uy] = st.u;
+      const [rdx, rdy] = st.rDir;
+      const [rux, ruy] = st.rUp;
       const { zCrk1, zCrk2 } = dc;
 
       // 1) 노란 Ø40 크랭크 회전
       dc.pv.rotation.z = st.crankRad;
 
-      // 2) 커넥팅로드 (소7, L=60, CRANK L1)
+      // 2) 커넥팅로드 (소7, L=60, CRANK L1: hole -30 @ P, +30 @ H)
       placeBarV(dc.rod, st.P, st.H, 1, -30, zCrk1);
 
-      // 3) 피스톤 스커트 (소4 플라스틱, hole -5 @ H, CRANK L2)
-      dc.skirt.position.set(hx + 5 * ux, hy + 5 * uy, zCrk2);
-      setBasis(dc.skirt, [ux, uy, 0], [0, 0, -1]);
+      // 3) 고정 회전축 로커 펌프 암 (소7, L=50, CRANK L2: hole -25 @ G, +25 @ H)
+      placeBarV(dc.rocker, st.G, st.H, 2, -25, zCrk1);
 
-      // 4) S후크 손목핀 (머리 전면 zCrk2 - 1.6, 2장 3.20mm 밀착)
+      // 4) S후크 손목핀 H (머리 전면 zCrk2 - 1.6, 로드+로커 3.20mm 2장 밀착)
       dc.hook.position.set(hx, hy, zCrk2 - 1.6);
       setBasis(dc.hook, [1, 0, 0], [0, 0, -1]);
 
-      // 5) 3D 스테인리스 피스톤 크라운 (L자 6×6, 후면 zCrk2, H+24에서 시작)
-      dc.crown.position.set(hx + 24 * ux, hy + 24 * uy, zCrk2);
-      setBasis(dc.crown, [ux, uy, 0], [0, 0, 1]);
+      // 5) 3D 스테인리스 피스톤 크라운 (L자 6×6, 로커 암 후면 zCrk2, t=25(hole 0) & t=35(hole +10) 2볼트 강결)
+      //    mid M = G + 30*rDir, crown top at M + 14*rUp (xdir = rUp, up = +Z → base holes x_l=-14, z_l=±5 = t=25,35!)
+      const mx = gx + 30 * rdx, my = gy + 30 * rdy;
+      dc.crown.position.set(mx + 14 * rux, my + 14 * ruy, zCrk2);
+      setBasis(dc.crown, [rux, ruy, 0], [0, 0, 1]);
 
       // 6) 크라운 체결 볼트(후면 머리 zCrk2+1.0, dir_in=-Z -> o.z=zCrk2-5.0) + 전면 너트(zCrk2-1.6)
-      dc.crBolt1.position.set(hx + 10 * ux, hy + 10 * uy, zCrk2 - 5.0);
-      dc.crNut1.position.set(hx + 10 * ux, hy + 10 * uy, zCrk2 - 1.6);
-      dc.crBolt2.position.set(hx + 20 * ux, hy + 20 * uy, zCrk2 - 5.0);
-      dc.crNut2.position.set(hx + 20 * ux, hy + 20 * uy, zCrk2 - 1.6);
+      const b1x = gx + 25 * rdx, b1y = gy + 25 * rdy;
+      const b2x = gx + 35 * rdx, b2y = gy + 35 * rdy;
+      dc.crBolt1.position.set(b1x, b1y, zCrk2 - 5.0);
+      dc.crNut1.position.set(b1x, b1y, zCrk2 - 1.6);
+      dc.crBolt2.position.set(b2x, b2y, zCrk2 - 5.0);
+      dc.crNut2.position.set(b2x, b2y, zCrk2 - 1.6);
 
-      // 7) 피스톤 크라운 중앙 돔 (s=H+24, z=zCrk2+14, 볼트 아래 s=H+23 dir_in=+u -> o=H+29, 캡너트 위 s=H+24 -> o=H+30)
-      const nu = [-ux, -uy, 0];
-      dc.domeBt.position.set(hx + 29 * ux, hy + 29 * uy, zCrk2 + 14.0);
-      setUpOnly(dc.domeBt, nu);
-      dc.domeCap.position.set(hx + 30 * ux, hy + 30 * uy, zCrk2 + 14.0);
-      setUpOnly(dc.domeCap, nu);
+      // 7) 피스톤 크라운 중앙 돔 (crown top M+14*rUp, z=zCrk2+14, dir_out=+rUp)
+      const nru = [-rux, -ruy, 0];
+      dc.domeBt.position.set(mx + 19 * rux, my + 19 * ruy, zCrk2 + 14.0);
+      setUpOnly(dc.domeBt, nru);
+      dc.domeCap.position.set(mx + 20 * rux, my + 20 * ruy, zCrk2 + 14.0);
+      setUpOnly(dc.domeCap, nru);
     }
 
     setLedGlow(ledHandles.sparkBay0, r.sparkBay[0]);
@@ -255,8 +281,8 @@ export async function buildEngine(loadPart, onProgress) {
   const count = Object.values(order).reduce((s, arr) => s + arr.length, 0);
   const mechSteps = [
     { h: dynCyls[0].pv.children[0], title: '6기통 400RPM 노란 Ø40 크랭크 카운터웨이트', note: '6개의 DC 400RPM 모터 축에 Ø40 노란 휠가이드를 120° 등간격(0°~600°)으로 배치하고 규칙 5.5 L=5 서포트 크랭크핀 저널로 허브볼트를 +3.65mm 회피' },
-    { h: dynCyls[0].crown, title: '60° V6 커넥팅로드 · 3D 스테인리스 피스톤', note: '60mm 커넥팅로드(L1)와 소4 ABS 스커트(L2)를 후크 S35(정확히 2장 3.20mm)로 직결하고, 상단에 L자 6×6 18×18mm 3D 크라운 + 캡너트 돔을 강결' },
-    { h: order['05'][0], title: '120° L자 60° V-뱅크 · 실린더 헤드 · 배기/흡기', note: '12개의 120° L자 프레임으로 정확한 60° V-뱅크 오픈 실린더 블록을 형성하고 듀얼 밸브커버, V-밸리 ITB 인테이크, 3-into-1 배기 헤더 및 점화 LED 4기를 통합' },
+    { h: dynCyls[0].rocker, title: '고정 회전축(G) 1-DOF 4절 로커 펌프 · 3D 피스톤', note: '각 펌프 암의 한쪽 끝을 V-밸리 상단 고정 회전축 G(L자 2×2 + 서포트 5 + 캡너트)에 직결하고 반대쪽 H를 후크 S35(2장 3.20mm)로 커넥팅로드와 연결해 공중 부양 없는 1-DOF 4절 왕복 펌프 구현' },
+    { h: order['05'][0], title: '120° L자 60° V-뱅크 · 실린더 헤드 · 배기/흡기', note: '6개의 120° L자 프레임으로 정확한 60° V-뱅크 오픈 실린더 블록을 형성하고 듀얼 밸브커버, V-밸리 로커 브릿지, 3-into-1 배기 헤더 및 점화 LED 4기를 통합' },
   ];
 
   return {

@@ -1,19 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1131" viewBox="0 0 1600 1131" font-family="Noto Sans KR, Pretendard, DejaVu Sans, sans-serif">
 <defs>
-  <pattern id="hatchSteel" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-    <line x1="0" y1="0" x2="0" y2="7" stroke="#475569" stroke-width="0.9"/>
-  </pattern>
-  <pattern id="hatchPcb" width="6" height="6" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse">
-    <line x1="0" y1="0" x2="0" y2="6" stroke="#1e293b" stroke-width="0.7"/>
-  </pattern>
   <pattern id="gridFine" width="20" height="20" patternUnits="userSpaceOnUse">
     <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.45"/>
   </pattern>
   <marker id="arr" viewBox="0 0 10 6" refX="10" refY="3" markerWidth="8" markerHeight="5" orient="auto-start-reverse">
     <path d="M0,0 L10,3 L0,6 Z" fill="#1e3a8a"/>
-  </marker>
-  <marker id="arrRed" viewBox="0 0 10 6" refX="10" refY="3" markerWidth="8" markerHeight="5" orient="auto-start-reverse">
-    <path d="M0,0 L10,3 L0,6 Z" fill="#dc2626"/>
   </marker>
   <marker id="dot" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5">
     <circle cx="3" cy="3" r="2.2" fill="#0f172a"/>
@@ -76,7 +67,7 @@
 <line x1="1560" y1="915.8" x2="1582" y2="915.8" stroke="#0f172a" stroke-width="0.9"/>
 <rect x="40" y="40" width="1520" height="34" fill="#0f172a"/>
 <text x="54" y="62" font-size="14" font-weight="800" fill="#f8fafc">ROBO-V6 400R  |  모듈별 조립 시퀀스 (MOD 01 ~ MOD 05)</text>
-<text x="1546" y="61" text-anchor="end" font-size="11" fill="#93c5fd">5개 모듈 순차 조립 · 연속 볼트/너트 1단계 그룹화 · 전 부품 완전 분해</text>
+<text x="1546" y="61" text-anchor="end" font-size="11" fill="#93c5fd">5개 모듈 순차 조립 · 고정 회전축 G 직결 · 전 부품 완전 분해</text>
 <rect x="1060" y="965" width="500" height="126" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
 <line x1="1060" y1="999" x2="1560" y2="999" stroke="#0f172a" stroke-width="1.1"/>
 <line x1="1060" y1="1033" x2="1560" y2="1033" stroke="#0f172a" stroke-width="1.1"/>
@@ -85,9 +76,9 @@
 <line x1="1345" y1="1033" x2="1345" y2="1091" stroke="#0f172a" stroke-width="1.0"/>
 <line x1="1460" y1="1033" x2="1460" y2="1091" stroke="#0f172a" stroke-width="1.0"/>
 <text x="1070" y="978" font-size="8.2" fill="#64748b">PROJECT / ASSEMBLY SYSTEM</text>
-<text x="1070" y="993" font-size="12" font-weight="800" fill="#0f172a">ROBOROBO KIT 7 · 60° V6 6기통 400RPM 4행정 엔진</text>
+<text x="1070" y="993" font-size="12" font-weight="800" fill="#0f172a">ROBOROBO KIT 7 · 60° V6 6기통 400RPM (고정 회전축 4절 펌프)</text>
 <text x="1070" y="1011" font-size="8.2" fill="#64748b">DRAWING TITLE</text>
-<text x="1070" y="1026" font-size="9.6" font-weight="800" fill="#1e3a8a">MODULAR ASSEMBLY SEQUENCE &amp; EXPLODED GUIDE — 모듈별 조립 시퀀스</text>
+<text x="1070" y="1026" font-size="9.5" font-weight="800" fill="#1e3a8a">MODULAR ASSEMBLY SEQUENCE &amp; EXPLODED GUIDE — 모듈별 조립 시퀀스</text>
 <text x="1068" y="1044" font-size="7.8" fill="#64748b">DWG NO.</text>
 <text x="1068" y="1058" font-size="10.8" font-weight="700" fill="#0f172a">DWG-V6-005</text>
 <text x="1213" y="1044" font-size="7.8" fill="#64748b">SCALE / UNITS</text>
@@ -99,14 +90,14 @@
 <polygon points="1395,1048 1413,1045 1413,1059 1395,1056" fill="none" stroke="#0f172a" stroke-width="1.1"/>
 <text x="1468" y="1044" font-size="7.8" fill="#64748b">SHEET</text>
 <text x="1468" y="1058" font-size="11.2" font-weight="800" fill="#0f172a">5 / 5</text>
-<text x="1068" y="1074" font-size="7.8" fill="#64748b">GENERAL TOLERANCE</text>
-<text x="1068" y="1086" font-size="8.8" font-weight="700" fill="#0f172a">LIN ±0.10 · ANG ±0.5°</text>
+<text x="1068" y="1074" font-size="7.8" fill="#64748b">KINEMATIC DOF</text>
+<text x="1068" y="1086" font-size="8.8" font-weight="700" fill="#15803d">1-DOF 4-BAR · μ=82~114°</text>
 <text x="1213" y="1074" font-size="7.8" fill="#64748b">7-DISCIPLINE CDR</text>
 <text x="1213" y="1086" font-size="8.5" font-weight="800" fill="#15803d">6×400RPM · 0 COL · 6×2T</text>
 <text x="1352" y="1074" font-size="7.8" fill="#64748b">STANDARD</text>
 <text x="1352" y="1086" font-size="8.8" font-weight="700" fill="#0f172a">KS B 0001 / ISO 128</text>
 <text x="1468" y="1074" font-size="7.8" fill="#64748b">REV / SIZE</text>
-<text x="1468" y="1086" font-size="9.5" font-weight="800" fill="#1e3a8a">REV B · A3</text>
+<text x="1468" y="1086" font-size="9.5" font-weight="800" fill="#1e3a8a">REV C · A3</text>
 <rect x="64" y="96" width="470" height="420" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
 <rect x="64" y="96" width="470" height="38" rx="6" fill="#0f172a"/>
 <text x="78" y="120" font-size="11.5" font-weight="800" fill="#ffffff">MOD 01 · 엔진 다이노 스탠드 · 전원 · 6모터 ECU</text>
@@ -126,20 +117,20 @@
 <text x="1080" y="120" font-size="11.5" font-weight="800" fill="#ffffff">MOD 03 · 6기통 400RPM 모터 · 노란 Ø40 크랭크</text>
 <text x="1082" y="168" font-size="10.2" font-weight="700" fill="#0f172a">1. 3열 벌크헤드 좌/우(x=±30, y=82.2)에 서포트 25 × 24기 설치</text>
 <text x="1082" y="246" font-size="10.2" font-weight="700" fill="#0f172a">2. 6×DC 400RPM 모터 장착 (전면 너트 24개)</text>
-<text x="1082" y="324" font-size="10.2" font-weight="700" fill="#0f172a">3. 6×노란 Ø40 휠가이드를 120° 등간격 위상(0°/120°/240°/360°/480°/600°)으로 축 결합</text>
+<text x="1082" y="324" font-size="10.2" font-weight="700" fill="#0f172a">3. 6×노란 Ø40 휠가이드를 120° 등간격 위상(0°~600°)으로 축 결합</text>
 <text x="1082" y="402" font-size="10.2" font-weight="700" fill="#0f172a">4. M2.6×10 허브볼트 + r=10 서포트 5 크랭크핀 저널 + 후면 M3×6 장착</text>
 <rect x="64" y="540" width="470" height="420" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
 <rect x="64" y="540" width="470" height="38" rx="6" fill="#dc2626"/>
-<text x="78" y="564" font-size="11.5" font-weight="800" fill="#ffffff">MOD 04 · 6기통 커넥팅로드 · 3D 스테인리스 피스톤</text>
-<text x="80" y="612" font-size="10.2" font-weight="700" fill="#0f172a">1. 6×60mm 커넥팅로드(소7, CRANK L1)를 크랭크핀 저널에 끼우고 전면 캡너트 체결</text>
-<text x="80" y="690" font-size="10.2" font-weight="700" fill="#0f172a">2. 6×피스톤 스커트(소4 플라스틱) + L자 6×6 3D 크라운 + 중앙 캡너트 돔 조립</text>
-<text x="80" y="768" font-size="10.2" font-weight="700" fill="#0f172a">3. 6×후크 S35 손목핀으로 로드(L1)와 피스톤(L2)을 정확히 2장(3.20mm) 밀착 체결</text>
-<text x="80" y="846" font-size="10.2" font-weight="700" fill="#0f172a">4. 0°~720° 수동 회전으로 6기통 등간격 피스톤 파동 · 0간섭 최종 확인</text>
+<text x="78" y="564" font-size="11.5" font-weight="800" fill="#ffffff">MOD 04 · 6기통 고정 회전축(G) 4절 펌프 · 3D 피스톤</text>
+<text x="80" y="612" font-size="10.2" font-weight="700" fill="#0f172a">1. V-밸리 브릿지 상면에 6×L자 2×2 페데스탈 + 서포트 5 고정 회전축 G 설치</text>
+<text x="80" y="690" font-size="10.2" font-weight="700" fill="#0f172a">2. 6×60mm 커넥팅로드(소7, L1)를 크랭크핀에 끼우고 전면 캡너트 체결</text>
+<text x="80" y="768" font-size="10.2" font-weight="700" fill="#0f172a">3. 6×로커 펌프 암(소7, L2)에 L자 6×6 3D 크라운+돔을 조립 후 축 G에 캡너트 고정</text>
+<text x="80" y="846" font-size="10.2" font-weight="700" fill="#0f172a">4. 6×후크 S35로 로드(L1)와 로커(L2)를 2장(3.20mm) 직결 → 1-DOF 4절 완성</text>
 <rect x="565" y="540" width="470" height="420" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
 <rect x="565" y="540" width="470" height="38" rx="6" fill="#15803d"/>
-<text x="579" y="564" font-size="11.5" font-weight="800" fill="#ffffff">MOD 05 · 60° V-뱅크 실린더 · 헤드 · 인테이크 · 배기</text>
+<text x="579" y="564" font-size="11.5" font-weight="800" fill="#ffffff">MOD 05 · 60° V-뱅크 실린더 · 헤드 · 로커 브릿지 · 배기</text>
 <text x="581" y="612" font-size="10.2" font-weight="700" fill="#0f172a">1. 6×120° L자 브래킷 장착 → 좌/우 60° 오픈 컷어웨이 실린더 블록 프레임 조립</text>
 <text x="581" y="690" font-size="10.2" font-weight="700" fill="#0f172a">2. 60° 실린더 헤드 데크 + 서포트 10 × 16 + 밸브커버 + 크롬풍 캡너트 × 16 체결</text>
 <text x="581" y="768" font-size="10.2" font-weight="700" fill="#0f172a">3. 좌/우 외측 3-into-1 실버 배기 헤더 매니폴드 (서포트 15 × 6 + 중16 × 2) 장착</text>
-<text x="581" y="846" font-size="10.2" font-weight="700" fill="#0f172a">4. V-밸리 인테이크 플레넘 + 6×ITB 벨로시티 스택 + 4×점화/운전 LED 장착 완료</text>
+<text x="581" y="846" font-size="10.2" font-weight="700" fill="#0f172a">4. V-밸리 로커 브릿지 + 4×점화/운전 LED + 후방 ITB 트윈 스택 장착 완료</text>
 </svg>

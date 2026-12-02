@@ -1,19 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1131" viewBox="0 0 1600 1131" font-family="Noto Sans KR, Pretendard, DejaVu Sans, sans-serif">
 <defs>
-  <pattern id="hatchSteel" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-    <line x1="0" y1="0" x2="0" y2="7" stroke="#475569" stroke-width="0.9"/>
-  </pattern>
-  <pattern id="hatchPcb" width="6" height="6" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse">
-    <line x1="0" y1="0" x2="0" y2="6" stroke="#1e293b" stroke-width="0.7"/>
-  </pattern>
   <pattern id="gridFine" width="20" height="20" patternUnits="userSpaceOnUse">
     <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.45"/>
   </pattern>
   <marker id="arr" viewBox="0 0 10 6" refX="10" refY="3" markerWidth="8" markerHeight="5" orient="auto-start-reverse">
     <path d="M0,0 L10,3 L0,6 Z" fill="#1e3a8a"/>
-  </marker>
-  <marker id="arrRed" viewBox="0 0 10 6" refX="10" refY="3" markerWidth="8" markerHeight="5" orient="auto-start-reverse">
-    <path d="M0,0 L10,3 L0,6 Z" fill="#dc2626"/>
   </marker>
   <marker id="dot" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5">
     <circle cx="3" cy="3" r="2.2" fill="#0f172a"/>
@@ -75,8 +66,8 @@
 <line x1="18" y1="915.8" x2="40" y2="915.8" stroke="#0f172a" stroke-width="0.9"/>
 <line x1="1560" y1="915.8" x2="1582" y2="915.8" stroke="#0f172a" stroke-width="0.9"/>
 <rect x="40" y="40" width="1520" height="34" fill="#0f172a"/>
-<text x="54" y="62" font-size="14" font-weight="800" fill="#f8fafc">ROBO-V6 400R  |  핵심 메커니즘 확대 상세도 (크랭크핀 저널 · S후크 · 3D 피스톤)</text>
-<text x="1546" y="61" text-anchor="end" font-size="11" fill="#93c5fd">규칙 5.5 L=5 크랭크핀 · 규칙 5.2 S후크 2장 밀착 · 3D 스테인리스 크라운</text>
+<text x="54" y="62" font-size="14" font-weight="800" fill="#f8fafc">ROBO-V6 400R  |  핵심 메커니즘 확대 상세도 (크랭크핀 · S후크 · 고정 회전축 G)</text>
+<text x="1546" y="61" text-anchor="end" font-size="11" fill="#93c5fd">규칙 5.5 크랭크핀 · 규칙 5.2 S후크 2장 밀착 · 고정 회전축 G 베어링</text>
 <rect x="1060" y="965" width="500" height="126" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
 <line x1="1060" y1="999" x2="1560" y2="999" stroke="#0f172a" stroke-width="1.1"/>
 <line x1="1060" y1="1033" x2="1560" y2="1033" stroke="#0f172a" stroke-width="1.1"/>
@@ -85,9 +76,9 @@
 <line x1="1345" y1="1033" x2="1345" y2="1091" stroke="#0f172a" stroke-width="1.0"/>
 <line x1="1460" y1="1033" x2="1460" y2="1091" stroke="#0f172a" stroke-width="1.0"/>
 <text x="1070" y="978" font-size="8.2" fill="#64748b">PROJECT / ASSEMBLY SYSTEM</text>
-<text x="1070" y="993" font-size="12" font-weight="800" fill="#0f172a">ROBOROBO KIT 7 · 60° V6 6기통 400RPM 4행정 엔진</text>
+<text x="1070" y="993" font-size="12" font-weight="800" fill="#0f172a">ROBOROBO KIT 7 · 60° V6 6기통 400RPM (고정 회전축 4절 펌프)</text>
 <text x="1070" y="1011" font-size="8.2" fill="#64748b">DRAWING TITLE</text>
-<text x="1070" y="1026" font-size="9.6" font-weight="800" fill="#1e3a8a">MECHANISM DETAIL ZOOM-IN (RULE 10.6) — 핵심 메커니즘 확대 상세도</text>
+<text x="1070" y="1026" font-size="9.5" font-weight="800" fill="#1e3a8a">MECHANISM DETAIL ZOOM-IN (RULE 10.6) — 핵심 메커니즘 확대 상세도</text>
 <text x="1068" y="1044" font-size="7.8" fill="#64748b">DWG NO.</text>
 <text x="1068" y="1058" font-size="10.8" font-weight="700" fill="#0f172a">DWG-V6-004</text>
 <text x="1213" y="1044" font-size="7.8" fill="#64748b">SCALE / UNITS</text>
@@ -99,23 +90,23 @@
 <polygon points="1395,1048 1413,1045 1413,1059 1395,1056" fill="none" stroke="#0f172a" stroke-width="1.1"/>
 <text x="1468" y="1044" font-size="7.8" fill="#64748b">SHEET</text>
 <text x="1468" y="1058" font-size="11.2" font-weight="800" fill="#0f172a">4 / 5</text>
-<text x="1068" y="1074" font-size="7.8" fill="#64748b">GENERAL TOLERANCE</text>
-<text x="1068" y="1086" font-size="8.8" font-weight="700" fill="#0f172a">LIN ±0.10 · ANG ±0.5°</text>
+<text x="1068" y="1074" font-size="7.8" fill="#64748b">KINEMATIC DOF</text>
+<text x="1068" y="1086" font-size="8.8" font-weight="700" fill="#15803d">1-DOF 4-BAR · μ=82~114°</text>
 <text x="1213" y="1074" font-size="7.8" fill="#64748b">7-DISCIPLINE CDR</text>
 <text x="1213" y="1086" font-size="8.5" font-weight="800" fill="#15803d">6×400RPM · 0 COL · 6×2T</text>
 <text x="1352" y="1074" font-size="7.8" fill="#64748b">STANDARD</text>
 <text x="1352" y="1086" font-size="8.8" font-weight="700" fill="#0f172a">KS B 0001 / ISO 128</text>
 <text x="1468" y="1074" font-size="7.8" fill="#64748b">REV / SIZE</text>
-<text x="1468" y="1086" font-size="9.5" font-weight="800" fill="#1e3a8a">REV B · A3</text>
+<text x="1468" y="1086" font-size="9.5" font-weight="800" fill="#1e3a8a">REV C · A3</text>
 <rect x="60" y="92" width="470" height="820" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
 <rect x="60" y="92" width="470" height="30" fill="#1e3a8a"/>
 <text x="72" y="112" font-size="10.8" font-weight="800" fill="#ffffff">DETAIL A · 규칙 5.5 크랭크핀 저널 (허브볼트 회피)</text>
 <rect x="560" y="92" width="470" height="820" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
 <rect x="560" y="92" width="470" height="30" fill="#b45309"/>
-<text x="572" y="112" font-size="10.8" font-weight="800" fill="#ffffff">DETAIL B · 규칙 5.2 S후크 2장 밀착 손목핀</text>
+<text x="572" y="112" font-size="10.8" font-weight="800" fill="#ffffff">DETAIL B · 규칙 5.2 S후크 2장 밀착 손목핀 (H)</text>
 <rect x="1060" y="92" width="480" height="820" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
 <rect x="1060" y="92" width="480" height="30" fill="#15803d"/>
-<text x="1072" y="112" font-size="10.8" font-weight="800" fill="#ffffff">DETAIL C · 3D 스테인리스 피스톤 크라운 (L자 6×6)</text>
+<text x="1072" y="112" font-size="10.8" font-weight="800" fill="#ffffff">DETAIL C · 고정 회전축 G 베어링 &amp; 3D 크라운</text>
 <rect x="135" y="290" width="32" height="240" fill="#facc15" stroke="#a16207" stroke-width="1.6"/>
 <text x="151" y="278" text-anchor="middle" font-size="9.5" font-weight="800" fill="#a16207">Ø40 노란 크랭크</text>
 <rect x="167" y="402" width="16" height="24" fill="#64748b" stroke="#0f172a"/>
@@ -139,8 +130,8 @@
 <rect x="685" y="290" width="32" height="220" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.5"/>
 <text x="693" y="260" text-anchor="end" font-size="9.5" font-weight="800" fill="#1e3a8a">L1 로드 (1.6T)</text>
 <line x1="701" y1="290" x2="691" y2="266" stroke="#1e3a8a" stroke-width="0.9"/>
-<rect x="717" y="270" width="32" height="240" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
-<text x="739" y="532" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">L2 피스톤 (1.6T)</text>
+<rect x="717" y="270" width="32" height="240" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+<text x="739" y="532" text-anchor="middle" font-size="9.5" font-weight="800" fill="#14532d">L2 로커 펌프 (1.6T)</text>
 <rect x="749" y="368" width="26" height="54" rx="4" fill="#eab308" stroke="#713f12" stroke-width="1.5"/>
 <rect x="681" y="382" width="68" height="26" fill="#facc15" stroke="#713f12" stroke-width="1.4"/>
 <polygon points="681,376 647,395 681,414" fill="#eab308" stroke="#713f12" stroke-width="1.4"/>
@@ -150,23 +141,22 @@
 <rect x="657.6" y="448.0" width="118.8" height="15" fill="#fcfcfd"/>
 <text x="717.0" y="459.5" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">합계 3.20 ≤ 3.40 mm</text>
 <text x="576" y="630" font-size="9.8" font-weight="700" fill="#0f172a">• 규칙 5.2.1 엄수: S후크 6개 전부 정확히 2장 체결 (3장 적층 0건)</text>
-<text x="576" y="664" font-size="9.8" font-weight="700" fill="#0f172a">• 규칙 5.2.2 엄수: L1(로드) ↔ L2(피스톤) 면 간극 0.000 mm 밀착</text>
+<text x="576" y="664" font-size="9.8" font-weight="700" fill="#0f172a">• 규칙 5.2.2 엄수: L1(로드) ↔ L2(로커 펌프) 면 간극 0.000 mm 밀착</text>
 <text x="576" y="698" font-size="9.8" font-weight="700" fill="#0f172a">• 유효 축 길이: 3.40 mm (체결 두께 1.6 + 1.6 = 3.20 mm, 여유 +0.20 mm)</text>
 <text x="576" y="732" font-size="9.8" font-weight="700" fill="#0f172a">• 바브 간섭 검증: 노란 Ø40 크랭크 면과 +2.30 mm 여유 확보</text>
-<rect x="1200" y="355" width="60" height="190" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
-<rect x="1140" y="320" width="180" height="35" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8"/>
-<path d="M 1208,320 L 1208,291 A 22,22 0 0,1 1252,291 L 1252,320 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
-<circle cx="1230" cy="485" r="14" fill="#eab308" stroke="#713f12" stroke-width="1.5"/>
-<text x="1230" y="259" text-anchor="middle" font-size="10" font-weight="800" fill="#15803d">중앙 캡너트 돔 (s=H+30)</text>
-<text x="1230" y="342" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">18×18mm SUS 크라운 (L자 6×6)</text>
-<text x="1230" y="489" text-anchor="middle" font-size="8.5" font-weight="800" fill="#422006">S35</text>
-<line x1="1140.0" y1="355.0" x2="1140.0" y2="581.0" stroke="#1e3a8a" stroke-width="0.7" opacity="0.75"/>
-<line x1="1320.0" y1="355.0" x2="1320.0" y2="581.0" stroke="#1e3a8a" stroke-width="0.7" opacity="0.75"/>
-<line x1="1140.0" y1="575.0" x2="1320.0" y2="575.0" stroke="#1e3a8a" stroke-width="0.9" marker-start="url(#arr)" marker-end="url(#arr)"/>
-<rect x="1164.2" y="567.0" width="131.6" height="15" fill="#fcfcfd"/>
-<text x="1230.0" y="578.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">3D 피스톤 헤드 폭 18.0 mm</text>
-<text x="1076" y="630" font-size="9.8" font-weight="700" fill="#0f172a">• 피스톤 스커트: frame-s4-plastic (H-10, H, H+10, H+20)</text>
-<text x="1076" y="664" font-size="9.8" font-weight="700" fill="#0f172a">• 3D 크라운: l-frame-6x6 (H+10, H+20 2볼트 강결 → 무회전)</text>
-<text x="1076" y="698" font-size="9.8" font-weight="700" fill="#0f172a">• 크라운 깊이: +Z 방향 18.0 mm 입체 헤드 + 중앙 캡너트 돔</text>
-<text x="1076" y="732" font-size="9.8" font-weight="700" fill="#0f172a">• 실린더 클리어런스: 외측 벽면(+10.62) 대비 +1.62 mm 정밀 런닝핏</text>
+<rect x="1135" y="300" width="24" height="190" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+<text x="1147" y="286" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">L자 2×2 페데스탈</text>
+<rect x="1159" y="344" width="62" height="28" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.4"/>
+<text x="1190" y="362" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">서포트 5 (축 G)</text>
+<rect x="1221" y="320" width="24" height="180" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+<text x="1233" y="520" text-anchor="middle" font-size="9.5" font-weight="800" fill="#14532d">로커 펌프 (L2)</text>
+<path d="M 1245,342 L 1281,342 A 16,16 0 0,1 1281,374 L 1245,374 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.4"/>
+<text x="1273" y="330" font-size="9.2" font-weight="800" fill="#dc2626">회전축 G 캡너트</text>
+<rect x="1315" y="395" width="110" height="26" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.6"/>
+<path d="M 1355,395 L 1355,374 A 15,15 0 0,1 1385,374 L 1385,395 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.4"/>
+<text x="1370" y="440" text-anchor="middle" font-size="9.2" font-weight="800" fill="#15803d">L자 6×6 3D 크라운+돔</text>
+<text x="1076" y="630" font-size="9.8" font-weight="700" fill="#0f172a">• 고정 회전축 G: 인테이크 상단 L자 2×2 + 서포트 5 + 전면 캡너트</text>
+<text x="1076" y="664" font-size="9.8" font-weight="700" fill="#0f172a">• 1-DOF 4절 링크: C(모터축)-P(크랭크핀)-H(S후크)-G(고정축) 완전 폐루프</text>
+<text x="1076" y="698" font-size="9.8" font-weight="700" fill="#0f172a">• 3D 피스톤 크라운: 로커 암(0, +10)에 L자 6×6 2볼트 강결 + 돔 캡너트</text>
+<text x="1076" y="732" font-size="9.8" font-weight="700" fill="#0f172a">• 공중 부양 0: 6개 펌프 전부 양단(G 회전축 · H S후크) 물리 구속 완료</text>
 </svg>
