@@ -22,6 +22,9 @@ export function checkRobot(parts, name = '로봇') {
   // 규칙 7.1.2: 센서 · 입출력 보드는 쓰는 기능(use)을 한 줄로 적어야 함 — 없으면 쓸데없는 부품으로 보고 경고
   const unused = parts.filter((p) => IO_BOARDS.has(p.pid) && !String(p.use || '').trim());
   if (unused.length) warnings.push(`${name}: 기능(use)이 없는 센서 · 입출력 보드 ${unused.length}개 (${[...new Set(unused.map((p) => p.pid))].join(', ')}) — 꼭 필요한 것만 달기 (규칙 7.1)`);
+  // 규칙 7.1.1a: 센서를 장식 · 디자인 용도로 쓰지 않는다 (오류)
+  const DECOR = /장식|디자인|꾸밈|무늬|얼굴|눈 ?모양|decor|design/i;
+  for (const p of parts) if (p.pid.startsWith('sensor-') && DECOR.test(String(p.use || ''))) errors.push(`${name}: ${p.pid} — 센서를 장식 · 디자인 용도로 쓰지 않음: "${p.use}" (규칙 7.1.1a)`);
   const motors = parts.filter((p) => DC.has(p.pid));
   const wheels = parts.filter((p) => WHEELS.has(p.pid) && p.role !== 'idler');
   if (cpu !== 1) errors.push(`${name}: CPU 보드 ${cpu}개 — 로봇 1대당 1개 (규칙 1.1)`);
