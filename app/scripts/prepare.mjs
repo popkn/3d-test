@@ -1,7 +1,7 @@
 // 앱 화면 만들기: shell/(앱 화면 코드) + robots/(완성 로봇 파일) → www/
 // 인터넷 없이도 돌도록 three.js · 글꼴을 앱 안에 넣고, 안드로이드 연결 코드(web/native.js)를 붙인다.
 // 사용법: node scripts/prepare.mjs
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, readdirSync, cpSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildSync } from 'esbuild';
@@ -16,7 +16,7 @@ for (const d of ['vendor/three/addons', 'fonts', 'robots']) mkdirSync(resolve(ww
 const js = buildSync({ entryPoints: [resolve(root, 'shell/main.js')], bundle: true, format: 'esm', write: false, external: ['three', 'three/addons/*'], logLevel: 'warning', target: 'es2022' }).outputFiles[0].text;
 
 // 완성 로봇 파일 (APK 기본본)
-for (const f of readdirSync(resolve(root, 'robots'))) copyFileSync(resolve(root, 'robots', f), resolve(www, 'robots', f));
+cpSync(resolve(root, 'robots'), resolve(www, 'robots'), { recursive: true });   // 로봇 파일 + 조립도(sheets/) + 완성 사진(thumbs/)
 
 // three.js + 쓰는 addons (앱 화면 · 로봇 파일이 불러오는 것과 그 파일들이 다시 불러오는 것)
 for (const f of ['three.module.js', 'three.core.js']) copyFileSync(nm(`three/build/${f}`), resolve(www, 'vendor/three', f));
@@ -52,4 +52,4 @@ html = html.replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.c
 if (!html.includes('./native.js')) throw new Error('글꼴 링크를 못 찾음');
 rep('<!--SHELL-->', () => `<script type="module">\n${js.replace(/<\/script/gi, '<\\/script')}\n</script>`, '앱 코드 자리');
 writeFileSync(resolve(www, 'index.html'), html);
-console.log(`www/ 준비 완료 — 화면 ${(html.length / 1024).toFixed(0)} KB · 로봇 ${readdirSync(resolve(www, 'robots')).length - 1}개 · three/addons: ${[...done].join(', ')}`);
+console.log(`www/ 준비 완료 — 화면 ${(html.length / 1024).toFixed(0)} KB · 로봇 ${readdirSync(resolve(www, 'robots')).filter((f) => f.endsWith('.js')).length}개 · three/addons: ${[...done].join(', ')}`);
