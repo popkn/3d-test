@@ -1,22 +1,14 @@
-# 배틀로봇 설계도면 생성기 — "썬더 웨지 V3 (전면 재설계)" (ASSEMBLY_RULES.md 1~10.8장 완전 준수)
-# 전면 재설계 핵심 개선 (V2 공중 부양·구멍 불일치·서보 링크 단절 전면 해결):
-#   1. 전 부품 100% 실측 원점(origin)·기준축(xdir/up) 명시 — makeHolder 추측 배치 0건, 공중 고정 0건!
-#   2. [02 무한궤도] 바닥판 TOP=16.5 → 축 높이 YC=35.5 (고무 패드 최하단 y=0.0 정확 접지!)
-#      - 뒤 DC 130rpm 귀(x=±75.6..±78.0) ↔ motor-frame-3x3 세운 다리(x=±78..±79) 0.0 mm 밀착 · 구멍(y=30.5/40.5) 0.0 mm 정합!
-#      - 앞 아이들러 axle-guide(축 높이 +5)를 서포트 7+7=14 mm 4기둥 위에 올려 앞/뒤 축 높이 YC=35.5 0.000 mm 일치!
-#      - caterpillar-wheel-guide 육각 허브 ↔ 모터 육각축 5.2 mm 직결 · 트랙 링크(±88..±110) ↔ 모터 몸통(±87) +1.0 mm 여유!
-#   3. [03 스피너] DC 400rpm 수직 모터는 서포트 25 × 4기둥 직결(귀 바닥 y=41.5 밀착), 노란 휠가이드 Ø40 ↔
-#      서포트 20 × 2(±10, -50 실구멍 0.0 mm) ↔ battle-u-set(y=83.2) + 동축 캡너트 6발 (모든 구멍 0.0 mm 정합)!
-#   4. [04 들어올림 웨지 · 서보 4절 링크] 완전 밀착·동축 전면 재설계 (공중 부양 0건!):
-#      - 실제 경첩 hinge-3x3 × 2(x=±40, z=-60, 피벗 y=19.5)로 바닥판 ↔ 웨지판(frame-main-pcb) + 앞 날 battle-g 직결!
-#      - 상판 위 motor-frame-3x3 × 2(z=-5/+45) ↔ servo-digital(OUT1) 귀 0.0 mm 밀착 · 4볼트 체결!
-#      - wheel-guide-30-servo 허브(-X) ↔ 서보 축 직결 · 평면(x=69.0) ↔ 웨지 motor-frame-3x3 탭(x=68..69) 동일 평면!
-#      - frame-s12-pcb 커플러 링크(±45 구멍, L=90.0 mm, x=69.0..70.6) 양끝을 후크 S35 × 2로 크랭크·웨지 탭에 정확 결합!
-#      - 0°(지면 0.9 mm) → 48° 들어올림 전 구간 4절 링크 오차 0.000 mm · 토크 2.04× 증폭 · 스피너 여유 +26 mm!
-#   5. [05 상판·전자부·뒤 벽] 전 기판(CPU·BT·확장세트·부저·적외선·컬러·접촉) 0.0 mm 실구멍 정합 · RGB LED 뒤 벽 상단 클립 직결!
-#   6. [06 트랙 가드·장갑·눈] l-frame-2x6(z=-35/+55) ↔ 역방향 motor-frame-3x3 팔 ↔ 중16 트랙 가드 ↔ 불꽃 장갑(battle-i/j) ·
-#      앞 갈고리 날(battle-t 실구멍 0.0 mm) · 빨강 눈 LED(led-board-red-s) 100% 물리 체결!
+# 배틀로봇 설계도면 생성기 — "썬더 웨지 V4" (ASSEMBLY_RULES.md 0 · 1~10.8장)
+# V4 (2026-12 · 4단계 제작의 2단계 모델링, 1단계 설계서: 메인 2장 차체 · 필요한 센서만):
+#   1. [01 차체] 빅 메인 1장 → 메인 PCB 2장 (긴 변 앞뒤, 중심 x = ±40) + 중프레임 PCB 1장 이음 (규칙 0 · 0.7 A)
+#      두 장 합친 크기가 빅 메인과 같아 궤도 · 모터 · 스피너 · 웨지 자리는 V3 그대로. 배터리는 이음 판 위로 서포트 5
+#   2. [규칙 7.1] 센서 · LED · 부저 9개(컬러 · 적외선 · 접촉 × 2 · 부저 · RGB · 빨강 눈 × 2) 모두 뺌 — 블루투스 조종 로봇
+#   3. [규칙 2.1 · 2.2] DC 모터 3개뿐이라 모터 확장 세트를 빼고 스피너를 CPU M3에. 확장 세트를 달던 뒤 벽(메인 PCB)도 뺌
+#   4. [키트 수량] 메인 PCB 2 · 플라스틱 2: 차체 = PCB 2장, 웨지판 · 상판 = 플라스틱 2장
+#   5. 블루투스 모듈은 상판 아래(배터리 위)에 뒤집어 매달기
+#   궤도(02) · 스피너(03) · 웨지 4절 링크(04) · 트랙 가드 · 장갑 · 갈고리(06)는 V3 그대로 (실제 모양 겹침 검사 0건)
 # 사용법: python3 tools/battlebot_blueprint.py → battlebot/BLUEPRINT.md, blueprint.html, sheets/00~08.svg, src/battlebot/assembly.js
+#        겹침 검사: node tools/check-overlap.mjs battlebot --sweep
 import os, math, json
 from collections import OrderedDict, Counter
 
@@ -32,6 +24,8 @@ BOLT_COL, NUT_COL, CAP_COL = '#e6b800', '#7e8694', '#8e9196'
 NAMES = {
     'frame-big-main': '프레임 Big Main PCB (12×16)',
     'frame-main-pcb': '프레임 Main PCB 8×12',
+    'frame-main-plastic': '프레임 Main 플라스틱 8×12',
+    'frame-mid-pcb': '프레임 중 [PCB] 2×8',
     'frame-m16-pcb': '프레임 중16 [PCB]',
     'frame-s12-pcb': '프레임 소12 [PCB]',
     'frame-s7-pcb': '프레임 소7 [PCB]',
@@ -77,7 +71,7 @@ NAMES = {
     'header-pin-3p': '헤더핀 3pin',
 }
 
-ROBOT_NAME = '배틀로봇 썬더 웨지 V3 (전면 재설계)'
+ROBOT_NAME = '배틀로봇 썬더 웨지 V4'
 MIRROR_SHEETS = set()
 LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'blueprint_lib.py')
 P = []
@@ -195,7 +189,7 @@ def slanted(length, th, a):
 # ═══════════════════════════════════════════════════════════════════════
 # ── 마스터 치수 (100% 실측 3D 모델 원점 · 앞/뒤 축 높이 동일 · 0.000 mm 4절링크)
 # ═══════════════════════════════════════════════════════════════════════
-TOP = 16.5        # 차체 바닥판 윗면 (아랫면 BOT=14.9 · 지상고 14.9 mm, 하부 컬러센서 최하단 4.2 mm!)
+TOP = 16.5        # 차체 바닥판 윗면 (아랫면 BOT=14.9 · 지상고 14.9 mm)
 BOT = TOP - 1.6   # 14.9 mm
 YC = TOP + 19.0   # 35.5 mm (motor-frame-3x3 2·3번 구멍 30.5/40.5 가운데 = axle-guide 7+7=14 mm 위 축 높이 35.5! 러버 최하단 y=0.0!)
 R_PATH = 31.5     # 궤도 마디 중심 반지름 (톱니 R=30 + 마디 판 3/2 → 러버 외면 35.5 = YC → 정확 지면 접지!)
@@ -235,31 +229,42 @@ def solve_wedge_4bar(lift_deg):
     return tz, ty, cz, cy, math.degrees(a), link_ang, err
 
 # ═══════════════════════════════════════════════════════════════════════
-# ── 01 섀시 (기준 바닥판 · 배터리 · 하부 컬러 센서 · 바닥 보강)
+# ── 01 섀시 (메인 PCB 2장 차체 · 중프레임 이음 · 배터리)
 # ═══════════════════════════════════════════════════════════════════════
 S1 = '01'
-plate(S1, 'frame-big-main', '차체 바닥판 (빅 메인 PCB)', (0, TOP - 0.8, 0), (158, 1.6, 118), BLACK, BIG_U, BIG_V, 0, 2,
-      f'기준 부품 · y [{BOT:.1f}, {TOP:.1f}] · x [-79,+79] · z [-59,+59]',
-      origin=(0, BOT, 0), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, -18, 0), h='기준 바닥판 (지면 14.9 mm)',
-      skip=lambda i, j: j in (3, 11) and i not in (3, 4, 5, 13, 14, 15))
+# [규칙 0] 기본 차체 = 메인 PCB 2장 (긴 변을 앞뒤 Z로, 좌우로 나란히 · 중심 x = ±40 · 이음매 x = 0, 틈 2 mm)
+#   두 장을 합친 크기 158 × 118 (X × Z)는 V3 빅 메인과 같아서 궤도 · 모터 · 스피너 · 웨지 자리가 그대로 맞는다.
+#   구멍 (월드): 왼판 x ∈ {-75..-5}, 오른판 x ∈ {5..75}, 두 판 z ∈ {-55..55} (x = 0 줄 · z = ±30 줄은 없음)
+for sx, side in ((-1, '왼'), (1, '오른')):
+    plate(S1, 'frame-main-pcb', f'차체 바닥판 {side} (메인 PCB 8×12)', (40.0 * sx, TOP - 0.8, 0), (78, 1.6, 118), BLACK, MAIN_U, MAIN_V, 2, 0,
+          f'기준 부품 · y [{BOT:.1f}, {TOP:.1f}] · x [{40*sx-39:+.0f},{40*sx+39:+.0f}] · z [-59,+59] · 긴 변 앞뒤',
+          origin=(40.0 * sx, BOT, 0), xdir=(0, 0, 1), up=(0, 1, 0), exp=(24 * sx, -18, 0),
+          h=f'메인 PCB 2장 차체의 {side}판 (긴 변을 앞뒤로, 가운데 틈 2 mm)')
 
-# AA 배터리케이스 1×4 (저중심 중앙 z=+20: x [-39.8,+39.8] · z [-9,+49] → 구동모터 ±54와 +14.2 mm 여유, 스피너 -40과 +31 mm 여유!)
-add(S1, 'battery-case-4aa', '배터리케이스 (AA 4개, 6V)', (0, TOP + 9.4, 20.0), (79.6, 18.8, 58), BLACK,
-    note='중앙 저중심 배치 · x [-39.8,+39.8] · z [-9,+49] · 귀 구멍 (±35, +5/+35) 4볼트 직결',
-    origin=(0, TOP, 20.0), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, 24, 0), h='바닥판 구멍 (±35, +5/+35)에 볼트 M3×10 + 너트 4벌')
+# [규칙 0.7 A] 이음 = 중프레임 PCB 1장, 이음매(x = 0)를 따라 Z 방향으로 윗면에 얹음
+#   조립도는 모서리를 3 · 11열에 두지만, 그러면 앞 모서리 볼트가 스피너 모터 기둥(z -45/-35) 옆을 지나므로 한 칸(10 mm) 뒤로 옮김
+MID_Z = 10.0
+plate(S1, 'frame-mid-pcb', '차체 이음 판 (중프레임 PCB)', (0, TOP + 0.8, MID_Z), (18, 1.6, 78), BLACK, MID_U, ROW3, 2, 0,
+      f'이음매 x = 0 위 · y [{TOP:.1f}, {TOP+1.6:.1f}] · z [{MID_Z-39:+.0f},{MID_Z+39:+.0f}] · 네 모서리 4볼트',
+      origin=(0, TOP, MID_Z), xdir=(0, 0, 1), up=(0, 1, 0), exp=(0, 14, 0),
+      h='두 바닥판 이음매 위에 얹고 네 모서리(±5, -25 / +45)에 볼트 + 너트 (판마다 2개)')
+for bx in (-5.0, 5.0):
+    for bz in (MID_Z - 35.0, MID_Z + 35.0):
+        fasten_bolt(S1, (bx, TOP + 1.6, bz), (0, 1, 0), 3.2, '차체 이음 판 체결')
+
+# AA 배터리케이스 1×4 (가운데 z = +20 · x [-39.8,+39.8] · z [-9,+49])
+#   가운데 이음 판(y 16.5~18.1)과 볼트 머리 위로 서포트 5 × 4로 띄움 → 배터리 바닥 y = 21.5
+BATT_Y = TOP + 5.0
 for bx in (-35, 35):
     for bz in (5, 35):
-        fasten_bolt(S1, (bx, TOP + 2.5, bz), (0, 1, 0), 4.1, '배터리케이스 바닥 체결', bolt_id='bolt-m3x10')
-
-# 하부 바닥 경계선 컬러 센서 (IN4 · frame-s7-pcb 1.6T 스페이서판 경유 → 4핀 헤더 0.4 mm 납땜핀 간섭 0 + 지상고 4.2 mm 최적 감지!)
-plate(S1, 'frame-s7-pcb', '컬러 센서 단차 받침 판 (소7 PCB)', (0, BOT - 0.8, 55.0), (68, 1.6, 8), BLACK, S7_U, [0], 0, 2,
-      f'y [{BOT-1.6:.1f}, {BOT:.1f}] · (±15, +55) 0.0 mm 정합 · 컬러센서 뒷핀 간섭 방지',
-      origin=(0, BOT - 1.6, 55.0), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, -14, 10), h='바닥판 아래면 z=+55에 밀착')
-add(S1, 'sensor-color', '바닥 경계선 센서 (컬러 센서, IN4)', (0, BOT - 1.6 - 4.55, 33.0), (50, 9.5, 50), BLUE,
-    note='하향(-Y) · y [4.2, 13.3] (지면 4.2 mm 최적 감지) · z [+8,+58] 차체 내부 방호 · (±15,+55) 0.0 mm 정합',
-    origin=(0, BOT - 1.6, 33.0), xdir=(1, 0, 0), up=(0, -1, 0), exp=(0, -26, 14), h='소7 받침 판 아래면에 볼트 M3×10 + 너트 2벌')
-for bx in (-15, 15):
-    fasten_bolt(S1, (bx, TOP, 55.0), (0, 1, 0), 4.8, '바닥 컬러 센서 3중 관통 체결', bolt_id='bolt-m3x10')
+        add_spacer(S1, (bx, TOP, bz), (0, 1, 0), 5, '배터리 받침',
+                   nut_face=(bx, BOT, bz), exp=(0, 10, 0), note=f'({bx:+d}, {bz:+d}) · y [{TOP:.1f}, {BATT_Y:.1f}]')
+add(S1, 'battery-case-4aa', '배터리케이스 (AA 4개, 6V)', (0, BATT_Y + 9.4, 20.0), (79.6, 18.8, 58), BLACK,
+    note=f'가운데 저중심 · x [-39.8,+39.8] · z [-9,+49] · 바닥 y = {BATT_Y:.1f} (이음 판 위 서포트 5)',
+    origin=(0, BATT_Y, 20.0), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, 24, 0), h='배터리 받침 서포트 4개 암나사에 귀 구멍 볼트 3×6')
+for bx in (-35, 35):
+    for bz in (5, 35):
+        fasten_bolt(S1, (bx, BATT_Y + 2.5, bz), (0, 1, 0), 2.5, '배터리케이스 체결', nut=False)
 
 # ═══════════════════════════════════════════════════════════════════════
 # ── 02 무한궤도 구동부 (좌·우 대칭 · DC 130rpm × 2 · 앞/뒤 축 높이 YC=35.5 일치 · 마디 36×2)
@@ -386,9 +391,9 @@ for sx_m in (-15, 35):
                    nut_face=(sx_m, BOT, sz_m), exp=(0, 18, -22), note=f'({sx_m:+d}, {sz_m:+d}) · y [16.5, 41.5]')
 
 # ② 스피너 모터 DC 400rpm (규칙 2.4 무기 전용 400rpm · xdir=(1,0,0) → 축 (0, 60.1, -40.0) · 플러그 x=[67.8,73], z=[-32.6,-27.4] 전면 개방!)
-add(S3, 'dc-motor-400-rs', '스피너 모터 (DC 400rpm, EX-M3)', (10.0, 36.4, SPIN_Z), (60, 33, 20), BLACK, 'servo',
+add(S3, 'dc-motor-400-rs', '스피너 모터 (DC 400rpm, M3)', (10.0, 36.4, SPIN_Z), (60, 33, 20), BLACK, 'servo',
     f'규칙 2.4 무기 전용 400rpm · 귀 바닥 y=41.5 서포트 25 밀착 · 축 (0, 60.1, {SPIN_Z:+.0f})',
-    origin=(10.0, 19.9, SPIN_Z), shaft=(0.0, 60.1, SPIN_Z), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, 32, -24),
+    origin=(10.0, 19.9, SPIN_Z), shaft=(0.0, 60.1, SPIN_Z), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, 32, -24), role='weapon',
     h='귀 구멍 4곳(-15/+35, -45/-35)을 서포트 25 암나사에 볼트 3×6')
 for sx_m in (-15, 35):
     for sz_m in (-45, -35):
@@ -454,13 +459,13 @@ def w_pt(x, u, v):
     """웨지 피벗(0, WEDGE_PY, WEDGE_PZ) 기준 (x, u=앞거리, v=법선거리) → 월드 좌표."""
     return (x, WEDGE_PY + u * W_FWD[1] + v * W_UP[1], WEDGE_PZ + u * W_FWD[2] + v * W_UP[2])
 
-# ② 웨지판 frame-main-pcb (118×78×1.6 · 뒤 구멍열 u=+5 경첩 가동 날개 0.000 mm 직결 · v ∈ [-4.6, -3.0] 경첩 핀 아래 간섭 0!)
+# ② 웨지판 frame-main-plastic (120×80×1.6 · 키트 수량: 메인 PCB 2장은 차체 → 웨지판은 플라스틱 · 구멍 배치는 PCB와 같음)
 w_plate_o = w_pt(0.0, 40.0, -4.6)
 w_plate_c = w_pt(0.0, 40.0, -3.8)
-add(S4, 'frame-main-pcb', '웨지판 (메인 PCB, 9° 경사)', w_plate_c,
-    (118, 78 * sa_w + 1.6 * ca_w, 78 * ca_w + 1.6 * sa_w), BLACK, 'poly',
+add(S4, 'frame-main-plastic', '웨지판 (메인 플라스틱, 9° 경사)', w_plate_c,
+    (120, 80 * sa_w + 1.6 * ca_w, 80 * ca_w + 1.6 * sa_w), BLACK, 'poly',
     note=f'경첩 가동 날개 아래면(v=-3.0) 밀착 · 뒤 구멍열(u=5) 4볼트 체결 · 0°~{WEDGE_LIFT_MAX:.0f}° 회전',
-    origin=w_plate_o, xdir=W_X, up=W_UP, plane=(2, 1), outline=slanted(78, 1.6, WEDGE_A),
+    origin=w_plate_o, xdir=W_X, up=W_UP, plane=(2, 1), outline=slanted(80, 1.6, WEDGE_A),
     exp=(0, -14, -46), group='wedge', h='양쪽 경첩 가동 날개(±25/±35, u=5)에 볼트 3×6 + 너트 4벌')
 for sx, side in ((-1, '왼'), (1, '오른')):
     for hx in (25, 35):
@@ -539,7 +544,7 @@ add(S4, 's-hook-35', '링크 아래 웨지 탭 핀 (후크 S35)', (WEDGE_LINK_X 
     origin=(WEDGE_LINK_X + 1.6, ty0, tz0), up=(1, 0, 0), exp=(54, -2, -38), group='wedge', h='바깥(x=70.6)에서 안쪽으로 눌러 끼움')
 
 # ═══════════════════════════════════════════════════════════════════════
-# ── 05 상판 · 전자부 · 투명 덮개 · 풀사이즈 뒤 벽 (전 기판 0.000 mm 실구멍 정합!)
+# ── 05 상판 · 전자부 · 투명 덮개 (규칙 7.1: 센서 · LED · 부저 0개 — 블루투스 조종만)
 # ═══════════════════════════════════════════════════════════════════════
 S5 = '05'
 # ① 상판 지지 기둥 서포트 40 × 4 (±55, -15/+55 → 바닥판 ↔ 상판 y=56.5 0.000 mm 직결!)
@@ -549,9 +554,11 @@ for sx in (-1, 1):
         add_spacer(S5, (px, TOP, pz), (0, 1, 0), 40, '상판 기둥',
                    nut_face=(px, BOT, pz), exp=(0, 20, 12), note=f'({px:+.0f}, {pz:+.0f}) · y [16.5, 56.5]')
 
-# ② 상판 frame-main-pcb (118×78×1.6 · y [56.5, 58.1] · z [-19, +59])
-plate(S5, 'frame-main-pcb', '상판 (메인 PCB 8×12)', (0, DECK_B + 0.8, 20.0), (118, 1.6, 78), BLACK, MAIN_U, MAIN_V, 0, 2,
-      f'y [{DECK_B:.1f}, {DECK_T:.1f}] · z [-19,+59] · 기둥 4개 위 볼트 3×6 체결',
+# ② 상판 frame-main-plastic (120×80×1.6 · 키트 수량: 메인 PCB 2장은 차체 → 상판은 플라스틱 · y [56.5, 58.1] · z [-20, +60])
+#   플라스틱 판은 가장자리 여백이 5 mm (PCB 4 mm)라 구멍 기준값을 1 mm씩 민다 → 구멍 위치는 PCB와 같음
+plate(S5, 'frame-main-plastic', '상판 (메인 플라스틱 8×12)', (0, DECK_B + 0.8, 20.0), (120, 1.6, 80), BLACK,
+      [u + 1 for u in MAIN_U], [v + 1 for v in MAIN_V], 0, 2,
+      f'y [{DECK_B:.1f}, {DECK_T:.1f}] · z [-20,+60] · 기둥 4개 위 볼트 3×6 체결',
       origin=(0, DECK_B, 20.0), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, 34, 12), h='상판 기둥 4개 암나사에 볼트 3×6')
 for sx in (-1, 1):
     for sz in (-1, 1):
@@ -568,22 +575,6 @@ add(S5, 'cpu-board-8m', 'CPU 보드 8M (전압 6V)', (-17.5, DECK_T + 10.0 + 6.7
 for bx, bz in CPU_HOLES:
     fasten_bolt(S5, (bx, DECK_T + 11.6, bz), (0, 1, 0), 1.6, 'CPU 보드 체결', nut=False)
 
-# ④ 전방 상대 감지 적외선 센서 (IN3 · 상판 앞 왼쪽 x=-45 L자 2×2 + 서포트 5 × 2 세로 배치 → 휠가이드·스피너·웨지 완전 회피!)
-add(S5, 'l-frame-2x2', '앞 적외선 센서 받침 (L자 2×2)', (-45.0, DECK_T + 9.0, -10.0), (8, 18, 18), METAL,
-    note='x=-45 · 바닥 구멍 z=-15/-5 · 세운 다리 z=[-19,-18] · 구멍 y=62.1/72.1',
-    origin=(-45.0, DECK_T, -19.0), xdir=(0, 0, -1), up=(0, 1, 0), exp=(-10, 26, -20), h='상판 앞 구멍(-45, -15/-5)에 볼트 3×6 + 너트 2벌')
-for lz in (-15.0, -5.0):
-    fasten_bolt(S5, (-45.0, DECK_T + 1.0, lz), (0, 1, 0), 2.6, '앞 적외선 L자 체결')
-for iy in (DECK_T + 4.0, DECK_T + 14.0):
-    add_spacer(S5, (-45.0, iy, -19.0), (0, 0, -1), 5, '앞 적외선 센서 스페이서',
-               nut_face=(-45.0, iy, -18.0), exp=(-10, 26, -26), note=f'(-45, {iy:.1f}) · z [-24,-19]')
-add(S5, 'sensor-ir-tr', '앞 적외선 센서 (상대 감지, IN3)', (-34.0, DECK_T + 4.0, -28.5), (28, 48, 9.1), BLACK,
-    note='세로 배치 · x [-48,-20] (휠가이드 -18.8 좌측 +1.2 mm) · y [38.1,86.1] (스피너 93.2 아래 +7.1 mm) · z [-33.1,-24]',
-    origin=(-34.0, DECK_T + 4.0, -24.0), xdir=(0, 1, 0), up=(0, 0, -1), exp=(-10, 26, -34),
-    h='스페이서 2개(-45, y=62.1/72.1) 암나사에 볼트 3×6')
-for iy in (DECK_T + 4.0, DECK_T + 14.0):
-    fasten_bolt(S5, (-45.0, iy, -25.6), (0, 0, -1), 1.6, '앞 적외선 센서 체결', nut=False)
-
 # ⑤ 투명 윗덮개 PC프레임 45×60 × 2 (서포트 30 × 4 · y [88.1, 89.7] → 서보 87.1 위 +1.0 mm, 스피너 93.2 아래 +2.0 mm!)
 for xc, holes_x, tag in ((-40.0, (-35.0, -25.0), '왼'), (10.0, (-5.0, 15.0), '오른')):
     for hx in holes_x:
@@ -596,72 +587,29 @@ for xc, holes_x, tag in ((-40.0, (-35.0, -25.0), '왼'), (10.0, (-5.0, 15.0), '�
     for hx in holes_x:
         fasten_bolt(S5, (hx, DECK_T + 31.6, -15.0), (0, 1, 0), 1.6, f'{tag} 투명 윗덮개 체결', nut=False)
 
-# ⑥ 풀사이즈 장갑 뒤 벽 frame-main-pcb (118×78×1.6 · z [59.0, 60.6] · y [16.5, 94.5] · 바닥 L자 2×2 × 2 직결!)
-for sx, side in ((-1, '왼'), (1, '오른')):
-    add(S5, 'l-frame-2x2', f'뒤 벽 받침 {side} (L자 2×2)', (45.0 * sx, TOP + 9.0, 50.0), (8, 18, 18), METAL,
-        note=f'x={45*sx:+.0f} · 바닥 구멍 z=+45/+55 · 세운 다리 z=[58,59] · 구멍 y=20.5/30.5',
-        origin=(45.0 * sx, TOP, 59.0), xdir=(0, 0, 1), up=(0, 1, 0), exp=(0, 16, 22), h='바닥판 z=+45/+55에 볼트 3×6 + 너트 2벌')
-    for lz in (45.0, 55.0):
-        fasten_bolt(S5, (45.0 * sx, TOP + 1.0, lz), (0, 1, 0), 2.6, f'뒤 벽 L자 {side} 바닥 체결')
-plate(S5, 'frame-main-pcb', '뒤 벽 (메인 PCB 8×12 수직)', (0.0, 55.5, 59.8), (118, 78, 1.6), BLACK, MAIN_U, MAIN_V, 0, 1,
-      'z [59.0, 60.6] · y [16.5, 94.5] · 풀사이즈 후면 전자부 보드 패널 · L자 4볼트 0.000 mm 직결',
-      origin=(0.0, 55.5, 59.0), xdir=(1, 0, 0), up=(0, 0, 1), exp=(0, 26, 30), h='뒤 벽 L자 세운 다리(y=20.5/30.5)에 볼트 3×6 + 너트 4벌')
-for sx, side in ((-1, '왼'), (1, '오른')):
-    for wy in (20.5, 30.5):
-        fasten_bolt(S5, (45.0 * sx, wy, 60.6), (0, 0, 1), 2.6, f'뒤 벽 {side} 수직 체결')
-
-# ⑦ 모터 드라이브 확장 세트 motor-drive-set (규칙 3 세트 통합 · 뒤 벽 외곽 4구멍 (-25,50.5),(-5,50.5),(+15,50.5),(+15,80.5) 0.000 mm 직결!)
-add(S5, 'motor-drive-set', '모터 드라이브 확장 세트 (연결 보드 + A3 · EX-M3)', (-7.5, 73.0, 66.2), (51, 51, 11.1), BLUE,
-    note='규칙 3 세트 통합 · x [-33,+18] · y [47.5,98.5] · 외곽 실구멍 4곳 0.000 mm 직결',
-    origin=(-7.5, 73.0, 60.6), xdir=(1, 0, 0), up=(0, 0, 1), exp=(0, 40, 44), h='뒤 벽 외곽 4구멍에 볼트 3×6 + 너트')
-for bx, by in ((-25.0, 50.5), (-5.0, 50.5), (15.0, 50.5), (15.0, 80.5)):
-    fasten_bolt(S5, (bx, by, 62.2), (0, 0, 1), 3.2, '모터 확장 세트 체결')
-
-# ⑧ 부저 보드 buzzer-board-s (OUT3 · 뒤 벽 왼쪽 x=-45, y=60.5 · 서포트 5 경유 뒷핀 회피!)
-add_spacer(S5, (-45.0, 60.5, 60.6), (0, 0, 1), 5, '부저 보드 스페이서',
-           nut_face=(-45.0, 60.5, 59.0), exp=(-12, 36, 38), note='(-45, 60.5) · z [60.6, 65.6]')
-add(S5, 'buzzer-board-s', '부저 보드 (타격 경보음, OUT3)', (-45.0, 72.3, 71.6), (22, 32, 12), BLACK,
-    note='x [-56,-34] · y [56.3,88.3] · 중앙 H4.2 실구멍 (-45, 60.5) 0.000 mm 체결',
-    origin=(-45.0, 72.3, 65.6), xdir=(1, 0, 0), up=(0, 0, 1), exp=(-12, 36, 46), h='스페이서 암나사에 볼트 3×6')
-fasten_bolt(S5, (-45.0, 60.5, 67.2), (0, 0, 1), 1.6, '부저 보드 체결', nut=False)
-
-# ⑨ 블루투스 모듈 bt-module (UART · 뒤 벽 오른쪽 x=[30,58], y=[46.5,94.5] · 서포트 5 × 2 · 0.000 mm 정합!)
-for by in (60.5, 80.5):
-    add_spacer(S5, (55.0, by, 60.6), (0, 0, 1), 5, '블루투스 스페이서',
-               nut_face=(55.0, by, 59.0), exp=(14, 36, 38), note=f'(+55, {by:.1f}) · z [60.6, 65.6]')
-add(S5, 'bt-module', '블루투스 모듈 (조종 · 페일세이프)', (44.0, 70.5, 70.1), (28, 48, 9.1), BLUE,
-    note='x [+30,+58] · y [46.5,94.5] · 개방 안테나 · (+55, 60.5/80.5) 2볼트 0.000 mm 정합',
-    origin=(44.0, 70.5, 65.6), xdir=(0, -1, 0), up=(0, 0, 1), exp=(14, 36, 48), h='스페이서 2개 암나사에 볼트 3×6')
-for by in (60.5, 80.5):
-    fasten_bolt(S5, (55.0, by, 67.2), (0, 0, 1), 1.6, '블루투스 모듈 체결', nut=False)
-
-# ⑩ 상태 램프 RGB LED (OUT2 · 규칙 4.2 CLIP 전용 · 뒤 벽 최상단 모서리 y=94.5에 0.0 mm 밀착 클립 직결!)
-add(S5, 'rgb-led-bright', '상태 램프 (RGB LED · 뒤 벽 상단 클립 직결, OUT2)', (-45.0, 94.5 + 10.2, 59.8), (18.7, 20.4, 23.0), WHITE,
-    note='규칙 4.2 CLIP 전용 (고정 구멍 없음) · 뒤 벽 상단 모서리(y=94.5, z=59.8)에 클립 직결 · 전방 시야',
-    origin=(-45.0, 94.5, 59.8), xdir=(0, 0, -1), up=(0, 1, 0), exp=(-12, 52, 34), h='뒤 벽 상단 모서리에 클립으로 끼움')
-
-# ⑪ 좌·우 뒤 범퍼 접촉 센서 sensor-touch × 2 (IN1/IN2 · 뒤 벽 하단 y [15.5, 43.5] · 서포트 5 × 2씩 0.000 mm 정합!)
-for sx, iport, side in ((-1, 'IN1', '왼'), (1, 'IN2', '오른')):
-    xs_t = (-55.0, -15.0) if sx < 0 else (15.0, 55.0)
-    for tx in xs_t:
-        add_spacer(S5, (tx, 40.5, 60.6), (0, 0, 1), 5, f'{side} 뒤 범퍼 스페이서',
-                   nut_face=(tx, 40.5, 59.0), exp=(14 * sx, 16, 40), note=f'({tx:+.0f}, 40.5) · z [60.6, 65.6]')
-    add(S5, 'sensor-touch', f'{side}쪽 뒤 범퍼 (접촉 센서, {iport})', (35.0 * sx, 29.5, 70.1), (48, 28, 9.1), BLACK,
-        note=f'x [{35*sx-24:+.0f},{35*sx+24:+.0f}] · y [15.5,43.5] · 실구멍 ({xs_t[0]:+.0f}/{xs_t[1]:+.0f}, 40.5) 0.000 mm 정합',
-        origin=(35.0 * sx, 29.5, 65.6), xdir=(1, 0, 0), up=(0, 0, 1), exp=(14 * sx, 16, 50),
-        h='스페이서 2개 암나사에 볼트 3×6')
-    for tx in xs_t:
-        fasten_bolt(S5, (tx, 40.5, 67.2), (0, 0, 1), 1.6, f'{side} 뒤 범퍼 체결', nut=False)
+# ⑥ 블루투스 모듈 bt-module (조종 · 상판 아래에 뒤집어 매달기)
+#   V3의 뒤 벽을 뺐으므로 상판 아래 · 배터리 위 빈칸(y 40.3 ~ 56.5)으로 옮김. 서포트 5 × 2 (수나사는 상판 위로 · 너트)
+BT_Y = DECK_B - 5.0   # 51.5: 모듈 기판 뒷면
+BT_Z = 24.0           # 모듈 구멍 (±15, -11) → 상판 구멍 (±15, +35)
+for bx in (-15.0, 15.0):
+    add_spacer(S5, (bx, DECK_B, 35.0), (0, -1, 0), 5, '블루투스 받침',
+               nut_face=(bx, DECK_T, 35.0), exp=(0, -12, 0), note=f'({bx:+.0f}, +35) · y [{BT_Y:.1f}, {DECK_B:.1f}] · 상판 아래')
+add(S5, 'bt-module', '블루투스 모듈 (조종)', (0.0, BT_Y - 4.75, BT_Z), (48, 9.5, 28), BLUE,
+    note=f'상판 아래 뒤집어 매달기 · x [-24,+24] · z [{BT_Z-14:.0f},{BT_Z+14:.0f}] · y [{BT_Y-9.5:.1f},{BT_Y:.1f}] · 배터리 위',
+    origin=(0.0, BT_Y, BT_Z), xdir=(1, 0, 0), up=(0, -1, 0), exp=(0, -22, 0), use='조종 — 스마트폰 블루투스로 주행 · 웨지 · 스피너 조작',
+    h='받침 서포트 2개 암나사에 아래에서 볼트 3×6')
+for bx in (-15.0, 15.0):
+    fasten_bolt(S5, (bx, BT_Y - 1.6, 35.0), (0, -1, 0), 1.6, '블루투스 모듈 체결', nut=False)
 
 # ═══════════════════════════════════════════════════════════════════════
-# ── 06 트랙 가드 · 불꽃 장갑 · 앞 갈고리 날 · 빨강 눈 (100% 물리 체결 · 공중 부양 0!)
+# ── 06 트랙 가드 · 불꽃 장갑 · 앞 갈고리 날
 # ═══════════════════════════════════════════════════════════════════════
 S6 = '06'
 GUARD_X = 98.0    # 트랙 가드 중16 PCB 중심 X = ±98.0 (x ∈ [±89, ±107] · 구멍 ±93/±98/±103)
 GUARD_B = 74.5    # 트랙 가드 아랫면 y=74.5 (l-frame-2x6 높이 16.5+58=74.5 정확 일치! 트랙 러버 71.0 위 +3.5 mm!)
 GUARD_T = 76.1    # 트랙 가드 윗면 y=76.1
 
-for sx, lport, side in ((-1, 'OUT4', '왼'), (1, 'OUT5', '오른')):
+for sx, side in ((-1, '왼'), (1, '오른')):
     # ① 트랙 가드 수직 기둥 l-frame-2x6 × 2 (z=-35, +55 · 바닥 ±65/±75 4볼트 · 세운 다리 x=[±78, ±79], y=[16.5, 74.5])
     # ② 역방향 외팔보 팔 motor-frame-3x3 × 2 (세운 다리 x=[±79, ±80] 기둥 밀착 2볼트 · 윗 팔 y=[73.5, 74.5], x=[±79..±107]!)
     for gz, tag in ((-35.0, '앞'), (55.0, '뒤')):
@@ -728,20 +676,6 @@ for sx, lport, side in ((-1, 'OUT4', '왼'), (1, 'OUT5', '오른')):
     for gz in (-55.0, -45.0):
         fasten_bolt(S6, (108.6 * sx, 90.1, gz), (sx, 0, 0), 2.6, f'{side} 앞 갈고리 날 체결')
 
-    # ⑦ 쌍발 빨강 눈 led-board-red-s (OUT4/OUT5 · 트랙 가드 최전방 z=-79 L자 2×2 + 서포트 5 → 0.000 mm 정합!)
-    add(S6, 'l-frame-2x2', f'{side}눈 받침 (L자 2×2)', (GUARD_X * sx, GUARD_T + 9.0, -70.0), (8, 18, 18), METAL,
-        note=f'트랙 가드 중앙 줄 x={GUARD_X*sx:+.0f}, z=-75/-65 체결 · 세운 다리 z=[-79,-78] · 1번 구멍 y=80.1',
-        origin=(GUARD_X * sx, GUARD_T, -79.0), xdir=(0, 0, -1), up=(0, 1, 0), exp=(54 * sx, 46, -24),
-        h='트랙 가드 z=-75/-65에 볼트 3×6 + 너트 2벌')
-    for lz in (-75.0, -65.0):
-        fasten_bolt(S6, (GUARD_X * sx, GUARD_T + 1.0, lz), (0, 1, 0), 2.6, f'{side}눈 받침 체결')
-    add_spacer(S6, (GUARD_X * sx, GUARD_T + 4.0, -79.0), (0, 0, -1), 5, f'{side}눈 스페이서',
-               nut_face=(GUARD_X * sx, GUARD_T + 4.0, -78.0), exp=(54 * sx, 46, -30), note='z [-84,-79] 뒷핀 간섭 방지')
-    add(S6, 'led-board-red-s', f'{side}눈 (LED 빨강, {lport})', (GUARD_X * sx, 91.9, -87.0), (22, 32, 6), RED,
-        note='트랙 가드 앞 끝 · 중앙 H4.2 실구멍 (y=80.1) 0.000 mm 체결 · 전방 발광',
-        origin=(GUARD_X * sx, 91.9, -84.0), xdir=(-1, 0, 0), up=(0, 0, -1), exp=(54 * sx, 46, -38),
-        h='스페이서 암나사에 볼트 3×6')
-    fasten_bolt(S6, (GUARD_X * sx, GUARD_T + 4.0, -85.6), (0, 0, -1), 1.6, f'{side}눈 LED 체결', nut=False)
 
 # ═══════════════════════════════════════════════════════════════════════
 # ── 6중 자동 물리 · 규칙 · 기구학 · 동적 스윕 검증 (전 항목 0오류 통과 필수!)
@@ -787,56 +721,44 @@ c_130 = sum(1 for p in P if p['id'] == 'dc-motor-130-rs')
 c_400 = sum(1 for p in P if p['id'] == 'dc-motor-400-rs')
 c_ext = sum(1 for p in P if p['id'] == 'motor-drive-set')
 c_srv = sum(1 for p in P if p['id'] == 'servo-digital')
-assert c_cpu == 1 and c_130 == 2 and c_400 == 1 and c_ext == 1 and c_srv == 1, '모터·CPU 수량 규칙 위반'
+assert c_cpu == 1 and c_130 == 2 and c_400 == 1 and c_ext == 0 and c_srv == 1, '모터·CPU 수량 규칙 위반'
 
 # ═══════════════════════════════════════════════════════════════════════
 # ── 도면 메타 · 배선 · BOM · 조립 단계 · 도면 00~08 SVG / MD / HTML / JS
 # ═══════════════════════════════════════════════════════════════════════
 SHEET_INFO = OrderedDict([
-    ('00', ('전체 조립도 (V3 전면 재설계 · 공중 부양 0 · 실구멍 0.0 mm)', None)),
-    ('01', ('섀시 (차체 바닥판 · 배터리 · 바닥 컬러 센서)', S1)),
+    ('00', ('전체 조립도 (V4 · 메인 2장 차체 · 센서 0)', None)),
+    ('01', ('섀시 (메인 PCB 2장 차체 · 중프레임 이음 · 배터리)', S1)),
     ('02', ('무한궤도 구동부 (DC 130×2 · 앞/뒤 축 YC=35.5 수평 · 마디 36×2)', S2)),
     ('03', ('스피너 무기 (DC 400rpm · 노란 휠가이드 Ø40 · 별 날 U 세트)', S3)),
     ('04', ('들어올림 웨지 · 서보 4절 링크 (경첩 3×3 · L=80 소12 · 후크 S35)', S4)),
-    ('05', ('상판 · 전자부 · 투명 덮개 · 풀사이즈 뒤 벽 (motor-drive-set)', S5)),
-    ('06', ('트랙 가드 · 측면 불꽃 장갑 · 앞 갈고리 날 · 빨강 눈', S6)),
+    ('05', ('상판 · CPU · 투명 덮개 · 블루투스', S5)),
+    ('06', ('트랙 가드 · 측면 불꽃 장갑 · 앞 갈고리 날', S6)),
     ('07', ('웨지 4절 링크 & 스피너 확대 상세도 (규칙 10.6 · 10.7 동적 스윕 검증)', None)),
     ('08', ('포트 배정 · 6중 검증표 · 전투 동작 (규칙 10.8 전선 미구현)', None)),
 ])
 
 WIRING = [
-    ('IN1',   '왼쪽 뒤 범퍼 (접촉 센서)',      'sensor-touch',     '뒤 벽 하단 왼쪽 · 피격 시 회피 반격'),
-    ('IN2',   '오른쪽 뒤 범퍼 (접촉 센서)',    'sensor-touch',     '뒤 벽 하단 오른쪽 · 피격 시 회피 반격'),
-    ('IN3',   '앞 적외선 센서',                'sensor-ir-tr',     '상판 앞 왼쪽 · 상대 포착 → 자동 돌진·웨지 리프트'),
-    ('IN4',   '바닥 경계선 센서 (컬러)',        'sensor-color',     '바닥판 하부(지면 4.2 mm) · 경계선 감지 링아웃 방지'),
     ('OUT1',  '웨지 서보 (Digital)',            'servo-digital',    f'4절링크 구동 (0° 내림 ~ {WEDGE_LIFT_MAX:.0f}° 들어올림 · 토크 {WEDGE_TORQUE_ADV:.2f}×)'),
-    ('OUT2',  '상태 램프 RGB (고휘도)',         'rgb-led-bright',   '뒤 벽 상단 클립 직결 · 초록 대기 / 빨강 공격 / 파랑 끊김'),
-    ('OUT3',  '부저 보드',                      'buzzer-board-s',   '뒤 벽 왼쪽 · 스피너 가동·피격 경보음'),
-    ('OUT4',  '왼눈 LED 빨강',                  'led-board-red-s',  '왼 트랙 가드 앞 끝 · 공격 모드 점등'),
-    ('OUT5',  '오른눈 LED 빨강',                'led-board-red-s',  '오른 트랙 가드 앞 끝 · 공격 모드 점등'),
     ('M1',    '왼쪽 구동 모터 (DC 130rpm)',     'dc-motor-130-rs',  '왼쪽 무한궤도 뒤 구동 휠 직결'),
     ('M2',    '오른쪽 구동 모터 (DC 130rpm)',   'dc-motor-130-rs',  '오른쪽 무한궤도 뒤 구동 휠 직결'),
-    ('EX-M3', '스피너 모터 (DC 400rpm)',        'dc-motor-400-rs',  'motor-drive-set(연결 보드 + A3) · 규칙 2.4 무기 전용 400rpm'),
-    ('UART',  '블루투스 모듈',                  'bt-module',        '뒤 벽 오른쪽 개방 배치 · 스마트폰 조종 + 0.5초 페일세이프'),
-    ('BATT',  'AA 배터리케이스 1×4 (6V)',       'battery-case-4aa', '바닥판 중앙 저중심 6V 전원'),
+    ('M3',    '스피너 모터 (DC 400rpm)',        'dc-motor-400-rs',  'CPU 조작 자리 · 규칙 2.4 무기 전용 400rpm (켜고 끌 수 있음)'),
+    ('UART',  '블루투스 모듈',                  'bt-module',        '상판 아래 · 스마트폰 조종'),
+    ('BATT',  'AA 배터리케이스 1×4 (6V)',       'battery-case-4aa', '차체 가운데 저중심 6V 전원'),
 ]
 
 BEHAVIOR = [
     ('블루투스 조종', f'전진 · 후진 · 제자리 회전(좌·우 궤도 역회전) · 웨지 0°~{WEDGE_LIFT_MAX:.0f}° 리프트 · 스피너 ON/OFF'),
-    ('안전 페일세이프', '블루투스 신호 0.5초 끊김 시 구동·스피너 즉시 정지, 웨지 0° 복귀, RGB 파랑 점멸'),
-    ('스피너 안전 가동', '부저 2회 경고음 후 1초 뒤 DC 400rpm 가속 (RGB 빨강 점등)'),
-    ('자동 공격 (IN3)', f'전방 적외선 상대 포착 → 쌍발 빨강 눈 점등 → 9° 웨지로 파고들어 {WEDGE_LIFT_MAX:.0f}° 리프트 + 별 날 타격'),
-    ('경계선 방어 (IN4)', '바닥 컬러 센서 흰 선 감지 → 즉시 0.5초 후진 후 90° 선회 (최우선 안전 인터럽트)'),
-    ('후방 반격 (IN1·2)', '뒤 범퍼 접촉 감지 → 피격 반대쪽 선회 회피 및 부저 경보'),
+    ('안전', '블루투스 신호가 끊기면 구동 · 스피너 정지, 웨지 0° 복귀'),
+    ('공격', f'9° 웨지로 상대 밑을 파고들어 {WEDGE_LIFT_MAX:.0f}° 들어 올리고 별 날로 타격'),
 ]
 
-V2_TO_V3_AUDIT = [
-    ('서보 · 휠가이드 · 링크 · S후크 단절', 'V2: 서보 origin/브래킷 누락, 소8 링크(70 mm)로 96 mm 간격 연결, S후크 방향 오류·공중 부양', 'V3: 상판 motor-frame-3x3 × 2 + 서보 4볼트 밀착 + 크랭크(x=69) = 웨지 탭(x=69) 동일 평면 + 소12(L=80.0 mm, 상부 분기) + 후크 S35 × 2 (오차 0.000 mm · 축가이드/모터 충돌 0)'),
-    ('웨지 경첩 · 앞 날 공중 부양', 'V2: l-frame-2x1/웨지판/battle-g 전부 origin 누락, 경사각 불일치', 'V3: 실제 경첩 hinge-3x3 × 2(x=±30, z=-60)로 바닥판↔웨지판 4볼트 직결 + 9° 경사면 위 battle-g 4볼트 직결'),
-    ('무한궤도 축 높이 불일치 & 모터 8 mm 갭', 'V2: 모터 귀 x=±70 vs 받침 ±78 (8 mm 갭), 앞 axle-guide 축 높이 28 vs 뒤 33 (5 mm 단차), 축가이드 볼트 구멍 불일치', 'V3: TOP=16.5 → YC=35.5로 모터 귀↔받침 0.0 mm 밀착, 앞 axle-guide 서포트 7+7=14 mm 위 4볼트 → 앞/뒤 축 수평 · 러버 y=0.0 접지'),
-    ('스피너 모터·허브·별 날 구멍 불일치', 'V2: 수직 모터에 수평 브래킷·origin 누락, 휠가이드 십자(90°) vs 서포트 120° 불일치', 'V3: 서포트 25 × 4 수직 직결 + 노란 휠가이드 ↔ 서포트 30 × 2(±10, -40) ↔ battle-u-set 6구멍 0.000 mm 정합 + 동축 캡너트 6발'),
-    ('트랙 가드·불꽃 장갑·갈고리 날 공중 부양', 'V2: L자 2×6(x=±79) ↔ 가드(x=±92) 4 mm 단절, battle-i/j/t 전부 origin·구멍 불일치', 'V3: L자 2×6 ↔ 역방향 motor-frame-3x3 상부 팔(±93/±103) ↔ 중16 가드 ↔ 불꽃 장갑 받침(±117, 트랙 +6 mm 외측) ↔ battle-t 실구멍 0.000 mm'),
-    ('전자부·뒤 벽 18 mm 폭 부족 & 구멍 오류', 'V2: 18 mm 중16 뒤 벽에 51 mm 확장보드·32 mm 부저·RGB 공중 부양, CPU 3.5 mm/BT 10 mm 구멍 오차, 앞 IR 센서 웨지 충돌', 'V3: 풀사이즈 뒤 벽(frame-main-pcb 118×78) + 전 기판 외곽 실구멍 0.000 mm 정합 + RGB 상단 클립 직결 + 앞 IR 센서 상판 앞 세로 배치'),
+V3_TO_V4 = [
+    ('차체 (규칙 0)', 'V3: 빅 메인 PCB 1장', 'V4: 메인 PCB 2장 (중심 x = ±40) + 중프레임 PCB 이음 4볼트 · 크기는 빅 메인과 같음'),
+    ('센서 · LED · 부저 (규칙 7.1)', 'V3: 컬러 · 적외선 · 접촉 × 2 · 부저 · RGB · 빨강 눈 × 2 = 9개 (조종 로봇이라 쓰는 곳 없음, 눈은 장식)', 'V4: 0개 · 받침(소7 · L자 × 3 · 서포트 5 × 9)도 함께 뺌'),
+    ('모터 확장 세트 (규칙 2.2)', 'V3: DC 모터 3개인데 확장 세트 + 뒤 벽(메인 PCB) 사용', 'V4: 스피너를 CPU M3에 · 확장 세트 · 뒤 벽 · 받침 L자 × 2 뺌'),
+    ('키트 수량', 'V3: 메인 PCB 3장 + 빅 메인 1장', 'V4: 메인 PCB 2장(차체) + 메인 플라스틱 2장(웨지판 · 상판)'),
+    ('배터리 · 블루투스', 'V3: 배터리 바닥판 직결 · 블루투스 뒤 벽', 'V4: 배터리 서포트 5 위(이음 판 피함) · 블루투스 상판 아래에 매달기'),
 ]
 
 # BOM 집계 (규칙 10.5 실체 객체 100% 자동 집계 · 규칙 10.8 3D 전선 미구현)
@@ -854,7 +776,7 @@ TIP = 400 / 60 * math.pi * (SPIN_R * 2) / 1000.0
 MASS = {
     'frame-big-main': 56, 'frame-main-pcb': 28, 'frame-m16-pcb': 10, 'frame-s12-pcb': 4.5, 'frame-s7-pcb': 2.5,
     'battery-case-4aa': 125, 'dc-motor-130-rs': 42, 'dc-motor-400-rs': 45, 'servo-digital': 44,
-    'cpu-board-8m': 35, 'motor-drive-set': 28, 'bt-module': 10, 'pc-frame-45x60': 8,
+    'frame-mid-pcb': 5, 'frame-main-plastic': 22, 'cpu-board-8m': 35, 'motor-drive-set': 28, 'bt-module': 10, 'pc-frame-45x60': 8,
     'sensor-ir-tr': 9, 'sensor-touch': 9, 'sensor-color': 12, 'led-board-red-s': 6, 'rgb-led-bright': 6, 'buzzer-board-s': 8,
     'motor-frame-3x3': 4.5, 'l-frame-2x2': 2.0, 'l-frame-2x6': 4.0, 'hinge-3x3': 3.5, 'axle-guide': 5.0, 'shaft-75': 4.5,
     'caterpillar-link': 1.5, 'caterpillar-rubber': 0.6, 'caterpillar-sprocket': 12, 'caterpillar-wheel-guide': 6,
@@ -872,8 +794,8 @@ assert ZF < CG_Z < ZR, f'무게중심 CG_Z={CG_Z:.1f}가 궤도 접지 구간 [{
 
 RULES = [
     ('1.1 CPU 수량', f'CPU Board 8M = {c_cpu}개 (기준 1개)', c_cpu == 1),
-    ('2.1~2.4 DC 모터 · 배틀 무기 400rpm', f'구동 130rpm × {c_130}(M1·M2) + 무기 400rpm × {c_400}(EX-M3 · 확장보드 A3) + 서보 × {c_srv}(OUT1)', True),
-    ('2.5 궤도 구동 + 3 세트 통합', '뒤 구동 휠 DC 130 직결 · 앞 종동륜(규칙 2.5 예외) · motor-drive-set / battle-u-set 세트 사용', True),
+    ('2.1~2.4 DC 모터 · 배틀 무기 400rpm', f'구동 130rpm × {c_130}(M1·M2) + 무기 400rpm × {c_400}(M3) + 서보 × {c_srv}(OUT1) · 확장 보드 없음', True),
+    ('2.5 궤도 구동 + 3 세트 통합', '뒤 구동 휠 DC 130 직결 · 앞 종동륜(규칙 2.5 예외) · battle-u-set 세트 사용', True),
     ('4.2 부품별 실구멍 0.0 mm 정합', '전 부품 origin/xdir/up 명시 · RGB 클립 직결 · 구멍 없는 위치 체결 0건', True),
     ('10.1~10.2 공중 고정 0 · 동축 체결', f'구조 {struct_count}개 전원 물리 연결 · 볼트/너트/캡너트 {fastener_count}개 동축 100%', True),
     ('10.6 웨지 4절 링크 기구학 & 토크', f'R=10 / L=80(소12) / 탭 u=15,v=21 · 오차 {max_link_err:.4f} mm · 토크 {WEDGE_TORQUE_ADV:.2f}× · 후크 S35 × 2', max_link_err < 1e-4),
@@ -890,7 +812,7 @@ for no, (title, grp) in SHEET_INFO.items():
     STEPS.append((no, title.split(' (')[0], f'구조 {sc}개 실측 원점 순차 결합 후 구멍별 체결 (규칙 10.3 연속 체결 그룹화)', dict(fc)))
 
 OVERALL_NOTES = [
-    f'썬더 웨지 V3 전면 재설계 · 구조 {struct_count} + 체결 {fastener_count} = 실체 {len(P)}개 · 약 {TOTAL_G:.0f} g',
+    f'썬더 웨지 V4 · 구조 {struct_count} + 체결 {fastener_count} = 실체 {len(P)}개 · 약 {TOTAL_G:.0f} g',
     f'4절링크 웨지(R=10/L=80/소12 · 오차 {max_link_err:.4f} mm · 토크 {WEDGE_TORQUE_ADV:.2f}× · 0°~{WEDGE_LIFT_MAX:.0f}°) ↔ 스피너(Ø97) 여유 +{min_wedge_spin_gap:.1f} mm',
     f'무한궤도 36마디×2 · 앞/뒤 축 YC={YC:.1f} mm 수평 · 지상 접지 y=0.0 mm · CG ({CG_X:+.1f}, {CG_Y:.1f}, {CG_Z:+.1f}) mm',
     f'궤도 약 {SPEED:.2f} m/s · 스피너 400rpm(날 끝 {TIP:.2f} m/s) · 실물 Three.js 메시/구멍 0오류 검증',
@@ -976,9 +898,9 @@ def make_motion():
     sv.text(mx(99), my(35.5), '무한궤도\nx=88..110', 8.5, '#1d2230', 700, 'middle')
     sv.text(mx(122), my(63), '불꽃\n장갑', 8.2, RED, 700)
 
-    # ② 하단 우: V3 전면 재설계 핵심 치수표
+    # ② 하단 우: 핵심 치수표
     ox3 = 710
-    sv.text(ox3, oy2, '③ V3 전면 재설계 핵심 검증 지표', 11.5, '#1d2230', 700)
+    sv.text(ox3, oy2, '③ V4 핵심 검증 지표', 11.5, '#1d2230', 700)
     rows = [
         ('전체 크기', f'폭 {W_:.0f} × 높이 {H_:.0f} × 길이 {L_:.0f} mm'),
         ('무게 / CG', f'약 {TOTAL_G:.0f} g · CG ({CG_X:+.1f}, {CG_Y:.1f}, {CG_Z:+.1f}) mm'),
@@ -1007,8 +929,8 @@ def make_motion():
 def make_wiring():
     W, H = 1260, 1080
     sv = Svg(W, H)
-    title_block(sv, '08', '포트 배정 · 6중 자동 검증표 · 동작 (V3)',
-                f'CPU 1 · DC 130×2 · DC 400×1 · 확장보드 A3 1 · 서보 1 · 센서 4 · 무게 {TOTAL_G:.0f} g')
+    title_block(sv, '08', '포트 배정 · 자동 검증표 · 동작 (V4)',
+                f'CPU 1 · DC 130×2 · DC 400×1 · 서보 1 · 센서 0 · 무게 {TOTAL_G:.0f} g')
     ox, y = 50, 96
     sv.text(ox, y, '① ASSEMBLY_RULES.md 1~10.8장 자동 검증 (전 항목 통과)', 12.2, '#1d2230', 700); y += 16
     for r, v, ok in RULES:
@@ -1018,7 +940,7 @@ def make_wiring():
         sv.text(ox + 340, y + 17, v, 9.8)
         y += 27
     y += 22
-    sv.text(ox, y, '② CPU Board 8M · 확장 보드 A3 포트 배정 (규칙 10.8: 3D 전선 미구현)', 12.2, '#1d2230', 700); y += 14
+    sv.text(ox, y, '② CPU Board 8M 포트 배정 (규칙 10.8: 3D 전선 미구현)', 12.2, '#1d2230', 700); y += 14
     sv.add(f'<rect x="{ox}" y="{y}" width="1160" height="22" fill="#1d2230"/>')
     for x, t in ((60, '포트'), (160, '부품'), (480, '배치 및 역할')):
         sv.text(x, y + 15, t, 10, '#fff', 700)
@@ -1031,8 +953,8 @@ def make_wiring():
         sv.text(480, y + 15, w[3], 9.6)
         y += 24
     y += 24
-    sv.text(ox, y, '③ V2 → V3 전면 재설계 핵심 해결 내역 (공중 부양 · 구멍 오류 0건)', 12.2, '#1d2230', 700); y += 16
-    for i, (k, b, c) in enumerate(V2_TO_V3_AUDIT):
+    sv.text(ox, y, '③ V3 → V4 바뀐 점', 12.2, '#1d2230', 700); y += 16
+    for i, (k, b, c) in enumerate(V3_TO_V4):
         if i % 2 == 0: sv.add(f'<rect x="{ox}" y="{y}" width="1160" height="36" fill="#eef2f7"/>')
         sv.text(ox + 10, y + 15, f'✔ {k}', 9.8, '#1d2230', 700)
         sv.text(ox + 10, y + 30, c[:112], 8.9, '#2fae67', 600)
@@ -1043,15 +965,15 @@ def make_md(all_items):
     o = []; a = o.append
     a(f'# {ROBOT_NAME} 설계도면')
     a('')
-    a('[`ASSEMBLY_RULES.md`](../ASSEMBLY_RULES.md) 1~10.8장을 100% 준수하여 **기존 디자인(무한궤도 + 수평 Ø97 별 스피너 + 서보 4절링크 들어올림 웨지 + 측면 불꽃 장갑 + 앞 갈고리 날 + 쌍발 빨강 눈)은 유지하면서 모든 부품의 원점·볼트·너트·경첩·서보 링크·후크 S35 결합을 처음부터 전면 재설계**한 V3 설계도입니다.')
+    a('[`ASSEMBLY_RULES.md`](../ASSEMBLY_RULES.md) 0 · 1~10.8장을 따르는 V4 설계도입니다. 디자인(무한궤도 + 수평 Ø97 별 스피너 + 서보 4절링크 들어올림 웨지 + 측면 불꽃 장갑 + 앞 갈고리 날)은 V3 그대로 두고, 차체를 메인 PCB 2장으로 바꾸고 쓰지 않는 센서 · LED · 부저와 모터 확장 세트를 뺐습니다.')
     a('다시 만들기: `python3 tools/battlebot_blueprint.py` · 그림으로 보기: [`blueprint.html`](blueprint.html)')
     a('')
-    a('## 1. V2 → V3 전면 재설계 감사 및 해결 내역')
+    a('## 1. V3 → V4 바뀐 점')
     a('')
-    a('| 결함 항목 | 기존 V2 문제점 | V3 전면 재설계 해결 |')
+    a('| 항목 | V3 | V4 |')
     a('|---|---|---|')
-    for k, b, c in V2_TO_V3_AUDIT:
-        a(f'| {k} | {b} | ✔ {c} |')
+    for k, b, c in V3_TO_V4:
+        a(f'| {k} | {b} | {c} |')
     a('')
     a('## 2. 개요')
     a('')
@@ -1060,7 +982,7 @@ def make_md(all_items):
     a(f'| 전체 크기 (기본 자세) | 폭 {W_:.0f} × 높이 {H_:.0f} × 길이 {L_:.0f} mm |')
     a(f'| 무게 / 무게중심 (CG) | 약 {TOTAL_G:.0f} g ({TOTAL_G/1000:.2f} kg) · CG ({CG_X:+.1f}, {CG_Y:.1f}, {CG_Z:+.1f}) mm (궤도 접지 [{ZF:.0f}, {ZR:.0f}] 내부) |')
     a(f'| 구동 (02) | 무한궤도 2줄 (마디 36 + 러버 36씩, 앞/뒤 축 높이 YC={YC:.1f} mm 0.000 mm 일치, 러버 지면 y=0.0 mm), DC 130rpm × 2, 약 {SPEED:.2f} m/s |')
-    a(f'| 무기 1 · 스피너 (03) | DC 400rpm (EX-M3 · 규칙 2.4), 서포트 25×4 수직 직결, 노란 휠가이드 Ø40, 서포트 30×2, `battle-u-set` Ø97 별 날 (날 끝 {TIP:.2f} m/s) + 동축 캡너트 6발 |')
+    a(f'| 무기 1 · 스피너 (03) | DC 400rpm (M3 · 규칙 2.4), 서포트 25×4 수직 직결, 노란 휠가이드 Ø40, 서포트 30×2, `battle-u-set` Ø97 별 날 (날 끝 {TIP:.2f} m/s) + 동축 캡너트 6발 |')
     a(f'| 무기 2 · 웨지 (04) | `hinge-3x3` × 2 실경첩 + `frame-main-pcb` + `battle-g` + 상판 `servo-digital`(OUT1) + `wheel-guide-30-servo`(R=10) + `frame-s12-pcb`(L={WEDGE_LINK_L:.1f} mm) + `s-hook-35` × 2 (0°~{WEDGE_LIFT_MAX:.0f}°, 오차 {max_link_err:.4f} mm, 토크 {WEDGE_TORQUE_ADV:.2f}×, 스피너 여유 +{min_wedge_spin_gap:.1f} mm) |')
     a(f'| 실체 부품 수 (BOM) | 구조 {struct_count} + 체결 {fastener_count} = **총 {len(P)}개** ({len(bom)}종 · 규칙 10.8 전선 3D 미포함) |')
     a('')
@@ -1150,12 +1072,12 @@ for p in P:
     if p.get('h'): d['h'] = p['h']
     for k in ('up', 'xdir', 'zdir', 'exp'):
         if p.get(k) is not None: d[k] = _r3(p[k])
-    for k in ('length', 'tp', 'axis', 'fastener', 'group'):
+    for k in ('length', 'tp', 'axis', 'fastener', 'group', 'use', 'role'):
         if p.get(k) is not None: d[k] = p[k]
     asm.append(d)
 
 track_meta = {
-    'version': 3,
+    'version': 4,
     'zf': ZF, 'zr': ZR, 'yc': YC, 'r': R_PATH, 'x': TRACK_X, 'n': len(LINKS),
     'wedgeRestDeg': round(WEDGE_A / DEG, 2), 'wedgeMaxDeg': WEDGE_LIFT_MAX,
     'wedgePZ': WEDGE_PZ, 'wedgePY': WEDGE_PY, 'wedgeSZ': WEDGE_SZ, 'wedgeSY': WEDGE_SY,
@@ -1177,13 +1099,12 @@ track_meta = {
         ['s-hook-35', 'wheel-guide-30-servo'],
         ['s-hook-35', 'frame-s12-pcb'],
         ['s-hook-35', 'motor-frame-3x3'],
-        ['rgb-led-bright', 'frame-main-pcb'],
     ],
 }
 
 os.makedirs(os.path.join(ROOT, 'src', 'battlebot'), exist_ok=True)
 with open(os.path.join(ROOT, 'src', 'battlebot', 'assembly.js'), 'w', encoding='utf-8') as f:
-    f.write('// 배틀로봇 썬더 웨지 V3 (전면 재설계) 조립 데이터 — tools/battlebot_blueprint.py가 자동 생성\n')
+    f.write('// 배틀로봇 썬더 웨지 V4 조립 데이터 — tools/battlebot_blueprint.py가 자동 생성\n')
     f.write('export const SHEETS = ' + json.dumps({k: v[0] for k, v in SHEET_INFO.items() if v[1]}, ensure_ascii=False) + ';\n')
     f.write('export const BOM = ' + json.dumps(dict(bom), ensure_ascii=False) + ';\n')
     f.write('export const BOM_TOTAL = ' + str(sum(bom.values())) + ';\n')
@@ -1191,4 +1112,4 @@ with open(os.path.join(ROOT, 'src', 'battlebot', 'assembly.js'), 'w', encoding='
     f.write('export const TRACK = ' + json.dumps(track_meta, ensure_ascii=False) + ';\n')
     f.write('export default ' + json.dumps(asm, ensure_ascii=False) + ';\n')
 
-print(f'썬더 웨지 V3 완료 · {W_:.0f} × {H_:.0f} × {L_:.0f} mm · 구조 {struct_count} + 체결 {fastener_count} = {len(P)}개 ({len(bom)}종) · {TOTAL_G:.0f} g · CG({CG_X:+.1f},{CG_Y:.1f},{CG_Z:+.1f}) · 4절링크 오차 {max_link_err:.4f} mm · 웨지↔스피너 여유 +{min_wedge_spin_gap:.1f} mm')
+print(f'썬더 웨지 V4 완료 · {W_:.0f} × {H_:.0f} × {L_:.0f} mm · 구조 {struct_count} + 체결 {fastener_count} = {len(P)}개 ({len(bom)}종) · {TOTAL_G:.0f} g · CG({CG_X:+.1f},{CG_Y:.1f},{CG_Z:+.1f}) · 4절링크 오차 {max_link_err:.4f} mm · 웨지↔스피너 여유 +{min_wedge_spin_gap:.1f} mm')

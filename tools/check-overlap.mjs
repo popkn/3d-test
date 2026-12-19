@@ -1,0 +1,195 @@
+// 부품 겹침(관통) 검사 — 실제 부품 3D 모델로 검사한다 (조립 데이터 상자 검사보다 정확).
+// 사용법: node tools/check-overlap.mjs <로봇> [--sweep] [--tol 0.3]
+//   준비: three가 필요하다. 저장소 밖 폴더에 `npm i three@0.186.1` 하고 THREE_DIR=<그 폴더>/node_modules/three 로 알려 주거나,
+//         저장소 루트에서 `npm i --no-save three@0.186.1` (node_modules는 .gitignore에 있음).
+//   Playwright(chromium)로 부품 모델을 실제로 만들어, 메시마다 방향 상자(OBB)를 잡고 다른 부품의 메시와 겹치는지 본다.
+//   볼트 · 너트 · 캡너트는 구멍을 지나가므로 빼고, 서포트 수나사처럼 구멍을 지나는 가는 메시(지름 ≤ 3.4 mm)도 뺀다.
+//   로봇 조립 데이터의 TRACK.allowedPairs(축 ↔ 허브처럼 끼워지는 짝)는 겹쳐도 된다.
+//   둥근 메시(원판 · 원통)는 팔각기둥, 나머지는 방향 상자로 근사하므로 0.5 mm 이하는 맞닿음으로 본다 (--tol로 바꿈).
+//   --sweep: 움직이는 부품을 동작 범위 전체로 돌려 가며 다시 검사 (규칙 10.7, 3단계 확인용)
+import http from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { resolve, dirname, extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const robot = args.find((a) => !a.startsWith('--')) || 'battlebot';
+const sweep = args.includes('--sweep');
+const tol = args.includes('--tol') ? Number(args[args.indexOf('--tol') + 1]) : 0.5;
+
+const ROBOTS = {
+  battlebot: {
+    mod: '/src/battlebot/assemble.js', data: '/src/battlebot/assembly.js', fn: 'buildBattlebot',
+    // 움직임: 웨지 0°~최대, 스피너 0°~360°
+    poses: 'const P=[]; const M=D.TRACK.wedgeMaxDeg; for(let w=0;w<=M;w+=2) for(let s=0;s<360;s+=30) P.push({label:`웨지 ${w}° · 스피너 ${s}°`, set:()=>{e.setWedge(w); e.spinner.rotation.y=s*Math.PI/180;}}); return P;',
+  },
+};
+const cfg = ROBOTS[robot];
+if (!cfg) { console.error(`모르는 로봇: ${robot} (가능: ${Object.keys(ROBOTS).join(', ')})`); process.exit(2); }
+
+const threeDir = process.env.THREE_DIR || join(root, 'node_modules/three');
+if (!existsSync(join(threeDir, 'build/three.module.js'))) { console.error(`three가 없어요: ${threeDir} (파일 맨 위 준비 참고)`); process.exit(2); }
+
+const MIME = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.html': 'text/html' };
+const server = http.createServer(async (req, res) => {
+  const url = decodeURIComponent(req.url.split('?')[0]);
+  if (url === '/__check.html') {
+    res.writeHead(200, { 'content-type': 'text/html' });
+    res.end(`<!doctype html><script type="importmap">{"imports":{"three":"/__three/build/three.module.js","three/addons/":"/__three/examples/jsm/"}}</script>`);
+    return;
+  }
+  const file = url.startsWith('/__three/') ? join(threeDir, url.slice(9)) : join(root, url);
+  try {
+    if (!(await stat(file)).isFile()) throw 0;
+    res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream' });
+    res.end(await readFile(file));
+  } catch { res.writeHead(404); res.end(); }
+});
+await new Promise((r) => server.listen(0, r));
+const base = `http://127.0.0.1:${server.address().port}`;
+
+const browser = await chromium.launch();
+const page = await browser.newPage();
+const logs = [];
+page.on('pageerror', (e) => logs.push(String(e)));
+await page.goto(`${base}/__check.html`);
+const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
+  const THREE = await import('three');
+  const D = await import(cfg.data);
+  const M = await import(cfg.mod);
+  const loadPart = (id) => import(`/src/catalog/parts/${id}/model.js`);
+  const e = await M[cfg.fn](loadPart);
+  const FAST = new Set(['bolt-m3x6', 'bolt-m3x10', 'bolt-m26x10', 'nut-m3', 'cap-nut-m3', 's-nut-blue']);
+  const allowed = new Set((D.TRACK?.allowedPairs || []).flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
+  // 부품 = order에 든 홀더 하나 (궤도 고리는 마디 전체를 한 부품으로)
+  const holders = Object.values(e.order).flat().filter((h) => !h.userData.fastener && !FAST.has(h.userData.id));
+  const parts = holders.map((h) => {
+    const meshes = [];
+    h.traverse((o) => {
+      if (!o.isMesh || !o.geometry) return;
+      for (let q = o; q && q !== h; q = q.parent) if (q.visible === false || q.userData?.noBounds) return;
+      o.geometry.computeBoundingBox();
+      const bb = o.geometry.boundingBox;
+      const sz = bb.getSize(new THREE.Vector3());
+      const dims = [sz.x, sz.y, sz.z].sort((a, b) => a - b);
+      // 구멍을 지나는 수나사 · 핀처럼 가는 메시는 뺀다 (지름 ≤ 3.4)
+      if (dims[1] <= 3.4 && /support-spacer|s-hook|shaft/.test(h.userData.id)) return;
+      // 둥근 메시인지 (두 변이 같고, 모든 꼭짓점이 그 원 안에 있음) → 상자 대신 팔각기둥으로 본다
+      let round = -1;
+      const hs = [sz.x, sz.y, sz.z];
+      for (let k = 0; k < 3 && round < 0; k++) {
+        const i = (k + 1) % 3, j = (k + 2) % 3;
+        if (Math.abs(hs[i] - hs[j]) > 0.02 * hs[i] || hs[i] < 4) continue;
+        const pos = o.geometry.attributes.position, ctr = bb.getCenter(new THREE.Vector3()).toArray();
+        let maxR = 0;
+        for (let v = 0; v < pos.count; v++) {
+          const q = [pos.getX(v), pos.getY(v), pos.getZ(v)];
+          maxR = Math.max(maxR, Math.hypot(q[i] - ctr[i], q[j] - ctr[j]));
+        }
+        if (maxR <= hs[i] / 2 * 1.02) round = k;
+      }
+      meshes.push({ o, bb, round });
+    });
+    return { h, id: h.userData.id, name: h.userData.name, meshes };
+  });
+  // 두 방향 상자(OBB)의 겹친 깊이 (분리축 15개 중 가장 얕게 겹친 값, 떨어져 있으면 0)
+  const ax = (m) => [0, 1, 2].map((i) => new THREE.Vector3().setFromMatrixColumn(m, i));
+  function depthOf(A, B) {
+    const axes = [...A.ax, ...B.ax];
+    for (const a of A.ax) for (const b of B.ax) {
+      const c = new THREE.Vector3().crossVectors(a, b);
+      if (c.lengthSq() > 1e-6) axes.push(c.normalize());
+    }
+    const d = new THREE.Vector3().subVectors(B.c, A.c);
+    let min = Infinity;
+    for (const L of axes) {
+      const ra = A.h[0] * Math.abs(A.ax[0].dot(L)) + A.h[1] * Math.abs(A.ax[1].dot(L)) + A.h[2] * Math.abs(A.ax[2].dot(L));
+      const rb = B.h[0] * Math.abs(B.ax[0].dot(L)) + B.h[1] * Math.abs(B.ax[1].dot(L)) + B.h[2] * Math.abs(B.ax[2].dot(L));
+      const o = ra + rb - Math.abs(d.dot(L));
+      if (o <= 0) return 0;
+      min = Math.min(min, o);
+    }
+    return min;
+  }
+  function check(label) {
+    e.root.updateMatrixWorld(true);
+    const box = new THREE.Box3();
+    for (const p of parts) {
+      p.box = new THREE.Box3();
+      p.obbs = p.meshes.map(({ o, bb, round }) => {
+        const m = o.matrixWorld;
+        const axs = ax(m);
+        const sc = axs.map((v) => v.length());
+        axs.forEach((v) => v.normalize());
+        const sz = bb.getSize(new THREE.Vector3());
+        box.copy(bb).applyMatrix4(m);
+        p.box.union(box);
+        const ob = { c: bb.getCenter(new THREE.Vector3()).applyMatrix4(m), ax: axs, h: [sz.x / 2 * sc[0], sz.y / 2 * sc[1], sz.z / 2 * sc[2]], name: o.name };
+        // 원통 · 원판(두 변 길이가 같은 둥근 메시)은 상자 모서리가 튀어나와 가짜 겹침이 생긴다 →
+        // 축 둘레로 45° 돌린 상자를 하나 더 만들어 두 상자 모두와 겹칠 때만 겹침으로 본다 (팔각기둥 근사)
+        if (round >= 0) {
+          const k = round;
+          const a1 = ob.ax[(k + 1) % 3], a2 = ob.ax[(k + 2) % 3];
+          const r = ob.h[(k + 1) % 3];
+          const b1 = a1.clone().add(a2).normalize(), b2 = a2.clone().sub(a1).normalize();
+          const ax2 = []; ax2[k] = ob.ax[k]; ax2[(k + 1) % 3] = b1; ax2[(k + 2) % 3] = b2;
+          ob.alt = { c: ob.c, ax: ax2, h: ob.h.slice(), name: ob.name };
+          ob.alt.h[(k + 1) % 3] = r; ob.alt.h[(k + 2) % 3] = r;
+        }
+        return ob;
+      });
+    }
+    const hits = [];
+    for (let i = 0; i < parts.length; i++) {
+      for (let j = i + 1; j < parts.length; j++) {
+        const a = parts[i], b = parts[j];
+        if (!a.box.intersectsBox(b.box)) continue;
+        if (allowed.has(`${a.id}|${b.id}`)) continue;
+        let depth = 0, why = '';
+        for (const oa of a.obbs) for (const ob of b.obbs) {
+          let d = depthOf(oa, ob);
+          if (d > 0 && oa.alt) d = Math.min(d, depthOf(oa.alt, ob), ob.alt ? depthOf(oa.alt, ob.alt) : Infinity);
+          if (d > 0 && ob.alt) d = Math.min(d, depthOf(oa, ob.alt));
+          if (d > depth) { depth = d; why = `${oa.name || '?'}[${oa.h.map((x) => (2 * x).toFixed(1)).join('×')}] / ${ob.name || '?'}[${ob.h.map((x) => (2 * x).toFixed(1)).join('×')}]`; }
+        }
+        if (depth > tol) hits.push({ label, a: a.name, b: b.name, depth: Math.round(depth * 10) / 10, why });
+      }
+    }
+    return hits;
+  }
+  const out = { parts: parts.length, empty: parts.filter((p) => !p.meshes.length).map((p) => p.name), static: check('정지 자세') };
+  if (sweep && cfg.poses) {
+    const poses = new Function('e', 'D', cfg.poses)(e, D);
+    const seen = new Map();
+    for (const p of poses) {
+      p.set();
+      for (const h of check(p.label)) {
+        const k = `${h.a}|${h.b}`;
+        if (!seen.has(k) || seen.get(k).depth < h.depth) seen.set(k, h);
+      }
+    }
+    e.reset();
+    const st = new Set(out.static.map((h) => `${h.a}|${h.b}`));
+    out.sweep = [...seen.values()].filter((h) => !st.has(`${h.a}|${h.b}`));
+  }
+  return out;
+}, { cfg, tol, sweep });
+await browser.close();
+server.close();
+if (logs.length) console.error(logs.join('\n'));
+
+const fmt = (h) => `  ${h.a} ↔ ${h.b} (${h.depth} mm${h.label !== '정지 자세' ? ` · ${h.label}` : ''})${process.env.WHY ? '\n      ' + h.why : ''}`;
+console.log(`${robot}: 부품 ${result.parts}개 검사 (볼트 · 너트 제외, 접촉 허용 ${tol} mm)`);
+if (result.empty.length) console.log(`메시 없는 부품 ${result.empty.length}개: ${result.empty.join(', ')}`);
+console.log(`정지 자세 겹침 ${result.static.length}곳${result.static.length ? ':' : ''}`);
+result.static.sort((a, b) => b.depth - a.depth).forEach((h) => console.log(fmt(h)));
+if (result.sweep) {
+  console.log(`동작 중 겹침 ${result.sweep.length}곳${result.sweep.length ? ':' : ''}`);
+  result.sweep.sort((a, b) => b.depth - a.depth).forEach((h) => console.log(fmt(h)));
+}
+process.exit(result.static.length || result.sweep?.length ? 1 : 0);

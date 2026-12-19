@@ -88,11 +88,16 @@ function worldHolesOf(a, connMap) {
   if (!holes.length) return [];
   const o = a.o || [a.c[0], a.c[1] - (a.z?.[1] || 0) / 2, a.c[2]];
   const { xd, up, zd } = partBasis(a);
-  return holes.map((pt) => [
-    o[0] + xd[0] * pt.p[0] + up[0] * pt.p[1] + zd[0] * pt.p[2],
-    o[1] + xd[1] * pt.p[0] + up[1] * pt.p[1] + zd[1] * pt.p[2],
-    o[2] + xd[2] * pt.p[0] + up[2] * pt.p[1] + zd[2] * pt.p[2],
-  ]);
+  // 연결점 좌표는 off만큼 밀려 있다 (L자 · 모터프레임: 모델 원점 = 꺾인 모서리) → 모델 좌표 = p - off
+  const off = def.off || [0, 0, 0];
+  return holes.map((pt) => {
+    const px = pt.p[0] - off[0], py = pt.p[1] - off[1], pz = pt.p[2] - off[2];
+    return [
+      o[0] + xd[0] * px + up[0] * py + zd[0] * pz,
+      o[1] + xd[1] * px + up[1] * py + zd[1] * pz,
+      o[2] + xd[2] * px + up[2] * py + zd[2] * pz,
+    ];
+  });
 }
 
 // 규칙 4.2: 모든 볼트·너트·캡너트는 겹치는 구조 부품의 실제 조립 가능 구멍(mountHoles)에만 체결되어야 한다
