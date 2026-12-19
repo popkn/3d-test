@@ -11,7 +11,6 @@ const out = resolve(root, 'robots/sheets');
 const REF = process.env.PARTS_REF || 'origin/parts';
 // 앱 로봇 id → parts 브랜치 폴더 · 쓸 도면 (없으면 폴더 전체)
 const MAP = {
-  eagle: { dir: 'eagle' },
   bot: { dir: 'battlebot' },
   train: { dir: 'train' },
   bigbot: { dir: 'bigbot' },

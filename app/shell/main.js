@@ -40,7 +40,7 @@ var FCOLORS = [["#e8432a", "빨강"], ["#f2a516", "노랑"], ["#1f8a50", "초록
 // ───────── 저장소 (이름 · 제작자 · 폴더) ─────────
 var ROBOT_DEFS = (await initRobots()).map((r) => ({ id: r.id, name: r.name, mods: r.mods, fnOnly: !!r.fnOnly }));
 var STORE_KEY = "roborobo-home-v2";
-var store = { names: {}, folders: [], inFolder: {}, active: "all" };
+var store = { names: {}, folders: [], inFolder: {}, active: "all", cat: "robot" };
 try {
   const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
   if (raw) store = { ...store, ...raw };
@@ -61,7 +61,12 @@ function persist() {
   }
 }
 var folderOf = (r) => store.folders.find((f) => f.id === store.inFolder[r.id]) || null;
-var inView = () => store.active === "all" ? robots : robots.filter((r) => store.inFolder[r.id] === store.active);
+// 갈래: 완성 로봇(사용하는 로봇) · 메커니즘 연구(기능만 있는 메커니즘 실험판)
+var catOf = (r) => r.fnOnly ? "mech" : "robot";
+var inCat = () => robots.filter((r) => catOf(r) === store.cat);
+var inView = () => store.active === "all" ? inCat() : inCat().filter((r) => store.inFolder[r.id] === store.active);
+var numOf = (r) => String(inCat().indexOf(r) + 1).padStart(2, "0");
+if (store.cat !== "mech") store.cat = "robot";
 if (store.active !== "all" && !store.folders.some((f) => f.id === store.active)) store.active = "all";
 
 var htT = 0;
@@ -76,7 +81,7 @@ function htoast(t) {
 // ───────── 폴더 탭 ─────────
 function renderFolders() {
   const bar = $("#fbar");
-  const tabs = [{ id: "all", name: "전체", n: robots.length }].concat(store.folders.map((f) => ({ ...f, n: robots.filter((r) => store.inFolder[r.id] === f.id).length })));
+  const tabs = [{ id: "all", name: "전체", n: inCat().length }].concat(store.folders.map((f) => ({ ...f, n: inCat().filter((r) => store.inFolder[r.id] === f.id).length })));
   const tabHTML = (t) => `<button type="button" class="ftab pr" role="tab" data-f="${t.id}" aria-selected="${t.id === store.active}">${t.color ? `<i class="fdot" style="background:${t.color}"></i>` : ""}<span class="fname">${esc(t.name)}</span><span class="fcnt">${t.n}</span></button>`;
   bar.innerHTML = '<i class="fpill"></i>' + tabs.map(tabHTML).join("");
   // 넘치면 뒤쪽 폴더를 "+n"으로 접기 (선택된 폴더는 항상 보임)
@@ -98,7 +103,10 @@ function renderFolders() {
     more.setAttribute("aria-label", `폴더 ${hidden.length}개 더 보기`);
   }
   movePill(false);
-  $("#count").textContent = `${robots.length}대`;
+  for (const b of document.querySelectorAll("#cats [data-cat]")) {
+    b.setAttribute("aria-selected", String(b.dataset.cat === store.cat));
+    b.querySelector("small").textContent = robots.filter((r) => catOf(r) === b.dataset.cat).length;
+  }
   $("#folderMenu").hidden = store.active === "all";
 }
 function movePill(anim = true) {
@@ -119,6 +127,16 @@ function setActive(id) {
   $("#folderMenu").hidden = id === "all";
   renderCards();
 }
+$("#cats").addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-cat]");
+  if (!b || b.dataset.cat === store.cat) return;
+  buzz();
+  store.cat = b.dataset.cat;
+  persist();
+  renderFolders();
+  renderCards();
+  $("#cards").scrollTop = 0;
+});
 $("#fbar").addEventListener("click", (ev) => {
   const b = ev.target.closest(".ftab");
   if (!b) return;
@@ -139,7 +157,7 @@ function renderCards() {
   }
   box2.innerHTML = list.map((r, i) => {
     const f = folderOf(r);
-    const num = String(robots.indexOf(r) + 1).padStart(2, "0");
+    const num = numOf(r);
     return `<article class="card" data-id="${r.id}" style="animation-delay:${i * 35}ms">
   <button type="button" class="cmain pr" data-open="${r.id}" aria-label="${esc(r.name)} 열기">
     <span class="cimg"><img alt="" decoding="async" loading="lazy" data-thumb="${r.id}"><span class="cidx">${num}</span></span>
@@ -402,9 +420,9 @@ function moveSheet(r) {
 function fillSheet(f) {
   const sel = new Set(robots.filter((r) => store.inFolder[r.id] === f.id).map((r) => r.id));
   openSheet(`<h2><span class="bar"></span>‘${esc(f.name)}’에 담기</h2><p class="hint">담을 로봇을 고르세요. 다른 폴더에 있던 로봇은 이 폴더로 옮겨져요.</p>
-    <div class="opts" role="group">${robots.map((r) => optHTML(`data-r="${r.id}" role="checkbox"`, `<b style="font-size:11px">0${robots.indexOf(r) + 1}</b>`, esc(r.name), folderOf(r) && folderOf(r) !== f ? `지금: ${esc(folderOf(r).name)}` : "", sel.has(r.id)).replace('role="radio" ', "")).join("")}</div>
+    <div class="opts" role="group">${inCat().map((r) => optHTML(`data-r="${r.id}" role="checkbox"`, `<b style="font-size:11px">${numOf(r)}</b>`, esc(r.name), folderOf(r) && folderOf(r) !== f ? `지금: ${esc(folderOf(r).name)}` : "", sel.has(r.id)).replace('role="radio" ', "")).join("")}</div>
     <div class="two"><button type="button" class="ghost pr" data-close>취소</button><button type="submit" class="solid pr">담기</button></div>`, () => {
-    for (const r of robots) {
+    for (const r of inCat()) {
       if (sel.has(r.id)) store.inFolder[r.id] = f.id;
       else if (store.inFolder[r.id] === f.id) delete store.inFolder[r.id];
     }
