@@ -28,6 +28,11 @@ const ROBOTS = {
     // 움직임: 웨지 0°~최대, 스피너 0°~360°
     poses: 'const P=[]; const M=D.TRACK.wedgeMaxDeg; for(let w=0;w<=M;w+=2) for(let s=0;s<360;s+=30) P.push({label:`웨지 ${w}° · 스피너 ${s}°`, set:()=>{e.setWedge(w); e.spinner.rotation.y=s*Math.PI/180;}}); return P;',
   },
+  hammer: {
+    mod: '/src/hammer/assemble.js', data: '/src/hammer/assembly.js', fn: 'buildHammer',
+    // 움직임: 망치 끝 멈춤(stopDeg) ~ 젖히기(backDeg), 1° 간격
+    poses: 'const P=[]; const T=D.TRACK; for(let d=T.stopDeg; d<=T.backDeg; d+=1) P.push({label:`망치 ${d}°`, set:()=>e.setHammer(d)}); return P;',
+  },
 };
 const cfg = ROBOTS[robot];
 if (!cfg) { console.error(`모르는 로봇: ${robot} (가능: ${Object.keys(ROBOTS).join(', ')})`); process.exit(2); }
