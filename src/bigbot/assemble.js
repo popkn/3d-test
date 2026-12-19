@@ -27,9 +27,11 @@ export async function buildBigbot(loadPart, onProgress) {
   const crank = new THREE.Group(); crank.position.set(0, CRANK.y, CRANK.x);
   const wheels = [];
   let link = null, pinTop = null, pinBot = null;
+  const order = [];   // 조립 순서 (조립도 페이지용)
 
   for (const a of ASSEMBLY) {
     const h = makeHolder(a, mods);
+    order.push({ h, s: a.s });
     let parent = groups[a.s] ??= new THREE.Group();
     const mover = a.id !== 'dc-motor-400-rs' && a.id !== 'motor-frame-3x3';
     if (a.id === 'wheel-80-buggy-set') wheels.push({ h, side: Math.sign(a.c[0]), q0: h.quaternion.clone() });
@@ -82,7 +84,7 @@ export async function buildBigbot(loadPart, onProgress) {
     for (const W of wheels) W.h.quaternion.copy(qx.setFromAxisAngle(X, -(W.side > 0 ? dr : dl) / WHEEL_R)).multiply(W.q0);
   }
   setWedge(0); setWheels(0, 0);
-  return { root, groups, spinner, drum, setWedge, setWheels, count: ASSEMBLY.length };
+  return { root, groups, order, spinner, drum, setWedge, setWheels, count: ASSEMBLY.length };
 }
 
 export const EXPLODE = { '01': [0, -60, 0], '02': [0, -25, 0], '03': [0, 50, -110], '04': [0, -10, -150], '05': [0, 40, 130], '06': [0, 110, 0], '07': [0, 175, 0] };

@@ -199,8 +199,16 @@ export async function buildTrainSteps(loadPart, onProgress) {
     guide.update(segs);
   }
   pose(N);
+  // 조립도 페이지용 (robots/manual.js manualFromList): 조립 순서대로 부품 · 체결, 칸 번호, 끼우는 방향, 옮기는 함수
+  const frames = root.children.filter((c) => c !== guide.object);
+  const order = [
+    ...items.map((it) => ({ step: it.step, h: it.h, fastener: false, frame: frames.indexOf(frameOf.get(it.p)), dir: it.p.approach.lengthSq() > 1e-6 ? it.p.approach.clone() : null,
+      place: (o) => { it.h.matrix.copy(o ? M.makeTranslation(o.x, o.y, o.z).multiply(it.p.m) : it.p.m); } })),
+    ...fasts.map((ft) => { const u = ft.o.userData; u.id = ft.f.item; u.name = FASTEN_NAMES[ft.f.item] || ft.f.item; u.fastener = true; return { step: ft.step, h: ft.o, fastener: true, frame: frames.indexOf(frameOf.get(ft.f.part)), dir: u.dirB.clone(),
+      place: (o) => { const L = o ? o.length() : 0; ft.o.position.set(0, 0, 0); u.bolt.position.copy(u.b0).addScaledVector(u.dirB, L); if (u.nut) u.nut.position.copy(u.n0).addScaledVector(u.dirN, L * 0.6); } }; }),
+  ].sort((a, b) => a.step - b.step || a.fastener - b.fastener);
   return {
-    root, N, pose, describe, moduleOf, focusOf, clearHighlight,
+    root, N, pose, describe, moduleOf, focusOf, clearHighlight, order,
     setBolts(v) { boltsOn = v; pose(lastT); },
     setGuides(v) { guidesOn = v; pose(lastT); },
     setExplode(v) { explodeAmt = Math.max(0, Math.min(1, v)); pose(lastT); },

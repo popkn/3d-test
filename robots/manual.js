@@ -130,6 +130,7 @@ export function makeManual({ root, steps, items, modules, frameOpts = {}, wiring
   }
 
   function place(it, o) {
+    if (it.place) { it.place(o ? o.clone().applyQuaternion(it.inv) : null); return; }
     if (!o) { it.h.position.copy(it.p0); it.h.quaternion.copy(it.q0); return; }
     it.h.position.copy(it.p0).add(o.clone().applyQuaternion(it.inv));
     it.h.quaternion.copy(it.q0);
@@ -159,6 +160,7 @@ export function makeManual({ root, steps, items, modules, frameOpts = {}, wiring
   return {
     pages: pages.map((p) => ({ no: p.no, module: p.module.no, moduleName: p.module.name.split(' (')[0], need: p.need.map(({ name, count, fastener }) => ({ name, count, fastener })), bottom: p.bottom })),
     wiring: wiring.length > 0,
+    wiringPages: Math.ceil(wiring.length / 8),   // 한 페이지에 포트 8개까지
     // 보는 방향: 기본 방향 + 이번 부품이 붙는 쪽(앞 · 뒤 · 왼 · 오른)이 보이는 대각선을 고른다
     camDir(i) {
       const d0 = new V3(...(frameOpts.dir || [-0.75, 0.8, 1])).normalize();
@@ -184,7 +186,7 @@ export function makeManual({ root, steps, items, modules, frameOpts = {}, wiring
       return best.clone();
     },
     // which: 'parts' (끼우기) | 'done' (완성) | 'cover' (표지) | 'wiring' (전선)
-    pose(i, which) {
+    pose(i, which, chunk = 0) {
       const p = pages[i];
       const ann = { guides: [], labels: [], rings: [], holes: [], corners: [], focus: new THREE.Box3() };
       const off = which === 'parts' ? offsets(p) : new Map();
@@ -199,7 +201,7 @@ export function makeManual({ root, steps, items, modules, frameOpts = {}, wiring
       if (which === 'cover' || which === 'wiring') {
         for (const it of items) ann.focus.union(it.box);
         if (which === 'wiring') {
-          for (const w of wiring) {
+          for (const w of wiring.slice(chunk * 8, chunk * 8 + 8)) {
             const it = items.find((x) => !x.fastener && w.match.test(x.h.userData.name || ''));
             if (it) ann.labels.push({ text: w.port, sub: w.label, at: partBounds(it.h).getCenter(new V3()), kind: 'port' });
           }
@@ -280,4 +282,36 @@ export function makeManual({ root, steps, items, modules, frameOpts = {}, wiring
       root.updateMatrixWorld(true);
     },
   };
+}
+
+// detailAdapter를 쓰지 않는 로봇(기차 · 타이탄)용: 조립 순서대로 놓인 홀더 목록으로 조립도를 만든다.
+// list = [{ h, mi, fastener, dir }] (dir = 끼우는 방향, 월드 좌표 · 없으면 모듈 가운데에서 바깥쪽)
+// 홀더가 완성 자세에 있을 때 부른다.
+export function manualFromList(root, list, modules, opts = {}) {
+  root.updateMatrixWorld(true);
+  const all = partBounds(root).getCenter(new V3());
+  const mc = modules.map((m, mi) => {
+    const its = list.filter((x) => x.mi === mi);
+    const c = new V3();
+    for (const x of its) c.add(partBounds(x.h).getCenter(new V3()));
+    return its.length ? c.multiplyScalar(1 / its.length) : all.clone();
+  });
+  const items = [], steps = [];
+  const q = new THREE.Quaternion();
+  for (const x of list) {
+    const c = partBounds(x.h).getCenter(new V3());
+    x.h.parent.getWorldQuaternion(q).invert();
+    let dir = x.dir ? new V3(...(x.dir.isVector3 ? x.dir.toArray() : x.dir)) : null;
+    if (!dir || dir.lengthSq() < 1e-6) {
+      const v = c.clone().sub(mc[x.mi]);
+      dir = v.setY(Math.abs(v.y) * 0.6 + 26);
+    }
+    dir.normalize();
+    const it = { place: x.place, h: x.h, mi: x.mi, c, p0: x.h.position.clone(), q0: x.h.quaternion.clone(), inv: q.clone(), fastener: !!x.fastener, expDir: dir.clone(), come: dir.clone().multiplyScalar(x.fastener ? 24 : 44) };
+    items.push(it);
+    const last = steps[steps.length - 1];
+    if (last && last.mi === x.mi && ((it.fastener && last.fastener) || (!it.fastener && !last.fastener && last.id === x.h.userData.id))) last.items.push(it);
+    else steps.push({ mi: x.mi, fastener: it.fastener, id: x.h.userData.id, items: [it] });
+  }
+  return makeManual({ root, steps, items, modules, ...opts });
 }

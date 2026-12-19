@@ -1,6 +1,6 @@
 import { buildTrainSteps } from '../src/train/build.js';
 import { buildTrain } from '../src/train/assemble.js';
-import { partBounds } from './lib.js';
+import { partBounds, manualFromList } from './lib.js';
 import { loadPart } from 'virtual:parts';
 
 export const meta = { id: 'train', name: '협동 기차 하나로 열차', mods: 4 };
@@ -23,7 +23,22 @@ export async function makeAdapter(ctx) {
   e.pose(0);
   const hidden = {};
   let ex = 0;
+  // 조립도 (공식 조립도 방식, 규칙 11장): 완성 자세 · 분해 0에서 조립 순서대로
+  let manual = null;
+  const getManual = () => {
+    if (!manual) {
+      ex = 0;
+      e.setExplode?.(0);
+      fr.forEach((f, i) => { f.position.z = z0[i]; f.visible = true; });
+      e.pose(e.N);
+      e.clearHighlight?.();
+      manual = manualFromList(e.root, e.order.filter((x) => x.frame >= 0).map((x) => ({ ...x, mi: modOfFrame[x.frame] })), MODS, { frameOpts: { dir: [-1, 0.7, -0.8] } });
+    }
+    e.clearHighlight?.();
+    return manual;
+  };
   return {
+    getManual,
     root: e.root, N: e.N, rate: 3, hasBolts: true, full, mods: MODS, count: e.count,
     frameOpts: { dir: [-1, 0.7, -0.8], fit: 0.62, minDist: 20 },
     pose(T) {
