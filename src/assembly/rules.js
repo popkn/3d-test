@@ -1,5 +1,5 @@
-// 기본 조립 규칙 검사 (ASSEMBLY_RULES.md 1 · 2 · 4.2 · 10.7장)
-// 1) checkRobot(parts, name): CPU 1개, 모터 수 · 연결 자리, 배틀 무기 400rpm, 전륜 모터 구동
+// 기본 조립 규칙 검사 (ASSEMBLY_RULES.md 0 · 1 · 2 · 4.2 · 10.7장)
+// 1) checkRobot(parts, name): 기본 차체 메인 프레임 2장(경고), CPU 1개, 모터 수 · 연결 자리, 배틀 무기 400rpm, 전륜 모터 구동
 // 2) checkHoleAlignment(placements, partConnectors, tol): 규칙 4.2 — 부품별 조립 가능 구멍(mountHoles) 외 체결 금지
 // 3) checkDynamicCollisions(poses): 규칙 10.7 — 동작·이동 반경 전 구간 3D 충돌(관통) 0건 검증
 export const LIMITS = { cpu: 1, motorPerCpu: 6, controlPerCpu: 4, alwaysPerCpu: 2, perDriveBoard: 4, stock: { 'dc-motor-130-rs': 4, 'dc-motor-400-rs': 2, 'motor-drive-set': 1 } };
@@ -11,6 +11,11 @@ const BOLT_HOLE_TYPES = new Set(['M3', 'H4.2', 'TAP', 'TAP_M3', 'HEXNUT', 'M3_NU
 export function checkRobot(parts, name = '로봇') {
   const errors = [], warnings = [];
   const n = (pid) => parts.filter((p) => p.pid === pid).length;
+  // 규칙 0: 창작 로봇 기본 차체 = 메인 프레임 2장 이어 붙이기 (빅 메인도 허용 → 경고만)
+  const mains = n('frame-main-pcb') + n('frame-main-plastic'), big = n('frame-big-main');
+  const joiners = n('frame-mid-pcb') + n('frame-option-pcb');
+  if (mains < 2 && big === 0) warnings.push(`${name}: 메인 프레임 ${mains}장 — 기본 차체는 메인 프레임 2장을 이어 붙인 판 (규칙 0.1)`);
+  if (mains >= 2 && joiners === 0) warnings.push(`${name}: 메인 프레임 ${mains}장을 잇는 이음 판(중프레임 PCB 1장 또는 옵션프레임 PCB 2장)이 없음 (규칙 0.7)`);
   const cpu = n('cpu-board-8m'), drive = n('motor-drive-set');
   const motors = parts.filter((p) => DC.has(p.pid));
   const wheels = parts.filter((p) => WHEELS.has(p.pid) && p.role !== 'idler');
@@ -34,6 +39,18 @@ export function checkRobot(parts, name = '로봇') {
   const summary = `CPU ${cpu} · DC 모터 ${motors.length} (조작 ${control} · 계속 회전 ${always})${wheels.length ? ` · 바퀴 ${wheels.length}(전원 구동)` : ''}${drive ? ` · 확장 보드 ${drive}` : ''}`;
   return { errors, warnings, summary };
 }
+
+// 규칙 0.8: 메인 프레임 인쇄 구멍 이름(A~I 줄 · 1~13 열) → frame-main-pcb 로컬 좌표 { x, z } (윗면 y = 1.6)
+export const MAIN_FRAME_COLS = [-55, -45, -35, -25, -15, -5, 0, 5, 15, 25, 35, 45, 55];
+export const MAIN_FRAME_ROWS = [-35, -25, -15, -5, 0, 5, 15, 25, 35];
+export function mainFrameHole(label) {
+  const m = /^([A-I])(\d{1,2})$/.exec(String(label).trim().toUpperCase());
+  const col = m ? Number(m[2]) : 0;
+  if (!m || col < 1 || col > 13) throw new Error(`메인 프레임 구멍 이름 오류: ${label} (A~I + 1~13)`);
+  return { x: MAIN_FRAME_COLS[col - 1], y: 1.6, z: MAIN_FRAME_ROWS[m[1].charCodeAt(0) - 65] };
+}
+// 규칙 0.3: 2장 차체에서 두 메인 프레임 중심 간격 (z 방향, 긴 변끼리 나란히)
+export const MAIN_FRAME_PAIR_PITCH = 80;
 
 // 로컬 커넥터 좌표를 월드 좌표로 변환 (o + xdir*px + up*py + zdir*pz)
 function partBasis(a) {
