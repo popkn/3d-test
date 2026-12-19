@@ -27,6 +27,17 @@ async function getText(url, ms = 8000) {
   try { const r = await fetch(url, { cache: 'no-store', signal: ctl.signal }); if (!r.ok) throw new Error(r.status); return await r.text(); } finally { clearTimeout(timer); }
 }
 
+// 받은 로봇 파일 확인: version은 파일 SHA-1의 앞 10자리 → 해시로 비교 (못 쓰면 크기로)
+async function codeOk(code, r) {
+  if (/^[0-9a-f]{10}$/.test(r.version || '') && globalThis.crypto?.subtle) {
+    try {
+      const h = new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(code)));
+      return [...h].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 10) === r.version;
+    } catch (e) { /* 아래 크기 비교 */ }
+  }
+  return !r.size || Math.abs(code.length - r.size) <= 64;
+}
+
 let index = null;                 // { updated, robots: [{ id, name, mods, file, version }] }
 const codes = {};                 // id → 로봇 코드 (내려받기 HTML에도 넣는다)
 const SINGLE_CODE = window.__ROBOT_CODE || null;
@@ -94,8 +105,8 @@ export async function checkUpdates() {
       if (have?.version === r.version || (!have && local?.version === r.version)) continue;
       try {
         const code = await getText(REMOTE + r.file + '?v=' + encodeURIComponent(r.version || Date.now()), 20000);
-        if (r.size && Math.abs(code.length - r.size) > 64) {
-          console.warn('로봇 파일 크기 불일치(CDN 캐시 지연 가능), 다음 주기에 재시도', r.id, code.length, r.size);
+        if (!(await codeOk(code, r))) {
+          console.warn('로봇 파일 내용이 버전과 다름(CDN 캐시 지연 또는 덜 받음), 다음 주기에 재시도', r.id, code.length, r.size);
           return false;
         }
         await dbPut('code:' + r.id, { version: r.version, code });
