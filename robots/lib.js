@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { partBounds } from '../src/viewer/scene.js';
 import { createGuideLines, setHighlight } from '../src/assembly/render.js';
 import { BOLT_PITCH } from '../src/assembly/solver.js';
+import { makeManual } from './manual.js';
 
 // 완성 로봇 파일 공통 (앱 조립 재생기와 약속한 모양: makeAdapter(ctx) → 어댑터)
 // ctx = { view, st, onProgress } — 앱 화면 쪽 카메라 · 재생 상태
@@ -53,7 +54,7 @@ export function groupAdapter(root, groups, keys, names, explode, extra, frameOpt
 //   highlight = true: 현재 작업 대상 하이라이트
 export function detailAdapter(root, modules, {
   frameOpts, count, moduleDir = {}, onPose = null, extraSteps = [], onTestStep = null,
-  granular = false, hasBolts = false, guides = false, highlight = false, rate = 2,
+  granular = false, hasBolts = false, guides = false, highlight = false, rate = 2, wiring = [],
 } = {}) {
   root.updateMatrixWorld(true);
   const full = partBounds(root);
@@ -133,8 +134,21 @@ export function detailAdapter(root, modules, {
   const clearHighlight = () => { hlObjs.forEach((o) => setHighlight(o, false)); hlObjs = []; hlStep = -1; };
   const off = new V3();
 
-  return {
+  let manual = null;
+  const ad = {
     root, N: steps.length, rate, hasBolts, frameOpts, full, count, clearHighlight, testSteps,
+    // 공식 조립도 방식 페이지 (robots/manual.js) — 처음 열 때 한 번 만든다
+    getManual() {
+      if (!manual) {
+        clearHighlight();
+        ex = 0;
+        if (guide) guide.update([]);
+        manual = makeManual({ root, steps, items: items.map((it) => { it.h.position.copy(it.p0); it.h.quaternion.copy(it.q0); it.h.visible = true; it.moved = false; return it; }), modules, frameOpts, wiring });
+      }
+      if (guide) guide.update([]);
+      clearHighlight();
+      return manual;
+    },
     mods: modules.map((m) => ({ no: m.no, name: m.name, short: m.name.split(' (')[0] })),
     getTestStep: (s) => { const st = steps[s - 1]; return st?.isTest ? st : null; },
     stepOfHolder: (h) => { const it = items.find((x) => x.h === h); return it ? it.step + 1 : -1; },
@@ -220,4 +234,5 @@ export function detailAdapter(root, modules, {
       return st.items[0].c.clone().addScaledVector(m.dir, ex).addScaledVector(st.items[0].spread, ex);
     },
   };
+  return ad;
 }
