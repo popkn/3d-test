@@ -1,6 +1,6 @@
 import { buildBigbot, EXPLODE, WEDGE_MAX } from '../src/bigbot/assemble.js';
 import { SHEETS } from '../src/bigbot/assembly.js';
-import { groupAdapter } from './lib.js';
+import { groupAdapter, manualFromList } from './lib.js';
 import { loadPart } from 'virtual:parts';
 
 export const meta = { id: 'bigbot', name: '배틀로봇 썬더 타이탄 6륜', mods: 7 };
@@ -10,6 +10,18 @@ export async function makeAdapter(ctx) {
   const keys = Object.keys(SHEETS).filter((k) => e.groups[k]);
   const ad = groupAdapter(e.root, e.groups, keys, SHEETS, EXPLODE, null, { dir: [-0.9, 0.62, -1], fit: 1.2, minDist: 20 }, e.count);
   ad.fn = bigbotFn(e);
+  // 조립도 (공식 조립도 방식, 규칙 11장): 완성 자세에서 조립 순서대로
+  let manual = null;
+  ad.getManual = () => {
+    if (!manual) {
+      ad.setExplode(0);
+      ad.pose(ad.N);
+      e.setWedge(0);
+      e.setWheels(0, 0);
+      manual = manualFromList(e.root, e.order.map((x) => ({ h: x.h, mi: keys.indexOf(x.s), fastener: !!x.h.userData.fastener, dir: x.h.userData.expDir })).filter((x) => x.mi >= 0), keys.map((k) => ({ no: k, name: SHEETS[k] })), { frameOpts: ad.frameOpts });
+    }
+    return manual;
+  };
   return ad;
 }
 

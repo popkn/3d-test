@@ -3,6 +3,7 @@ import { partBounds } from '../src/viewer/scene.js';
 import { createGuideLines, setHighlight } from '../src/assembly/render.js';
 import { BOLT_PITCH } from '../src/assembly/solver.js';
 import { makeManual } from './manual.js';
+export { manualFromList } from './manual.js';   // 기차 · 타이탄처럼 detailAdapter가 아닌 로봇용
 
 // 완성 로봇 파일 공통 (앱 조립 재생기와 약속한 모양: makeAdapter(ctx) → 어댑터)
 // ctx = { view, st, onProgress } — 앱 화면 쪽 카메라 · 재생 상태
