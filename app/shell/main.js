@@ -1207,7 +1207,7 @@ window.addEventListener("resize", () => { if (sheetOn) goSheet(sheetIdx, false);
 // 그림은 로봇 3D 모델을 그 자리에서 그려 이미지로 만든다 (파일 저장 없음 · 로봇이 바뀌면 조립도도 같이 바뀜)
 var manual = null, manualDirty = false, manualPages = [], drawnKey = {};
 function buildManual(M, r) {
-  manualPages = [{ kind: "cover" }, ...M.pages.map((p, i) => ({ kind: "step", i, p })), ...(M.wiring ? [{ kind: "wiring" }] : [])];
+  manualPages = [{ kind: "cover" }, ...M.pages.map((p, i) => ({ kind: "step", i, p })), ...Array.from({ length: M.wiring ? M.wiringPages || 1 : 0 }, (_, c) => ({ kind: "wiring", chunk: c, of: M.wiringPages || 1 }))];
   drawnKey = {};
   const total = M.pages.reduce((n, p) => n + p.need.reduce((a, x) => a + x.count, 0), 0);
   const bomMap = new Map();
@@ -1223,7 +1223,7 @@ function buildManual(M, r) {
         <p class="mfoot">옆으로 넘기며 한 단계씩 만들어요. 그림을 누르면 크게 보여요.</p></figure>`;
     }
     if (pg.kind === "wiring") {
-      return `<figure class="spage mpage" data-i="${k}"><div class="mhead"><span class="mno">⚡</span><div class="mtt"><b>전선 연결</b><small>CPU보드 포트에 꽂아요</small></div></div>
+      return `<figure class="spage mpage" data-i="${k}"><div class="mhead"><span class="mno">⚡</span><div class="mtt"><b>전선 연결${pg.of > 1 ? ` ${pg.chunk + 1}/${pg.of}` : ""}</b><small>CPU보드 포트에 꽂아요</small></div></div>
         <div class="mpanels one">${panel("wiring", "포트 연결")}</div></figure>`;
     }
     const p = pg.p;
@@ -1231,7 +1231,7 @@ function buildManual(M, r) {
       <div class="mneed" aria-label="이번 단계에 필요한 부품">${p.need.map(chip).join("")}</div>
       <div class="mpanels">${panel("parts", "끼우기")}${panel("done", "완성")}</div></figure>`;
   }).join("");
-  sheetItems = manualPages.map((pg) => ({ title: pg.kind === "cover" ? "표지 · 완성 모습" : pg.kind === "wiring" ? "전선 연결" : pg.p.need.map((x) => `${x.name} ×${x.count}`).join(" · ") }));
+  sheetItems = manualPages.map((pg) => ({ title: pg.kind === "cover" ? "표지 · 완성 모습" : pg.kind === "wiring" ? `전선 연결${pg.of > 1 ? ` ${pg.chunk + 1}/${pg.of}` : ""}` : pg.p.need.map((x) => `${x.name} ×${x.count}`).join(" · ") }));
   sheetIdx = 0;
   $("#sstrip").scrollLeft = 0;
   syncSheetBar();
@@ -1258,7 +1258,7 @@ function drawPanel(k, el, force) {
   el.dataset.key = key;
   const R = view.renderer, scene = view.scene;
   const i = pg.kind === "step" ? pg.i : -1;
-  const ann = manual.pose(i, pg.kind === "step" ? which : pg.kind);
+  const ann = manual.pose(i, pg.kind === "step" ? which : pg.kind, pg.chunk || 0);
   manualDirty = true;
   // 화면 맞춤 카메라
   mCam = mCam || new THREE107.PerspectiveCamera(24, 1, 1, 1e4);
