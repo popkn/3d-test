@@ -1,10 +1,12 @@
 // 기본 조립 규칙 검사 (ASSEMBLY_RULES.md 0 · 1 · 2 · 4.2 · 10.7장)
-// 1) checkRobot(parts, name): 기본 차체 메인 프레임 2장(경고), CPU 1개, 모터 수 · 연결 자리, 배틀 무기 400rpm, 전륜 모터 구동
+// 1) checkRobot(parts, name): 기본 차체 메인 프레임 2장(경고), 센서 기능 표시(경고), CPU 1개, 모터 수 · 연결 자리, 배틀 무기 400rpm, 전륜 모터 구동
 // 2) checkHoleAlignment(placements, partConnectors, tol): 규칙 4.2 — 부품별 조립 가능 구멍(mountHoles) 외 체결 금지
 // 3) checkDynamicCollisions(poses): 규칙 10.7 — 동작·이동 반경 전 구간 3D 충돌(관통) 0건 검증
 export const LIMITS = { cpu: 1, motorPerCpu: 6, controlPerCpu: 4, alwaysPerCpu: 2, perDriveBoard: 4, stock: { 'dc-motor-130-rs': 4, 'dc-motor-400-rs': 2, 'motor-drive-set': 1 } };
 const DC = new Set(['dc-motor-130-rs', 'dc-motor-130-dual', 'dc-motor-400-rs']);
 const WHEELS = new Set(['wheel-80-buggy-set', 'wheel-50-set', 'wheel-set-130', 'wheel-50-v2', 'wheel-buggy-80']);
+// 규칙 7.1: 기능에 꼭 필요한 것만 다는 센서 · 입출력 보드
+export const IO_BOARDS = new Set(['sensor-touch', 'sensor-ir-tr', 'sensor-sound', 'sensor-color', 'led-board-red-s', 'led-board-green-s', 'led-board-orange-s', 'buzzer-board-s', 'rgb-led-bright', 'melody-board']);
 const FASTENER_IDS = new Set(['bolt-m3x6', 'bolt-m3x10', 'bolt-m26x10', 'nut-m3', 'cap-nut-m3', 's-nut-blue']);
 const BOLT_HOLE_TYPES = new Set(['M3', 'H4.2', 'TAP', 'TAP_M3', 'HEXNUT', 'M3_NUT', 'M26']);
 
@@ -17,6 +19,9 @@ export function checkRobot(parts, name = '로봇') {
   if (mains < 2 && big === 0) warnings.push(`${name}: 메인 프레임 ${mains}장 — 기본 차체는 메인 프레임 2장을 이어 붙인 판 (규칙 0.1)`);
   if (mains >= 2 && joiners === 0) warnings.push(`${name}: 메인 프레임 ${mains}장을 잇는 이음 판(중프레임 PCB 1장 또는 옵션프레임 PCB 2장)이 없음 (규칙 0.7)`);
   const cpu = n('cpu-board-8m'), drive = n('motor-drive-set');
+  // 규칙 7.1.2: 센서 · 입출력 보드는 쓰는 기능(use)을 한 줄로 적어야 함 — 없으면 쓸데없는 부품으로 보고 경고
+  const unused = parts.filter((p) => IO_BOARDS.has(p.pid) && !String(p.use || '').trim());
+  if (unused.length) warnings.push(`${name}: 기능(use)이 없는 센서 · 입출력 보드 ${unused.length}개 (${[...new Set(unused.map((p) => p.pid))].join(', ')}) — 꼭 필요한 것만 달기 (규칙 7.1)`);
   const motors = parts.filter((p) => DC.has(p.pid));
   const wheels = parts.filter((p) => WHEELS.has(p.pid) && p.role !== 'idler');
   if (cpu !== 1) errors.push(`${name}: CPU 보드 ${cpu}개 — 로봇 1대당 1개 (규칙 1.1)`);
