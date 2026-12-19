@@ -3,14 +3,14 @@ import { SHEETS, TRACK } from '../src/battlebot/assembly.js';
 import { detailAdapter } from './lib.js';
 import { loadPart } from 'virtual:parts';
 
-export const meta = { id: 'bot', name: '배틀로봇 썬더 웨지 V3', mods: 6 };
+export const meta = { id: 'bot', name: '배틀로봇 썬더 웨지 V4', mods: 6 };
 
 export async function makeAdapter(ctx) {
   const e = await buildBattlebot(loadPart, ctx.onProgress);
   e.setTracks(0, 0);
   e.setWedge(0);
   const keys = Object.keys(SHEETS).filter((k) => e.order[k]);
-  // 규칙 1~10.8 전면 재설계 V3: 공중 부양 0 · 실구멍 0.005 mm · 4절링크 0°~38° 오차 0.0000 mm · 동적 충돌 0
+  // V4 (2단계 모델링 PR 8): 메인 PCB 2장 차체. 궤도 · 스피너 · 웨지 4절 링크는 V3와 같아 기능 조작은 그대로 씀
   const ad = detailAdapter(e.root, keys.map((k) => ({ no: k, name: SHEETS[k], holders: e.order[k] })), {
     frameOpts: { dir: [-0.9, 0.7, -1], fit: 1.25, minDist: 20 },
     count: e.count,
