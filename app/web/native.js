@@ -49,6 +49,49 @@
     setTimeout(put, 1500);
   }).catch(() => {});
 
+  // 새 APK 안내: GitHub Actions가 새 APK를 올리면 live 브랜치의 apk.json 번호가 올라간다.
+  // 설치된 앱 번호(versionCode)보다 크면 아래에 "새 버전 설치" 카드를 띄우고, 누르면 APK를 내려받는다.
+  const APK_INFO = 'https://raw.githubusercontent.com/popkn/3d-test/live/apk.json';
+  const SKIP_KEY = 'roborobo-apk-skip';
+  let lastApkCheck = 0;
+  async function checkApk() {
+    if (!app || !app.getInfo || !navigator.onLine || Date.now() - lastApkCheck < 30 * 60 * 1000) return;
+    lastApkCheck = Date.now();
+    try {
+      const info = await app.getInfo();
+      const r = await fetch(APK_INFO + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const latest = await r.json();
+      const mine = Number(info.build) || 0, theirs = Number(latest.versionCode) || 0;
+      if (!latest.url || theirs <= mine || Number(localStorage.getItem(SKIP_KEY)) >= theirs) return;
+      showApkCard(latest);
+    } catch (e) { /* 인터넷 · GitHub 문제면 다음에 다시 */ }
+  }
+  function showApkCard(latest) {
+    if (document.getElementById('apkUpdate')) return;
+    const box = document.createElement('div');
+    box.id = 'apkUpdate';
+    box.setAttribute('role', 'dialog');
+    box.style.cssText = 'position:fixed;z-index:60;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);padding:14px 14px 12px;border-radius:18px;'
+      + 'background:rgba(29,29,31,.94);color:#fff;font-size:13px;line-height:1.45;box-shadow:0 0 0 1px rgba(0,0,0,.2),0 14px 34px -10px rgba(0,0,0,.5)';
+    box.innerHTML = '<b style="display:block;font-size:14px;margin-bottom:2px">새 앱 버전이 있어요</b>'
+      + '<span style="opacity:.75">v' + String(latest.versionName || latest.versionCode).replace(/[<>&"]/g, '') + ' · 설치하면 화면과 기능이 최신으로 바뀌어요</span>'
+      + '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">'
+      + '<button type="button" data-a="later" style="all:unset;padding:9px 14px;border-radius:12px;color:#fff;opacity:.8;cursor:pointer">나중에</button>'
+      + '<button type="button" data-a="install" style="all:unset;padding:9px 16px;border-radius:12px;background:#e8432a;color:#fff;font-weight:700;cursor:pointer">설치</button></div>';
+    box.addEventListener('click', (ev) => {
+      const a = ev.target.closest('button') && ev.target.closest('button').dataset.a;
+      if (!a) return;
+      if (a === 'later') localStorage.setItem(SKIP_KEY, String(latest.versionCode));
+      else { const b = P('Browser'); if (b) b.open({ url: latest.url }); else window.location.href = latest.url; }
+      box.remove();
+    });
+    document.body.appendChild(box);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(checkApk, 3000));
+  else setTimeout(checkApk, 3000);
+  if (app) app.addListener('appStateChange', (s) => { if (s && s.isActive) checkApk(); });
+
   // 하드웨어 뒤로 가기
   if (app) app.addListener('backButton', () => {
     const $ = (s) => document.querySelector(s);

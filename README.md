@@ -9,7 +9,9 @@
 https://github.com/popkn/3d-test/releases/download/android-latest/roborobo-assembly.apk
 
 ## 자동 업데이트
-- 앱을 열면 이 브랜치의 `app/robots/index.json`을 확인해서, 새 로봇 · 바뀐 로봇만 받아 휴대폰에 저장합니다 (다음부터는 인터넷 없이 열림).
+- `main`에 푸시하면 GitHub Actions가 먼저 로봇을 모두 크롬에서 열어 검사합니다 (`app/scripts/check-robots.mjs`). 하나라도 실패하면 아무것도 배포하지 않습니다.
+- 통과한 로봇 파일만 `live` 브랜치에 올라갑니다. 앱을 열면 `live`의 `robots/index.json`을 확인해서, 새 로봇 · 바뀐 로봇만 받아 휴대폰에 저장합니다 (다음부터는 인터넷 없이 열림).
+- 앱 화면 · 기능 코드가 바뀌었을 때만 APK를 새로 만듭니다 (로봇만 바뀌면 건너뜀). 새 APK가 나오면 앱 아래에 "새 앱 버전이 있어요" 카드가 뜨고, **설치**를 누르면 내려받아 덮어쓰기 설치합니다.
 - 인터넷이 없으면 저장해 둔 로봇, 그것도 없으면 APK에 들어 있는 기본 로봇을 씁니다.
 - GitHub 쪽 캐시 때문에 올린 뒤 5분쯤 늦게 보일 수 있습니다.
 
@@ -17,7 +19,7 @@ https://github.com/popkn/3d-test/releases/download/android-latest/roborobo-assem
 1. `parts` 브랜치에서 로봇을 만들고 `node tools/build-robots.mjs <출력 폴더>` → 로봇 파일 + `index.json`
 2. 그 파일들을 이 브랜치의 `app/robots/`에 넣고 푸시
 3. 완성 사진 · 조립도도 새로 만들어 같이 올립니다: `node app/scripts/sheets.mjs` · `cd app && node scripts/prepare.mjs && node scripts/thumbs.cjs`
-4. 휴대폰 앱이 다음에 열릴 때 자동으로 받습니다. (APK도 자동으로 새로 만들어지지만, 다시 설치하지 않아도 됩니다)
+4. 검사를 통과하면 휴대폰 앱이 다음에 열릴 때 자동으로 받습니다. 푸시 전에 직접 검사하려면: `cd app && npm ci && node scripts/prepare.mjs && node scripts/check-robots.mjs` (Playwright 필요)
 
 ## 폴더
 | 폴더 | 내용 |

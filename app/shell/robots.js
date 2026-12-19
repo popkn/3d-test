@@ -1,9 +1,10 @@
 // 완성 로봇 파일 불러오기 · 자동 업데이트
-// 1) 앱 안 기본본 (APK에 들어 있는 robots/)  2) 휴대폰에 저장한 최신본 (IndexedDB)  3) GitHub main의 최신본
+// 1) 앱 안 기본본 (APK에 들어 있는 robots/)  2) 휴대폰에 저장한 최신본 (IndexedDB)  3) GitHub `live` 브랜치의 최신본
+// `live`에는 GitHub Actions 검사(scripts/check-robots.mjs)를 통과한 로봇만 올라간다. main에 바로 푸시해도 검사 전에는 폰에 나가지 않는다.
 // 앱을 열면 저장본(없으면 기본본)으로 바로 시작하고, 뒤에서 GitHub를 확인해 바뀐 로봇만 받아 저장한다.
 // 단일 HTML(로봇 하나 내려받기)에서는 HTML 안에 들어 있는 로봇 코드만 쓴다.
 
-export const REMOTE = 'https://raw.githubusercontent.com/popkn/3d-test/main/app/robots/';
+export const REMOTE = 'https://raw.githubusercontent.com/popkn/3d-test/live/robots/';
 const LOCAL = './robots/';
 const DB = 'roborobo-robots', STORE = 'files';
 
@@ -125,7 +126,7 @@ export async function checkUpdates() {
 }
 
 // ───────── 조립도(도면 SVG) · 완성 사진 ─────────
-// 앱 안 기본본(./robots/…)을 먼저 쓰고, 없으면 GitHub main에서 받는다 (내려받은 단일 HTML도 인터넷이 있으면 보임).
+// 앱 안 기본본(./robots/…)을 먼저 쓰고, 없으면 GitHub `live` 브랜치에서 받는다 (내려받은 단일 HTML도 인터넷이 있으면 보임).
 let sheetIndex = null;
 export async function sheetList(id) {
   if (!sheetIndex) {
