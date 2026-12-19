@@ -193,25 +193,25 @@ TOP = 16.5        # 차체 바닥판 윗면 (아랫면 BOT=14.9 · 지상고 14.
 BOT = TOP - 1.6   # 14.9 mm
 YC = TOP + 19.0   # 35.5 mm (motor-frame-3x3 2·3번 구멍 30.5/40.5 가운데 = axle-guide 7+7=14 mm 위 축 높이 35.5! 러버 최하단 y=0.0!)
 R_PATH = 31.5     # 궤도 마디 중심 반지름 (톱니 R=30 + 마디 판 3/2 → 러버 외면 35.5 = YC → 정확 지면 접지!)
-ZF, ZR = -50.0, 30.0  # 앞 아이들러 z=-50, 뒤 구동축 z=+30 (축간 80 mm → 마디 36개 × 10 mm · 전후 트랙가드 기둥 z=-35/+55 확보!)
-TRACK_X = 99.0    # 좌·우 궤도 중심 X = ±99.0 mm (마디 x ∈ [±88, ±110] → 모터 몸통 ±87과 +1.0 mm 여유!)
+ZF, ZR = -40.0, 60.0  # V4 새 배치: 바퀴 간격 100 mm (V3는 80 mm) → 마디 40개 × 약 10 mm. 메인 프레임 2장을 90° 돌려 긴 쪽(158 mm)에 궤도를 닮
+TRACK_X = 79.0    # 좌·우 궤도 중심 X = ±79.0 mm (차체 폭 118 + 모터 받침 다리 ±59 바깥에 궤도 마디 x ∈ [±68, ±90])
 
 DECK_B = TOP + 40.0  # 56.5 mm (서포트 40 × 4 기둥 위 · 하부 구동모터 45.5 위 +11.0 mm 여유!)
 DECK_T = DECK_B + 1.6  # 58.1 mm
 
-SPIN_Z = -40.0    # 스피너 400rpm 축 Z = -40.0 (귀 구멍 x=-35/+15, z=-45/-35 바닥판 0.0 mm 정합 · 앞 경첩 z=-55와 +10 mm 분리!)
+SPIN_Z = -60.0    # 스피너 400rpm 축 Z = -60.0 (귀 구멍 x=-35/+15, z=-65/-55 바닥판 0.0 mm 정합 · 앞 경첩 z=-75 줄과 분리)
 SPIN_Y = 93.2     # battle-u-set 바닥면 y=93.2 (서포트 25 → 모터 → 휠가이드 60.5..63.2 → 서포트 30 → 별 날 y [93.2, 94.8]!)
 SPIN_R = 48.5     # 배틀무기 U 세트 별 반지름 (Ø97 mm)
 
 # 웨지 경첩 & 4절 링크 마스터 기구학 (0.0000 mm 오차 · 0°~38° 풀 스트로크 · 토크 3.12× · 상부 크랭크 분기로 축가이드/모터 완전 회피!)
-WEDGE_PZ, WEDGE_PY = -60.0, TOP + 3.0  # 경첩 hinge-3x3 회전축 (z=-60.0, y=19.5)
+WEDGE_PZ, WEDGE_PY = -80.0, TOP + 3.0  # 경첩 hinge-3x3 회전축 (z=-80.0, 차체 앞끝 z=-79 바로 앞, y=19.5)
 WEDGE_A = 9.0 * DEG                    # 기본 내림 각도 9.0° (앞 battle-g 끝 y=2.4 mm · 하부 볼트 머리 y=+0.9 mm 지면 여유!)
 WEDGE_LIFT_MAX = 38.0                  # 최대 들어올림 각도 38° (수평 대비 +29°, 앞 끝 y=60.5 mm · 토크 3.12×!)
 WEDGE_TAB_U, WEDGE_TAB_V = 15.0, 21.0  # 웨지 motor-frame-3x3 탭 3번 구멍 (피벗 기준 u=+15, v=+21 → 축가이드 위 +2.7 mm 통과!)
-WEDGE_SZ, WEDGE_SY = 0.0, DECK_T + 19.0  # 웨지 서보(OUT1) 축 (z=0.0, y=77.1 · 귀 z=-15/+35 상판 0.0 mm 정합!)
+WEDGE_SZ, WEDGE_SY = -20.0, DECK_T + 19.0  # 웨지 서보(OUT1) 축 (z=-20.0, y=77.1 · 경첩과 서보 거리는 V3와 같게 60 mm · 귀 z=-35/+15 상판 정합)
 WEDGE_CRANK_R = 10.0                   # wheel-guide-30-servo 크랭크 반지름 10.0 mm
 WEDGE_LINK_L = 80.0                    # frame-s12-pcb 커플러 링크 핀 간격 80.0 mm (구멍 -45 ↔ +35!)
-WEDGE_LINK_X = 69.0                    # 크랭크 외면 = 웨지 탭 외면 = 링크 내면 X = +69.0 mm (0.000 mm 동일 평면!)
+WEDGE_LINK_X = 49.0                    # 크랭크 외면 = 웨지 탭 외면 = 링크 내면 X = +49.0 mm (V3는 69. 궤도가 안쪽으로 와서 20 mm 안으로)
 
 def solve_wedge_4bar(lift_deg):
     """웨지 들어올림 각도 lift_deg(0~38°) → (tz, ty, cz, cy, crank_deg, link_deg, err_mm)."""
@@ -235,46 +235,46 @@ S1 = '01'
 # [규칙 0] 기본 차체 = 메인 PCB 2장 (긴 변을 앞뒤 Z로, 좌우로 나란히 · 중심 x = ±40 · 이음매 x = 0, 틈 2 mm)
 #   두 장을 합친 크기 158 × 118 (X × Z)는 V3 빅 메인과 같아서 궤도 · 모터 · 스피너 · 웨지 자리가 그대로 맞는다.
 #   구멍 (월드): 왼판 x ∈ {-75..-5}, 오른판 x ∈ {5..75}, 두 판 z ∈ {-55..55} (x = 0 줄 · z = ±30 줄은 없음)
-for sx, side in ((-1, '왼'), (1, '오른')):
-    plate(S1, 'frame-main-pcb', f'차체 바닥판 {side} (메인 PCB 8×12)', (40.0 * sx, TOP - 0.8, 0), (78, 1.6, 118), BLACK, MAIN_U, MAIN_V, 2, 0,
-          f'기준 부품 · y [{BOT:.1f}, {TOP:.1f}] · x [{40*sx-39:+.0f},{40*sx+39:+.0f}] · z [-59,+59] · 긴 변 앞뒤',
-          origin=(40.0 * sx, BOT, 0), xdir=(0, 0, 1), up=(0, 1, 0), exp=(24 * sx, -18, 0),
-          h=f'메인 PCB 2장 차체의 {side}판 (긴 변을 앞뒤로, 가운데 틈 2 mm)')
+for sz, side in ((-1, '앞'), (1, '뒤')):
+    plate(S1, 'frame-main-pcb', f'차체 바닥판 {side} (메인 PCB 8×12)', (0, TOP - 0.8, 40.0 * sz), (118, 1.6, 78), BLACK, MAIN_U, MAIN_V, 0, 2,
+          f'기준 부품 · y [{BOT:.1f}, {TOP:.1f}] · x [-59,+59] · z [{40*sz-39:+.0f},{40*sz+39:+.0f}] · 긴 변(118)이 좌우',
+          origin=(0, BOT, 40.0 * sz), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, -18, 24 * sz),
+          h=f'메인 PCB 2장 차체의 {side}판 (긴 변을 좌우로 돌려 궤도를 긴 쪽 양옆에, 가운데 틈 2 mm)')
 
 # [규칙 0.7 A] 이음 = 중프레임 PCB 1장, 이음매(x = 0)를 따라 Z 방향으로 윗면에 얹음
 #   조립도는 모서리를 3 · 11열에 두지만, 그러면 앞 모서리 볼트가 스피너 모터 기둥(z -45/-35) 옆을 지나므로 한 칸(10 mm) 뒤로 옮김
-MID_Z = 10.0
-plate(S1, 'frame-mid-pcb', '차체 이음 판 (중프레임 PCB)', (0, TOP + 0.8, MID_Z), (18, 1.6, 78), BLACK, MID_U, ROW3, 2, 0,
-      f'이음매 x = 0 위 · y [{TOP:.1f}, {TOP+1.6:.1f}] · z [{MID_Z-39:+.0f},{MID_Z+39:+.0f}] · 네 모서리 4볼트',
-      origin=(0, TOP, MID_Z), xdir=(0, 0, 1), up=(0, 1, 0), exp=(0, 14, 0),
-      h='두 바닥판 이음매 위에 얹고 네 모서리(±5, -25 / +45)에 볼트 + 너트 (판마다 2개)')
-for bx in (-5.0, 5.0):
-    for bz in (MID_Z - 35.0, MID_Z + 35.0):
+MID_Z = 0.0
+plate(S1, 'frame-mid-pcb', '차체 이음 판 (중프레임 PCB)', (0, TOP + 0.8, MID_Z), (78, 1.6, 18), BLACK, MID_U, ROW3, 0, 2,
+      f'이음매 z = 0 위 · y [{TOP:.1f}, {TOP+1.6:.1f}] · x [-39,+39] · 네 모서리 4볼트',
+      origin=(0, TOP, MID_Z), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, 14, 0),
+      h='두 바닥판 이음매(z = 0) 위에 얹고 네 모서리(x ±35, z ±5)에 볼트 + 너트 (판마다 2개)')
+for bx in (-35.0, 35.0):
+    for bz in (-5.0, 5.0):
         fasten_bolt(S1, (bx, TOP + 1.6, bz), (0, 1, 0), 3.2, '차체 이음 판 체결')
 
 # AA 배터리케이스 1×4 (가운데 z = +20 · x [-39.8,+39.8] · z [-9,+49])
 #   가운데 이음 판(y 16.5~18.1)과 볼트 머리 위로 서포트 5 × 4로 띄움 → 배터리 바닥 y = 21.5
 BATT_Y = TOP + 5.0
 for bx in (-35, 35):
-    for bz in (5, 35):
+    for bz in (-15, 15):
         add_spacer(S1, (bx, TOP, bz), (0, 1, 0), 5, '배터리 받침',
                    nut_face=(bx, BOT, bz), exp=(0, 10, 0), note=f'({bx:+d}, {bz:+d}) · y [{TOP:.1f}, {BATT_Y:.1f}]')
-add(S1, 'battery-case-4aa', '배터리케이스 (AA 4개, 6V)', (0, BATT_Y + 9.4, 20.0), (79.6, 18.8, 58), BLACK,
-    note=f'가운데 저중심 · x [-39.8,+39.8] · z [-9,+49] · 바닥 y = {BATT_Y:.1f} (이음 판 위 서포트 5)',
-    origin=(0, BATT_Y, 20.0), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, 24, 0), h='배터리 받침 서포트 4개 암나사에 귀 구멍 볼트 3×6')
+add(S1, 'battery-case-4aa', '배터리케이스 (AA 4개, 6V)', (0, BATT_Y + 9.4, 0.0), (79.6, 18.8, 58), BLACK,
+    note=f'차체 한가운데 저중심 · x [-39.8,+39.8] · z [-29,+29] · 바닥 y = {BATT_Y:.1f} (이음 판 위 서포트 5)',
+    origin=(0, BATT_Y, 0.0), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, 24, 0), h='배터리 받침 서포트 4개 암나사에 귀 구멍 볼트 3×6')
 for bx in (-35, 35):
-    for bz in (5, 35):
+    for bz in (-15, 15):
         fasten_bolt(S1, (bx, BATT_Y + 2.5, bz), (0, 1, 0), 2.5, '배터리케이스 체결', nut=False)
 
 # ═══════════════════════════════════════════════════════════════════════
-# ── 02 무한궤도 구동부 (좌·우 대칭 · DC 130rpm × 2 · 앞/뒤 축 높이 YC=35.5 일치 · 마디 36×2)
+# ── 02 무한궤도 구동부 (좌·우 대칭 · DC 130rpm × 2 · 앞/뒤 축 높이 YC=35.5 일치 · 마디 {len(LINKS)}×2)
 # ═══════════════════════════════════════════════════════════════════════
 S2 = '02'
 def track_links():
     """궤도 36마디 정확한 외향 법선 (ny, nz) · 진행 접선 (ty, tz) · 원점 계산."""
     S_len = ZR - ZF  # 80.0 mm
     L_tot = 2 * S_len + 2 * math.pi * R_PATH
-    n = 36
+    n = round(L_tot / 10.0)  # 마디 10 mm 피치 (V4: 바퀴 간격 120 → 44마디)
     step = L_tot / n
     out = []
     for i in range(n):
@@ -305,58 +305,58 @@ LINKS = track_links()
 for sx, mport, side in ((-1, 'M1', '왼'), (1, 'M2', '오른')):
     stag = 'R' if sx > 0 else 'L'
     # ① 뒤 구동 모터 받침 motor-frame-3x3 × 2 (z=-5, +45 · 세운 다리 x=[±78, ±79] · 구멍 y=30.5/40.5)
-    for gz, tag in ((-5, '앞'), (45, '뒤')):
-        add(S2, 'motor-frame-3x3', f'{side} 구동 모터 받침 {tag} (모터프레임 3×3)', (65 * sx, TOP + 14.0, gz), (28, 28, 8), METAL,
-            note=f'바닥 구멍 x={65*sx:+.0f},{75*sx:+.0f} · 세운 다리 x=[{78*sx:+.0f},{79*sx:+.0f}] · 구멍 y=30.5/40.5',
-            origin=(79.0 * sx, TOP, gz), xdir=(sx, 0, 0), up=(0, 1, 0), exp=(20 * sx, 16, 0), h='바닥판에 볼트 3×6 + 너트 2벌')
-        for dx in (65, 75):
+    for gz, tag in ((ZR - 35, '앞'), (ZR + 15, '뒤')):
+        add(S2, 'motor-frame-3x3', f'{side} 구동 모터 받침 {tag} (모터프레임 3×3)', (45 * sx, TOP + 14.0, gz), (28, 28, 8), METAL,
+            note=f'바닥 구멍 x={45*sx:+.0f},{55*sx:+.0f} · 세운 다리 x=[{58*sx:+.0f},{59*sx:+.0f}] · 구멍 y=30.5/40.5',
+            origin=(59.0 * sx, TOP, gz), xdir=(sx, 0, 0), up=(0, 1, 0), exp=(20 * sx, 16, 0), h='바닥판 긴 쪽 가장자리에 볼트 3×6 + 너트 2벌')
+        for dx in (45, 55):
             fasten_bolt(S2, (dx * sx, TOP + 1.0, gz), (0, 1, 0), 2.6, f'{side} 구동 모터 받침 {tag} 바닥 체결')
 
     # ② 뒤 구동 모터 DC 130rpm (귀 외면 x=±78.0 밀착! 몸통 x=[±54, ±87], 허브 [±89, ±94.2], 축 z=+30.0)
-    add(S2, 'dc-motor-130-rs', f'{side} 구동 모터 (DC 130rpm, {mport})', (70.5 * sx, YC, 20.0), (33, 20, 40), BLACK, 'servo',
-        f'귀 x=[{75.6*sx:+.1f},{78.0*sx:+.1f}] 세운 다리 0.0 mm 밀착 · 몸통 x=[{54*sx:+.0f},{87*sx:+.0f}] · 축 z=+30',
-        origin=(54.0 * sx, YC, 20.0), shaft=(94.2 * sx, YC, ZR), up=(sx, 0, 0), xdir=(0, 0, -1), exp=(34 * sx, 0, 0),
+    add(S2, 'dc-motor-130-rs', f'{side} 구동 모터 (DC 130rpm, {mport})', (50.5 * sx, YC, ZR - 10.0), (33, 20, 40), BLACK, 'servo',
+        f'귀 x=[{55.6*sx:+.1f},{58.0*sx:+.1f}] 세운 다리 0.0 mm 밀착 · 몸통 x=[{34*sx:+.0f},{67*sx:+.0f}] · 축 z={ZR:+.0f}',
+        origin=(34.0 * sx, YC, ZR - 10.0), shaft=(74.2 * sx, YC, ZR), up=(sx, 0, 0), xdir=(0, 0, -1), exp=(34 * sx, 0, 0),
         h='귀 구멍 4곳을 모터프레임 2·3번 구멍(y=30.5/40.5)에 볼트 3×6 + 너트')
-    for gz in (-5, 45):
+    for gz in (ZR - 35, ZR + 15):
         for dy in (-5, 5):
-            fasten_bolt(S2, (79.0 * sx, YC + dy, gz), (sx, 0, 0), 3.4, f'{side} 구동 모터 귀 체결')
+            fasten_bolt(S2, (59.0 * sx, YC + dy, gz), (sx, 0, 0), 3.4, f'{side} 구동 모터 귀 체결')
 
     # ③ 뒤 구동 휠가이드[육각] + 톱니 휠(Ø60) + 축 고정 볼트 2.6×10 (모두 축 (YC=35.5, ZR=+30) 동축!)
     grp_r = f'spr_{stag}_rear'
-    add(S2, 'caterpillar-wheel-guide', f'{side} 뒤 구동 휠가이드 [육각]', (100.0 * sx, YC, ZR), (26, 30, 30), WHITE, 'disc',
-        f'x=[{87*sx:+.0f},{113*sx:+.0f}] · 모터 육각축(±89..±94.2) 5.2 mm 직결 · 바깥 Ø30 플랜지 궤도 이탈 방지', axis=0,
-        origin=(113.0 * sx, YC, ZR), xdir=(0, 0, sx), up=(-sx, 0, 0), exp=(54 * sx, 0, 0), group=grp_r,
+    add(S2, 'caterpillar-wheel-guide', f'{side} 뒤 구동 휠가이드 [육각]', (80.0 * sx, YC, ZR), (26, 30, 30), WHITE, 'disc',
+        f'x=[{67*sx:+.0f},{93*sx:+.0f}] · 모터 육각축(±69..±74.2) 5.2 mm 직결 · 바깥 Ø30 플랜지 궤도 이탈 방지', axis=0,
+        origin=(93.0 * sx, YC, ZR), xdir=(0, 0, sx), up=(-sx, 0, 0), exp=(54 * sx, 0, 0), group=grp_r,
         h='모터 육각 허브에 끝까지 밀어 끼움')
     add(S2, 'caterpillar-sprocket', f'{side} 뒤 구동 휠 (캐터필러 톱니 휠)', (TRACK_X * sx, YC, ZR), (10, 60, 60), WHITE, 'disc',
         f'x=[{(TRACK_X-5)*sx:+.0f},{(TRACK_X+5)*sx:+.0f}] · 휠가이드 육각 몸통에 동축 결합', axis=0,
         origin=(TRACK_X * sx, YC - 30.0, ZR), xdir=(0, 0, -sx), up=(0, 1, 0), exp=(64 * sx, 0, 0), group=grp_r,
         h='휠가이드 육각 몸통에 끼워 정렬')
-    fasten_tapping(S2, (113.0 * sx, YC, ZR), (sx, 0, 0), f'{side} 뒤 구동 휠 축 고정', group=grp_r)
+    fasten_tapping(S2, (93.0 * sx, YC, ZR), (sx, 0, 0), f'{side} 뒤 구동 휠 축 고정', group=grp_r)
 
     # ④ 앞 아이들러 축 받침: 서포트 7+7=14 mm 4기둥(±55/±75, -55/-45) → axle-guide 바닥 y=30.5 → 축 높이 30.5+5=35.5=YC!
-    for ax_x in (55, 75):
-        for ax_z in (-55, -45):
+    for ax_x in (45, 55):
+        for ax_z in (ZF - 5, ZF + 5):
             add_spacer(S2, (ax_x * sx, TOP, ax_z), (0, 1, 0), 7, f'{side} 앞 축 받침 아래 기둥',
                        nut_face=(ax_x * sx, BOT, ax_z), exp=(20 * sx, 10, -10), note='y [16.5, 23.5]')
             add_spacer(S2, (ax_x * sx, TOP + 7.0, ax_z), (0, 1, 0), 7, f'{side} 앞 축 받침 위 기둥',
                        nut_face=None, exp=(20 * sx, 18, -10), note='7+7=14 mm → y=30.5 (축가이드 축=35.5=YC!)')
-    add(S2, 'axle-guide', f'{side} 앞 아이들러 축가이드', (65.0 * sx, TOP + 14.4 + 4.75, ZF), (28, 9.5, 18), BLUE,
+    add(S2, 'axle-guide', f'{side} 앞 아이들러 축가이드', (50.0 * sx, TOP + 14.4 + 4.75, ZF), (28, 9.5, 18), BLUE,
         note=f'서포트 14 mm 위(하부 베벨 y=30.5 밀착) · Ø3 축 구멍 y=35.9 (축 35.5±0.4 공차 내) · 4볼트 체결',
-        origin=(65.0 * sx, TOP + 14.4, ZF), xdir=(1, 0, 0), up=(0, 1, 0), exp=(24 * sx, 24, -14),
-        h='4개 구멍(±55/±75, -55/-45)을 서포트 7+7 암나사에 볼트 3×6')
-    for ax_x in (55, 75):
-        for ax_z in (-55, -45):
+        origin=(50.0 * sx, TOP + 14.4, ZF), xdir=(1, 0, 0), up=(0, 1, 0), exp=(24 * sx, 24, -14),
+        h='4개 구멍(±45/±55, z=-45/-35)을 서포트 7+7 암나사에 볼트 3×6')
+    for ax_x in (45, 55):
+        for ax_z in (ZF - 5, ZF + 5):
             fasten_bolt(S2, (ax_x * sx, TOP + 14.4 + 2.9, ax_z), (0, 1, 0), 3.3, f'{side} 앞 축가이드 체결', nut=False)
 
     # ⑤ 앞 아이들러 축(shaft-75: x=[±39, ±114]) + 휠가이드[육각] + 톱니 휠(Ø60) (규칙 2.5 궤도 종동륜)
-    add(S2, 'shaft-75', f'{side} 앞 아이들러 축 (75mm Ø3)', (76.5 * sx, YC, ZF), (75, 3, 3), METAL, 'cyl',
-        f'x=[{39*sx:+.0f},{114*sx:+.0f}] · 축가이드 보어(±59..±71) 관통 · y=35.5=YC 동축', axis=0,
-        origin=(76.5 * sx, YC - 1.5, ZF), xdir=(1, 0, 0), up=(0, 1, 0), exp=(44 * sx, 0, -18),
+    add(S2, 'shaft-75', f'{side} 앞 아이들러 축 (75mm Ø3)', (61.5 * sx, YC, ZF), (75, 3, 3), METAL, 'cyl',
+        f'x=[{24*sx:+.0f},{99*sx:+.0f}] · 축가이드 보어(±44..±56) 관통 · y=35.5=YC 동축', axis=0,
+        origin=(61.5 * sx, YC - 1.5, ZF), xdir=(1, 0, 0), up=(0, 1, 0), exp=(44 * sx, 0, -18),
         h='축가이드 Ø3 구멍을 관통해 바깥으로 끼움')
     grp_f = f'spr_{stag}_front'
-    add(S2, 'caterpillar-wheel-guide', f'{side} 앞 아이들러 휠가이드 [육각]', (100.0 * sx, YC, ZF), (26, 30, 30), WHITE, 'disc',
-        f'x=[{87*sx:+.0f},{113*sx:+.0f}] · 앞 축 동축 장착 · Ø30 플랜지 궤도 이탈 방지', axis=0,
-        origin=(113.0 * sx, YC, ZF), xdir=(0, 0, sx), up=(-sx, 0, 0), exp=(54 * sx, 0, -18), group=grp_f,
+    add(S2, 'caterpillar-wheel-guide', f'{side} 앞 아이들러 휠가이드 [육각]', (80.0 * sx, YC, ZF), (26, 30, 30), WHITE, 'disc',
+        f'x=[{67*sx:+.0f},{93*sx:+.0f}] · 앞 축 동축 장착 · Ø30 플랜지 궤도 이탈 방지', axis=0,
+        origin=(93.0 * sx, YC, ZF), xdir=(0, 0, sx), up=(-sx, 0, 0), exp=(54 * sx, 0, -18), group=grp_f,
         h='앞 아이들러 축에 끼움')
     add(S2, 'caterpillar-sprocket', f'{side} 앞 아이들러 휠 (캐터필러 톱니 휠)', (TRACK_X * sx, YC, ZF), (10, 60, 60), WHITE, 'disc',
         f'x=[{(TRACK_X-5)*sx:+.0f},{(TRACK_X+5)*sx:+.0f}] · 궤도 순환용 종동륜 (규칙 2.5 예외)', axis=0,
@@ -386,17 +386,17 @@ for sx, mport, side in ((-1, 'M1', '왼'), (1, 'M2', '오른')):
 S3 = '03'
 # ① 스피너 모터 지지 기둥 서포트 25 × 4 (x=-15/+35, z=-45/-35 · 경첩 z=-55와 +10 mm 완전 분리!)
 for sx_m in (-15, 35):
-    for sz_m in (-45, -35):
+    for sz_m in (SPIN_Z - 5, SPIN_Z + 5):
         add_spacer(S3, (sx_m, TOP, sz_m), (0, 1, 0), 25, '스피너 모터 기둥',
-                   nut_face=(sx_m, BOT, sz_m), exp=(0, 18, -22), note=f'({sx_m:+d}, {sz_m:+d}) · y [16.5, 41.5]')
+                   nut_face=(sx_m, BOT, sz_m), exp=(0, 18, -22), note=f'({sx_m:+d}, {sz_m:+.0f}) · y [16.5, 41.5]')
 
 # ② 스피너 모터 DC 400rpm (규칙 2.4 무기 전용 400rpm · xdir=(1,0,0) → 축 (0, 60.1, -40.0) · 플러그 x=[67.8,73], z=[-32.6,-27.4] 전면 개방!)
 add(S3, 'dc-motor-400-rs', '스피너 모터 (DC 400rpm, M3)', (10.0, 36.4, SPIN_Z), (60, 33, 20), BLACK, 'servo',
-    f'규칙 2.4 무기 전용 400rpm · 귀 바닥 y=41.5 서포트 25 밀착 · 축 (0, 60.1, {SPIN_Z:+.0f})',
+    f'규칙 2.4 무기 전용 400rpm · 귀 바닥 y=41.5 서포트 25 밀착 · 축 (0, 60.1, {SPIN_Z:+.0f}) · 몸통 x [-20, 40]',
     origin=(10.0, 19.9, SPIN_Z), shaft=(0.0, 60.1, SPIN_Z), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, 32, -24), role='weapon',
-    h='귀 구멍 4곳(-15/+35, -45/-35)을 서포트 25 암나사에 볼트 3×6')
+    h='귀 구멍 4곳(-15/+35, z=-65/-55)을 서포트 25 암나사에 볼트 3×6')
 for sx_m in (-15, 35):
-    for sz_m in (-45, -35):
+    for sz_m in (SPIN_Z - 5, SPIN_Z + 5):
         fasten_bolt(S3, (sx_m, 43.9, sz_m), (0, 1, 0), 2.4, '스피너 모터 귀 체결', nut=False)
 
 # ③ 노란 휠가이드 Ø40 (hub='round': 허브 y [-5.6, +2.4] → origin_y=60.5 시 허브 [54.9, 60.5] 모터 축 완전 결합 · 윗면 y=62.9!)
@@ -438,14 +438,14 @@ for ux, uz, on_spacer in U_HOLES:
 # ── 04 들어올림 웨지 · 서보 4절 링크 (전면 재설계: 경첩·서보·휠가이드·링크·S후크 100% 물리 결합!)
 # ═══════════════════════════════════════════════════════════════════════
 S4 = '04'
-# ① 실제 경첩 hinge-3x3 × 2 (x=±30, z=-60, 피벗 y=19.5 · 고정 날개 z=-55 바닥판 ±25/±35 실구멍 0.000 mm 직결 · 링크 탭 x=[40.5,69]과 +1.5 mm 분리!)
+# ① 실제 경첩 hinge-3x3 × 2 (V4: x=±10, z=-80 · 링크 탭(x 21~49)을 피해 가운데 쪽으로 · V3는 x=±30, z=-60, 피벗 y=19.5 · 고정 날개 z=-55 바닥판 ±25/±35 실구멍 0.000 mm 직결 · 링크 탭 x=[40.5,69]과 +1.5 mm 분리!)
 for sx, side in ((-1, '왼'), (1, '오른')):
-    add(S4, 'hinge-3x3', f'{side} 웨지 경첩 (경첩 3×3)', (30.0 * sx, TOP + 3.0, WEDGE_PZ), (18, 6.0, 23), METAL,
-        note=f'피벗 (z={WEDGE_PZ:.0f}, y={WEDGE_PY:.1f}) · 고정 날개 바닥판 z=-55 (±25/±35) · 가동 날개 웨지판 직결',
-        origin=(30.0 * sx, TOP, WEDGE_PZ), xdir=(0, 0, -1), up=(0, 1, 0), exp=(0, 10, -28),
-        h='고정 날개를 바닥판 z=-55 구멍 2곳(±25/±35)에 볼트 3×6 + 너트')
-    for hx in (25, 35):
-        fasten_bolt(S4, (hx * sx, TOP + 1.0, -55.0), (0, 1, 0), 2.6, f'{side} 웨지 경첩 바닥 체결')
+    add(S4, 'hinge-3x3', f'{side} 웨지 경첩 (경첩 3×3)', (10.0 * sx, TOP + 3.0, WEDGE_PZ), (18, 6.0, 23), METAL,
+        note=f'피벗 (z={WEDGE_PZ:.0f}, y={WEDGE_PY:.1f}) · 고정 날개 바닥판 z=-75 (±5/±15) · 가동 날개 웨지판 직결',
+        origin=(10.0 * sx, TOP, WEDGE_PZ), xdir=(0, 0, -1), up=(0, 1, 0), exp=(0, 10, -28),
+        h='고정 날개를 바닥판 앞 가장자리 z=-75 구멍 2곳(±5/±15)에 볼트 3×6 + 너트')
+    for hx in (5, 15):
+        fasten_bolt(S4, (hx * sx, TOP + 1.0, -75.0), (0, 1, 0), 2.6, f'{side} 웨지 경첩 바닥 체결')
 
 # 웨지 로컬 좌표계 (기본 내림 각도 -WEDGE_A = -9.0° · 피벗 (0, WEDGE_PY=19.5, WEDGE_PZ=-60.0) 기준!)
 # 웨지 기준축: w_fwd = (0, -sin(A), -cos(A)) (앞 방향), w_up = (0, cos(A), -sin(A)) (판 윗면 법선)
@@ -468,7 +468,7 @@ add(S4, 'frame-main-plastic', '웨지판 (메인 플라스틱, 9° 경사)', w_p
     origin=w_plate_o, xdir=W_X, up=W_UP, plane=(2, 1), outline=slanted(80, 1.6, WEDGE_A),
     exp=(0, -14, -46), group='wedge', h='양쪽 경첩 가동 날개(±25/±35, u=5)에 볼트 3×6 + 너트 4벌')
 for sx, side in ((-1, '왼'), (1, '오른')):
-    for hx in (25, 35):
+    for hx in (5, 15):
         # 경첩 가동 날개 v ∈ [-3.0, -2.0], 웨지판 v ∈ [-4.6, -3.0] → 볼트 머리 v=-2.0(위), 너트 v=-4.6..-7.0(아래)
         fasten_bolt(S4, w_pt(hx * sx, 5.0, -2.0), W_UP, 2.6, f'{side} 웨지판 경첩 체결', group='wedge')
 
@@ -488,41 +488,41 @@ for bx in (-35, -15, 15, 35):
 tab_o = w_pt(WEDGE_LINK_X, WEDGE_TAB_U, -3.0)
 tab_c = w_pt(WEDGE_LINK_X - 14.0, WEDGE_TAB_U, -3.0 + 14.0)
 add(S4, 'motor-frame-3x3', '웨지 링크 탭 (모터프레임 3×3)', tab_c, (28, 28, 8), METAL,
-    note=f'웨지판 x=+45/+55(u=15) 2볼트 직결 · 세운 다리 x=[68,69] · 3번 구멍(v=+21) 후크 S35 결합',
+    note=f'웨지판 x=+25/+35(u=15) 2볼트 직결 · 세운 다리 x=[48,49] · 3번 구멍(v=+21) 후크 S35 결합',
     origin=tab_o, xdir=W_X, up=W_UP, exp=(18, -8, -44), group='wedge',
-    h='웨지판 오른쪽 구멍(+45/+55, u=15)에 볼트 3×6 + 너트 2벌')
-for tx in (45, 55):
+    h='웨지판 오른쪽 구멍(+25/+35, u=15)에 볼트 3×6 + 너트 2벌')
+for tx in (25, 35):
     fasten_bolt(S4, w_pt(tx, WEDGE_TAB_U, -2.0), W_UP, 2.6, '웨지 링크 탭 체결', group='wedge')
 
 # ⑤ 웨지 서보 받침 motor-frame-3x3 × 2 (상판 DECK_T=58.1 위 z=-15/+35 · x=+35/+45 바닥 4볼트 · 세운 다리 x=[48,49]!)
-for gz, tag in ((-15, '앞'), (35, '뒤')):
-    add(S4, 'motor-frame-3x3', f'웨지 서보 받침 {tag} (모터프레임 3×3)', (35.0, DECK_T + 14.0, gz), (28, 28, 8), METAL,
-        note=f'상판 구멍 x=+35/+45, z={gz:+d} 2볼트 직결 · 세운 다리 x=[48,49] · 구멍 y=72.1/82.1',
-        origin=(49.0, DECK_T, gz), xdir=(1, 0, 0), up=(0, 1, 0), exp=(20, 24, -8),
+for gz, tag in ((WEDGE_SZ - 15, '앞'), (WEDGE_SZ + 35, '뒤')):
+    add(S4, 'motor-frame-3x3', f'웨지 서보 받침 {tag} (모터프레임 3×3)', (15.0, DECK_T + 14.0, gz), (28, 28, 8), METAL,
+        note=f'상판 구멍 x=+15/+25, z={gz:+.0f} 2볼트 직결 · 세운 다리 x=[28,29] · 구멍 y=72.1/82.1',
+        origin=(29.0, DECK_T, gz), xdir=(1, 0, 0), up=(0, 1, 0), exp=(20, 24, -8),
         h='상판에 볼트 3×6 + 너트 2벌')
-    for sx_b in (35, 45):
+    for sx_b in (15, 25):
         fasten_bolt(S4, (sx_b, DECK_T + 1.0, gz), (0, 1, 0), 2.6, f'웨지 서보 받침 {tag} 상판 체결')
 
 # ⑥ 웨지 서보 servo-digital (OUT1 · 귀 x=[45.6,48.0] 세운 다리 0.0 mm 밀착 · 축 (x=59..64.2, y=77.1, z=0.0)!)
-add(S4, 'servo-digital', '웨지 서보 (OUT1 · 4절링크 구동)', (40.5, WEDGE_SY, 10.0), (33, 20, 40), BLACK, 'servo',
-    f'귀 x=[45.6,48.0] 세운 다리 밀착 · 4볼트 체결 · 축 (y={WEDGE_SY:.1f}, z={WEDGE_SZ:+.0f}) · 스피너(93.2) 아래 +6.1 mm 여유',
-    origin=(24.0, WEDGE_SY, 10.0), shaft=(64.2, WEDGE_SY, WEDGE_SZ), xdir=(0, 0, 1), up=(1, 0, 0),
+add(S4, 'servo-digital', '웨지 서보 (OUT1 · 4절링크 구동)', (20.5, WEDGE_SY, WEDGE_SZ + 10.0), (33, 20, 40), BLACK, 'servo',
+    f'귀 x=[25.6,28.0] 세운 다리 밀착 · 4볼트 체결 · 축 (y={WEDGE_SY:.1f}, z={WEDGE_SZ:+.0f}) · 스피너(93.2) 아래 +6.1 mm 여유',
+    origin=(4.0, WEDGE_SY, WEDGE_SZ + 10.0), shaft=(44.2, WEDGE_SY, WEDGE_SZ), xdir=(0, 0, 1), up=(1, 0, 0),
     exp=(30, 26, -8), h='귀 구멍 4곳을 서보 받침 2·3번 구멍(y=72.1/82.1)에 볼트 3×6 + 너트')
-for gz in (-15, 35):
+for gz in (WEDGE_SZ - 15, WEDGE_SZ + 35):
     for dy in (-5, 5):
-        fasten_bolt(S4, (49.0, WEDGE_SY + dy, gz), (1, 0, 0), 3.4, '웨지 서보 귀 체결')
+        fasten_bolt(S4, (29.0, WEDGE_SY + dy, gz), (1, 0, 0), 3.4, '웨지 서보 귀 체결')
 
-# ⑦ 웨지 크랭크 wheel-guide-30-servo (허브 x=[61..69] 서보 육각축 [59..64.2] 직결 · 평면 외면 x=69.0 = 링크 평면!)
+# ⑦ 웨지 크랭크 wheel-guide-30-servo (허브 x=[41..49] 서보 육각축 [39..44.2] 직결 · 평면 외면 x=49.0 = 링크 평면!)
 tz0, ty0, cz0, cy0, crankA0, linkA0, err0 = solve_wedge_4bar(0.0)
 cr_rad = crankA0 * DEG
 cr_xdir = (0.0, math.sin(cr_rad), math.cos(cr_rad))
-add(S4, 'wheel-guide-30-servo', '웨지 크랭크 (휠가이드 서보)', (65.0, WEDGE_SY, WEDGE_SZ), (8.0, 30, 30), WHITE, 'disc',
+add(S4, 'wheel-guide-30-servo', '웨지 크랭크 (휠가이드 서보)', (WEDGE_LINK_X - 4.0, WEDGE_SY, WEDGE_SZ), (8.0, 30, 30), WHITE, 'disc',
     f'서보 육각축 직결 · 평면 외면 x={WEDGE_LINK_X:.1f} · 상부 크랭크 핀 (z={cz0:.1f}, y={cy0:.1f}) · 0.000 mm 정렬', axis=0,
     origin=(WEDGE_LINK_X, WEDGE_SY, WEDGE_SZ), xdir=cr_xdir, up=(-1, 0, 0), exp=(38, 26, -8), group='crank',
     h='서보 육각축에 끼우고 볼트 2.6×10')
 fasten_tapping(S4, (WEDGE_LINK_X + 0.3, WEDGE_SY, WEDGE_SZ), (1, 0, 0), '웨지 크랭크 축 고정', group='crank')
 
-# ⑧ 4절링크 커플러 frame-s12-pcb (118×8×1.6 · x=[69.0, 70.6] · 구멍 -45(웨지 탭) ↔ +35(크랭크) 핀 간격 L=80.000 mm!)
+# ⑧ 4절링크 커플러 frame-s12-pcb (118×8×1.6 · x=[49.0, 50.6] · 구멍 -45(웨지 탭) ↔ +35(크랭크) 핀 간격 L=80.000 mm!)
 uz_l, uy_l = (cz0 - tz0) / WEDGE_LINK_L, (cy0 - ty0) / WEDGE_LINK_L
 lk_xdir = (0.0, uy_l, uz_l)
 lk_up = (1.0, 0.0, 0.0)
@@ -530,7 +530,7 @@ lk_up = (1.0, 0.0, 0.0)
 lk_cy, lk_cz = ty0 + 45.0 * uy_l, tz0 + 45.0 * uz_l
 add(S4, 'frame-s12-pcb', '웨지 4절링크 푸시로드 (소12 PCB, L=80)', (WEDGE_LINK_X + 0.8, lk_cy, lk_cz),
     (1.6, 118.0 * abs(uy_l) + 8.0 * abs(uz_l), 118.0 * abs(uz_l) + 8.0 * abs(uy_l)), BLACK, 'poly',
-    note=f'x=[69.0,70.6] 양끝 밀착 · 구멍 -45/+35 간격 L=80.0 mm (오차 {err0:.4f} mm) · 축가이드 위 +2.7 mm 통과!',
+    note=f'x=[49.0,50.6] 양끝 밀착 · 구멍 -45/+35 간격 L=80.0 mm (오차 {err0:.4f} mm) · 축가이드 위로 통과',
     origin=(WEDGE_LINK_X, lk_cy, lk_cz), xdir=lk_xdir, up=lk_up,
     plane=(2, 1), outline=slanted(118.0, 8.0, math.atan2(uy_l, uz_l)), exp=(48, 12, -24), group='link',
     h='구멍 -45(웨지 탭)와 +35(크랭크)를 후크 S35 × 2로 회전 결합')
@@ -547,134 +547,127 @@ add(S4, 's-hook-35', '링크 아래 웨지 탭 핀 (후크 S35)', (WEDGE_LINK_X 
 # ── 05 상판 · 전자부 · 투명 덮개 (규칙 7.1: 센서 · LED · 부저 0개 — 블루투스 조종만)
 # ═══════════════════════════════════════════════════════════════════════
 S5 = '05'
-# ① 상판 지지 기둥 서포트 40 × 4 (±55, -15/+55 → 바닥판 ↔ 상판 y=56.5 0.000 mm 직결!)
-for sx in (-1, 1):
-    for sz in (-1, 1):
-        px, pz = 55.0 * sx, 20.0 + 35.0 * sz
-        add_spacer(S5, (px, TOP, pz), (0, 1, 0), 40, '상판 기둥',
-                   nut_face=(px, BOT, pz), exp=(0, 20, 12), note=f'({px:+.0f}, {pz:+.0f}) · y [16.5, 56.5]')
+# ① 상판 지지 기둥 서포트 40 × 4 (바닥판 ↔ 상판 y=56.5). 상판은 플라스틱을 돌려(80 × 120) 놓아 폭이 차체(118) 안쪽에 들어옴
+#    → 바깥쪽 트랙 가드 기둥(x ±58~59)과 안 부딪힘. 기둥 자리는 모터 받침 · 배터리 · 서보 받침과 겹치지 않는 구멍
+DECK_POSTS = [(-25.0, -35.0), (-5.0, -35.0), (-25.0, 75.0), (25.0, 75.0)]
+for px, pz in DECK_POSTS:
+    add_spacer(S5, (px, TOP, pz), (0, 1, 0), 40, '상판 기둥',
+               nut_face=(px, BOT, pz), exp=(0, 20, 12), note=f'({px:+.0f}, {pz:+.0f}) · y [16.5, 56.5]')
 
-# ② 상판 frame-main-plastic (120×80×1.6 · 키트 수량: 메인 PCB 2장은 차체 → 상판은 플라스틱 · y [56.5, 58.1] · z [-20, +60])
-#   플라스틱 판은 가장자리 여백이 5 mm (PCB 4 mm)라 구멍 기준값을 1 mm씩 민다 → 구멍 위치는 PCB와 같음
-plate(S5, 'frame-main-plastic', '상판 (메인 플라스틱 8×12)', (0, DECK_B + 0.8, 20.0), (120, 1.6, 80), BLACK,
-      [u + 1 for u in MAIN_U], [v + 1 for v in MAIN_V], 0, 2,
-      f'y [{DECK_B:.1f}, {DECK_T:.1f}] · z [-20,+60] · 기둥 4개 위 볼트 3×6 체결',
-      origin=(0, DECK_B, 20.0), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, 34, 12), h='상판 기둥 4개 암나사에 볼트 3×6')
-for sx in (-1, 1):
-    for sz in (-1, 1):
-        fasten_bolt(S5, (55.0 * sx, DECK_T, 20.0 + 35.0 * sz), (0, 1, 0), 1.6, '상판 기둥 체결', nut=False)
+# ② 상판 frame-main-plastic 돌려 놓기 (80 × 120 · 키트 수량: 메인 PCB 2장은 차체 → 상판은 플라스틱 · y [56.5, 58.1] · z [-40, +80])
+#    플라스틱 판은 가장자리 여백이 5 mm (PCB 4 mm)라 구멍 기준값을 1 mm씩 민다 → 구멍 위치는 PCB와 같음
+DECK_Z = 20.0
+plate(S5, 'frame-main-plastic', '상판 (메인 플라스틱 8×12)', (0, DECK_B + 0.8, DECK_Z), (80, 1.6, 120), BLACK,
+      [u + 1 for u in MAIN_U], [v + 1 for v in MAIN_V], 2, 0,
+      f'y [{DECK_B:.1f}, {DECK_T:.1f}] · x [-40,+40] · z [-40,+80] · 기둥 4개 위 볼트 3×6 체결 (돌려 놓음)',
+      origin=(0, DECK_B, DECK_Z), xdir=(0, 0, 1), up=(0, 1, 0), exp=(0, 34, 12), h='상판 기둥 4개 암나사에 볼트 3×6')
+for px, pz in DECK_POSTS:
+    fasten_bolt(S5, (px, DECK_T, pz), (0, 1, 0), 1.6, '상판 기둥 체결', nut=False)
 
-# ③ CPU Board 8M (서포트 10 × 4 · 외곽 실구멍 (-55,+5), (-55,+45), (-35,+55), (+15,+55) 0.000 mm 정합!)
-CPU_HOLES = [(-55.0, 5.0), (-55.0, 45.0), (-35.0, 55.0), (15.0, 55.0)]
+# ③ CPU Board 8M (서포트 10 × 4) — 판을 돌려 놓은 만큼 CPU도 180° 돌려 뒤쪽 칸(서보 뒤)에 올림
+#    CPU 외곽 실구멍 4곳 → 상판 구멍 (35, 75) (35, 35) (15, 25) (-35, 25)
+CPU_C = (-2.5, 52.5)
+CPU_HOLES = [(CPU_C[0] + 37.5, CPU_C[1] + 22.5), (CPU_C[0] + 37.5, CPU_C[1] - 17.5),
+             (CPU_C[0] + 17.5, CPU_C[1] - 27.5), (CPU_C[0] - 32.5, CPU_C[1] - 27.5)]
 for bx, bz in CPU_HOLES:
     add_spacer(S5, (bx, DECK_T, bz), (0, 1, 0), 10, 'CPU 받침',
                nut_face=(bx, DECK_B, bz), exp=(0, 42, 14), note=f'({bx:+.0f}, {bz:+.0f}) · CPU 외곽 실구멍 0.0 mm 정합')
-add(S5, 'cpu-board-8m', 'CPU 보드 8M (전압 6V)', (-17.5, DECK_T + 10.0 + 6.75, 27.5), (81, 13.5, 61), BLACK,
-    note='x [-58,+23] · z [-3,+58] · y [68.1,81.6] · 외곽 4구멍 0.000 mm 정합',
-    origin=(-17.5, DECK_T + 10.0, 27.5), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, 52, 14), h='CPU 받침 4개 암나사에 볼트 3×6')
+add(S5, 'cpu-board-8m', 'CPU 보드 8M (전압 6V)', (CPU_C[0], DECK_T + 10.0 + 6.75, CPU_C[1]), (81, 13.5, 61), BLACK,
+    note='x [-43,+38] · z [22,+83] · y [68.1,81.6] · 외곽 4구멍 0.000 mm 정합 · 서보 뒤쪽',
+    origin=(CPU_C[0], DECK_T + 10.0, CPU_C[1]), xdir=(-1, 0, 0), up=(0, 1, 0), exp=(0, 52, 14), h='CPU 받침 4개 암나사에 볼트 3×6')
 for bx, bz in CPU_HOLES:
     fasten_bolt(S5, (bx, DECK_T + 11.6, bz), (0, 1, 0), 1.6, 'CPU 보드 체결', nut=False)
 
-# ⑤ 투명 윗덮개 PC프레임 45×60 × 2 (서포트 30 × 4 · y [88.1, 89.7] → 서보 87.1 위 +1.0 mm, 스피너 93.2 아래 +2.0 mm!)
-for xc, holes_x, tag in ((-40.0, (-35.0, -25.0), '왼'), (10.0, (-5.0, 15.0), '오른')):
-    for hx in holes_x:
-        add_spacer(S5, (hx, DECK_T, -15.0), (0, 1, 0), 30, f'{tag} 윗덮개 기둥',
-                   nut_face=(hx, DECK_B, -15.0), exp=(0, 62, 12), note=f'({hx:+.0f}, -15) · y [58.1, 88.1]')
-    add(S5, 'pc-frame-45x60', f'{tag} 투명 윗덮개 (PC 프레임)', (xc, DECK_T + 30.8, 11.0), (45, 1.6, 60), CLEAR,
-        note=f'x [{xc-22.5:+.1f},{xc+22.5:+.1f}] · z [-19,+41] · 앞 실구멍 z=-15 2볼트 0.000 mm 정합',
-        origin=(xc, DECK_T + 30.0, 11.0), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, 74, 12),
-        h='덮개 기둥 2개 암나사에 볼트 3×6')
-    for hx in holes_x:
-        fasten_bolt(S5, (hx, DECK_T + 31.6, -15.0), (0, 1, 0), 1.6, f'{tag} 투명 윗덮개 체결', nut=False)
-
-# ⑥ 블루투스 모듈 bt-module (조종 · 상판 아래에 뒤집어 매달기)
-#   V3의 뒤 벽을 뺐으므로 상판 아래 · 배터리 위 빈칸(y 40.3 ~ 56.5)으로 옮김. 서포트 5 × 2 (수나사는 상판 위로 · 너트)
+# ④ 블루투스 모듈 bt-module (조종 · 상판 아래에 뒤집어 매달기) — 배터리 위 · 상판 아래 빈칸 (y 40.3 ~ 56.5)
 BT_Y = DECK_B - 5.0   # 51.5: 모듈 기판 뒷면
-BT_Z = 24.0           # 모듈 구멍 (±15, -11) → 상판 구멍 (±15, +35)
+BT_PZ = -5.0          # 받침 서포트 구멍 줄 z
+BT_Z = BT_PZ - 11.0   # 모듈 구멍 (±15, +11) → 상판 구멍 (±15, -5)
 for bx in (-15.0, 15.0):
-    add_spacer(S5, (bx, DECK_B, 35.0), (0, -1, 0), 5, '블루투스 받침',
-               nut_face=(bx, DECK_T, 35.0), exp=(0, -12, 0), note=f'({bx:+.0f}, +35) · y [{BT_Y:.1f}, {DECK_B:.1f}] · 상판 아래')
+    add_spacer(S5, (bx, DECK_B, BT_PZ), (0, -1, 0), 5, '블루투스 받침',
+               nut_face=(bx, DECK_T, BT_PZ), exp=(0, -12, 0), note=f'({bx:+.0f}, {BT_PZ:+.0f}) · y [{BT_Y:.1f}, {DECK_B:.1f}] · 상판 아래')
 add(S5, 'bt-module', '블루투스 모듈 (조종)', (0.0, BT_Y - 4.75, BT_Z), (48, 9.5, 28), BLUE,
     note=f'상판 아래 뒤집어 매달기 · x [-24,+24] · z [{BT_Z-14:.0f},{BT_Z+14:.0f}] · y [{BT_Y-9.5:.1f},{BT_Y:.1f}] · 배터리 위',
     origin=(0.0, BT_Y, BT_Z), xdir=(1, 0, 0), up=(0, -1, 0), exp=(0, -22, 0), use='조종 — 스마트폰 블루투스로 주행 · 웨지 · 스피너 조작',
     h='받침 서포트 2개 암나사에 아래에서 볼트 3×6')
 for bx in (-15.0, 15.0):
-    fasten_bolt(S5, (bx, BT_Y - 1.6, 35.0), (0, -1, 0), 1.6, '블루투스 모듈 체결', nut=False)
+    fasten_bolt(S5, (bx, BT_Y - 1.6, BT_PZ), (0, -1, 0), 1.6, '블루투스 모듈 체결', nut=False)
 
 # ═══════════════════════════════════════════════════════════════════════
 # ── 06 트랙 가드 · 불꽃 장갑 · 앞 갈고리 날
 # ═══════════════════════════════════════════════════════════════════════
 S6 = '06'
-GUARD_X = 98.0    # 트랙 가드 중16 PCB 중심 X = ±98.0 (x ∈ [±89, ±107] · 구멍 ±93/±98/±103)
+GUARD_X = 78.0    # 트랙 가드 중16 PCB 중심 X = ±78.0 (x ∈ [±69, ±87] · 구멍 ±73/±78/±83)
 GUARD_B = 74.5    # 트랙 가드 아랫면 y=74.5 (l-frame-2x6 높이 16.5+58=74.5 정확 일치! 트랙 러버 71.0 위 +3.5 mm!)
 GUARD_T = 76.1    # 트랙 가드 윗면 y=76.1
+GUARD_Z = (-25.0, 5.0)   # 가드 기둥 줄 (이음 판 · 모터 받침 · 배터리 받침 · 상판 기둥 구멍을 피한 자리)
+ARMOR_Z = (-15.0, 25.0)  # 불꽃 장갑 받침 줄
 
 for sx, side in ((-1, '왼'), (1, '오른')):
-    # ① 트랙 가드 수직 기둥 l-frame-2x6 × 2 (z=-35, +55 · 바닥 ±65/±75 4볼트 · 세운 다리 x=[±78, ±79], y=[16.5, 74.5])
-    # ② 역방향 외팔보 팔 motor-frame-3x3 × 2 (세운 다리 x=[±79, ±80] 기둥 밀착 2볼트 · 윗 팔 y=[73.5, 74.5], x=[±79..±107]!)
-    for gz, tag in ((-35.0, '앞'), (55.0, '뒤')):
-        add(S6, 'l-frame-2x6', f'{side} 트랙 가드 기둥 {tag} (L자 2×6)', (70.0 * sx, TOP + 29.0, gz), (18, 58, 8), METAL,
-            note=f'바닥 x={65*sx:+.0f},{75*sx:+.0f} (z={gz:+.0f}) · 세운 다리 x=[{78*sx:+.0f},{79*sx:+.0f}] · y [16.5,74.5]',
-            origin=(79.0 * sx, TOP, gz), xdir=(sx, 0, 0), up=(0, 1, 0), exp=(28 * sx, 26, 0),
-            h='바닥판 구멍 ±65/±75에 볼트 3×6 + 너트 2벌')
-        for dx in (65.0, 75.0):
+    # ① 트랙 가드 수직 기둥 l-frame-2x6 × 2 (바닥 ±45/±55 · 세운 다리 x=[±58, ±59], y=[16.5, 74.5])
+    # ② 역방향 외팔보 팔 motor-frame-3x3 × 2 (세운 다리 x=[±59, ±60] 기둥 밀착 2볼트 · 윗 팔 y=[73.5, 74.5], x=[±59..±87])
+    for gz, tag in ((GUARD_Z[0], '앞'), (GUARD_Z[1], '뒤')):
+        add(S6, 'l-frame-2x6', f'{side} 트랙 가드 기둥 {tag} (L자 2×6)', (50.0 * sx, TOP + 29.0, gz), (18, 58, 8), METAL,
+            note=f'바닥 x={45*sx:+.0f},{55*sx:+.0f} (z={gz:+.0f}) · 세운 다리 x=[{58*sx:+.0f},{59*sx:+.0f}] · y [16.5,74.5]',
+            origin=(59.0 * sx, TOP, gz), xdir=(sx, 0, 0), up=(0, 1, 0), exp=(28 * sx, 26, 0),
+            h='바닥판 구멍 ±45/±55에 볼트 3×6 + 너트 2벌')
+        for dx in (45.0, 55.0):
             fasten_bolt(S6, (dx * sx, TOP + 1.0, gz), (0, 1, 0), 2.6, f'{side} 가드 기둥 {tag} 바닥 체결')
 
-        add(S6, 'motor-frame-3x3', f'{side} 트랙 가드 상부 팔 {tag} (모터프레임 3×3)', (93.0 * sx, GUARD_B - 14.0, gz), (28, 28, 8), METAL,
-            note=f'기둥 외면(x={79*sx:+.0f}) 밀착 2볼트(y=60.5/70.5) · 수평 팔 y=[73.5,74.5] 구멍 ±93/±103!',
-            origin=(79.0 * sx, GUARD_B, gz), xdir=(-sx, 0, 0), up=(0, -1, 0), exp=(40 * sx, 34, 0),
+        add(S6, 'motor-frame-3x3', f'{side} 트랙 가드 상부 팔 {tag} (모터프레임 3×3)', (73.0 * sx, GUARD_B - 14.0, gz), (28, 28, 8), METAL,
+            note=f'기둥 외면(x={59*sx:+.0f}) 밀착 2볼트(y=60.5/70.5) · 수평 팔 y=[73.5,74.5] 구멍 ±73/±83!',
+            origin=(59.0 * sx, GUARD_B, gz), xdir=(-sx, 0, 0), up=(0, -1, 0), exp=(40 * sx, 34, 0),
             h='가드 기둥 y=60.5/70.5 구멍에 볼트 3×6 + 너트 2벌')
         for gy in (60.5, 70.5):
-            fasten_bolt(S6, (80.0 * sx, gy, gz), (sx, 0, 0), 2.0, f'{side} 가드 팔 {tag} 기둥 체결')
+            fasten_bolt(S6, (60.0 * sx, gy, gz), (sx, 0, 0), 2.0, f'{side} 가드 팔 {tag} 기둥 체결')
 
-    # ③ 트랙 가드 frame-m16-pcb (x=[±89, ±107] · y=[74.5, 76.1] · z=[-79, +79] · 상부 팔 ±93/±103 4볼트 0.000 mm 직결!)
+    # ③ 트랙 가드 frame-m16-pcb (x=[±69, ±87] · y=[74.5, 76.1] · z=[-79, +79] · 상부 팔 ±73/±83 4볼트 직결)
     plate(S6, 'frame-m16-pcb', f'{side} 트랙 가드 (중16 PCB)', (GUARD_X * sx, GUARD_B + 0.8, 0.0), (18, 1.6, 158), BLACK,
-          M16_U, ROW3, 2, 0, f'x=[{89*sx:+.0f},{107*sx:+.0f}] · y=[74.5,76.1] · 상부 팔 위 4볼트 직결',
+          M16_U, ROW3, 2, 0, f'x=[{69*sx:+.0f},{87*sx:+.0f}] · y=[74.5,76.1] · 상부 팔 위 4볼트 직결',
           origin=(GUARD_X * sx, GUARD_B, 0.0), xdir=(0, 0, 1), up=(0, 1, 0), exp=(54 * sx, 44, 0),
-          h='상부 팔 구멍 ±93/±103(z=-35/+55)에 볼트 3×6 + 너트 4벌 (머리 아래)')
-    for gz in (-35.0, 55.0):
-        for gx in (93.0, 103.0):
+          h='상부 팔 구멍 ±73/±83에 볼트 3×6 + 너트 4벌 (머리 아래)')
+    for gz in GUARD_Z:
+        for gx in (73.0, 83.0):
             fasten_bolt(S6, (gx * sx, GUARD_B - 1.0, gz), (0, -1, 0), 2.6, f'{side} 트랙 가드 체결')
 
-    # 가드 상부 장식 캡너트 (z=+5, +75 중앙 구멍 x=±98 · 0.000 mm 정합 · 규칙 10.2 동축 돔 위!)
-    for cz in (5.0, 75.0):
+    # 가드 상부 장식 캡너트 (z=+15, +75 중앙 구멍 x=±78)
+    for cz in (15.0, 75.0):
         fasten_bolt(S6, (GUARD_X * sx, GUARD_B, cz), (0, -1, 0), 1.6, f'{side} 가드 캡너트 볼트', nut=False)
         fasten_capnut(S6, (GUARD_X * sx, GUARD_T, cz), (0, 1, 0), f'{side} 가드 장식 캡너트')
 
-    # ④ 측면 불꽃 장갑 받침 motor-frame-3x3 × 2 (z=-25, +15 · 트랙 가드 위 ±93/±103 4볼트 · 아래 세운 다리 x=[±116, ±117] 트랙 +6 mm 외측!)
-    for gz, tag in ((-25.0, '앞'), (15.0, '뒤')):
-        add(S6, 'motor-frame-3x3', f'{side} 불꽃 장갑 받침 {tag} (모터프레임 3×3)', (103.0 * sx, GUARD_T + 1.0 - 14.0, gz), (28, 28, 8), METAL,
-            note=f'트랙 가드 위 ±93/±103 체결 · 아래 세운 다리 x=[{116*sx:+.0f},{117*sx:+.0f}] (트랙 ±110과 +6 mm 여유!)',
-            origin=(117.0 * sx, GUARD_T + 1.0, gz), xdir=(sx, 0, 0), up=(0, -1, 0), exp=(64 * sx, 38, 0),
-            h='트랙 가드 ±93/±103 구멍에 볼트 3×6 + 너트 2벌')
-        for gx in (93.0, 103.0):
+    # ④ 측면 불꽃 장갑 받침 motor-frame-3x3 × 2 (트랙 가드 위 ±73/±83 4볼트 · 아래 세운 다리 x=[±96, ±97] 트랙 +6 mm 외측)
+    for gz, tag in ((ARMOR_Z[0], '앞'), (ARMOR_Z[1], '뒤')):
+        add(S6, 'motor-frame-3x3', f'{side} 불꽃 장갑 받침 {tag} (모터프레임 3×3)', (83.0 * sx, GUARD_T + 1.0 - 14.0, gz), (28, 28, 8), METAL,
+            note=f'트랙 가드 위 ±73/±83 체결 · 아래 세운 다리 x=[{96*sx:+.0f},{97*sx:+.0f}] (트랙 ±90과 +6 mm 여유!)',
+            origin=(97.0 * sx, GUARD_T + 1.0, gz), xdir=(sx, 0, 0), up=(0, -1, 0), exp=(64 * sx, 38, 0),
+            h='트랙 가드 ±73/±83 구멍에 볼트 3×6 + 너트 2벌')
+        for gx in (73.0, 83.0):
             fasten_bolt(S6, (gx * sx, GUARD_T + 1.0, gz), (0, 1, 0), 2.6, f'{side} 불꽃 장갑 받침 {tag} 체결')
 
-    # ⑤ 측면 불꽃 장갑 battle-i(오른) / battle-j(왼) (x=[±117, ±118.6] · 구멍 y=53.1/63.1, z=-25/+15 4볼트 0.000 mm 직결!)
+    # ⑤ 측면 불꽃 장갑 battle-i(오른) / battle-j(왼) (x=[±97, ±98.6] · 구멍 y=53.1/63.1, z=-15/+25 4볼트)
     b_id = 'battle-i' if sx > 0 else 'battle-j'
-    add(S6, b_id, f'{side} 측면 불꽃 장갑 ({NAMES[b_id].split("(")[0].strip()})', (117.8 * sx, 63.1, -5.0), (1.6, 30, 90), RED, 'poly',
-        f'x=[{117*sx:+.0f},{118.6*sx:+.1f}] · 받침 세운 다리 4볼트(y=53.1/63.1, z=-25/+15) 0.000 mm 직결',
-        plane=(2, 1), outline=(I if sx > 0 else J), origin=(117.0 * sx, 63.1, -5.0), xdir=(0, 0, -1), up=(sx, 0, 0),
+    add(S6, b_id, f'{side} 측면 불꽃 장갑 ({NAMES[b_id].split("(")[0].strip()})', (97.8 * sx, 63.1, 5.0), (1.6, 30, 90), RED, 'poly',
+        f'x=[{97*sx:+.0f},{98.6*sx:+.1f}] · 받침 세운 다리 4볼트(y=53.1/63.1, z=-15/+25) 0.000 mm 직결',
+        plane=(2, 1), outline=(I if sx > 0 else J), origin=(97.0 * sx, 63.1, 5.0), xdir=(0, 0, -1), up=(sx, 0, 0),
         exp=(78 * sx, 28, 0), h='불꽃 장갑 받침 2개(y=53.1/63.1)에 볼트 3×6 + 너트 4벌')
-    for gz in (-25.0, 15.0):
+    for gz in ARMOR_Z:
         for gy in (53.1, 63.1):
-            fasten_bolt(S6, (118.6 * sx, gy, gz), (sx, 0, 0), 2.6, f'{side} 측면 불꽃 장갑 체결')
+            fasten_bolt(S6, (98.6 * sx, gy, gz), (sx, 0, 0), 2.6, f'{side} 측면 불꽃 장갑 체결')
 
-    # ⑥ 앞 갈고리 날 battle-t (트랙 가드 z=-55/-45 위 L자 2×2 × 2 → 눈 받침(-79..-61)과 +2 mm 분리 · 실구멍 0.000 mm 직결!)
-    for gz, tag in ((-55.0, '앞'), (-45.0, '뒤')):
-        add(S6, 'l-frame-2x2', f'{side} 갈고리 날 받침 {tag} (L자 2×2)', (98.0 * sx, GUARD_T + 9.0, gz), (18, 18, 8), METAL,
-            note=f'트랙 가드 ±93/±103(z={gz:+.0f}) 체결 · 세운 다리 x=[{106*sx:+.0f},{107*sx:+.0f}] · 2번 구멍 y=90.1',
-            origin=(107.0 * sx, GUARD_T, gz), xdir=(sx, 0, 0), up=(0, 1, 0), exp=(62 * sx, 46, -16),
-            h='트랙 가드 ±93/±103 구멍에 볼트 3×6 + 너트 2벌')
-        for gx in (93.0, 103.0):
+    # ⑥ 앞 갈고리 날 battle-t (트랙 가드 앞끝 z=-75/-65 위 L자 2×2 × 2 · 실구멍 0.000 mm 직결)
+    for gz, tag in ((-75.0, '앞'), (-65.0, '뒤')):
+        add(S6, 'l-frame-2x2', f'{side} 갈고리 날 받침 {tag} (L자 2×2)', (78.0 * sx, GUARD_T + 9.0, gz), (18, 18, 8), METAL,
+            note=f'트랙 가드 ±73/±83(z={gz:+.0f}) 체결 · 세운 다리 x=[{86*sx:+.0f},{87*sx:+.0f}] · 2번 구멍 y=90.1',
+            origin=(87.0 * sx, GUARD_T, gz), xdir=(sx, 0, 0), up=(0, 1, 0), exp=(62 * sx, 46, -16),
+            h='트랙 가드 ±73/±83 구멍에 볼트 3×6 + 너트 2벌')
+        for gx in (73.0, 83.0):
             fasten_bolt(S6, (gx * sx, GUARD_T + 1.0, gz), (0, 1, 0), 2.6, f'{side} 갈고리 날 받침 {tag} 체결')
-    bt_ox = 108.6 if sx > 0 else -107.0
-    add(S6, 'battle-t', f'{side} 앞 갈고리 날 (배틀무기 T)', (107.8 * sx, 107.5, -53.82), (1.6, 58.6, 40.8), RED, 'poly',
-        f'x=[{107*sx:+.0f},{108.6*sx:+.1f}] · 실구멍 (-1.18/+8.82, 17.4) → (z=-55/-45, y=90.1) 0.000 mm 2볼트 직결!',
-        plane=(2, 1), outline=[(-v, u) for u, v in T], origin=(bt_ox, 107.5, -53.82), xdir=(0, 0, 1), up=(-1, 0, 0),
-        exp=(76 * sx, 54, -24), h='갈고리 받침 2개 2번 구멍(y=90.1, z=-55/-45)에 볼트 3×6 + 너트 2벌')
-    for gz in (-55.0, -45.0):
-        fasten_bolt(S6, (108.6 * sx, 90.1, gz), (sx, 0, 0), 2.6, f'{side} 앞 갈고리 날 체결')
+    bt_ox = 88.6 if sx > 0 else -87.0
+    add(S6, 'battle-t', f'{side} 앞 갈고리 날 (배틀무기 T)', (87.8 * sx, 107.5, -73.82), (1.6, 58.6, 40.8), RED, 'poly',
+        f'x=[{87*sx:+.0f},{88.6*sx:+.1f}] · 실구멍 → (z=-75/-65, y=90.1) 0.000 mm 2볼트 직결!',
+        plane=(2, 1), outline=[(-v, u) for u, v in T], origin=(bt_ox, 107.5, -73.82), xdir=(0, 0, 1), up=(-1, 0, 0),
+        exp=(76 * sx, 54, -24), h='갈고리 받침 2개 2번 구멍(y=90.1, z=-75/-65)에 볼트 3×6 + 너트 2벌')
+    for gz in (-75.0, -65.0):
+        fasten_bolt(S6, (88.6 * sx, 90.1, gz), (sx, 0, 0), 2.6, f'{side} 앞 갈고리 날 체결')
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -729,7 +722,7 @@ assert c_cpu == 1 and c_130 == 2 and c_400 == 1 and c_ext == 0 and c_srv == 1, '
 SHEET_INFO = OrderedDict([
     ('00', ('전체 조립도 (V4 · 메인 2장 차체 · 센서 0)', None)),
     ('01', ('섀시 (메인 PCB 2장 차체 · 중프레임 이음 · 배터리)', S1)),
-    ('02', ('무한궤도 구동부 (DC 130×2 · 앞/뒤 축 YC=35.5 수평 · 마디 36×2)', S2)),
+    ('02', (f'무한궤도 구동부 (DC 130×2 · 앞/뒤 축 YC=35.5 수평 · 마디 {len(LINKS)}×2)', S2)),
     ('03', ('스피너 무기 (DC 400rpm · 노란 휠가이드 Ø40 · 별 날 U 세트)', S3)),
     ('04', ('들어올림 웨지 · 서보 4절 링크 (경첩 3×3 · L=80 소12 · 후크 S35)', S4)),
     ('05', ('상판 · CPU · 투명 덮개 · 블루투스', S5)),
@@ -814,7 +807,7 @@ for no, (title, grp) in SHEET_INFO.items():
 OVERALL_NOTES = [
     f'썬더 웨지 V4 · 구조 {struct_count} + 체결 {fastener_count} = 실체 {len(P)}개 · 약 {TOTAL_G:.0f} g',
     f'4절링크 웨지(R=10/L=80/소12 · 오차 {max_link_err:.4f} mm · 토크 {WEDGE_TORQUE_ADV:.2f}× · 0°~{WEDGE_LIFT_MAX:.0f}°) ↔ 스피너(Ø97) 여유 +{min_wedge_spin_gap:.1f} mm',
-    f'무한궤도 36마디×2 · 앞/뒤 축 YC={YC:.1f} mm 수평 · 지상 접지 y=0.0 mm · CG ({CG_X:+.1f}, {CG_Y:.1f}, {CG_Z:+.1f}) mm',
+    f'무한궤도 {len(LINKS)}마디×2 · 앞/뒤 축 YC={YC:.1f} mm 수평 · 지상 접지 y=0.0 mm · CG ({CG_X:+.1f}, {CG_Y:.1f}, {CG_Z:+.1f}) mm',
     f'궤도 약 {SPEED:.2f} m/s · 스피너 400rpm(날 끝 {TIP:.2f} m/s) · 실물 Three.js 메시/구멍 0오류 검증',
 ]
 
@@ -825,23 +818,23 @@ def make_motion():
     title_block(sv, '07', '웨지 서보 4절 링크 & 스피너 확대 상세도 (규칙 10.6 · 10.7)',
                 f'4절링크 오차 {max_link_err:.4f} mm · 토크 {WEDGE_TORQUE_ADV:.2f}× · 웨지↔스피너 여유 +{min_wedge_spin_gap:.1f} mm')
 
-    # ① 상단: 측면 확대 Y-Z (x=+69.0 링크 평면 기준 · 서보/크랭크/소12 링크/S후크/웨지 탭/경첩/스피너!)
+    # ① 상단: 측면 확대 Y-Z (x=+49.0 링크 평면 기준 · 서보/크랭크/소12 링크/S후크/웨지 탭/경첩/스피너!)
     ox, oy = 45, 96
-    sv.text(ox, oy, f'① [측면 확대 Y-Z · x=+69.0 mm 평면] 서보 OUT1 → 상부 크랭크(R=10) → 소12 링크(L=80) → 후크 S35 × 2 → 웨지(0°↔{WEDGE_LIFT_MAX:.0f}°)', 11.6, '#1d2230', 700)
+    sv.text(ox, oy, f'① [측면 확대 Y-Z · x=+49.0 mm 평면] 서보 OUT1 → 상부 크랭크(R=10) → 소12 링크(L=80) → 후크 S35 × 2 → 웨지(0°↔{WEDGE_LIFT_MAX:.0f}°)', 11.6, '#1d2230', 700)
     sv.add(f'<rect x="{ox}" y="{oy + 12}" width="1170" height="520" fill="url(#g)" stroke="#aab4c3" stroke-dasharray="4 3"/>')
     S1_ = 3.1
-    sz = lambda z: ox + 770 + z * S1_
+    sz = lambda z: ox + 700 + z * S1_
     sy = lambda y: oy + 495 - y * S1_
 
     sv.add(f'<line x1="{ox+20}" y1="{sy(0):.1f}" x2="{ox+1150}" y2="{sy(0):.1f}" stroke="#1d2230" stroke-width="2"/>')
     sv.text(ox + 28, sy(0) - 6, '아레나 지면 y = 0.0 mm (러버 하단 접지)', 9.0, '#445', 700)
 
-    sv.add(f'<rect x="{sz(-59):.1f}" y="{sy(TOP):.1f}" width="{118*S1_:.1f}" height="{1.6*S1_:.1f}" fill="{BLACK}"/>')
-    sv.add(f'<rect x="{sz(-19):.1f}" y="{sy(DECK_T):.1f}" width="{78*S1_:.1f}" height="{1.6*S1_:.1f}" fill="{BLACK}"/>')
+    sv.add(f'<rect x="{sz(-79):.1f}" y="{sy(TOP):.1f}" width="{158*S1_:.1f}" height="{1.6*S1_:.1f}" fill="{BLACK}"/>')
+    sv.add(f'<rect x="{sz(-40):.1f}" y="{sy(DECK_T):.1f}" width="{120*S1_:.1f}" height="{1.6*S1_:.1f}" fill="{BLACK}"/>')
     for wz in (ZF, ZR):
         sv.add(f'<circle cx="{sz(wz):.1f}" cy="{sy(YC):.1f}" r="{35.5*S1_:.1f}" fill="none" stroke="#b9c2cf" stroke-width="1.8" stroke-dasharray="5 3"/>')
-    sv.add(f'<rect x="{sz(-10):.1f}" y="{sy(87.1):.1f}" width="{40*S1_:.1f}" height="{20*S1_:.1f}" fill="#3a3f4a" fill-opacity="0.25" stroke="#1d2230" stroke-width="1.4"/>')
-    sv.text(sz(10), sy(88.8), '서보 OUT1 (받침 4볼트 밀착)', 8.8, '#1d2230', 700, 'middle')
+    sv.add(f'<rect x="{sz(WEDGE_SZ-10):.1f}" y="{sy(87.1):.1f}" width="{40*S1_:.1f}" height="{20*S1_:.1f}" fill="#3a3f4a" fill-opacity="0.25" stroke="#1d2230" stroke-width="1.4"/>')
+    sv.text(sz(WEDGE_SZ+10), sy(88.8), '서보 OUT1 (받침 4볼트 밀착)', 8.8, '#1d2230', 700, 'middle')
     sv.add(f'<circle cx="{sz(WEDGE_SZ):.1f}" cy="{sy(WEDGE_SY):.1f}" r="{15*S1_:.1f}" fill="#fff" fill-opacity="0.8" stroke="#2f6fe0" stroke-width="1.6"/>')
     sv.add(f'<circle cx="{sz(WEDGE_SZ):.1f}" cy="{sy(WEDGE_SY):.1f}" r="4.5" fill="#2f6fe0"/>')
     sv.text(sz(WEDGE_SZ) + 12, sy(WEDGE_SY) - 10, f'서보 축 S (0, {WEDGE_SY:.1f})', 8.8, '#2f6fe0', 700)
@@ -850,7 +843,7 @@ def make_motion():
     sv.text(sz(SPIN_Z), sy(SPIN_Y + 4.5), f'스피너 Ø97 별 날 (y={SPIN_Y:.1f} mm · {WEDGE_LIFT_MAX:.0f}° 웨지 위 +{min_wedge_spin_gap:.1f} mm 여유!)', 9.2, RED, 700, 'middle')
 
     sv.add(f'<circle cx="{sz(WEDGE_PZ):.1f}" cy="{sy(WEDGE_PY):.1f}" r="5.5" fill="{YELLOW}" stroke="#1d2230" stroke-width="1.6"/>')
-    sv.text(sz(WEDGE_PZ) + 8, sy(WEDGE_PY) + 16, f'경첩 핀 P (-60, 19.5)', 8.8, '#1d2230', 700)
+    sv.text(sz(WEDGE_PZ) + 8, sy(WEDGE_PY) + 16, f'경첩 핀 P ({WEDGE_PZ:.0f}, 19.5)', 8.8, '#1d2230', 700)
     for ld, col, dash, lb in ((0.0, '#1d5fd6', '', '기본 0° (9° 경사 · 앞 끝 y=2.4 mm)'),
                               (WEDGE_LIFT_MAX, RED, '7 3', f'최대 +{WEDGE_LIFT_MAX:.0f}° 리프트 (앞 끝 y=60.5 mm)')):
         tz, ty, cz, cy, ca_d, _, _ = solve_wedge_4bar(ld)
@@ -868,14 +861,14 @@ def make_motion():
 
     sv.add(f'<circle cx="{sz(CG_Z):.1f}" cy="{sy(CG_Y):.1f}" r="6" fill="{GREEN}" stroke="#1d2230" stroke-width="1.5"/>')
     sv.text(sz(CG_Z) + 10, sy(CG_Y) + 4, f'CG (y={CG_Y:.1f}, z={CG_Z:+.1f})', 8.8, GREEN, 700)
-    sv.text(ox + 16, oy + 526, f'평면 정합: 서보 크랭크 외면 x=+69.0 = 웨지 탭 외면 x=+69.0 = 소12 커플러 내면 x=+69.0 (축가이드 위 +2.7 mm · 모터 위 +31.1 mm 통과!)', 9.1, '#1d2230', 700)
+    sv.text(ox + 16, oy + 526, f'평면 정합: 서보 크랭크 외면 x=+49.0 = 웨지 탭 외면 x=+49.0 = 소12 커플러 내면 x=+49.0 (축가이드 위 +2.7 mm · 모터 위 +31.1 mm 통과!)', 9.1, '#1d2230', 700)
 
     # ② 하단 좌: X-Y 단면도
     oy2 = 648
     sv.text(ox, oy2, '② [정면 단면 X-Y] 서보 ↔ 휠가이드 ↔ 소12 링크 ↔ S후크 ↔ 웨지 탭 0.0 mm 밀착 구조 (우측 확대)', 11.5, '#1d2230', 700)
     sv.add(f'<rect x="{ox}" y="{oy2 + 12}" width="640" height="470" fill="url(#g)" stroke="#aab4c3" stroke-dasharray="4 3"/>')
     Sx = 4.2
-    mx = lambda x: ox + 40 + (x - 15) * Sx
+    mx = lambda x: ox + 40 + (x + 20 - 15) * Sx  # 그림 좌표는 V3 기준(+20) — V4는 궤도가 20 mm 안쪽
     my = lambda y: oy2 + 450 - y * Sx
     sv.add(f'<line x1="{ox+20}" y1="{my(0):.1f}" x2="{ox+620}" y2="{my(0):.1f}" stroke="#1d2230" stroke-width="1.8"/>')
     sv.add(f'<rect x="{mx(15):.1f}" y="{my(TOP):.1f}" width="{64*Sx:.1f}" height="{1.6*Sx:.1f}" fill="{BLACK}"/>')
@@ -894,8 +887,8 @@ def make_motion():
     sv.add(f'<rect x="{mx(89):.1f}" y="{my(76.1):.1f}" width="{18*Sx:.1f}" height="{1.6*Sx:.1f}" fill="{BLACK}"/>')
     sv.add(f'<rect x="{mx(88):.1f}" y="{my(71.0):.1f}" width="{22*Sx:.1f}" height="{71*Sx:.1f}" fill="#33363c" fill-opacity="0.22" stroke="#33363c" stroke-dasharray="4 2"/>')
     sv.add(f'<rect x="{mx(117):.1f}" y="{my(78.1):.1f}" width="{1.6*Sx:.1f}" height="{30*Sx:.1f}" fill="{RED}" stroke="#1d2230"/>')
-    sv.text(mx(69.8), my(94.5), '링크 x=69..70.6', 8.2, ORANGE, 700, 'middle')
-    sv.text(mx(99), my(35.5), '무한궤도\nx=88..110', 8.5, '#1d2230', 700, 'middle')
+    sv.text(mx(69.8), my(94.5), '링크 x=49..50.6', 8.2, ORANGE, 700, 'middle')
+    sv.text(mx(99), my(35.5), '무한궤도\nx=68..90', 8.5, '#1d2230', 700, 'middle')
     sv.text(mx(122), my(63), '불꽃\n장갑', 8.2, RED, 700)
 
     # ② 하단 우: 핵심 치수표
@@ -909,7 +902,7 @@ def make_motion():
         ('4절 링크', f'R=10 / L=80(소12) / 오차 {max_link_err:.4f} mm / 토크 {WEDGE_TORQUE_ADV:.2f}×'),
         ('웨지 리프트', f'0°(지면 2.4 mm) → {WEDGE_LIFT_MAX:.0f}°(60.5 mm) · 스피너 +{min_wedge_spin_gap:.1f} mm'),
         ('스피너', f'DC 400rpm · Ø97 별 날 · 끝 속도 {TIP:.2f} m/s'),
-        ('구동 속도', f'DC 130rpm × 2 · 마디 36×2 · 약 {SPEED:.2f} m/s'),
+        ('구동 속도', f'DC 130rpm × 2 · 마디 {len(LINKS)}×2 · 약 {SPEED:.2f} m/s'),
     ]
     y = oy2 + 16
     for i, (k, v) in enumerate(rows):
@@ -1014,7 +1007,7 @@ def make_md(all_items):
             up_s = f'up=({p["up"][0]:g},{p["up"][1]:g},{p["up"][2]:g}) · ' if p.get('up') else ''
             a(f"| {n} | {p['name']} | `{p['id']}` | ({c[0]:g}, {c[1]:.1f}, {c[2]:.1f}) | {s[0]:.1f} × {s[1]:.1f} × {s[2]:.1f} | {up_s}{p['note']} |")
         if no == '02':
-            a(f'| · | 궤도 마디 (`caterpillar-link`) × 72 + 궤도 러버 (`caterpillar-rubber`) × 72 | `caterpillar-*` | x=±{TRACK_X:.0f}, r={R_PATH:.1f} | 22 × 3 × 10 | 좌·우 각 36마디 폐루프 (최하단 러버 y=0.0 mm 접지) |')
+            a(f'| · | 궤도 마디 (`caterpillar-link`) × {2*len(LINKS)} + 궤도 러버 (`caterpillar-rubber`) × {2*len(LINKS)} | `caterpillar-*` | x=±{TRACK_X:.0f}, r={R_PATH:.1f} | 22 × 3 × 10 | 좌·우 각 {len(LINKS)}마디 폐루프 (최하단 러버 y=0.0 mm 접지) |')
         a('')
     a('## 6. 조립 순서 (규칙 10.3 연속 체결 그룹화)')
     a('')
