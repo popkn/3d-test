@@ -1,0 +1,89 @@
+{
+  "updated": "2026-12-19T04:18:12.000Z",
+  "robots": [
+    {
+      "id": "bot",
+      "name": "배틀로봇 썬더 웨지 V3",
+      "mods": 6,
+      "file": "bot.js",
+      "version": "3e2f4526d7",
+      "size": 243713,
+      "parts": 43
+    },
+    {
+      "id": "train",
+      "name": "협동 기차 하나로 열차",
+      "mods": 4,
+      "file": "train.js",
+      "version": "f1f959504a",
+      "size": 175165,
+      "parts": 31
+    },
+    {
+      "id": "bigbot",
+      "name": "배틀로봇 썬더 타이탄 6륜",
+      "mods": 7,
+      "file": "bigbot.js",
+      "version": "f1c0de4142",
+      "size": 85937,
+      "parts": 33
+    },
+    {
+      "id": "gatling",
+      "name": "썬더 개틀링 6연장 v3",
+      "mods": 5,
+      "file": "gatling.js",
+      "version": "13b8e8ee27",
+      "size": 188180,
+      "parts": 31
+    },
+    {
+      "id": "scorpion",
+      "name": "크림슨 스콜피온 v4",
+      "mods": 6,
+      "file": "scorpion.js",
+      "version": "80f0b69358",
+      "size": 243383,
+      "parts": 38
+    },
+    {
+      "id": "mechlab",
+      "name": "서보 메커니즘",
+      "mods": 5,
+      "fnOnly": true,
+      "file": "mechlab.js",
+      "version": "6af7e0fafc",
+      "size": 383506,
+      "parts": 24
+    },
+    {
+      "id": "motorlab",
+      "name": "모터 메커니즘",
+      "mods": 5,
+      "fnOnly": true,
+      "file": "motorlab.js",
+      "version": "cd145cf0a3",
+      "size": 376968,
+      "parts": 21
+    },
+    {
+      "id": "dualservo",
+      "name": "서보 2축 메커니즘",
+      "mods": 5,
+      "fnOnly": true,
+      "file": "dualservo.js",
+      "version": "476e7a6995",
+      "size": 168594,
+      "parts": 23
+    },
+    {
+      "id": "engine",
+      "name": "V6 6기통 400RPM 엔진",
+      "mods": 5,
+      "file": "engine.js",
+      "version": "158d772614",
+      "size": 211173,
+      "parts": 27
+    }
+  ]
+}
