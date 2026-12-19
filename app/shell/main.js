@@ -2,7 +2,7 @@
 // 로봇 자체(조립 데이터 · 부품 모양 · 기능)는 완성 로봇 파일(app/robots/)에서 불러온다 → GitHub main에 로봇을 올리면 앱이 자동 업데이트.
 import * as THREE107 from 'three';
 import { createScene, partBounds } from './scene.js';
-import { initRobots, loadRobot, robotCode, checkUpdates, clearRobotCache } from './robots.js';
+import { initRobots, loadRobot, robotCode, checkUpdates, clearRobotCache, sheetList, sheetUrls, thumbUrls } from './robots.js';
 
 var $ = (s) => document.querySelector(s);
 var stage = $("#stage");
@@ -141,8 +141,8 @@ function renderCards() {
     const f = folderOf(r);
     const num = String(robots.indexOf(r) + 1).padStart(2, "0");
     return `<article class="card" data-id="${r.id}" style="animation-delay:${i * 35}ms">
-  <button type="button" class="cmain pr" data-open="${r.id}" aria-label="${esc(r.name)} ${r.fnOnly ? "기능 조작" : "조립 보기"}">
-    <span class="cidx">${num}</span>
+  <button type="button" class="cmain pr" data-open="${r.id}" aria-label="${esc(r.name)} 열기">
+    <span class="cimg"><img alt="" decoding="async" loading="lazy" data-thumb="${r.id}"><span class="cidx">${num}</span></span>
     <span class="names">${f && store.active === "all" ? `<span class="chipf"><i style="background:${f.color}"></i>${esc(f.name)}</span>` : ""}
       <b class="rname">${esc(r.name)}</b>${r.maker ? `<span class="maker">${esc(r.maker)}</span>` : ""}</span>
     <span class="cgo" aria-hidden="true">${I.play}</span>
@@ -151,6 +151,15 @@ function renderCards() {
     <button type="button" class="ibtn pr dl" data-dl="${r.id}" aria-label="${esc(r.name)} 조립 보기 HTML 내려받기">${I.download}</button></div>
 </article>`;
   }).join("");
+  box2.querySelectorAll("img[data-thumb]").forEach(loadThumb);
+}
+// 완성 사진: 앱 안 기본본 → GitHub main. 둘 다 없으면 사진 칸을 비워 둔다
+function loadThumb(img) {
+  const urls = thumbUrls(img.dataset.thumb);
+  let k = 0;
+  img.onerror = () => { if (++k < urls.length) img.src = urls[k]; else img.closest(".cimg")?.classList.add("noimg"); };
+  img.onload = () => img.closest(".cimg")?.classList.add("ok");
+  img.src = urls[0];
 }
 document.getElementById("home").addEventListener("click", (ev) => {
   const o = ev.target.closest("[data-open]"), mv = ev.target.closest("[data-move]"), ed = ev.target.closest("[data-edit]"), dl = ev.target.closest("[data-dl]");
@@ -763,7 +772,7 @@ async function openRobot(id) {
   if (!r) return showHome();
   closeSheet();
   setPlay(false);
-  if (mode === "fn") leaveFn(true);
+  try { if (mode === "fn") leaveFn(true); } catch (e) { console.warn(e); }
   if (view && A) view.scene.remove(A.root);
   if (view && fnRoot) { view.scene.remove(fnRoot); fnRoot = null; }
   cur = null;
@@ -805,7 +814,14 @@ async function openRobot(id) {
   $("#exVal").textContent = "0%";
   $("#bolts").hidden = !A.hasBolts;
   if (A.hasBolts) A.setBolts(st.bolts);
-  $("#modeSw").hidden = !!A.fnOnly || !A.fn;
+  sheetOn = false;
+  $("#viewer").classList.remove("sheetmode");
+  const sheets = await sheetList(id);
+  if (token !== loadToken) return;
+  buildSheets(sheets);
+  const avail = { fn: !!A.fn, sheet: sheets.length > 0, asm: !(A.fnOnly || r.fnOnly) };
+  $("#modeSw").querySelectorAll("button[data-to]").forEach((b) => b.hidden = !avail[b.dataset.to]);
+  $("#modeSw").hidden = Object.values(avail).filter(Boolean).length < 2;
   tbStep.config({ min: 0, max: A.N, value: 0, marks: A.N <= 24 ? A.N : 0 });
   buildMods();
   view.controls.autoRotate = false;
@@ -817,9 +833,18 @@ async function openRobot(id) {
   lastDone = null;
   lastStepTxt = "";
   lastPoseKey = "";
-  if (A.fnOnly && A.fn) {
+  // 들어가면 기능 조작부터 (없으면 조립도 → 조립 단계 순서)
+  if (A.fn) {
     mode = "asm";
     await enterFn(true);
+    return;
+  }
+  if (sheets.length) {
+    setMode("asm", true);
+    st.T = A.N;
+    A.pose(A.N);
+    showSheets();
+    invalidate(true);
     return;
   }
   setMode("asm", true);
@@ -833,7 +858,9 @@ function showHome() {
   $("#loading").hidden = true;
   setPlay(false);
   closePop(true);
-  if (mode === "fn") leaveFn(true);
+  try { if (mode === "fn") leaveFn(true); } catch (e) { console.warn(e); }
+  mode = "asm";
+  hideSheets();
   if (view && A) view.scene.remove(A.root);
   if (view && fnRoot) { view.scene.remove(fnRoot); fnRoot = null; }
   cur = null;
@@ -895,8 +922,9 @@ new ResizeObserver(() => {
   if (on) $("#pages").style.height = `${on.offsetHeight}px`;
 }).observe($("#player"));
 function setModeLabel() {
+  const on = sheetOn ? "sheet" : mode;
   $("#modeSw").querySelectorAll("button[data-to]").forEach((b) => {
-    b.setAttribute("aria-pressed", String(b.dataset.to === mode));
+    b.setAttribute("aria-pressed", String(b.dataset.to === on));
   });
 }
 function setMode(m, instant) {
@@ -1016,7 +1044,8 @@ async function enterFn(instant) {
 function leaveFn(instant) {
   if (mode !== "fn" || !A) return;
   const F = A.fn;
-  F.exit();
+  // 로봇 파일마다 exit가 없을 수 있다 (서보 2축 메커니즘) → 없어도 화면 전환은 계속
+  try { F.exit?.(); } catch (e) { console.warn("기능 조작 종료 실패", e); }
   if (fnRoot) {
     view.scene.remove(fnRoot);
     fnRoot = null;
@@ -1033,11 +1062,105 @@ function leaveFn(instant) {
 $("#modeSw").addEventListener("click", (ev) => {
   if (!A) return;
   const b = ev.target.closest("button[data-to]");
-  if (!b || b.dataset.to === mode) return;
+  const to = b?.dataset.to;
+  if (!b || to === (sheetOn ? "sheet" : mode)) return;
   buzz();
-  if (b.dataset.to === "fn") enterFn();
-  else leaveFn();
+  if (to === "sheet") {
+    if (mode === "fn") leaveFn(true);
+    setPlay(false);
+    showSheets();
+    return;
+  }
+  hideSheets();
+  if (to === "fn") enterFn();
+  else {
+    leaveFn();
+    // 조립 단계로 오면 처음부터 재생
+    if (st.T >= A.N - 1e-3) {
+      st.T = 0;
+      st.goal = null;
+      lastPoseKey = "";
+      setPlay(true);
+    }
+  }
 });
+
+// ───────── 조립도 (도면 SVG · 옆으로 넘기기 · 눌러서 확대) ─────────
+var sheetOn = false, sheetItems = [], sheetIdx = 0;
+function buildSheets(list) {
+  sheetItems = list;
+  sheetIdx = 0;
+  const strip = $("#sstrip");
+  strip.innerHTML = list.map((it, i) => `<figure class="spage" data-i="${i}"><img alt="${esc(it.title)}" decoding="async" ${i < 2 ? "" : 'loading="lazy"'} data-src="${i}"></figure>`).join("");
+  strip.querySelectorAll("img").forEach((img) => {
+    const urls = sheetUrls(cur?.id || "", list[Number(img.dataset.src)].file);
+    let k = 0;
+    img.onerror = () => { if (++k < urls.length) img.src = urls[k]; };
+    img.src = urls[0];
+  });
+  strip.scrollLeft = 0;
+  syncSheetBar();
+}
+function syncSheetBar() {
+  const n = sheetItems.length, it = sheetItems[sheetIdx];
+  $("#sNo").innerHTML = `${String(sheetIdx + 1).padStart(2, "0")}<em> / ${String(n).padStart(2, "0")}</em>`;
+  $("#sTitle").textContent = it ? it.title : "";
+  $("#sPrev").disabled = sheetIdx <= 0;
+  $("#sNext").disabled = sheetIdx >= n - 1;
+}
+function goSheet(i, smooth = true) {
+  const strip = $("#sstrip");
+  sheetIdx = clamp(i, 0, sheetItems.length - 1);
+  strip.querySelectorAll(".spage.zoom").forEach(unzoom);
+  strip.scrollTo({ left: sheetIdx * strip.clientWidth, behavior: smooth && !REDUCE.matches ? "smooth" : "auto" });
+  syncSheetBar();
+}
+function unzoom(pg) {
+  pg.classList.remove("zoom");
+  pg.scrollLeft = pg.scrollTop = 0;
+}
+function showSheets() {
+  sheetOn = true;
+  closePop(true);
+  $("#viewer").classList.add("sheetmode");
+  $("#sheetView").hidden = false;
+  setModeLabel();
+  requestAnimationFrame(() => goSheet(sheetIdx, false));
+}
+function hideSheets() {
+  if (!sheetOn) return;
+  sheetOn = false;
+  $("#viewer").classList.remove("sheetmode");
+  $("#sheetView").hidden = true;
+  setModeLabel();
+  invalidate(true);
+}
+$("#sstrip").addEventListener("scroll", () => {
+  const strip = $("#sstrip"), i = Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth));
+  if (i !== sheetIdx && i >= 0 && i < sheetItems.length) {
+    strip.querySelectorAll(".spage.zoom").forEach(unzoom);
+    sheetIdx = i;
+    syncSheetBar();
+  }
+}, { passive: true });
+$("#sPrev").addEventListener("click", () => { buzz(); goSheet(sheetIdx - 1); });
+$("#sNext").addEventListener("click", () => { buzz(); goSheet(sheetIdx + 1); });
+// 도면을 누르면 그 자리를 크게 (다시 누르면 원래대로)
+$("#sstrip").addEventListener("click", (ev) => {
+  const pg = ev.target.closest(".spage"), img = pg?.querySelector("img");
+  if (!pg || !img) return;
+  buzz();
+  if (pg.classList.contains("zoom")) return unzoom(pg);
+  const r = img.getBoundingClientRect();
+  const fx = clamp((ev.clientX - r.left) / r.width, 0, 1), fy = clamp((ev.clientY - r.top) / r.height, 0, 1);
+  pg.classList.add("zoom");
+  requestAnimationFrame(() => {
+    pg.scrollLeft = fx * img.offsetWidth - pg.clientWidth / 2;
+    pg.scrollTop = fy * img.offsetHeight - pg.clientHeight / 2;
+  });
+});
+window.addEventListener("resize", () => { if (sheetOn) goSheet(sheetIdx, false); });
+
 
 // ───────── 재생기 ─────────
 $("#play").addEventListener("click", () => {
@@ -1268,7 +1391,7 @@ function startViewerLoop(v) {
   v.renderer.setAnimationLoop((ts) => {
     timer.update(ts);
     const dt = Math.min(timer.getDelta(), 0.1);
-    if ($("#viewer").hidden) return;
+    if ($("#viewer").hidden || sheetOn) return;
     if (v.controls.update()) dirty = Math.max(dirty, 1);
     if (A) {
       if (mode === "fn") tickFn(dt);
@@ -1287,6 +1410,7 @@ else {
   route();
 }
 window.__view = null;
+window.__getView = () => view;   // 완성 사진 찍기(scripts/thumbs.cjs)용
 window.__state = st;
 window.__mode = () => mode;
 

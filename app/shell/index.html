@@ -84,6 +84,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cmain:active .cgo { transform: scale(.92); }
 .mini { display: flex; flex-direction: row; gap: 6px; flex: none; }
 .mini .ibtn { width: 36px; height: 36px; border-radius: 11px; background: #fff; }
+
+/* 첫 화면 카드: 완성 사진 + 이름 (세로 2열 · 가로 4열) */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 10px; }
+.card { position: relative; flex-direction: column; align-items: stretch; gap: 0; padding: 6px; border-radius: 22px; }
+.cmain { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "img img" "names go"; align-items: center; gap: 8px 6px; padding: 0 0 2px; min-height: 0; }
+.cimg { grid-area: img; position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: #efede9; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05); }
+.cimg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease, transform .5s var(--ease); }
+.cimg.ok img { opacity: 1; }
+.cimg.noimg img { display: none; }
+.cmain:active .cimg img { transform: scale(1.03); }
+.cimg .cidx { position: absolute; left: 7px; top: 7px; width: 30px; height: 26px; border-radius: 9px; font-size: 11px; }
+.cmain .names { grid-area: names; padding-left: 6px; }
+.cmain .cgo { grid-area: go; width: 30px; height: 30px; border-radius: 10px; margin-right: 2px; }
+.card .rname { font-size: 14px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25; }
+.card .maker { font-size: 11px; }
+.card .chipf { height: 17px; font-size: 9.5px; }
+.card .mini { position: absolute; top: 12px; right: 12px; gap: 5px; }
+.card .mini .ibtn { width: 32px; height: 32px; border-radius: 10px; }
+.card .mini .ibtn svg { width: 16px; height: 16px; }
 .acts { display: flex; gap: 6px; }
 .primary { flex: none; width: 100%; min-width: 0; white-space: nowrap; height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 14px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700;
   box-shadow: 0 6px 14px -6px rgba(29, 29, 31, .5); }
@@ -332,6 +351,30 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lbar i { display: block; height: 100%; width: 0; background: linear-gradient(180deg, #f36a52, #d93a21); transition: width .2s; }
 .loading span { color: var(--soft); font-size: 11px; }
 
+
+/* ───── 조립도 (도면 넘겨 보기) ───── */
+.sheets { position: absolute; z-index: 5; left: calc(var(--sal) + 10px); right: calc(var(--sar) + 10px); top: calc(var(--sat) + 108px); bottom: calc(var(--sab) + 12px);
+  display: flex; flex-direction: column; gap: 6px; padding: 8px 8px 6px; border-radius: 26px; animation: rise .32s cubic-bezier(.2, .8, .2, 1) both; }
+.sstrip { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; border-radius: 18px; }
+.sstrip::-webkit-scrollbar, .spage::-webkit-scrollbar { display: none; }
+.spage { flex: none; width: 100%; height: 100%; scroll-snap-align: center; scroll-snap-stop: always; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  background: #f6f8fb; border-radius: 18px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); cursor: zoom-in; }
+.spage img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; -webkit-user-drag: none; }
+.spage.zoom { display: block; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; cursor: zoom-out; }
+.spage.zoom img { max-width: none; max-height: none; width: 280%; }
+.sbar { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 2px; }
+.sbar .rb.sm:disabled { opacity: .3; }
+.smeta { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; }
+.smeta b { flex: none; font-size: 15px; font-variant-numeric: tabular-nums; }
+.smeta b em { font-style: normal; font-size: 12px; color: var(--soft); font-weight: 600; }
+.smeta span { min-width: 0; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shint { flex: none; font-size: 10px; color: var(--soft); }
+.sheetmode .player, .sheetmode .now, .sheetmode .trc, .sheetmode .drop, .sheetmode .tip { display: none !important; }
+@media (orientation: landscape) {
+  .sheets { top: calc(var(--sat) + 62px); }
+  .spage.zoom img { width: 200%; }
+}
+
 /* ───────── 가로 (960 × 412) ───────── */
 @media (orientation: landscape) {
   .player:not(.folded), .player[data-mode="fn"].folded { padding-right: 54px; }
@@ -339,9 +382,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   #home { padding: calc(var(--sat) + 12px) calc(var(--sar) + 18px) calc(var(--sab) + 14px) calc(var(--sal) + 18px); gap: 12px; }
   .h-head { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "title bar acts"; gap: 14px; }
   .h-title h1 { font-size: 18px; margin-top: 2px; }
-  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 10px; overflow-y: auto; overflow-x: hidden; }
-  .card { padding: 8px 10px; }
-  .rname { font-size: 15px; }
+  .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: start; gap: 10px; overflow-y: auto; overflow-x: hidden; }
+  .card { padding: 6px; }
+  .rname { font-size: 14px; }
   .chipf { margin-bottom: 2px; }
   .maker::before { content: "제작 · "; font-weight: 400; color: var(--soft); }
   .sheet { left: 50%; right: auto; top: 50%; bottom: auto; width: 460px; max-height: 92%; transform: translate(-50%, -50%); border-radius: 26px; padding: 18px 22px 20px; animation: dlgc .28s cubic-bezier(.2, .9, .3, 1.15) both; }
@@ -484,10 +527,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
       <span class="vsep" aria-hidden="true"></span>
       <button type="button" id="tune" aria-expanded="false" aria-controls="pop" aria-label="보기 설정"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
     </div>
-    <div class="topsw matte" id="modeSw" role="group" aria-label="단계 전환">
-      <button type="button" data-to="asm" aria-pressed="true">조립 단계</button>
-      <button type="button" data-to="fn" aria-pressed="false">기능 조작</button>
+    <div class="topsw matte" id="modeSw" role="group" aria-label="화면 전환">
+      <button type="button" data-to="fn" aria-pressed="true">기능 조작</button>
+      <button type="button" data-to="sheet" aria-pressed="false">조립도</button>
+      <button type="button" data-to="asm" aria-pressed="false">조립 단계</button>
     </div>
+    <section class="sheets matte" id="sheetView" hidden aria-label="조립도">
+      <div class="sstrip" id="sstrip"></div>
+      <div class="sbar">
+        <button type="button" class="rb sm" id="sPrev" aria-label="이전 도면"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 6L8.5 12l7 6z" fill="currentColor"/></svg></button>
+        <div class="smeta"><b id="sNo"></b><span id="sTitle"></span></div>
+        <span class="shint">눌러서 크게</span>
+        <button type="button" class="rb sm" id="sNext" aria-label="다음 도면"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6l7 6-7 6z" fill="currentColor"/></svg></button>
+      </div>
+    </section>
     <div class="drop matte" id="modPanel" hidden role="group" aria-label="모듈 보이기">
       <div class="dhead"><span>모듈 · 누르면 숨김</span><button type="button" class="pr" id="showAll">모두 보이기</button></div>
       <div class="mlist" id="mods"></div>

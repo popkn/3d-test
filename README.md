@@ -16,13 +16,16 @@ https://github.com/popkn/3d-test/releases/download/android-latest/roborobo-assem
 ## 로봇 추가하기
 1. `parts` 브랜치에서 로봇을 만들고 `node tools/build-robots.mjs <출력 폴더>` → 로봇 파일 + `index.json`
 2. 그 파일들을 이 브랜치의 `app/robots/`에 넣고 푸시
-3. 휴대폰 앱이 다음에 열릴 때 자동으로 받습니다. (APK도 자동으로 새로 만들어지지만, 다시 설치하지 않아도 됩니다)
+3. 완성 사진 · 조립도도 새로 만들어 같이 올립니다: `node app/scripts/sheets.mjs` · `cd app && node scripts/prepare.mjs && node scripts/thumbs.cjs`
+4. 휴대폰 앱이 다음에 열릴 때 자동으로 받습니다. (APK도 자동으로 새로 만들어지지만, 다시 설치하지 않아도 됩니다)
 
 ## 폴더
 | 폴더 | 내용 |
 |---|---|
 | `app/shell/` | 앱 화면 (모바일 디자인) · 로봇 불러오기 · 자동 업데이트 |
 | `app/robots/` | 완성 로봇 파일 (로봇마다 JS 하나: 조립 데이터 + 쓰인 부품 모양 + 기능) |
+| `app/robots/sheets/` | 로봇별 조립도 (도면 SVG · `parts` 브랜치에서 `node app/scripts/sheets.mjs`로 가져옴) |
+| `app/robots/thumbs/` | 첫 화면 카드의 완성 사진 (`node app/scripts/thumbs.cjs`로 앱 화면에서 찍음) |
 | `app/web/native.js` | 안드로이드 연결 (뒤로 가기 · 공유 · 바깥 링크) |
 | `app/android/` | 안드로이드 프로젝트 (Capacitor) |
 | `.github/workflows/android-apk.yml` | 푸시하면 APK 빌드 → Releases |
