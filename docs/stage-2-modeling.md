@@ -90,13 +90,14 @@
 
 | 검사 | 방법 | 통과 기준 |
 |---|---|---|
-| 구성 | `checkRobot` (`src/assembly/rules.js`) | 오류 0 |
-| 구멍 맞춤 | `checkHoleAlignment` | 구멍 밖 체결 0 |
-| 겹침 | 생성기의 충돌 검사 (정지 상태) | 부품 관통 0 |
+| 구성 · 구멍 맞춤 | `node tools/check-rules.mjs <로봇>` (`checkRobot` 규칙 0 · 1 · 2 · 7.1, `checkHoleAlignment` 규칙 4.2) | 오류 0 |
+| 겹침 | `node tools/check-overlap.mjs <로봇>` — 실제 부품 3D 모델의 메시끼리 겹침을 잰다 | 정지 자세 겹침 0 |
 | 부품표 | `assembly.js`의 `BOM` = 1단계 부품표 | 개수 일치 |
 | 화면 | 뷰어(`index.html#<로봇>`)로 열어 로딩 오류 없음 | 콘솔 오류 0 |
 
-움직이는 동안의 충돌 검사(규칙 10.7)는 3단계가 한다.
+- 조립 데이터의 상자 크기(`c` · `z`)만으로 겹침을 보면 비스듬한 부품 · L자 · 원판에서 가짜 겹침이 많이 나온다. 겹침은 `check-overlap.mjs`로 확인한다.
+- `check-overlap.mjs --sweep`은 움직이는 부품을 동작 범위 전체로 돌려 본다 (규칙 10.7). 3단계가 최종 확인하지만, 2단계에서도 돌려서 결과를 넘긴다.
+- 새 로봇은 `check-overlap.mjs`의 `ROBOTS`에 조립 함수와 움직임을 한 줄 추가한다.
 
 ## 6. 작업 순서
 

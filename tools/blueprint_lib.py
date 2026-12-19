@@ -338,7 +338,8 @@ def verify_part_holes(placements, repo_root=None, tol=1.8):
         d = conn.get(p['id'])
         if not d:
             return None
-        hs = [x['p'] for x in d.get('c', []) if x.get('t') in hole_types]
+        off = d.get('off') or (0, 0, 0)  # L자 · 모터프레임: 모델 원점 = 꺾인 모서리 → 모델 좌표 = p - off
+        hs = [(x['p'][0] - off[0], x['p'][1] - off[1], x['p'][2] - off[2]) for x in d.get('c', []) if x.get('t') in hole_types]
         if not hs:
             return []
         up = p.get('up') or (0, 1, 0)
