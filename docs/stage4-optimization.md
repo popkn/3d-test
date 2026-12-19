@@ -17,7 +17,7 @@
 |---|---|
 | 로봇 파일 | `app/robots/<id>.js` (`parts` 브랜치 `tools/build-robots.mjs`로 만든 것) |
 | 목록 항목 | `app/robots/index.json` 의 `version`(파일 sha1 앞 10자리), `size`(글자 수) |
-| 조립도 | `app/robots/sheets/<id>/*.svg` + `sheets/index.json` (`app/scripts/sheets.mjs`) |
+| 조립도 | `app/robots/sheets/<id>/*.svg` + `sheets/index.json` (`app/scripts/sheets.mjs` → `slim-sheets.mjs`) |
 
 ## 출력
 | 항목 | 위치 / 형식 |
@@ -37,10 +37,10 @@
 ## 용량 기준 (2026-12-19 확정)
 | 항목 | 기준 | 지금 (2026-12-19) |
 |---|---|---|
-| 첫 화면 사진 1장 | 35 KB 이하 | 18~30 KB, 통과 |
-| 로봇 파일 1개 | 300 KB 이하 (메커니즘 연구용 400 KB) | 86~244 KB, 연구용 mechlab 384 KB, motorlab 377 KB, 통과 |
-| 조립도 1장 | 300 KB 이하 | 최대 494 KB (scorpion/00), bot·scorpion·train 여러 장 초과 |
-| 조립도 로봇 1개 합 | 1.5 MB 이하 | bot 2.9 MB, scorpion 2.6 MB, gatling 1.7 MB 초과 |
+| 첫 화면 사진 1장 | 35 KB 이하 | 18~30 KB (배틀봇 V4 22 KB), 통과 |
+| 로봇 파일 1개 | 300 KB 이하 (메커니즘 연구용 400 KB) | 86~211 KB (배틀봇 V4 205 KB), 연구용 mechlab 384 KB, motorlab 377 KB, 통과 |
+| 조립도 1장 | 300 KB 이하 | 최대 216 KB (train, scorpion), 통과 (줄이기 전 최대 494 KB) |
+| 조립도 로봇 1개 합 | 1.5 MB 이하 | 최대 scorpion 1.1 MB, bot 1.05 MB, 통과 (줄이기 전 9.5 MB → 4.6 MB) |
 | APK | 10 MB 이하 | 6.8 MB (조립도 넣기 전) |
 
 참고: 조립도 SVG는 압축이 잘 됩니다(bot/00: 488 KB → gzip 35 KB). 그래도 휴대폰이 그리는 부담은 원본 크기를 따르므로 원본 기준으로 봅니다.
@@ -52,6 +52,6 @@
 - 화면 해상도 배율은 1.5배까지만 쓴다.
 
 ## 지금 보이는 할 일
-1. 조립도 용량 초과(bot, scorpion, gatling, train): 조립도 생성 쪽에서 반복되는 선/점 줄이기.
+1. 조립도는 `sheets.mjs` 다음에 꼭 `node app/scripts/slim-sheets.mjs`를 돌린다. 보이는 그림은 그대로 두고 툴팁 · 중복 색 지정을 지워 절반으로 줄이고, 글자 속 맨 `&` · `<`도 고친다(dualservo d10, mechlab 01, motorlab w01은 이것 때문에 안 그려지고 있었음).
 2. `dist-robots/`(안 쓰는 옛 복사본)는 버그 수정 PR 3에서 지움.
 3. 갤럭시 실제 기기에서 로봇별 여는 시간 재기.
