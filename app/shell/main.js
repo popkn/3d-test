@@ -325,18 +325,6 @@ $("#sheet").addEventListener("input", (ev) => {
 });
 var field = (name, label, value, max, ph) => `<label class="field">${label}<input name="${name}" type="text" value="${esc(value)}" maxlength="${max}" placeholder="${ph}" autocomplete="off" enterkeyhint="done"><span class="cnt">${value.length} / ${max}</span></label>`;
 
-function editSheet(r) {
-  openSheet(`<h2><span class="bar"></span>로봇 정보 수정</h2>${field("name", "로봇 이름", r.name, 30, "예: 하늘 독수리")}${field("maker", "제작자", r.maker, 20, "만든 사람 이름")}
-    <div class="two"><button type="button" class="ghost pr" data-close>취소</button><button type="submit" class="solid pr" data-need="name">저장</button></div>`, (fd) => {
-    r.name = String(fd.get("name")).trim() || r.name;
-    r.maker = String(fd.get("maker")).trim();
-    persist();
-    renderCards();
-    if (cur?.id === r.id) setTitle(r);
-    closeSheet();
-    htoast("저장했어요");
-  }, '[name="name"]');
-}
 function swatchHTML(sel) {
   return `<div class="field">색<div class="swatches" role="radiogroup" aria-label="폴더 색">${FCOLORS.map(([c, n]) => `<button type="button" class="sw pr" role="radio" aria-label="${n}" aria-checked="${c === sel}" data-color="${c}" style="background:${c};color:${c}">${I.check}</button>`).join("")}</div></div>`;
 }
@@ -904,7 +892,7 @@ $("#back").addEventListener("click", () => {
 });
 
 // ───────── 조립 ↔ 기능 전환 ─────────
-var fnBars = {}, fnSegs = {}, fnStatT = 0;
+var fnBars = {}, fnSegs = {};
 function refreshFnLayout() {
   const on = $("#pages .page:not(.off)");
   if (on) $("#pages").style.height = `${on.offsetHeight}px`;
@@ -996,7 +984,6 @@ function syncFnUI(F) {
   }
   $("#fnGrid").querySelectorAll("[data-tog]").forEach((b) => b.setAttribute("aria-pressed", String(!!F.v[b.dataset.tog])));
 }
-function updateFnStats() {}
 $("#fnGrid").addEventListener("click", (ev) => {
   const F = A?.fn;
   if (!F) return;
@@ -1048,9 +1035,19 @@ async function enterFn(instant) {
     const ld = $("#loading");
     ld.hidden = false;
     showLoad(0, "움직이는 모델 준비 중");
-    const res = await F.enter((k) => showLoad(k));
-    ld.hidden = true;
+    let res;
+    try {
+      res = await F.enter((k) => showLoad(k));
+    } catch (err) {
+      console.error(err);
+      if (token !== loadToken || A !== ad || mode !== "fn") return;
+      ld.hidden = true;
+      try { leaveFn(true); } catch (e) { setMode("asm", true); }
+      toast("기능 조작 화면을 준비하지 못했어요");
+      return;
+    }
     if (token !== loadToken || A !== ad || mode !== "fn") return;
+    ld.hidden = true;
     view.scene.remove(A.root);
     fnRoot = res.root;
     view.scene.add(fnRoot);
@@ -1399,11 +1396,6 @@ function tickFn(dt) {
       b.out.textContent = b.it.fmt(lv);
     }
   }
-  const now = performance.now();
-  if (now > fnStatT) {
-    fnStatT = now + 200;
-    updateFnStats(F);
-  }
 }
 function startViewerLoop(v) {
   v.renderer.setAnimationLoop((ts) => {
@@ -1427,7 +1419,6 @@ else {
   renderCards();
   route();
 }
-window.__view = null;
 window.__getView = () => view;   // 완성 사진 찍기(scripts/thumbs.cjs)용
 window.__state = st;
 window.__mode = () => mode;
