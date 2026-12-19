@@ -822,9 +822,17 @@ async function openRobot(id) {
   if (A.hasBolts) A.setBolts(st.bolts);
   sheetOn = false;
   $("#viewer").classList.remove("sheetmode");
-  const sheets = await sheetList(id);
+  let sheets = await sheetList(id);
   if (token !== loadToken) return;
-  buildSheets(sheets);
+  // 공식 조립도 방식 (단계별 페이지) — 로봇 파일이 getManual을 주면 그것을 쓰고, 없으면 예전 도면 SVG
+  manual = null;
+  try { manual = A.getManual ? A.getManual() : null; } catch (e) { console.warn("조립도 페이지를 만들지 못했어요", e); }
+  if (manual && manual.pages.length) {
+    sheets = buildManual(manual, r);
+  } else {
+    manual = null;
+    buildSheets(sheets);
+  }
   const avail = { fn: !!A.fn, sheet: sheets.length > 0, asm: !(A.fnOnly || r.fnOnly) };
   $("#modeSw").querySelectorAll("button[data-to]").forEach((b) => b.hidden = !avail[b.dataset.to]);
   $("#modeSw").hidden = Object.values(avail).filter(Boolean).length < 2;
@@ -1126,6 +1134,7 @@ function syncSheetBar() {
 function goSheet(i, smooth = true) {
   const strip = $("#sstrip");
   sheetIdx = clamp(i, 0, sheetItems.length - 1);
+  if (manual) drawManualAround(sheetIdx);
   strip.querySelectorAll(".spage.zoom").forEach(unzoom);
   strip.scrollTo({ left: sheetIdx * strip.clientWidth, behavior: smooth && !REDUCE.matches ? "smooth" : "auto" });
   syncSheetBar();
@@ -1145,6 +1154,11 @@ function showSheets() {
 function hideSheets() {
   if (!sheetOn) return;
   sheetOn = false;
+  if (manual && manualDirty) {
+    manual.reset();
+    manualDirty = false;
+    lastPoseKey = "";
+  }
   $("#viewer").classList.remove("sheetmode");
   $("#sheetView").hidden = true;
   setModeLabel();
@@ -1156,12 +1170,23 @@ $("#sstrip").addEventListener("scroll", () => {
     strip.querySelectorAll(".spage.zoom").forEach(unzoom);
     sheetIdx = i;
     syncSheetBar();
+    if (manual) drawManualAround(sheetIdx);
   }
 }, { passive: true });
 $("#sPrev").addEventListener("click", () => { buzz(); goSheet(sheetIdx - 1); });
 $("#sNext").addEventListener("click", () => { buzz(); goSheet(sheetIdx + 1); });
 // 도면을 누르면 그 자리를 크게 (다시 누르면 원래대로)
 $("#sstrip").addEventListener("click", (ev) => {
+  const mp = ev.target.closest(".mpanel");
+  if (mp) {
+    buzz();
+    const pg = mp.closest(".mpage"), on = !mp.classList.contains("big");
+    pg.querySelectorAll(".mpanel").forEach((x) => x.classList.toggle("big", on && x === mp));
+    pg.classList.toggle("onebig", on);
+    if (on) requestAnimationFrame(() => drawPanel(Number(pg.dataset.i), mp, true));
+    return;
+  }
+  if (ev.target.closest(".mpage")) return;
   const pg = ev.target.closest(".spage"), img = pg?.querySelector("img");
   if (!pg || !img) return;
   buzz();
@@ -1176,6 +1201,185 @@ $("#sstrip").addEventListener("click", (ev) => {
 });
 window.addEventListener("resize", () => { if (sheetOn) goSheet(sheetIdx, false); });
 
+
+// ───────── 조립도 · 공식 조립도 방식 (한 페이지 = 한 단계) ─────────
+// 표지(완성 모습 · 부품 수) → 단계마다 [필요한 부품] + [끼우기] + [완성 · 구멍 좌표] → 전선 연결
+// 그림은 로봇 3D 모델을 그 자리에서 그려 이미지로 만든다 (파일 저장 없음 · 로봇이 바뀌면 조립도도 같이 바뀜)
+var manual = null, manualDirty = false, manualPages = [], drawnKey = {};
+function buildManual(M, r) {
+  manualPages = [{ kind: "cover" }, ...M.pages.map((p, i) => ({ kind: "step", i, p })), ...(M.wiring ? [{ kind: "wiring" }] : [])];
+  drawnKey = {};
+  const total = M.pages.reduce((n, p) => n + p.need.reduce((a, x) => a + x.count, 0), 0);
+  const bomMap = new Map();
+  for (const p of M.pages) for (const x of p.need) { const e = bomMap.get(x.name) || { ...x, count: 0 }; e.count += x.count; bomMap.set(x.name, e); }
+  const bom = [...bomMap.values()].sort((a, b) => a.fastener - b.fastener);
+  const chip = (x) => `<span class="mchip${x.fastener ? " f" : ""}">${esc(x.name)}<em>×${x.count}</em></span>`;
+  const panel = (which, tag) => `<div class="mpanel" data-w="${which}"><span class="mtag">${tag}</span><img alt="" decoding="async"><svg class="mov" aria-hidden="true"></svg><span class="mwait"></span></div>`;
+  $("#sstrip").innerHTML = manualPages.map((pg, k) => {
+    if (pg.kind === "cover") {
+      return `<figure class="spage mpage cover" data-i="${k}"><div class="mhead"><span class="mno">${I.box || ""}</span><div class="mtt"><b>${esc(r.name)}</b><small>조립도 · ${M.pages.length}단계 · 부품 ${total}개</small></div></div>
+        <div class="mpanels one">${panel("cover", "완성 모습")}</div>
+        <div class="mneed all" aria-label="필요한 부품 전체">${bom.map(chip).join("")}</div>
+        <p class="mfoot">옆으로 넘기며 한 단계씩 만들어요. 그림을 누르면 크게 보여요.</p></figure>`;
+    }
+    if (pg.kind === "wiring") {
+      return `<figure class="spage mpage" data-i="${k}"><div class="mhead"><span class="mno">⚡</span><div class="mtt"><b>전선 연결</b><small>CPU보드 포트에 꽂아요</small></div></div>
+        <div class="mpanels one">${panel("wiring", "포트 연결")}</div></figure>`;
+    }
+    const p = pg.p;
+    return `<figure class="spage mpage" data-i="${k}"><div class="mhead"><span class="mno">${p.no}</span><div class="mtt"><b>${esc(p.moduleName)}</b><small>모듈 ${esc(p.module)}${p.bottom ? " · 뒤집어서 바닥 쪽" : ""}</small></div></div>
+      <div class="mneed" aria-label="이번 단계에 필요한 부품">${p.need.map(chip).join("")}</div>
+      <div class="mpanels">${panel("parts", "끼우기")}${panel("done", "완성")}</div></figure>`;
+  }).join("");
+  sheetItems = manualPages.map((pg) => ({ title: pg.kind === "cover" ? "표지 · 완성 모습" : pg.kind === "wiring" ? "전선 연결" : pg.p.need.map((x) => `${x.name} ×${x.count}`).join(" · ") }));
+  sheetIdx = 0;
+  $("#sstrip").scrollLeft = 0;
+  syncSheetBar();
+  return sheetItems;
+}
+function drawManualAround(k) {
+  // 지금 페이지 먼저, 옆 페이지는 잠시 뒤에
+  const strip = $("#sstrip"), pages = strip.querySelectorAll(".mpage");
+  const one = (j) => pages[j]?.querySelectorAll(".mpanel").forEach((el) => drawPanel(j, el));
+  one(k);
+  clearTimeout(drawManualAround.t);
+  drawManualAround.t = setTimeout(() => { if (sheetOn && manual) { one(k + 1); one(k - 1); } }, 220);
+}
+var mCam = null, mBg = new THREE107.Color(0xfbfaf8);
+function drawPanel(k, el, force) {
+  if (!manual || !view || !A) return;
+  const pg = manualPages[k];
+  if (!pg) return;
+  const which = el.dataset.w;
+  const w = Math.round(el.clientWidth), h = Math.round(el.clientHeight);
+  if (w < 40 || h < 40) return;
+  const key = `${A === null ? "" : cur?.id}|${k}|${which}|${w}x${h}`;
+  if (!force && el.dataset.key === key) return;
+  el.dataset.key = key;
+  const R = view.renderer, scene = view.scene;
+  const i = pg.kind === "step" ? pg.i : -1;
+  const ann = manual.pose(i, pg.kind === "step" ? which : pg.kind);
+  manualDirty = true;
+  // 화면 맞춤 카메라
+  mCam = mCam || new THREE107.PerspectiveCamera(24, 1, 1, 1e4);
+  mCam.aspect = w / h;
+  const box = ann.focus, c = box.getCenter(new V3()), rad = Math.max(box.getSize(new V3()).length() / 2, 20);
+  const dir = manual.camDir(i);
+  const vfov = THREE107.MathUtils.degToRad(mCam.fov), hfov = 2 * Math.atan(Math.tan(vfov / 2) * mCam.aspect);
+  let dist = rad / Math.sin(Math.min(vfov, hfov) / 2);
+  const corners = [];
+  for (let a = 0; a < 8; a++) corners.push(new V3(a & 1 ? box.max.x : box.min.x, a & 2 ? box.max.y : box.min.y, a & 4 ? box.max.z : box.min.z));
+  for (let it = 0; it < 3; it++) {
+    mCam.position.copy(c).addScaledVector(dir, dist);
+    mCam.near = Math.max(1, dist * 0.08);
+    mCam.far = dist + rad * 4;
+    mCam.lookAt(c);
+    mCam.updateProjectionMatrix();
+    mCam.updateMatrixWorld();
+    let x0 = 1, x1 = -1, y0 = 1, y1 = -1;
+    for (const q of corners) {
+      const v = q.clone().project(mCam);
+      x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+    }
+    const ext = Math.max((x1 - x0) / 2, (y1 - y0) / 2) / 0.84;
+    const right = new V3().setFromMatrixColumn(mCam.matrixWorld, 0), up = new V3().setFromMatrixColumn(mCam.matrixWorld, 1);
+    const half = Math.tan(vfov / 2) * dist;
+    c.addScaledVector(right, ((x0 + x1) / 2) * half * mCam.aspect).addScaledVector(up, ((y0 + y1) / 2) * half);
+    dist *= ext;
+  }
+  mCam.position.copy(c).addScaledVector(dir, dist);
+  mCam.lookAt(c);
+  mCam.updateMatrixWorld();
+  // 그리기 (땅 그림자 · 배경은 잠시 조립도용으로)
+  const old = { pr: R.getPixelRatio(), size: R.getSize(new THREE107.Vector2()), bg: scene.background };
+  const ground = scene.children.filter((o) => o.isMesh && o.material?.isShadowMaterial);
+  ground.forEach((g) => g.visible = false);
+  scene.background = mBg;
+  const pr = Math.min(devicePixelRatio || 1, 2);
+  R.setPixelRatio(pr);
+  R.setSize(w, h, false);
+  R.shadowMap.needsUpdate = true;
+  R.render(scene, mCam);
+  const url = R.domElement.toDataURL("image/jpeg", 0.88);
+  R.setPixelRatio(old.pr);
+  R.setSize(old.size.x, old.size.y, false);
+  scene.background = old.bg;
+  ground.forEach((g) => g.visible = true);
+  const img = el.querySelector("img");
+  img.src = url;
+  el.classList.add("ok");
+  el.querySelector(".mov").outerHTML = manualOverlay(ann, w, h);
+}
+// 겹치지 않게 놓는 글자표 (가이드선 · 이름표 · 구멍 좌표)
+function manualOverlay(ann, w, h) {
+  const P = (v) => { const q = v.clone().project(mCam); return [(q.x + 1) / 2 * w, (1 - q.y) / 2 * h]; };
+  const out = [], boxes = [];
+  const fits = (x, y, bw, bh) => x >= 2 && y >= 2 && x + bw <= w - 2 && y + bh <= h - 2 && !boxes.some((b) => x < b[0] + b[2] + 3 && x + bw + 3 > b[0] && y < b[1] + b[3] + 3 && y + bh + 3 > b[1]);
+  const tw = (t, fs) => [...t].reduce((n, ch) => n + (/[\u3131-\uD79D]/.test(ch) ? fs * 0.98 : /[A-Z0-9×]/.test(ch) ? fs * 0.64 : fs * 0.52), 0);
+  const place = (x, y, bw, bh, tries) => {
+    for (const [dx, dy] of tries) {
+      const bx = x + dx - (dx < 0 ? bw : dx === 0 ? bw / 2 : 0), by = y + dy - (dy < 0 ? bh : dy === 0 ? bh / 2 : 0);
+      if (fits(bx, by, bw, bh)) { boxes.push([bx, by, bw, bh]); return [bx, by]; }
+    }
+    // 가까운 자리가 모두 차 있으면 점점 멀리 (8방향)
+    for (const rr of [30, 46, 64, 86, 110]) {
+      for (let a = 0; a < 8; a++) {
+        const t = a * Math.PI / 4 - Math.PI / 4, cx = x + Math.cos(t) * rr, cy = y + Math.sin(t) * rr * 0.8;
+        const bx = cx - bw / 2, by = cy - bh / 2;
+        if (fits(bx, by, bw, bh)) { boxes.push([bx, by, bw, bh]); return [bx, by]; }
+      }
+    }
+    const bx = clamp(x - bw / 2, 2, w - bw - 2), by = clamp(y - bh - 8, 2, h - bh - 2);
+    boxes.push([bx, by, bw, bh]);
+    return [bx, by];
+  };
+  // 전선 포트 이름표는 그림 바깥쪽(가장자리)으로 빼서 로봇을 가리지 않게
+  const outward = (x, y, bw, bh) => {
+    const cx = w / 2, cy = h / 2, a = Math.atan2(y - cy, x - cx), res = [];
+    for (const k of [0, 0.35, -0.35, 0.7, -0.7, 1.05, -1.05]) {
+      const t = a + k, rx = Math.cos(t), ry = Math.sin(t);
+      const s = Math.min(rx ? ((rx > 0 ? w - bw - 6 : 6) - (cx - bw / 2)) / rx : 1e9, ry ? ((ry > 0 ? h - bh - 6 : 6) - (cy - bh / 2)) / ry : 1e9);
+      for (const f of [1, 0.9, 0.8]) res.push([cx - bw / 2 + rx * s * f, cy - bh / 2 + ry * s * f]);
+    }
+    for (const [bx, by] of res) if (fits(bx, by, bw, bh)) { boxes.push([bx, by, bw, bh]); return [bx, by]; }
+    return null;
+  };
+  for (const g of ann.guides) {
+    const [x0, y0] = P(g.a), [x1, y1] = P(g.b);
+    out.push(`<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" class="${g.bolt ? "gb" : "gp"}"/>`);
+    if (!g.bolt) {
+      // 끼우는 방향 화살촉
+      const a = Math.atan2(y1 - y0, x1 - x0), L = 7;
+      const m = [x0 + (x1 - x0) * 0.55, y0 + (y1 - y0) * 0.55];
+      out.push(`<path class="ga" d="M${(m[0] - L * Math.cos(a - 0.5)).toFixed(1)} ${(m[1] - L * Math.sin(a - 0.5)).toFixed(1)}L${m[0].toFixed(1)} ${m[1].toFixed(1)}L${(m[0] - L * Math.cos(a + 0.5)).toFixed(1)} ${(m[1] - L * Math.sin(a + 0.5)).toFixed(1)}"/>`);
+    }
+  }
+  for (const r of ann.rings) {
+    const [x, y] = P(r.at);
+    out.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7.5" class="rg"/>`);
+    boxes.push([x - 8, y - 8, 16, 16]);
+  }
+  for (const c of ann.corners) {
+    const [x, y] = P(c.at), fs = 9, bw = tw(c.text, fs) + 8, bh = 14;
+    const [bx, by] = place(x, y, bw, bh, [[4, 4], [-4, 4], [4, -4], [-4, -4]]);
+    out.push(`<g class="cn"><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh}" rx="7"/><text x="${(bx + bw / 2).toFixed(1)}" y="${(by + 10).toFixed(1)}">${esc(c.text)}</text></g>`);
+  }
+  for (const hl of ann.holes) {
+    const [x, y] = P(hl.at), fs = 12, bw = tw(hl.text, fs) + 12, bh = 19;
+    const [bx, by] = place(x, y, bw, bh, [[10, -10], [-10, -10], [10, 10], [-10, 10], [0, -14], [0, 14]]);
+    out.push(`<g class="hl"><line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(bx + bw / 2).toFixed(1)}" y2="${(by + bh / 2).toFixed(1)}"/><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh}" rx="9.5"/><text x="${(bx + bw / 2).toFixed(1)}" y="${(by + 13.5).toFixed(1)}">${esc(hl.text)}</text></g>`);
+  }
+  for (const lb of ann.labels) {
+    const [x, y] = P(lb.at);
+    const port = lb.kind === "port", fs = port ? 12 : 11.5;
+    const t1 = lb.text, t2 = lb.sub || "";
+    const bw = Math.max(tw(t1, fs), tw(t2, 10.5)) + 16, bh = t2 ? 34 : 21;
+    const [bx, by] = (port && outward(x, y, bw, bh)) || place(x, y, bw, bh, [[22, -18], [-22, -18], [22, 18], [-22, 18], [0, -26], [0, 26], [34, 0], [-34, 0]]);
+    out.push(`<g class="lb ${lb.kind}"><line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${clamp(x, bx, bx + bw).toFixed(1)}" y2="${clamp(y, by, by + bh).toFixed(1)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6"/><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh}" rx="${bh / 2 > 12 ? 10 : bh / 2}"/><text x="${(bx + 8).toFixed(1)}" y="${(by + 14.5).toFixed(1)}" class="t1">${esc(t1)}</text>${t2 ? `<text x="${(bx + 8).toFixed(1)}" y="${(by + 28).toFixed(1)}" class="t2">${esc(t2)}</text>` : ""}</g>`);
+  }
+  return `<svg class="mov" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${out.join("")}</svg>`;
+}
+window.addEventListener("resize", () => { if (sheetOn && manual) setTimeout(() => drawManualAround(sheetIdx), 120); });
 
 // ───────── 재생기 ─────────
 $("#play").addEventListener("click", () => {

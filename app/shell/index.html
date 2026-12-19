@@ -377,6 +377,57 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .smeta b em { font-style: normal; font-size: 12px; color: var(--soft); font-weight: 600; }
 .smeta span { min-width: 0; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .shint { flex: none; font-size: 10px; color: var(--soft); }
+/* 조립도 · 공식 조립도 방식 페이지 (단계 번호 · 필요한 부품 · 끼우기 / 완성 그림) */
+.mpage { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; padding: 12px; cursor: default; background: #fbfaf8; }
+.mhead { flex: none; display: flex; align-items: center; gap: 10px; }
+.mno { flex: none; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 17px; background: var(--accent); color: #fff; font: 700 17px/34px "JetBrains Mono", monospace; text-align: center; box-shadow: 0 3px 10px rgba(232, 67, 42, .28); }
+.mno svg { width: 18px; height: 18px; vertical-align: -3px; }
+.mtt { min-width: 0; display: flex; flex-direction: column; }
+.mtt b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mtt small { font-size: 11px; color: var(--soft); font-weight: 600; }
+.mneed { flex: none; display: flex; flex-wrap: wrap; gap: 5px; }
+.mneed.all { max-height: 26%; overflow-y: auto; scrollbar-width: none; }
+.mchip { display: inline-flex; align-items: baseline; gap: 4px; padding: 4px 9px; border-radius: 999px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); font-size: 11.5px; font-weight: 700; }
+.mchip em { font-style: normal; color: var(--accent-t); font-family: "JetBrains Mono", monospace; }
+.mchip.f { background: #f1efeb; color: var(--soft); }
+.mpanels { flex: 1; min-height: 0; display: grid; grid-template-rows: 1fr 1fr; gap: 8px; }
+.mpanels.one { grid-template-rows: 1fr; }
+.mpanel { position: relative; min-height: 0; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); overflow: hidden; cursor: zoom-in; }
+.mpanel img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: fill; opacity: 0; transition: opacity .25s; }
+.mpanel.ok img { opacity: 1; }
+.mpanel .mov { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.mpanel .mwait { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border-radius: 50%; border: 2.5px solid var(--line); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+.mpanel.ok .mwait { display: none; }
+@keyframes spin { to { transform: rotate(360deg) } }
+.mtag { position: absolute; z-index: 1; left: 8px; top: 8px; padding: 3px 9px; border-radius: 999px; background: rgba(29, 29, 31, .82); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+.mpanel[data-w="done"] .mtag { background: var(--ok); }
+.onebig .mpanels { grid-template-rows: 1fr; grid-template-columns: 1fr !important; }
+.onebig .mpanel:not(.big) { display: none; }
+.mpanel.big { cursor: zoom-out; }
+.mfoot { flex: none; font-size: 11px; color: var(--soft); text-align: center; }
+.mov .gb { stroke: #2f80ed; stroke-width: 1.6; stroke-linecap: round; }
+.mov .gp { stroke: #2f80ed; stroke-width: 1.4; stroke-dasharray: 5 4; opacity: .75; }
+.mov .ga { fill: none; stroke: #2f80ed; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mov .rg { fill: none; stroke: var(--accent); stroke-width: 2.2; }
+.mov .hl line { stroke: var(--ink); stroke-width: 1; opacity: .5; }
+.mov .hl rect { fill: var(--ink); }
+.mov .hl text { fill: #fff; font: 700 12px "JetBrains Mono", monospace; text-anchor: middle; }
+.mov .cn rect { fill: #fff; stroke: #b9b5ad; stroke-width: 1; }
+.mov .cn text { fill: var(--soft); font: 700 9px "JetBrains Mono", monospace; text-anchor: middle; }
+.mov .lb line { stroke: var(--accent); stroke-width: 1.2; }
+.mov .lb circle { fill: var(--accent); }
+.mov .lb rect { fill: #fff; stroke: var(--accent); stroke-width: 1.3; }
+.mov .lb text.t1 { fill: var(--ink); font: 700 11.5px "Noto Sans KR", sans-serif; }
+.mov .lb.bolt rect { stroke: #2f80ed; } .mov .lb.bolt line { stroke: #2f80ed; } .mov .lb.bolt circle { fill: #2f80ed; }
+.mov .lb.port rect { fill: var(--ink); stroke: none; }
+.mov .lb.port text.t1 { fill: #fff; font: 700 12px "JetBrains Mono", monospace; }
+.mov .lb.port text.t2 { fill: #d9d6d0; font: 600 10.5px "Noto Sans KR", sans-serif; }
+@media (orientation: landscape) {
+  .mpanels { grid-template-rows: 1fr; grid-template-columns: 1fr 1fr; }
+  .mpanels.one { grid-template-columns: 1fr; }
+  .mpage { padding: 8px 10px; gap: 6px; }
+}
+.sheetmode #stage canvas { visibility: hidden; }
 .sheetmode .player, .sheetmode .now, .sheetmode .trc, .sheetmode .drop, .sheetmode .tip { display: none !important; }
 @media (orientation: landscape) {
   .sheets { top: calc(var(--sat) + 62px); }
