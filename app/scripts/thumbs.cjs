@@ -1,0 +1,72 @@
+// 첫 화면 카드에 쓰는 완성 로봇 사진(robots/thumbs/<id>.jpg)을 앱 화면에서 직접 찍어 만든다.
+// 사용법: node scripts/prepare.mjs && node scripts/thumbs.cjs   (Playwright + Chromium 필요)
+// 로봇을 새로 올리거나 모양이 바뀌면 다시 찍어서 같이 올린다.
+const { chromium } = require('playwright');
+const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
+
+const root = path.resolve(__dirname, '..'), www = path.join(root, 'www'), out = path.join(root, 'robots/thumbs');
+const only = process.argv.slice(2);
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
+const server = http.createServer((q, s) => {
+  let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
+  fs.readFile(path.join(www, p), (e, d) => { if (e) { s.writeHead(404); s.end(); } else { s.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); s.end(d); } });
+}).listen(0);
+
+(async () => {
+  const url = `http://localhost:${server.address().port}/`;
+  fs.mkdirSync(out, { recursive: true });
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+  const p = await b.newPage({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 1 });
+  await p.route(/raw\.githubusercontent|fonts\.g/, (r) => r.abort());
+  await p.goto(url);
+  await p.waitForSelector('.card');
+  const ids = (await p.$$eval('.card', (cs) => cs.map((c) => c.dataset.id))).filter((id) => !only.length || only.includes(id));
+  for (const id of ids) {
+    await p.goto(url + '#' + id);
+    await p.waitForFunction(() => document.querySelector('#loading').hidden && window.__mode, null, { timeout: 120000 });
+    await p.waitForTimeout(800);
+    // 조립 단계가 있으면 완성 상태(마지막 단계), 없으면 기능 조작 화면 그대로
+    if (await p.isVisible('#modeSw [data-to="asm"]')) {
+      await p.click('#modeSw [data-to="asm"]');
+      await p.waitForTimeout(300);
+      await p.evaluate(() => { const s = window.__state; s.play = false; s.goal = null; s.T = 1e9; });
+      await p.click('#last');
+      await p.waitForTimeout(1500);
+    }
+    await p.addStyleTag({ content: '.hud,.ttlbar,.trc,.topsw,.now,.drop,.toast,.tip,.loading,.sheets{display:none!important}' });
+    // 로봇이 화면 밖으로 나가지 않게 카메라를 뒤로 뺀 뒤, 로봇 둘레만 잘라 4:3으로 맞춘다
+    await p.evaluate(() => {
+      const v = window.__getView(), t = v.controls.target;
+      v.camera.position.sub(t).multiplyScalar(1.7).add(t);
+      v.camera.far *= 2; v.camera.updateProjectionMatrix();
+      v.controls.maxDistance *= 3; v.controls.update();
+      v.renderer.shadowMap.needsUpdate = true;
+      v.renderer.render(v.scene, v.camera);
+    });
+    await p.waitForTimeout(1200);
+    const png = (await p.screenshot({ type: 'png' })).toString('base64');
+    const jpg = await p.evaluate(async (src) => {
+      const img = new Image(); img.src = 'data:image/png;base64,' + src; await img.decode();
+      const W = img.width, H = img.height, c = document.createElement('canvas'); c.width = W; c.height = H;
+      const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 0, W, H).data, bg = [0xef, 0xed, 0xe9];
+      let x0 = W, y0 = H, x1 = 0, y1 = 0;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const k = (y * W + x) * 4;
+        if (Math.abs(d[k] - bg[0]) + Math.abs(d[k + 1] - bg[1]) + Math.abs(d[k + 2] - bg[2]) > 60) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+      let w = (x1 - x0) * 1.16, h = (y1 - y0) * 1.16;
+      if (w / h > 4 / 3) h = w * 3 / 4; else w = h * 4 / 3;
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      const o = document.createElement('canvas'); o.width = 480; o.height = 360;
+      const og = o.getContext('2d'); og.fillStyle = '#efede9'; og.fillRect(0, 0, 480, 360);
+      og.drawImage(c, cx - w / 2, cy - h / 2, w, h, 0, 0, 480, 360);
+      return o.toDataURL('image/jpeg', 0.84).split(',')[1];
+    }, png);
+    fs.writeFileSync(path.join(out, id + '.jpg'), Buffer.from(jpg, 'base64'));
+    console.log('찍음', id);
+    await p.reload();
+  }
+  await b.close();
+  server.close();
+})().catch((e) => { console.error(e); process.exit(1); });

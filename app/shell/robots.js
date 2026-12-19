@@ -123,3 +123,19 @@ export async function checkUpdates() {
     checking = false;
   }
 }
+
+// ───────── 조립도(도면 SVG) · 완성 사진 ─────────
+// 앱 안 기본본(./robots/…)을 먼저 쓰고, 없으면 GitHub main에서 받는다 (내려받은 단일 HTML도 인터넷이 있으면 보임).
+let sheetIndex = null;
+export async function sheetList(id) {
+  if (!sheetIndex) {
+    try { sheetIndex = JSON.parse(await getText(LOCAL + 'sheets/index.json', 4000)); }
+    catch (e) {
+      try { sheetIndex = JSON.parse(await getText(REMOTE + 'sheets/index.json', 8000)); } catch (e2) { return []; }   // 다음에 다시 시도
+    }
+  }
+  return sheetIndex?.robots?.[id] || [];
+}
+const enc = (s) => encodeURIComponent(s);
+export const sheetUrls = (id, file) => [LOCAL + `sheets/${enc(id)}/${enc(file)}`, REMOTE + `sheets/${enc(id)}/${enc(file)}`];
+export const thumbUrls = (id) => [LOCAL + `thumbs/${enc(id)}.jpg`, REMOTE + `thumbs/${enc(id)}.jpg`];
