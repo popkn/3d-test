@@ -44,11 +44,13 @@
 | `stepName(s)`, `stepShort(s)`, `modOfStep(s)`, `focus(s)` | 단계 이름 · 모듈 · 카메라 초점 |
 | `hasBolts`, `setBolts(v)` | 볼트 · 너트 표시 |
 | `fn` | 기능 조작 (아래) |
+| `getManual()` | 조립도 페이지 (공식 조립도 방식, 규칙 11장). `detailAdapter`가 자동으로 만든다 |
 | `meta.fnOnly` | 조립 없이 기능 조작만 보여 주는 연구용 로봇(메커니즘 연구) |
 
 분해 · 단계 조립은 직접 만들지 말고 `robots/lib.js`의 공용 어댑터를 씁니다.
 
 - `detailAdapter(root, modules, opts)`: 부품 하나씩 조립 (권장). `granular`, `hasBolts`, `guides`, `highlight`, `moduleDir`, `extraSteps`(메커니즘 테스트 단계) 옵션.
+  - `wiring: [{ port: 'M1', label: '왼쪽 구동 모터', match: /^왼 구동 모터 \(/ }]` — 조립도 마지막 "전선 연결" 페이지 (포트 → 부품, `match`는 배치 이름 `n`에 맞춤). CPU에 꽂는 것은 모두 넣는다.
 - `groupAdapter(...)`: 모듈 덩어리 단위 조립 (간단한 로봇용).
 - `src/assembly/staged.js` `createStaged()`: 파트별 조립 후 마지막에 파트 연결.
 

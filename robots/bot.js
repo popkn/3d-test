@@ -20,6 +20,15 @@ export async function makeAdapter(ctx) {
     highlight: true,
     rate: 4,
     moduleDir: EXPLODE,
+    // 조립도 마지막 페이지: 전선 연결 (포트 → 부품)
+    wiring: [
+      { port: 'M1', label: '왼쪽 구동 모터', match: /^왼 구동 모터 \(/ },
+      { port: 'M2', label: '오른쪽 구동 모터', match: /^오른 구동 모터 \(/ },
+      { port: 'M3', label: '스피너 모터', match: /^스피너 모터/ },
+      { port: 'OUT1', label: '웨지 서보', match: /^웨지 서보 \(/ },
+      { port: 'UART', label: '블루투스 모듈', match: /^블루투스 모듈/ },
+      { port: '전원', label: '배터리케이스 → CPU 전원', match: /^배터리케이스/ },
+    ],
   });
   ad.fn = botFn(e);
   return ad;
