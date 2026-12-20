@@ -31,6 +31,7 @@ NAMES = {
     'wheel-guide-30-servo': '휠가이드 [Ø30/Servo]',
     'battle-g': '배틀무기 G',
     'battle-i': '배틀무기 I',
+    'frame-s3-pcb': '프레임 소3 [PCB]',
     'battle-t': '배틀무기 T',
     'battle-u': '배틀무기 U',
     'frame-mid-pcb2': '프레임 중 [PCB] 2×8',
@@ -150,6 +151,90 @@ def add_spacer(sheet, base_pt, up_dir, length, label, nut_face=None, exp=None, g
     if nut_face is not None:
         fasten_nut(sheet, nut_face, ud, f'{label} 고정', group=group)
     return d
+
+
+# ── 장갑 타일 · 거미줄 레이어 (구멍 격자에 서포트 5 + 소3 PCB 타일을 규칙적으로 깔아 판을 겹겹이 만듦)
+import re as _re
+_HOLE_CACHE = {}
+def part_holes(pid):
+    if pid not in _HOLE_CACHE:
+        t = open(os.path.join(ROOT, 'src', 'catalog', 'parts', pid, 'spec.js'), encoding='utf-8').read()
+        m = _re.search(r'"holes": (\[\[.*?\]\]),', t)
+        _HOLE_CACHE[pid] = [(h[0], h[1], h[2]) for h in json.loads(m.group(1))]
+    return _HOLE_CACHE[pid]
+
+def holes_world(pid, origin, xdir, up):
+    xd, u = _vnorm(xdir), _vnorm(up)
+    return [_to_world(origin, xd, u, h) for h in part_holes(pid)]
+
+def _comp_size(xd, n, zd, lx, ly, lz):
+    return tuple(abs(xd[i]) * lx + abs(n[i]) * ly + abs(zd[i]) * lz for i in range(3))
+
+def _tile(sheet, name, mid_top, xd, n, gap_h, color, group, exp):
+    """소3 PCB 타일 하나 (구멍 3개, 길이 28) — mid_top: 가운데 구멍의 윗면 점, gap_h: 윗면에서 타일 아랫면까지 띄움"""
+    zd = _vcross(xd, n)
+    org = tuple(mid_top[i] + n[i] * gap_h for i in range(3))
+    c = tuple(org[i] + n[i] * 0.8 for i in range(3))
+    holes = [tuple(org[i] + n[i] * 1.6 + xd[i] * dx for i in range(3)) for dx in (-10, 0, 10)]
+    ax = _axis_of(n)
+    d = add(sheet, 'frame-s3-pcb', name, c, _comp_size(xd, n, zd, 28, 1.6, 8), color, 'plate', '장갑 타일 (소3 PCB)',
+            holes=holes, normal=ax, origin=org, xdir=xd, up=n, exp=exp)
+    if group is not None: d['group'] = group
+    return d, holes
+
+USED_BASE = set()
+def _hk(p): return (round(p[0], 1), round(p[1], 1), round(p[2], 1))
+
+def armor_tiles(sheet, base_pid, origin, xdir, up, tag, rows=None, blocked=None, gap=5.0, group=None, vertical=True):
+    """기본 판 윗면(up 방향) 위에 타일 한 겹 + (세 줄이 모두 차면) 세로 타일 한 겹을 서포트로 띄워 얹는다.
+    blocked(p): 그 구멍에는 서포트 수나사 · 너트를 못 쓴다 (다른 체결 자리)."""
+    n = _vnorm(up); xd = _vnorm(xdir); zd = _vcross(xd, n)
+    blocked = blocked or (lambda p: False)
+    hs = holes_world(base_pid, origin, xdir, up)
+    dot = lambda a, b: sum(a[i] * b[i] for i in range(3))
+    rowmap = {}
+    for h in hs:
+        rowmap.setdefault(round(dot(h, zd) * 2) / 2, []).append(h)
+    ok_rows = sorted(r for r in rowmap if rows is None or any(abs(r - q) < 0.6 for q in rows))
+    placed = []   # (row, s_mid, hole_mid)
+    cnt = 0
+    for r in ok_rows:
+        pts = sorted(rowmap[r], key=lambda h: dot(h, xd))
+        ss = [dot(h, xd) for h in pts]
+        i = 0
+        while i < len(pts) - 2:
+            if abs(ss[i + 1] - ss[i] - 10) < 0.6 and abs(ss[i + 2] - ss[i + 1] - 10) < 0.6 and not blocked(pts[i]) and not blocked(pts[i + 2]) and _hk(pts[i]) not in USED_BASE and _hk(pts[i + 2]) not in USED_BASE:
+                USED_BASE.add(_hk(pts[i])); USED_BASE.add(_hk(pts[i + 2]))
+                a, m, b = pts[i], pts[i + 1], pts[i + 2]
+                cnt += 1
+                _, th = _tile(sheet, f'{tag} 타일 {cnt}', m, xd, n, gap, BLACK, group, tuple(v * 14 for v in n))
+                for e in (a, b):
+                    bt = tuple(e[k] - n[k] * 1.6 for k in range(3))
+                    add_spacer(sheet, e, n, gap, f'{tag} 타일 받침', nut_face=bt, exp=tuple(v * 8 for v in n), group=group, note='장갑 타일 받침 서포트 5')
+                    fasten_bolt(sheet, tuple(e[k] + n[k] * (gap + 1.6) for k in range(3)), n, 1.6, f'{tag} 타일 체결', nut=False, group=group)
+                placed.append((r, ss[i + 1], m))
+                i += 3
+            else:
+                i += 1
+    if vertical:
+        by_s = {}
+        for r, sm, m in placed:
+            by_s.setdefault(round(sm), []).append((r, m))
+        vc = 0
+        for sm, lst in sorted(by_s.items()):
+            rr = sorted(r for r, _ in lst)
+            for k in range(len(rr) - 2):
+                if abs(rr[k + 1] - rr[k] - 10) < 0.6 and abs(rr[k + 2] - rr[k + 1] - 10) < 0.6:
+                    mids = {r: m for r, m in lst}
+                    top = [tuple(mids[r][j] + n[j] * (gap + 1.6) for j in range(3)) for r in rr[k:k + 3]]   # 아래 타일 윗면 구멍
+                    vc += 1
+                    _tile(sheet, f'{tag} 세로 타일 {vc}', top[1], zd, n, gap, BLACK, group, tuple(v * 24 for v in n))
+                    for t in top:
+                        bt = tuple(t[j] - n[j] * 1.6 for j in range(3))
+                        add_spacer(sheet, t, n, gap, f'{tag} 세로 타일 받침', nut_face=bt, exp=tuple(v * 18 for v in n), group=group, note='세로 타일 받침 서포트 5')
+                        fasten_bolt(sheet, tuple(t[j] + n[j] * (gap + 1.6) for j in range(3)), n, 1.6, f'{tag} 세로 타일 체결', nut=False, group=group)
+                    break
+    return cnt
 
 # ═══════════════════════════════════════════════════════════════════════
 # ── 기준 치수
@@ -275,6 +360,17 @@ for sz, tag in ((-1, '앞'), (1, '뒤')):
         h='L자 2개 아래 구멍(y 14.4)에 볼트 3×6 + 너트')
     for sx in (-1, 1):
         fasten_bolt(S2, (45.0 * sx, 14.4, z0 + 1.6 * sz), (0, 0, sz), 2.6, f'{tag} 스키드 체결')
+    # 이중 범퍼: 두 번째 배틀무기 G를 서포트 5 네 개(x ±35, 차체 밖 줄)로 한 겹 더 띄워 붙임
+    for bx in (-35.0, 35.0):
+        for by in (14.4, 24.4):
+            e = (bx, by, z0 + 1.6 * sz)
+            add_spacer(S2, e, (0, 0, sz), 5.0, f'{tag} 이중 범퍼 받침', nut_face=(bx, by, z0), exp=(0, 0, 10 * sz), note='이중 범퍼 받침 서포트 5')
+            fasten_bolt(S2, (bx, by, z0 + 1.6 * sz + sz * 6.6), (0, 0, sz), 1.6, f'{tag} 이중 범퍼 체결', nut=False)
+    add(S2, 'battle-g', f'{tag} 이중 범퍼 (배틀무기 G)', (0, 19.4, z0 + sz * 5.8 + 1.6 * sz + 0.8 * sz), (98, 20, 1.6), RED, 'plate',
+        note='스키드 바깥에 서포트 5로 띄운 두 번째 붉은 판',
+        origin=(0, 19.4, z0 + 1.6 * sz + 5.0 * sz), xdir=(1, 0, 0), up=(0, 0, sz), exp=(0, 0, 24 * sz),
+        holes=[(dx, 14.4, z0 + sz * 7.0) for dx in range(-45, 50, 10)] + [(dx, 24.4, z0 + sz * 7.0) for dx in range(-45, 50, 10)], normal=2,
+        h='서포트 5 네 개 끝에 볼트 3×6')
 
 # ═══════════════════════════════════════════════════════════════════════
 # ── 03 망치 기둥 · 서보 (L자 2×6 × 2 · 서포트 10 × 4 · 서보)
@@ -306,7 +402,7 @@ for cz in COL_Z:
 add(S3, 'frame-mid-pcb', '오른쪽 축 받침 판 (중프레임 PCB 세움)', (PLATE_X - 0.8, PIVOT_Y, PIVOT_Z), (1.6, 18, 78), BLACK, 'plate',
     f'오른 기둥 안쪽 · x [{PLATE_X-1.6:.1f},{PLATE_X:.1f}] · 구멍 z -75 · -25는 기둥, z -40은 팔 축 서포트',
     holes=[(PLATE_X - 0.8, PIVOT_Y + dy, PIVOT_Z + dz) for dz in (-35, -25, -15, -5, 0, 5, 15, 25, 35) for dy in (-5, 0, 5)], normal=0,
-    origin=(PLATE_X - 1.6, PIVOT_Y, PIVOT_Z), xdir=(0, 0, 1), up=(1, 0, 0), exp=(-12, 0, 0),
+    origin=(PLATE_X, PIVOT_Y, PIVOT_Z), xdir=(0, 0, 1), up=(-1, 0, 0), exp=(-12, 0, 0),
     h='오른 기둥 두 개의 맨 위 구멍(y 85 · 95)에 볼트 3×6 + 너트 (바깥에서 너트)')
 for cz in COL_Z:
     for dy in (-5.0, 5.0):
@@ -314,18 +410,26 @@ for cz in COL_Z:
 add_spacer(S3, (PLATE_X - 1.6, PIVOT_Y, PIVOT_Z), (-1, 0, 0), 20, '오른쪽 팔 축 받침', nut_face=(PLATE_X, PIVOT_Y, PIVOT_Z), exp=(-24, 0, 0),
            note='망치 팔의 오른쪽 축: 서포트 20 끝(x 9.4)에 팔을 볼트로 달고 팔이 이 볼트를 축으로 돈다')
 
-# 옆 불꽃 장갑: 배틀무기 I 판을 기둥 바깥 면에 세로로 (기둥 구멍 y 65 · 75, z -75 · -25) — 모터 위 · 서보 아래 빈 자리를 덮음
+# 옆 불꽃 장갑: 배틀무기 I 판을 기둥 바깥 면에 세로로 (기둥 구멍 y 65 · 75, z -75 · -25) + 소3 타일 · 세로 타일 겹
 for side, o in (('왼', -1), ('오른', 1)):
     xo = 32.0 * o
-    add(S3, 'battle-i', f'옆 불꽃 장갑 {side} (배틀무기 I)', (xo + o * 0.8, 65.0, -45.0), (1.6, 30, 90), RED, 'plate',
-        f'기둥 바깥면 · x [{32*o:+.1f},{33.6*o:+.1f}] · y [55,85] · z [-90,0] · 구멍 z -75 · -25 / y 65 · 75',
-        origin=(xo, 65.0 if o > 0 else 63.6, -45.0), xdir=(0, 0, 1), up=(o, 0, 0), exp=(o * 40, 10, 0),
-        holes=[(xo + o * 0.8, 65.0, -45.0 + dz) for dz in range(-40, 41, 10)], normal=0,
+    y0 = 65.0 if o > 0 else 63.6
+    add(S3, 'battle-i', f'옆 불꽃 장갑 {side} (배틀무기 I)', (xo + o * 0.8, y0, -45.0), (1.6, 30, 90), RED, 'plate',
+        f'기둥 바깥면 · x [{32*o:+.1f},{33.6*o:+.1f}] · y [{y0-15:.0f},{y0+15:.0f}] · z [-90,0] · 구멍 z -75 · -25',
+        origin=(xo, y0, -45.0), xdir=(0, 0, 1), up=(o, 0, 0), exp=(o * 40, 10, 0),
+        holes=[(xo + o * 0.8, y0, -45.0 + dz) for dz in range(-40, 41, 10)], normal=0,
         h='기둥 두 개의 바깥 구멍 4곳에 볼트 3×6 + 안쪽 너트')
     for cz in (-75.0, -25.0):
         for ay in (65.0, 75.0):
             fasten_bolt(S3, (xo + o * 1.6, ay, cz), (o, 0, 0), 2.6, f'옆 불꽃 장갑 {side} 체결')
-
+    armor_tiles(S3, 'battle-i', (xo, y0, -45.0), (0, 0, 1), (o, 0, 0), f'옆 장갑 {side}',
+                blocked=lambda p: min(abs(p[2] + 75), abs(p[2] + 25)) < 1.5)
+for side, o in (('왼', -1), ('오른', 1)):
+    y0 = 65.0 if o > 0 else 63.6
+    armor_tiles(S3, 'battle-i', (32.0 * o + o * 1.6, y0, -45.0), (0, 0, 1), (-o, 0, 0), f'옆 장갑 안쪽 {side}',
+                blocked=lambda p: min(abs(p[2] + 75), abs(p[2] + 25)) < 5.5)
+armor_tiles(S3, 'frame-mid-pcb', (PLATE_X, PIVOT_Y, PIVOT_Z), (0, 0, 1), (-1, 0, 0), '오른쪽 축 판 장갑',
+            blocked=lambda p: abs(p[1] - PIVOT_Y) < 2.5 or min(abs(p[2] + 75), abs(p[2] + 25)) < 1.5 or -47 < p[2] < -33, vertical=False)
 # ═══════════════════════════════════════════════════════════════════════
 S4 = '04'
 HG = 'hammer'
@@ -346,9 +450,12 @@ for du in (-10.0, 10.0):
     fasten_bolt(S4, (ARM_X1, PIVOT_Y + du, PIVOT_Z), (1, 0, 0), 4.0, '망치 팔 허브 체결', bolt_id='bolt-m3x10', group=HG)
 fasten_tapping(S4, (ARM_X1, PIVOT_Y, PIVOT_Z), (1, 0, 0), '망치 팔 서보 축 고정', group=HG)
 fasten_bolt(S4, (RAIL_R0, PIVOT_Y, PIVOT_Z), (-1, 0, 0), 1.6, '오른쪽 팔 축 볼트', nut=False, group=HG)
-# 머리: 굵은 "볼 판" 2겹 × 양쪽 (배틀무기 I, 긴 쪽 90 mm가 때리는 방향 z) — 손잡이 바깥에 대고 볼트 · 안쪽 너트
-#       위아래 두 장을 맞대 높이 60 mm: 옆에서 보면 손잡이 위에 올라간 큰 해머 머리 (90 × 60 × 24)
-HEAD_ROWS = (PIVOT_Y + 110.0, PIVOT_Y + 80.0)    # 볼 판 가운데 y (위 · 아래 겹)
+rblk = lambda p: abs(p[1] - PIVOT_Y) < 17 or p[1] - PIVOT_Y > 62
+armor_tiles(S4, 'frame-m16-pcb', (ARM_X1, arm_c, PIVOT_Z), (0, 1, 0), (-1, 0, 0), '손잡이 왼쪽 장갑', rows=(-45.0, -35.0), blocked=rblk, group=HG, vertical=False)
+armor_tiles(S4, 'frame-m16-pcb', (RAIL_R0, arm_c, PIVOT_Z), (0, 1, 0), (1, 0, 0), '손잡이 오른쪽 장갑', rows=(45.0, 35.0), blocked=rblk, group=HG, vertical=False)
+# 머리: 굵은 "볼 판" 두 단 × 양쪽 (배틀무기 I, 긴 쪽 90 mm가 때리는 방향 z) — 손잡이 바깥에 대고 볼트 · 안쪽 너트
+#       각 볼 판 바깥에 소3 타일 + 세로 타일 겹을 서포트 5로 얹어 두툼한 해머 머리 (옆에서 보면 손잡이 위의 큰 T)
+HEAD_ROWS = (PIVOT_Y + 110.0, PIVOT_Y + 80.0)    # 볼 판 가운데 y (위 · 아래 단)
 for lvl, HEAD_YC in zip(('위', '아래'), HEAD_ROWS):
     add(S4, 'battle-i', f'망치 머리 {lvl} 왼쪽 볼 (배틀무기 I)', (CHEEK_L[0] - 0.8, HEAD_YC, HEAD_ZC), (1.6, 30, 90), RED, 'plate',
         f'손잡이 왼쪽 바깥 · x [{CHEEK_L[0]:.1f},{CHEEK_L[1]:.1f}] · y [{HEAD_YC-15:.0f},{HEAD_YC+15:.0f}] · z [{HEAD_ZC-45:+.0f},{HEAD_ZC+45:+.0f}] (긴 쪽 90 = 때리는 방향)',
@@ -365,50 +472,25 @@ for lvl, HEAD_YC in zip(('위', '아래'), HEAD_ROWS):
         for hy in rows:
             fasten_bolt(S4, (CHEEK_L[0], hy, hz), (-1, 0, 0), 3.2, '망치 머리 왼쪽 체결', group=HG)
             fasten_bolt(S4, (CHEEK_R[1], hy, hz), (1, 0, 0), 3.2, '망치 머리 오른쪽 체결', group=HG)
-    for hz in (-75.0,):      # 앞끝 가로대: 서포트 20으로 두 볼 판 사이를 잡아 줌 (가벼운 구성: 줄마다 1개)
-        for hy in rows[:1]:
+    for hy in rows[:1]:      # 앞끝 가로대: 서포트 20으로 두 볼 판 사이를 잡아 줌
+        add_spacer(S4, (CHEEK_L[1], hy, -75.0), (1, 0, 0), 20, '망치 머리 가로대', nut_face=(CHEEK_L[0], hy, -75.0),
+                   exp=(0, 0, -12), group=HG, note='두 볼 판 사이 가로대')
+        fasten_bolt(S4, (CHEEK_R[1], hy, -75.0), (1, 0, 0), 1.6, '망치 머리 가로대 볼트', nut=False, group=HG)
+    hblk = lambda p, yc=HEAD_YC: (-51 <= p[2] <= -29) or (abs(p[2] + 75) < 0.6 and abs(p[1] - yc) < 0.6)
+    armor_tiles(S4, 'battle-i', (CHEEK_L[1], HEAD_YC, HEAD_ZC), (0, 0, 1), (-1, 0, 0), f'머리 {lvl} 왼쪽 장갑', blocked=hblk, group=HG)
+    armor_tiles(S4, 'battle-i', (CHEEK_R[0], HEAD_YC, HEAD_ZC), (0, 0, 1), (1, 0, 0), f'머리 {lvl} 오른쪽 장갑', blocked=hblk, group=HG)
+    # 머리 속 가로대 트러스: 빈 구멍마다 서포트 20으로 두 볼 판을 이어 속이 꽉 찬 해머 머리
+    for hz in (-65.0, -55.0, -25.0, -15.0, -5.0):
+        for hy in rows:
+            if (hy > HEAD_YC + 5 and hz > -15.0) or hz in (-5.0,) and hy > HEAD_YC + 5:
+                continue
+            kl, kr = (CHEEK_L[0], hy, hz), (CHEEK_R[1], hy, hz)
+            if _hk(kl) in USED_BASE or _hk(kr) in USED_BASE:
+                continue
+            USED_BASE.add(_hk(kl)); USED_BASE.add(_hk(kr))
             add_spacer(S4, (CHEEK_L[1], hy, hz), (1, 0, 0), 20, '망치 머리 가로대', nut_face=(CHEEK_L[0], hy, hz),
                        exp=(0, 0, -12 if hz < -50 else 12), group=HG, note='두 볼 판 사이 가로대')
             fasten_bolt(S4, (CHEEK_R[1], hy, hz), (1, 0, 0), 1.6, '망치 머리 가로대 볼트', nut=False, group=HG)
-
-# 때리는 끝 날개판: 배틀무기 G(98 × 20) 두 장을 L자 2×2 여덟 개로 볼 판 앞끝에 세로로 붙임 → 머리 끝이 넓은 타격면이 되는 망치
-FLG_Z = HEAD_ZC - 45.0          # 볼 판 앞끝 z (-80)
-FLG_CX = -0.8
-for lvl, FLG_YC in zip(('위', '아래'), (PIVOT_Y + 115.0, PIVOT_Y + 85.0)):
-    add(S4, 'battle-g', f'망치 타격 날개판 {lvl} (배틀무기 G)', (FLG_CX, FLG_YC, FLG_Z - 0.8), (98, 20, 1.6), RED, 'plate',
-        f'머리 앞끝 · x [{FLG_CX-49:+.1f},{FLG_CX+49:+.1f}] · y [{FLG_YC-10:.0f},{FLG_YC+10:.0f}] · 두 볼 판보다 넓게 튀어나온 타격면',
-        origin=(FLG_CX, FLG_YC, FLG_Z), xdir=(1, 0, 0), up=(0, 0, -1), exp=(0, 0, -30), group=HG,
-        holes=[(FLG_CX + dx, FLG_YC + dy, FLG_Z - 0.8) for dx in range(-45, 50, 10) for dy in (-5, 5)], normal=2,
-        h='L자 4개의 바닥 다리 구멍에 볼트 3×6 (머리가 바깥) + 뒤쪽 너트')
-    for side, x0, o in (('왼', CHEEK_L[0], -1), ('오른', CHEEK_R[1], 1)):
-        for ly in (FLG_YC + (5.0 if lvl == '위' else -5.0),):
-            add(S4, 'l-frame-2x2', f'날개판 받침 {lvl} {side} (L자 2×2)', (x0 + o * 9.0, ly, FLG_Z + 9.0), (18, 8, 18), METAL,
-                note=f'볼 판 바깥 앞끝 · 세운 다리 z [{FLG_Z:+.0f},{FLG_Z+18:+.0f}] = 볼 판 바깥면 · 바닥 다리 = 날개판 뒷면',
-                origin=(x0, ly, FLG_Z), xdir=(-o, 0, 0), up=(0, 0, 1), exp=(o * 18, 0, -8), group=HG,
-                h='볼 판 구멍 두 곳에 볼트 3×6 + 안쪽 너트, 바닥 다리에 날개판을 볼트로')
-            for hz in (FLG_Z + 4.0, FLG_Z + 14.0):
-                fasten_bolt(S4, (x0 + o * 1.0, ly, hz), (o, 0, 0), 2.6, f'날개판 받침 {side} 볼 판 체결', group=HG)
-            for bx in (x0 + o * 4.0, x0 + o * 14.0):
-                fasten_bolt(S4, (bx, ly, FLG_Z - 1.6), (0, 0, -1), 2.6, f'날개판 받침 {side} 날개판 체결', group=HG)
-
-# 뿔 · 왕관: 머리 위에 배틀무기 T 뿔 2개(양쪽 볼 판 바깥), 타격 날개판 위에 배틀무기 U 왕관 — 꾸밈 판 (센서 · 캡너트 없음)
-HORN_Y = PIVOT_Y + 120.0
-for side, x0, o, xd, z0 in (('왼', CHEEK_L[0], -1, (0, 0, 1), -23.8), ('오른', CHEEK_R[1], 1, (0, 0, -1), -16.2)):
-    add(S4, 'battle-t', f'망치 머리 뿔 {side} (배틀무기 T)', (x0 + o * 0.8, HORN_Y + 17.4 - 0.0, z0 + 8.0), (1.6, 59, 41), RED, 'plate',
-        f'볼 판 위쪽 바깥 · 구멍 z -25 · -15 (y {HORN_Y:.0f}) · 뿔 끝이 머리 위로 약 45 mm',
-        origin=(x0, HORN_Y + 17.4, z0), xdir=xd, up=(o, 0, 0), exp=(o * 30, 20, 0), group=HG,
-        holes=[(x0 + o * 0.8, HORN_Y, -25.0), (x0 + o * 0.8, HORN_Y, -15.0)], normal=0,
-        h='볼 판 위쪽 구멍 두 곳에 볼트 3×6 + 안쪽 너트')
-    for hz in (-25.0, -15.0):
-        fasten_bolt(S4, (x0 + o * 1.6, HORN_Y, hz), (o, 0, 0), 3.2, f'머리 뿔 {side} 체결', group=HG)
-FLG_TOP = PIVOT_Y + 115.0 + 5.0
-add(S4, 'battle-u', '망치 왕관 (배틀무기 U)', (FLG_CX, FLG_TOP + 15.5 - 0.0 - 23.0 * 0 , FLG_Z - 3.2 - 0.8), (69, 46, 1.6), RED, 'plate',
-    '타격 날개판 위 줄 앞면 · 구멍 두 곳 · 뾰족한 왕관이 머리 앞끝 위로 솟음',
-    origin=(FLG_CX, FLG_TOP + 15.5, FLG_Z - 1.6), xdir=(-1, 0, 0), up=(0, 0, -1), exp=(0, 20, -30), group=HG,
-    holes=[(FLG_CX - 5.0, FLG_TOP, FLG_Z - 2.4), (FLG_CX + 5.0, FLG_TOP, FLG_Z - 2.4)], normal=2,
-    h='날개판 위 줄 구멍 두 곳에 볼트 3×6 + 날개판 뒤 너트')
-for bx in (FLG_CX - 5.0, FLG_CX + 5.0):
-    fasten_bolt(S4, (bx, FLG_TOP, FLG_Z - 3.2), (0, 0, -1), 3.2, '머리 왕관 체결', group=HG)
 
 # ═══════════════════════════════════════════════════════════════════════
 S5 = '05'
@@ -452,7 +534,7 @@ MASS = {
     'frame-main-pcb': 28, 'frame-mid-pcb': 5, 'frame-m16-pcb': 10, 'frame-s12-pcb': 4.5,
     'battery-case-4aa': 125, 'dc-motor-130-rs': 42, 'servo-digital': 44, 'cpu-board-8m': 35, 'bt-module': 10,
     'motor-frame-3x3': 4.5, 'l-frame-2x2': 2.0, 'l-frame-2x6': 4.0, 'wheel-80-buggy-set': 45,
-    'wheel-guide-30-servo': 2.5, 'battle-g': 7.5, 'battle-i': 8, 'battle-t': 3.5, 'battle-u': 3.5,
+    'wheel-guide-30-servo': 2.5, 'battle-g': 7.5, 'battle-i': 8, 'frame-s3-pcb': 0.7, 'battle-t': 3.5, 'battle-u': 3.5,
     'bolt-m3x6': 0.6, 'bolt-m3x10': 0.8, 'bolt-m26x10': 0.7, 'nut-m3': 0.4, 'cap-nut-m3': 0.9,
 }
 def part_mass(p):

@@ -2,7 +2,7 @@
 <rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
 <text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">배틀로봇 썬더 해머 · 도면 07</text>
 <text x="279.0" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
-<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 130 × 4 · 서보 1 · 센서 0 · 1082 g</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 130 × 4 · 서보 1 · 센서 0 · 1319 g</text>
 <text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
 <rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0.1 · 0.7 기본 차체</text>
@@ -18,10 +18,10 @@
 <text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개 (블루투스는 조종용)</text>
 <rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 망치 동작</text>
-<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">+115° ~ -10° 땅 위 최소 17.8 mm · 부품 겹침은 check-overlap --sweep</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">+115° ~ -10° 땅 위 최소 28.3 mm · 부품 겹침은 check-overlap --sweep</text>
 <rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="264.0" font-size="10.2" fill="#c8202b" font-weight="700" text-anchor="start">✘ 넘어짐 여유</text>
-<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">바퀴만 최소 1.09 (기준 1.2) · 스키드 최소 1.67 (기준 1.6)</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">바퀴만 최소 1.05 (기준 1.2) · 스키드 최소 1.77 (기준 1.6)</text>
 <rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 전선</text>
 <text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D 전선 없음 (포트 배정표만)</text>
@@ -68,7 +68,7 @@
 <text x="60.0" y="686.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">앞뒤 범퍼 · 이전: 소12 PCB (검정)</text>
 <text x="60.0" y="701.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 배틀무기 G (붉은 불꽃, 98 × 20) 앞뒤 스키드 겸 범퍼</text>
 <text x="60.0" y="724.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">동작 범위 · 이전: +110° ~ -45°</text>
-<text x="60.0" y="739.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: +115° (젖힘) ~ +0° (때리기) ~ -10° (끝 멈춤) — 큰 머리가 차체 앞에서 땅 위 18 mm 이상 유지</text>
+<text x="60.0" y="739.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: +115° (젖힘) ~ +0° (때리기) ~ -10° (끝 멈춤) — 큰 머리가 차체 앞에서 땅 위 28 mm 이상 유지</text>
 <rect x="50" y="747" width="1160" height="36" fill="#eef2f7"/>
 <text x="60.0" y="762.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">센서 · 캡너트 · 이전: 센서 0, 캡너트 4</text>
 <text x="60.0" y="777.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 센서 0, 캡너트 0 (꾸밈은 붉은 배틀 판으로만)</text></svg>
