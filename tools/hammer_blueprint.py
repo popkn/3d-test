@@ -31,6 +31,8 @@ NAMES = {
     'wheel-guide-30-servo': '휠가이드 [Ø30/Servo]',
     'battle-g': '배틀무기 G',
     'battle-i': '배틀무기 I',
+    'battle-t': '배틀무기 T',
+    'battle-u': '배틀무기 U',
     'frame-mid-pcb2': '프레임 중 [PCB] 2×8',
     'support-spacer': '서포트',
     'battery-case-4aa': 'AA 배터리케이스 1×4',
@@ -312,6 +314,18 @@ for cz in COL_Z:
 add_spacer(S3, (PLATE_X - 1.6, PIVOT_Y, PIVOT_Z), (-1, 0, 0), 20, '오른쪽 팔 축 받침', nut_face=(PLATE_X, PIVOT_Y, PIVOT_Z), exp=(-24, 0, 0),
            note='망치 팔의 오른쪽 축: 서포트 20 끝(x 9.4)에 팔을 볼트로 달고 팔이 이 볼트를 축으로 돈다')
 
+# 옆 불꽃 장갑: 배틀무기 I 판을 기둥 바깥 면에 세로로 (기둥 구멍 y 65 · 75, z -75 · -25) — 모터 위 · 서보 아래 빈 자리를 덮음
+for side, o in (('왼', -1), ('오른', 1)):
+    xo = 32.0 * o
+    add(S3, 'battle-i', f'옆 불꽃 장갑 {side} (배틀무기 I)', (xo + o * 0.8, 65.0, -45.0), (1.6, 30, 90), RED, 'plate',
+        f'기둥 바깥면 · x [{32*o:+.1f},{33.6*o:+.1f}] · y [55,85] · z [-90,0] · 구멍 z -75 · -25 / y 65 · 75',
+        origin=(xo, 65.0 if o > 0 else 63.6, -45.0), xdir=(0, 0, 1), up=(o, 0, 0), exp=(o * 40, 10, 0),
+        holes=[(xo + o * 0.8, 65.0, -45.0 + dz) for dz in range(-40, 41, 10)], normal=0,
+        h='기둥 두 개의 바깥 구멍 4곳에 볼트 3×6 + 안쪽 너트')
+    for cz in (-75.0, -25.0):
+        for ay in (65.0, 75.0):
+            fasten_bolt(S3, (xo + o * 1.6, ay, cz), (o, 0, 0), 2.6, f'옆 불꽃 장갑 {side} 체결')
+
 # ═══════════════════════════════════════════════════════════════════════
 S4 = '04'
 HG = 'hammer'
@@ -377,6 +391,25 @@ for lvl, FLG_YC in zip(('위', '아래'), (PIVOT_Y + 115.0, PIVOT_Y + 85.0)):
             for bx in (x0 + o * 4.0, x0 + o * 14.0):
                 fasten_bolt(S4, (bx, ly, FLG_Z - 1.6), (0, 0, -1), 2.6, f'날개판 받침 {side} 날개판 체결', group=HG)
 
+# 뿔 · 왕관: 머리 위에 배틀무기 T 뿔 2개(양쪽 볼 판 바깥), 타격 날개판 위에 배틀무기 U 왕관 — 꾸밈 판 (센서 · 캡너트 없음)
+HORN_Y = PIVOT_Y + 120.0
+for side, x0, o, xd, z0 in (('왼', CHEEK_L[0], -1, (0, 0, 1), -23.8), ('오른', CHEEK_R[1], 1, (0, 0, -1), -16.2)):
+    add(S4, 'battle-t', f'망치 머리 뿔 {side} (배틀무기 T)', (x0 + o * 0.8, HORN_Y + 17.4 - 0.0, z0 + 8.0), (1.6, 59, 41), RED, 'plate',
+        f'볼 판 위쪽 바깥 · 구멍 z -25 · -15 (y {HORN_Y:.0f}) · 뿔 끝이 머리 위로 약 45 mm',
+        origin=(x0, HORN_Y + 17.4, z0), xdir=xd, up=(o, 0, 0), exp=(o * 30, 20, 0), group=HG,
+        holes=[(x0 + o * 0.8, HORN_Y, -25.0), (x0 + o * 0.8, HORN_Y, -15.0)], normal=0,
+        h='볼 판 위쪽 구멍 두 곳에 볼트 3×6 + 안쪽 너트')
+    for hz in (-25.0, -15.0):
+        fasten_bolt(S4, (x0 + o * 1.6, HORN_Y, hz), (o, 0, 0), 3.2, f'머리 뿔 {side} 체결', group=HG)
+FLG_TOP = PIVOT_Y + 115.0 + 5.0
+add(S4, 'battle-u', '망치 왕관 (배틀무기 U)', (FLG_CX, FLG_TOP + 15.5 - 0.0 - 23.0 * 0 , FLG_Z - 3.2 - 0.8), (69, 46, 1.6), RED, 'plate',
+    '타격 날개판 위 줄 앞면 · 구멍 두 곳 · 뾰족한 왕관이 머리 앞끝 위로 솟음',
+    origin=(FLG_CX, FLG_TOP + 15.5, FLG_Z - 1.6), xdir=(-1, 0, 0), up=(0, 0, -1), exp=(0, 20, -30), group=HG,
+    holes=[(FLG_CX - 5.0, FLG_TOP, FLG_Z - 2.4), (FLG_CX + 5.0, FLG_TOP, FLG_Z - 2.4)], normal=2,
+    h='날개판 위 줄 구멍 두 곳에 볼트 3×6 + 날개판 뒤 너트')
+for bx in (FLG_CX - 5.0, FLG_CX + 5.0):
+    fasten_bolt(S4, (bx, FLG_TOP, FLG_Z - 3.2), (0, 0, -1), 3.2, '머리 왕관 체결', group=HG)
+
 # ═══════════════════════════════════════════════════════════════════════
 S5 = '05'
 CPU_CX, CPU_CZ = 2.5, 47.5
@@ -419,7 +452,7 @@ MASS = {
     'frame-main-pcb': 28, 'frame-mid-pcb': 5, 'frame-m16-pcb': 10, 'frame-s12-pcb': 4.5,
     'battery-case-4aa': 125, 'dc-motor-130-rs': 42, 'servo-digital': 44, 'cpu-board-8m': 35, 'bt-module': 10,
     'motor-frame-3x3': 4.5, 'l-frame-2x2': 2.0, 'l-frame-2x6': 4.0, 'wheel-80-buggy-set': 45,
-    'wheel-guide-30-servo': 2.5, 'battle-g': 7.5, 'battle-i': 8,
+    'wheel-guide-30-servo': 2.5, 'battle-g': 7.5, 'battle-i': 8, 'battle-t': 3.5, 'battle-u': 3.5,
     'bolt-m3x6': 0.6, 'bolt-m3x10': 0.8, 'bolt-m26x10': 0.7, 'nut-m3': 0.4, 'cap-nut-m3': 0.9,
 }
 def part_mass(p):
