@@ -19,6 +19,8 @@ BOLT_COL, NUT_COL, CAP_COL = '#e6b800', '#7e8694', '#8e9196'
 
 NAMES = {
     'frame-main-pcb': '프레임 Main PCB 8×12',
+    'frame-half-pcb': '프레임 반판 [PCB] 6×8',
+    'frame-main-plastic': '프레임 Main 플라스틱 8×12',
     'frame-mid-pcb': '프레임 중 [PCB] 2×8',
     'frame-m16-pcb': '프레임 중16 [PCB]',
     'frame-s12-pcb': '프레임 소12 [PCB]',
@@ -282,21 +284,21 @@ for bx in (-35.0, 35.0):
     for bz in (-5.0, 5.0):
         fasten_bolt(S1, (bx, TOP + 1.6, bz), (0, 1, 0), 3.2, '차체 이음 판 체결')
 
-# 배터리 2개: 차체 아래에 거꾸로 매달고 90° 돌림 (귀 (±15, ∓75) (±15, ∓5)) → 모터 몸통(|x| ≥ 34)과 볼트가 안 겹침
+# 배터리 2개: 차체 아래 5 mm 내려 매달기 (서포트 5 · 90° 돌림) → 차체 아랫면 너트 자리가 생겨 차체 위 기둥을 어디든 세울 수 있다
 BATT_Z = 40.0
+BATT_DROP = 5.0
 for bz, tag in ((-BATT_Z, '앞'), (BATT_Z, '뒤')):
-    add(S1, 'battery-case-4aa', f'{tag} 배터리 (배터리케이스 AA 4개)', (0, BOT - 9.4, bz), (58, 18.8, 79.6), BLACK,
-        note=f'차체 아래 거꾸로 · 90° 돌림 · x [-29,+29] · z [{bz-39.8:+.0f},{bz+39.8:+.0f}] · 바닥 y {BOT-18.8:.1f}',
-        origin=(0, BOT, bz), xdir=(0, 0, 1), up=(0, -1, 0), exp=(0, -34, 0),
-        h='뒤집은 차체 아래에 대고 귀 구멍 4곳 볼트 3×10 + 너트 (안쪽 2곳은 이음 판 · 블루투스와 같이 조임)')
-    zo = (bz - 35.0, bz + 35.0)
-    for ez in zo:
-        if abs(ez) < 10 and bz < 0:
-            continue   # 앞 배터리 안쪽 귀는 05 블루투스 볼트로 같이 조임
-        stack = 1.6 + 2.5 + (1.6 if abs(ez) < 10 else 0.0)
+    add(S1, 'battery-case-4aa', f'{tag} 배터리 (배터리케이스 AA 4개)', (0, BOT - BATT_DROP - 9.4, bz), (58, 18.8, 79.6), BLACK,
+        note=f'차체 아래 5 mm 내려 거꾸로 · 90° 돌림 · x [-29,+29] · z [{bz-39.8:+.0f},{bz+39.8:+.0f}] · 바닥 y {BOT-BATT_DROP-18.8:.1f}',
+        origin=(0, BOT - BATT_DROP, bz), xdir=(0, 0, 1), up=(0, -1, 0), exp=(0, -34, 0),
+        h='차체 아래 서포트 5 네 개 끝에 귀 구멍 4곳 볼트 3×6 (서포트 수나사는 차체 위에서 너트)')
+    for ez in (bz - 35.0, bz + 35.0):
+        inner = abs(ez) < 10
         for ex in (-15.0, 15.0):
-            fasten_bolt(S1, (ex, TOP + (1.6 if abs(ez) < 10 else 0.0), ez), (0, 1, 0), stack, f'{tag} 배터리 귀 체결',
-                        bolt_id='bolt-m3x10')
+            top = TOP + (1.6 if inner else 0.0)
+            add_spacer(S1, (ex, BOT, ez), (0, -1, 0), BATT_DROP, f'{tag} 배터리 받침', nut_face=(ex, top, ez), exp=(0, -10, 0),
+                       note='차체 아래 서포트 5 (수나사는 차체를 지나 위에서 너트)')
+            fasten_bolt(S1, (ex, BOT - BATT_DROP - 2.5, ez), (0, -1, 0), 2.5, f'{tag} 배터리 귀 체결', nut=False)
 
 # ═══════════════════════════════════════════════════════════════════════
 # ── 02 구동 (DC 130 × 4 · 모터프레임 × 8 · 버기 바퀴 × 4) + 앞뒤 스키드
@@ -305,7 +307,8 @@ S2 = '02'
 # 모터프레임 바닥 구멍(x 35 · 45 · 55) 중 다른 부품과 같이 쓰는 자리: 그 부품이 서포트 수나사 / 볼트로 같이 조인다
 SHARED = {
     (-35, -75): 'col', (-45, -75): 'col', (-35, -25): 'col', (-45, -25): 'col',   # 03 망치 기둥 서포트 10
-    (-35, 25): 'cpu', (-35, 75): 'cpu', (35, 75): 'cpu',                          # 05 CPU 서포트 20
+    (-35, 25): 'cpu', (-35, 75): 'cpu', (35, 75): 'cpu',
+    (-45, 25): 'roof', (-45, 75): 'roof',                                          # 06 지붕 기둥                          # 05 CPU 서포트 20
 }
 SKID_X = (-45.0, 45.0)
 DRIVE = [  # (sx, sz, 이름, 포트, 묶음)
@@ -422,14 +425,6 @@ for side, o in (('왼', -1), ('오른', 1)):
     for cz in (-75.0, -25.0):
         for ay in (65.0, 75.0):
             fasten_bolt(S3, (xo + o * 1.6, ay, cz), (o, 0, 0), 2.6, f'옆 불꽃 장갑 {side} 체결')
-    armor_tiles(S3, 'battle-i', (xo, y0, -45.0), (0, 0, 1), (o, 0, 0), f'옆 장갑 {side}',
-                blocked=lambda p: min(abs(p[2] + 75), abs(p[2] + 25)) < 1.5)
-for side, o in (('왼', -1), ('오른', 1)):
-    y0 = 65.0 if o > 0 else 63.6
-    armor_tiles(S3, 'battle-i', (32.0 * o + o * 1.6, y0, -45.0), (0, 0, 1), (-o, 0, 0), f'옆 장갑 안쪽 {side}',
-                blocked=lambda p: min(abs(p[2] + 75), abs(p[2] + 25)) < 5.5)
-armor_tiles(S3, 'frame-mid-pcb', (PLATE_X, PIVOT_Y, PIVOT_Z), (0, 0, 1), (-1, 0, 0), '오른쪽 축 판 장갑',
-            blocked=lambda p: abs(p[1] - PIVOT_Y) < 2.5 or min(abs(p[2] + 75), abs(p[2] + 25)) < 1.5 or -47 < p[2] < -33, vertical=False)
 # ═══════════════════════════════════════════════════════════════════════
 S4 = '04'
 HG = 'hammer'
@@ -451,12 +446,10 @@ for du in (-10.0, 10.0):
 fasten_tapping(S4, (ARM_X1, PIVOT_Y, PIVOT_Z), (1, 0, 0), '망치 팔 서보 축 고정', group=HG)
 fasten_bolt(S4, (RAIL_R0, PIVOT_Y, PIVOT_Z), (-1, 0, 0), 1.6, '오른쪽 팔 축 볼트', nut=False, group=HG)
 rblk = lambda p: abs(p[1] - PIVOT_Y) < 17 or p[1] - PIVOT_Y > 62
-armor_tiles(S4, 'frame-m16-pcb', (ARM_X1, arm_c, PIVOT_Z), (0, 1, 0), (-1, 0, 0), '손잡이 왼쪽 장갑', rows=(-45.0, -35.0), blocked=rblk, group=HG, vertical=False)
-armor_tiles(S4, 'frame-m16-pcb', (RAIL_R0, arm_c, PIVOT_Z), (0, 1, 0), (1, 0, 0), '손잡이 오른쪽 장갑', rows=(45.0, 35.0), blocked=rblk, group=HG, vertical=False)
 # 머리: 굵은 "볼 판" 두 단 × 양쪽 (배틀무기 I, 긴 쪽 90 mm가 때리는 방향 z) — 손잡이 바깥에 대고 볼트 · 안쪽 너트
 #       각 볼 판 바깥에 소3 타일 + 세로 타일 겹을 서포트 5로 얹어 두툼한 해머 머리 (옆에서 보면 손잡이 위의 큰 T)
 HEAD_ROWS = (PIVOT_Y + 110.0, PIVOT_Y + 80.0)    # 볼 판 가운데 y (위 · 아래 단)
-for lvl, HEAD_YC in zip(('위', '아래'), HEAD_ROWS):
+for lvl, HEAD_YC in zip(('위',), HEAD_ROWS[:1]):
     add(S4, 'battle-i', f'망치 머리 {lvl} 왼쪽 볼 (배틀무기 I)', (CHEEK_L[0] - 0.8, HEAD_YC, HEAD_ZC), (1.6, 30, 90), RED, 'plate',
         f'손잡이 왼쪽 바깥 · x [{CHEEK_L[0]:.1f},{CHEEK_L[1]:.1f}] · y [{HEAD_YC-15:.0f},{HEAD_YC+15:.0f}] · z [{HEAD_ZC-45:+.0f},{HEAD_ZC+45:+.0f}] (긴 쪽 90 = 때리는 방향)',
         origin=(CHEEK_L[1], HEAD_YC, HEAD_ZC), xdir=(0, 0, 1), up=(-1, 0, 0), exp=(-26, 0, 0), group=HG,
@@ -476,9 +469,6 @@ for lvl, HEAD_YC in zip(('위', '아래'), HEAD_ROWS):
         add_spacer(S4, (CHEEK_L[1], hy, -75.0), (1, 0, 0), 20, '망치 머리 가로대', nut_face=(CHEEK_L[0], hy, -75.0),
                    exp=(0, 0, -12), group=HG, note='두 볼 판 사이 가로대')
         fasten_bolt(S4, (CHEEK_R[1], hy, -75.0), (1, 0, 0), 1.6, '망치 머리 가로대 볼트', nut=False, group=HG)
-    hblk = lambda p, yc=HEAD_YC: (-51 <= p[2] <= -29) or (abs(p[2] + 75) < 0.6 and abs(p[1] - yc) < 0.6)
-    armor_tiles(S4, 'battle-i', (CHEEK_L[1], HEAD_YC, HEAD_ZC), (0, 0, 1), (-1, 0, 0), f'머리 {lvl} 왼쪽 장갑', blocked=hblk, group=HG)
-    armor_tiles(S4, 'battle-i', (CHEEK_R[0], HEAD_YC, HEAD_ZC), (0, 0, 1), (1, 0, 0), f'머리 {lvl} 오른쪽 장갑', blocked=hblk, group=HG)
     # 머리 속 가로대 트러스: 빈 구멍마다 서포트 20으로 두 볼 판을 이어 속이 꽉 찬 해머 머리
     for hz in (-65.0, -55.0, -25.0, -15.0, -5.0):
         for hy in rows:
@@ -506,13 +496,56 @@ add(S5, 'cpu-board-8m', 'CPU 보드 (CPU보드 8M)', (CPU_CX, CPU_B + 6.75, CPU_
     h='받침 3개 암나사에 볼트 3×6')
 for bx, bz in CPU_HOLES:
     fasten_bolt(S5, (bx, CPU_B + 1.6, bz), (0, 1, 0), 1.6, 'CPU 체결', nut=False)
-BT_Z = -16.0
-add(S5, 'bt-module', '블루투스 (블루투스 모듈)', (0, TOP + 1.6 + 4.75, BT_Z), (48, 9.5, 28), BLUE,
-    note=f'이음 판 위 · x [-24,+24] · z [{BT_Z-14:+.0f},{BT_Z+14:+.0f}] · 구멍 (±15, -5) = 이음 판 · 앞 배터리 귀',
-    origin=(0, TOP + 1.6, BT_Z), xdir=(-1, 0, 0), up=(0, 1, 0), exp=(0, 26, 0), use='조종 — 스마트폰 블루투스로 주행 · 망치 조작',
-    h='구멍 2곳(±15, -5)에 볼트 3×10: 블루투스 · 이음 판 · 차체 · 앞 배터리 귀를 한 번에 + 아래 너트')
+BT_Z = -36.0
+add(S5, 'bt-module', '블루투스 (블루투스 모듈)', (0, TOP + 4.75, BT_Z), (48, 9.5, 28), BLUE,
+    note=f'앞 차체 위 가운데 · x [-24,+24] · z [{BT_Z-14:+.0f},{BT_Z+14:+.0f}] · 구멍 (±15, {BT_Z+11:+.0f}) = 차체 구멍',
+    origin=(0, TOP, BT_Z), xdir=(-1, 0, 0), up=(0, 1, 0), exp=(0, 26, 0), use='조종 — 스마트폰 블루투스로 주행 · 망치 조작',
+    h='구멍 2곳에 볼트 3×6 + 차체 아래 너트')
 for bx in (-15.0, 15.0):
-    fasten_bolt(S5, (bx, TOP + 3.2, -5.0), (0, 1, 0), 1.6 * 3 + 2.5, '블루투스 · 앞 배터리 체결', bolt_id='bolt-m3x10')
+    fasten_bolt(S5, (bx, TOP + 1.6, BT_Z + 11.0), (0, 1, 0), 3.2, '블루투스 체결')
+
+# ═══════════════════════════════════════════════════════════════════════
+# ── 06 차체 지붕 (메인 프레임 두 장과 망치 사이를 채우는 몸통)
+# ═══════════════════════════════════════════════════════════════════════
+S6 = S5
+ROOF_P = 35                      # 지붕 기둥 길이
+ROOF_B = MF_T + ROOF_P           # 66.0 지붕 아랫면
+ROOF_CZ = 40.0
+add(S6, 'frame-main-plastic', '지붕 판 (메인 플라스틱 8×12)', (0, ROOF_B + 0.8, ROOF_CZ), (120, 1.6, 80), RED, 'plate',
+    f'CPU 위 · y [{ROOF_B:.0f},{ROOF_B+1.6:.1f}] · z [{ROOF_CZ-40:+.0f},{ROOF_CZ+40:+.0f}]',
+    origin=(0, ROOF_B, ROOF_CZ), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, 30, 0),
+    holes=[(h[0], ROOF_B + 1.6, ROOF_CZ + h[2]) for h in part_holes('frame-main-plastic')], normal=1,
+    h='기둥 4개 끝에 볼트 3×6')
+for px, pz in ((-45.0, 25.0), (-45.0, 75.0)):
+    add_spacer(S6, (px, MF_T, pz), (0, 1, 0), ROOF_P, '지붕 기둥', nut_face=(px, BOT - (1.0 if abs(pz) == 75 and abs(px) == 45 else 0.0), pz), exp=(0, 24, 0),
+               note=f'({px:+.0f}, {pz:+.0f}) · y [{MF_T:.0f}, {ROOF_B:.0f}] · 수나사가 모터 받침 · 차체를 지나 아래 너트')
+    fasten_bolt(S6, (px, ROOF_B + 1.6, pz), (0, 1, 0), 1.6, '지붕 체결', nut=False)
+# 앞쪽 기둥 2개: 차체 위 (모터 받침이 없어 1.6 mm 낮음) → 서포트 35 끝에 소3 PCB 받침판 1.6을 끼워 높이를 맞춤
+for px in (-45.0, 45.0):
+    pz = 5.0
+    add_spacer(S6, (px, TOP, pz), (0, 1, 0), 35, '지붕 앞 기둥', nut_face=(px, BOT, pz), exp=(0, 24, 0),
+               note=f'({px:+.0f}, {pz:+.0f}) · y [{TOP:.1f}, {TOP+35:.1f}] · 수나사가 차체를 지나 아래 너트')
+    sy = TOP + 35.0
+    sy -= 0.2
+    shim_h = [(px + dx, sy + 1.6, pz) for dx in (-10, 0, 10)]
+    add(S6, 'frame-s3-pcb', '지붕 앞 받침판 (소3 PCB)', (px, sy + 0.8, pz), (28, 1.6, 8), BLACK, 'plate',
+        '기둥 끝 · 지붕 높이 맞춤 판', holes=shim_h, normal=1, origin=(px, sy, pz), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, 14, 0),
+        h='기둥 끝에 대고 지붕과 같이 볼트')
+    fasten_bolt(S6, (px, ROOF_B + 1.6, pz), (0, 1, 0), 3.2, '지붕 앞 체결', nut=False)
+
+# 앞 데크: 메인 프레임 앞판과 망치 기둥 사이를 덮는 판 (배터리 · 블루투스 위, 손잡이 꼬리 아래)
+NOSE_P = 15
+NOSE_B = TOP + NOSE_P            # 44.4
+NOSE_CZ = -50.0
+add(S6, 'frame-half-pcb', '앞 데크 판 (반판 PCB 6×8)', (0, NOSE_B + 0.8, NOSE_CZ), (58, 1.6, 78), BLACK, 'plate',
+    f'블루투스 위 · y [{NOSE_B:.1f},{NOSE_B+1.6:.1f}] · z [{NOSE_CZ-39:+.0f},{NOSE_CZ+39:+.0f}]',
+    origin=(0, NOSE_B, NOSE_CZ), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, 26, 0),
+    holes=[(h[0], NOSE_B + 1.6, NOSE_CZ + h[2]) for h in part_holes('frame-half-pcb')], normal=1,
+    h='기둥 6개 끝에 볼트 3×6')
+for px, pz in ((-25.0, -65.0), (0.0, -65.0), (25.0, -65.0), (-25.0, -15.0), (0.0, -15.0), (25.0, -15.0)):
+    add_spacer(S6, (px, TOP, pz), (0, 1, 0), NOSE_P, '앞 데크 기둥', nut_face=(px, BOT, pz), exp=(0, 20, 0),
+               note=f'({px:+.0f}, {pz:+.0f}) · y [{TOP:.1f}, {NOSE_B:.1f}] · 수나사가 차체를 지나 아래 너트')
+    fasten_bolt(S6, (px, NOSE_B + 1.6, pz), (0, 1, 0), 1.6, '앞 데크 체결', nut=False)
 
 # ═══════════════════════════════════════════════════════════════════════
 # ── 자동 검증 · 무게 · 무게중심 · 넘어짐 여유
@@ -531,7 +564,7 @@ c_whl = sum(1 for p in P if p['id'] == 'wheel-80-buggy-set')
 assert c_cpu == 1 and c_130 == 4 and c_srv == 1 and c_whl == 4, '모터 · CPU · 바퀴 수량'
 
 MASS = {
-    'frame-main-pcb': 28, 'frame-mid-pcb': 5, 'frame-m16-pcb': 10, 'frame-s12-pcb': 4.5,
+    'frame-main-pcb': 28, 'frame-main-plastic': 24, 'frame-half-pcb': 18,  'frame-5x13-pcb': 14, 'frame-m-pcb': 7, 'frame-mid-plastic': 6, 'frame-mid-pcb': 5, 'frame-m16-pcb': 10, 'frame-s12-pcb': 4.5,
     'battery-case-4aa': 125, 'dc-motor-130-rs': 42, 'servo-digital': 44, 'cpu-board-8m': 35, 'bt-module': 10,
     'motor-frame-3x3': 4.5, 'l-frame-2x2': 2.0, 'l-frame-2x6': 4.0, 'wheel-80-buggy-set': 45,
     'wheel-guide-30-servo': 2.5, 'battle-g': 7.5, 'battle-i': 8, 'frame-s3-pcb': 0.7, 'battle-t': 3.5, 'battle-u': 3.5,
@@ -596,7 +629,7 @@ SHEET_INFO = OrderedDict([
     ('02', ('구동 (DC 130 × 4 · 버기 바퀴 × 4) · 앞뒤 붉은 범퍼 (배틀무기 G)', S2)),
     ('03', ('망치 양쪽 기둥 · 서보 (L자 2×6 × 4 · 서포트 10 × 8)', S3)),
     ('04', ('망치 손잡이 · 큰 머리 (중16 PCB × 2 · 배틀무기 I · G)', S4)),
-    ('05', ('전자부 (CPU · 블루투스)', S5)),
+    ('05', ('지붕 몸통 · 전자부 (CPU · 블루투스)', S5)),
     ('06', ('망치 동작 범위 · 무게중심 · 넘어짐 여유', None)),
     ('07', ('포트 배정 · 검증표', None)),
 ])
