@@ -3,73 +3,73 @@
 <text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">배틀로봇 썬더 웨지 V4 · 도면 07</text>
 <text x="303.2" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">웨지 서보 4절 링크 &amp; 스피너 확대 상세도 (규칙 10.6 · 10.7)</text>
 <text x="1232.0" y="76.0" font-size="10.5" fill="#5a6070" font-weight="400" text-anchor="end">4절링크 오차 0.0000 mm · 토크 3.12× · 웨지↔스피너 여유 +59.9 mm</text>
-<text x="45.0" y="96.0" font-size="11.6" fill="#1d2230" font-weight="700" text-anchor="start">① [측면 확대 Y-Z · x=+69.0 mm 평면] 서보 OUT1 → 상부 크랭크(R=10) → 소12 링크(L=80) → 후크 S35 × 2 → 웨지(0°↔38°)</text>
+<text x="45.0" y="96.0" font-size="11.6" fill="#1d2230" font-weight="700" text-anchor="start">① [측면 확대 Y-Z · x=+49.0 mm 평면] 서보 OUT1 → 상부 크랭크(R=10) → 소12 링크(L=80) → 후크 S35 × 2 → 웨지(0°↔38°)</text>
 <rect x="45" y="108" width="1170" height="520" fill="url(#g)" stroke="#aab4c3" stroke-dasharray="4 3"/>
 <line x1="65" y1="591.0" x2="1195" y2="591.0" stroke="#1d2230" stroke-width="2"/>
 <text x="73.0" y="585.0" font-size="9.0" fill="#445" font-weight="700" text-anchor="start">아레나 지면 y = 0.0 mm (러버 하단 접지)</text>
-<rect x="632.1" y="539.9" width="365.8" height="5.0" fill="#2b2c30"/>
-<rect x="756.1" y="410.9" width="241.8" height="5.0" fill="#2b2c30"/>
-<circle cx="660.0" cy="480.9" r="110.0" fill="none" stroke="#b9c2cf" stroke-width="1.8" stroke-dasharray="5 3"/>
-<circle cx="908.0" cy="480.9" r="110.0" fill="none" stroke="#b9c2cf" stroke-width="1.8" stroke-dasharray="5 3"/>
-<rect x="784.0" y="321.0" width="124.0" height="62.0" fill="#3a3f4a" fill-opacity="0.25" stroke="#1d2230" stroke-width="1.4"/>
-<text x="846.0" y="315.7" font-size="8.8" fill="#1d2230" font-weight="700" text-anchor="middle">서보 OUT1 (받침 4볼트 밀착)</text>
-<circle cx="815.0" cy="352.0" r="46.5" fill="#fff" fill-opacity="0.8" stroke="#2f6fe0" stroke-width="1.6"/>
-<circle cx="815.0" cy="352.0" r="4.5" fill="#2f6fe0"/>
-<text x="827.0" y="342.0" font-size="8.8" fill="#2f6fe0" font-weight="700" text-anchor="start">서보 축 S (0, 77.1)</text>
-<rect x="540.6" y="297.1" width="300.7" height="5.0" fill="#c8202b" stroke="#1d2230"/>
-<text x="691.0" y="288.1" font-size="9.2" fill="#c8202b" font-weight="700" text-anchor="middle">스피너 Ø97 별 날 (y=93.2 mm · 38° 웨지 위 +59.9 mm 여유!)</text>
-<circle cx="629.0" cy="530.5" r="5.5" fill="#f2c21b" stroke="#1d2230" stroke-width="1.6"/>
-<text x="637.0" y="546.5" font-size="8.8" fill="#1d2230" font-weight="700" text-anchor="start">경첩 핀 P (-60, 19.5)</text>
-<line x1="629.0" y1="530.5" x2="354.9" y2="583.4" stroke="#1d5fd6" stroke-width="5.0" stroke-linecap="round"/>
-<line x1="583.1" y1="537.8" x2="572.9" y2="473.5" stroke="#1d5fd6" stroke-width="2.6"/>
-<line x1="815.0" y1="352.0" x2="784.9" y2="344.8" stroke="#1d5fd6" stroke-width="3.0"/>
-<line x1="784.9" y1="344.8" x2="572.9" y2="473.5" stroke="#1d5fd6" stroke-width="3.6"/>
-<circle cx="784.9" cy="344.8" r="4.5" fill="#f2c21b" stroke="#1d2230" stroke-width="1.3"/>
-<circle cx="572.9" cy="473.5" r="4.5" fill="#f2c21b" stroke="#1d2230" stroke-width="1.3"/>
-<text x="346.9" y="575.4" font-size="9.0" fill="#1d5fd6" font-weight="700" text-anchor="end">기본 0° (9° 경사 · 앞 끝 y=2.4 mm)</text>
-<line x1="629.0" y1="530.5" x2="380.5" y2="403.4" stroke="#c8202b" stroke-width="5.0" stroke-linecap="round" stroke-dasharray="7 3"/>
-<line x1="588.3" y1="508.0" x2="619.9" y2="451.1" stroke="#c8202b" stroke-width="2.6" stroke-dasharray="7 3"/>
-<line x1="815.0" y1="352.0" x2="835.7" y2="329.0" stroke="#c8202b" stroke-width="3.0" stroke-dasharray="7 3"/>
-<line x1="835.7" y1="329.0" x2="619.9" y2="451.1" stroke="#c8202b" stroke-width="3.6" stroke-dasharray="7 3"/>
-<circle cx="835.7" cy="329.0" r="4.5" fill="#f2c21b" stroke="#1d2230" stroke-width="1.3"/>
-<circle cx="619.9" cy="451.1" r="4.5" fill="#f2c21b" stroke="#1d2230" stroke-width="1.3"/>
-<text x="372.5" y="395.4" font-size="9.0" fill="#c8202b" font-weight="700" text-anchor="end">최대 +38° 리프트 (앞 끝 y=60.5 mm)</text>
-<circle cx="795.4" cy="451.6" r="6" fill="#2fae67" stroke="#1d2230" stroke-width="1.5"/>
-<text x="805.4" y="455.6" font-size="8.8" fill="#2fae67" font-weight="700" text-anchor="start">CG (y=45.0, z=-6.3)</text>
-<text x="61.0" y="622.0" font-size="9.1" fill="#1d2230" font-weight="700" text-anchor="start">평면 정합: 서보 크랭크 외면 x=+69.0 = 웨지 탭 외면 x=+69.0 = 소12 커플러 내면 x=+69.0 (축가이드 위 +2.7 mm · 모터 위 +31.1 mm 통과!)</text>
+<rect x="500.1" y="539.9" width="489.8" height="5.0" fill="#2b2c30"/>
+<rect x="621.0" y="410.9" width="372.0" height="5.0" fill="#2b2c30"/>
+<circle cx="621.0" cy="480.9" r="110.0" fill="none" stroke="#b9c2cf" stroke-width="1.8" stroke-dasharray="5 3"/>
+<circle cx="931.0" cy="480.9" r="110.0" fill="none" stroke="#b9c2cf" stroke-width="1.8" stroke-dasharray="5 3"/>
+<rect x="652.0" y="321.0" width="124.0" height="62.0" fill="#3a3f4a" fill-opacity="0.25" stroke="#1d2230" stroke-width="1.4"/>
+<text x="714.0" y="315.7" font-size="8.8" fill="#1d2230" font-weight="700" text-anchor="middle">서보 OUT1 (받침 4볼트 밀착)</text>
+<circle cx="683.0" cy="352.0" r="46.5" fill="#fff" fill-opacity="0.8" stroke="#2f6fe0" stroke-width="1.6"/>
+<circle cx="683.0" cy="352.0" r="4.5" fill="#2f6fe0"/>
+<text x="695.0" y="342.0" font-size="8.8" fill="#2f6fe0" font-weight="700" text-anchor="start">서보 축 S (0, 77.1)</text>
+<rect x="408.6" y="297.1" width="300.7" height="5.0" fill="#c8202b" stroke="#1d2230"/>
+<text x="559.0" y="288.1" font-size="9.2" fill="#c8202b" font-weight="700" text-anchor="middle">스피너 Ø97 별 날 (y=93.2 mm · 38° 웨지 위 +59.9 mm 여유!)</text>
+<circle cx="497.0" cy="530.5" r="5.5" fill="#f2c21b" stroke="#1d2230" stroke-width="1.6"/>
+<text x="505.0" y="546.5" font-size="8.8" fill="#1d2230" font-weight="700" text-anchor="start">경첩 핀 P (-80, 19.5)</text>
+<line x1="497.0" y1="530.5" x2="222.9" y2="583.4" stroke="#1d5fd6" stroke-width="5.0" stroke-linecap="round"/>
+<line x1="451.1" y1="537.8" x2="440.9" y2="473.5" stroke="#1d5fd6" stroke-width="2.6"/>
+<line x1="683.0" y1="352.0" x2="652.9" y2="344.8" stroke="#1d5fd6" stroke-width="3.0"/>
+<line x1="652.9" y1="344.8" x2="440.9" y2="473.5" stroke="#1d5fd6" stroke-width="3.6"/>
+<circle cx="652.9" cy="344.8" r="4.5" fill="#f2c21b" stroke="#1d2230" stroke-width="1.3"/>
+<circle cx="440.9" cy="473.5" r="4.5" fill="#f2c21b" stroke="#1d2230" stroke-width="1.3"/>
+<text x="214.9" y="575.4" font-size="9.0" fill="#1d5fd6" font-weight="700" text-anchor="end">기본 0° (9° 경사 · 앞 끝 y=2.4 mm)</text>
+<line x1="497.0" y1="530.5" x2="248.5" y2="403.4" stroke="#c8202b" stroke-width="5.0" stroke-linecap="round" stroke-dasharray="7 3"/>
+<line x1="456.3" y1="508.0" x2="487.9" y2="451.1" stroke="#c8202b" stroke-width="2.6" stroke-dasharray="7 3"/>
+<line x1="683.0" y1="352.0" x2="703.7" y2="329.0" stroke="#c8202b" stroke-width="3.0" stroke-dasharray="7 3"/>
+<line x1="703.7" y1="329.0" x2="487.9" y2="451.1" stroke="#c8202b" stroke-width="3.6" stroke-dasharray="7 3"/>
+<circle cx="703.7" cy="329.0" r="4.5" fill="#f2c21b" stroke="#1d2230" stroke-width="1.3"/>
+<circle cx="487.9" cy="451.1" r="4.5" fill="#f2c21b" stroke="#1d2230" stroke-width="1.3"/>
+<text x="240.5" y="395.4" font-size="9.0" fill="#c8202b" font-weight="700" text-anchor="end">최대 +38° 리프트 (앞 끝 y=60.5 mm)</text>
+<circle cx="726.1" cy="455.6" r="6" fill="#2fae67" stroke="#1d2230" stroke-width="1.5"/>
+<text x="736.1" y="459.6" font-size="8.8" fill="#2fae67" font-weight="700" text-anchor="start">CG (y=43.7, z=-6.1)</text>
+<text x="61.0" y="622.0" font-size="9.1" fill="#1d2230" font-weight="700" text-anchor="start">평면 정합: 서보 크랭크 외면 x=+49.0 = 웨지 탭 외면 x=+49.0 = 소12 커플러 내면 x=+49.0 (축가이드 위 +2.7 mm · 모터 위 +31.1 mm 통과!)</text>
 <text x="45.0" y="648.0" font-size="11.5" fill="#1d2230" font-weight="700" text-anchor="start">② [정면 단면 X-Y] 서보 ↔ 휠가이드 ↔ 소12 링크 ↔ S후크 ↔ 웨지 탭 0.0 mm 밀착 구조 (우측 확대)</text>
 <rect x="45" y="660" width="640" height="470" fill="url(#g)" stroke="#aab4c3" stroke-dasharray="4 3"/>
 <line x1="65" y1="1098.0" x2="665" y2="1098.0" stroke="#1d2230" stroke-width="1.8"/>
-<rect x="85.0" y="1028.7" width="268.8" height="6.7" fill="#2b2c30"/>
-<rect x="85.0" y="854.0" width="184.8" height="6.7" fill="#2b2c30"/>
-<rect x="223.6" y="736.4" width="4.2" height="117.6" fill="#c9ccd1" stroke="#1d2230"/>
-<rect x="122.8" y="732.2" width="138.6" height="84.0" fill="#3a3f4a" stroke="#1d2230"/>
-<text x="192.1" y="778.2" font-size="8.5" fill="#fff" font-weight="700" text-anchor="middle">서보 OUT1</text>
-<rect x="261.4" y="759.1" width="30.2" height="30.2" fill="#d0d4dc" stroke="#1d2230"/>
-<rect x="278.2" y="711.2" width="33.6" height="126.0" fill="#fff" stroke="#2f6fe0" stroke-width="1.5"/>
-<rect x="311.8" y="753.6" width="6.7" height="184.8" fill="#f08a24" stroke="#1d2230"/>
-<rect x="307.6" y="909.0" width="4.2" height="109.2" fill="#c9ccd1" stroke="#1d2230"/>
-<rect x="295.0" y="755.7" width="34.0" height="15.1" fill="#f2c21b" stroke="#1d2230"/>
-<rect x="295.0" y="932.1" width="34.0" height="15.1" fill="#f2c21b" stroke="#1d2230"/>
-<rect x="349.6" y="785.1" width="4.2" height="243.6" fill="#c9ccd1" stroke="#1d2230"/>
-<rect x="353.8" y="785.1" width="117.6" height="4.2" fill="#c9ccd1" stroke="#1d2230"/>
-<rect x="395.8" y="778.4" width="75.6" height="6.7" fill="#2b2c30"/>
-<rect x="391.6" y="799.8" width="92.4" height="298.2" fill="#33363c" fill-opacity="0.22" stroke="#33363c" stroke-dasharray="4 2"/>
-<rect x="513.4" y="770.0" width="6.7" height="126.0" fill="#c8202b" stroke="#1d2230"/>
-<text x="315.2" y="701.1" font-size="8.2" fill="#f08a24" font-weight="700" text-anchor="middle">링크 x=69..70.6</text>
-<text x="437.8" y="948.9" font-size="8.5" fill="#1d2230" font-weight="700" text-anchor="middle">무한궤도
-x=88..110</text>
-<text x="534.4" y="833.4" font-size="8.2" fill="#c8202b" font-weight="700" text-anchor="start">불꽃
+<rect x="169.0" y="1028.7" width="268.8" height="6.7" fill="#2b2c30"/>
+<rect x="169.0" y="854.0" width="184.8" height="6.7" fill="#2b2c30"/>
+<rect x="307.6" y="736.4" width="4.2" height="117.6" fill="#c9ccd1" stroke="#1d2230"/>
+<rect x="206.8" y="732.2" width="138.6" height="84.0" fill="#3a3f4a" stroke="#1d2230"/>
+<text x="276.1" y="778.2" font-size="8.5" fill="#fff" font-weight="700" text-anchor="middle">서보 OUT1</text>
+<rect x="345.4" y="759.1" width="30.2" height="30.2" fill="#d0d4dc" stroke="#1d2230"/>
+<rect x="362.2" y="711.2" width="33.6" height="126.0" fill="#fff" stroke="#2f6fe0" stroke-width="1.5"/>
+<rect x="395.8" y="753.6" width="6.7" height="184.8" fill="#f08a24" stroke="#1d2230"/>
+<rect x="391.6" y="909.0" width="4.2" height="109.2" fill="#c9ccd1" stroke="#1d2230"/>
+<rect x="379.0" y="755.7" width="34.0" height="15.1" fill="#f2c21b" stroke="#1d2230"/>
+<rect x="379.0" y="932.1" width="34.0" height="15.1" fill="#f2c21b" stroke="#1d2230"/>
+<rect x="433.6" y="785.1" width="4.2" height="243.6" fill="#c9ccd1" stroke="#1d2230"/>
+<rect x="437.8" y="785.1" width="117.6" height="4.2" fill="#c9ccd1" stroke="#1d2230"/>
+<rect x="479.8" y="778.4" width="75.6" height="6.7" fill="#2b2c30"/>
+<rect x="475.6" y="799.8" width="92.4" height="298.2" fill="#33363c" fill-opacity="0.22" stroke="#33363c" stroke-dasharray="4 2"/>
+<rect x="597.4" y="770.0" width="6.7" height="126.0" fill="#c8202b" stroke="#1d2230"/>
+<text x="399.2" y="701.1" font-size="8.2" fill="#f08a24" font-weight="700" text-anchor="middle">링크 x=49..50.6</text>
+<text x="521.8" y="948.9" font-size="8.5" fill="#1d2230" font-weight="700" text-anchor="middle">무한궤도
+x=68..90</text>
+<text x="618.4" y="833.4" font-size="8.2" fill="#c8202b" font-weight="700" text-anchor="start">불꽃
 장갑</text>
 <text x="710.0" y="648.0" font-size="11.5" fill="#1d2230" font-weight="700" text-anchor="start">③ V4 핵심 검증 지표</text>
 <rect x="710" y="664" width="505" height="32" fill="#eef2f7"/>
 <text x="720.0" y="685.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">전체 크기</text>
-<text x="820.0" y="685.0" font-size="9.4" fill="#243044" font-weight="400" text-anchor="start">폭 240 × 높이 137 × 길이 228 mm</text>
+<text x="820.0" y="685.0" font-size="9.4" fill="#243044" font-weight="400" text-anchor="start">폭 200 × 높이 137 × 길이 264 mm</text>
 <text x="720.0" y="717.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">무게 / CG</text>
-<text x="820.0" y="717.0" font-size="9.4" fill="#243044" font-weight="400" text-anchor="start">약 1132 g · CG (+2.3, 45.0, -6.3) mm</text>
+<text x="820.0" y="717.0" font-size="9.4" fill="#243044" font-weight="400" text-anchor="start">약 1112 g · CG (+2.1, 43.7, -6.1) mm</text>
 <rect x="710" y="728" width="505" height="32" fill="#eef2f7"/>
 <text x="720.0" y="749.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">실체 부품</text>
-<text x="820.0" y="749.0" font-size="9.4" fill="#243044" font-weight="400" text-anchor="start">구조 248 + 체결 272 = 총 520개 (36종)</text>
+<text x="820.0" y="749.0" font-size="9.4" fill="#243044" font-weight="400" text-anchor="start">구조 258 + 체결 264 = 총 522개 (35종)</text>
 <text x="720.0" y="781.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">궤도 수평</text>
 <text x="820.0" y="781.0" font-size="9.4" fill="#243044" font-weight="400" text-anchor="start">앞/뒤 축 YC=35.5 mm 수평 · 러버 y=0.0 접지</text>
 <rect x="710" y="792" width="505" height="32" fill="#eef2f7"/>
@@ -81,7 +81,7 @@ x=88..110</text>
 <text x="720.0" y="877.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">스피너</text>
 <text x="820.0" y="877.0" font-size="9.4" fill="#243044" font-weight="400" text-anchor="start">DC 400rpm · Ø97 별 날 · 끝 속도 2.03 m/s</text>
 <text x="720.0" y="909.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">구동 속도</text>
-<text x="820.0" y="909.0" font-size="9.4" fill="#243044" font-weight="400" text-anchor="start">DC 130rpm × 2 · 마디 36×2 · 약 0.48 m/s</text>
+<text x="820.0" y="909.0" font-size="9.4" fill="#243044" font-weight="400" text-anchor="start">DC 130rpm × 2 · 마디 40×2 · 약 0.48 m/s</text>
 <text x="710.0" y="934.0" font-size="11.2" fill="#1d2230" font-weight="700" text-anchor="start">④ 전투 시퀀스 &amp; 안전 페일세이프</text>
 <text x="716.0" y="962.0" font-size="9.2" fill="#c8202b" font-weight="700" text-anchor="start">• 블루투스 조종: </text>
 <text x="822.0" y="962.0" font-size="8.8" fill="#243044" font-weight="400" text-anchor="start">전진 · 후진 · 제자리 회전(좌·우 궤도 역회전) · 웨지 0°~38° 리프트</text>

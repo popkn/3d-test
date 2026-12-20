@@ -2,7 +2,7 @@
 <rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
 <text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">배틀로봇 썬더 웨지 V4 · 도면 08</text>
 <text x="303.2" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 자동 검증표 · 동작 (V4)</text>
-<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 130×2 · DC 400×1 · 서보 1 · 센서 0 · 무게 1132 g</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 130×2 · DC 400×1 · 서보 1 · 센서 0 · 무게 1112 g</text>
 <text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① ASSEMBLY_RULES.md 1~10.8장 자동 검증 (전 항목 통과)</text>
 <rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU 수량</text>
@@ -18,13 +18,13 @@
 <text x="390.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">전 부품 origin/xdir/up 명시 · RGB 클립 직결 · 구멍 없는 위치 체결 0건</text>
 <rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.1~10.2 공중 고정 0 · 동축 체결</text>
-<text x="390.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">구조 248개 전원 물리 연결 · 볼트/너트/캡너트 272개 동축 100%</text>
+<text x="390.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">구조 258개 전원 물리 연결 · 볼트/너트/캡너트 264개 동축 100%</text>
 <rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.6 웨지 4절 링크 기구학 &amp; 토크</text>
 <text x="390.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">R=10 / L=80(소12) / 탭 u=15,v=21 · 오차 0.0000 mm · 토크 3.12× · 후크 S35 × 2</text>
 <rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 동적 스윕 충돌 &amp; 무게중심</text>
-<text x="390.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">웨지 0°~38° ↔ 스피너 Ø97 여유 +59.9 mm · CG=(+2.3, 45.0, -6.3) ∈ [-50, 30]</text>
+<text x="390.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">웨지 0°~38° ↔ 스피너 Ø97 여유 +59.9 mm · CG=(+2.1, 43.7, -6.1) ∈ [-40, 60]</text>
 <rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 전선(케이블) 3D 미구현</text>
 <text x="390.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D 조립 데이터·단계별 조립·분해 보기 전선 미포함 (포트 배정표만 표기)</text>
