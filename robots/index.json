@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T04:41:36.000Z",
+  "updated": "2026-12-19T14:06:53.000Z",
   "robots": [
     {
       "id": "bot",
@@ -9,6 +9,15 @@
       "version": "c76209163d",
       "size": 215117,
       "parts": 36
+    },
+    {
+      "id": "hammer",
+      "name": "배틀로봇 썬더 해머",
+      "mods": 5,
+      "file": "hammer.js",
+      "version": "6d94ba1bcd",
+      "size": 123445,
+      "parts": 21
     },
     {
       "id": "train",
