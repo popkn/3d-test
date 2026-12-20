@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1215 1035" width="1215" height="1035" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1187" height="1007" fill="none" stroke="#1d2230" stroke-width="1.2"/>
 <rect x="14" y="14" width="1187" height="46" fill="#1d2230"/>
 <text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">배틀로봇 썬더 해머 · 도면 02</text>
-<text x="279.0" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">구동 (DC 130 × 4 · 버기 바퀴 × 4) · 앞뒤 스키드</text>
+<text x="279.0" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">구동 (DC 130 × 4 · 버기 바퀴 × 4) · 앞뒤 붉은 범퍼 (배틀무기 G)</text>
 <text x="1186.9" y="76.0" font-size="10.5" fill="#5a6070" font-weight="400" text-anchor="end">단위 mm · 부품 94개 · 빨간 번호 = 부품표 · 회색 윤곽 = 주변 부품</text>
 <rect x="72" y="100" width="497" height="208" fill="url(#g)" stroke="#aab4c3" stroke-dasharray="4 3"/>
 <text x="72.0" y="92.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">정면도 (앞에서)</text>
@@ -44,22 +44,38 @@
 <rect x="244.0" y="228.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="223.2" y="203.2" width="12.9" height="20.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 받침 (서포트 10) (support-spacer)</title></rect>
 <rect x="223.8" y="228.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="221.6" y="86.2" width="36.3" height="117.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 뒤 (L자 2×6) (l-frame-2x6)</title></rect>
+<rect x="221.6" y="86.2" width="36.3" height="117.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 왼 뒤 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="243.5" y="198.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 뒤 발 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="223.3" y="198.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 뒤 발 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="384.6" y="203.2" width="12.9" height="20.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 받침 (서포트 10) (support-spacer)</title></rect>
+<rect x="385.2" y="228.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="404.8" y="203.2" width="12.9" height="20.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 받침 (서포트 10) (support-spacer)</title></rect>
+<rect x="405.4" y="228.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="383.0" y="86.2" width="36.3" height="117.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 오른 뒤 (L자 2×6) (l-frame-2x6)</title></rect>
+<rect x="384.7" y="198.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 뒤 발 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="404.9" y="198.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 뒤 발 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="245.8" y="108.1" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="246.2" y="108.6" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="245.8" y="87.9" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="246.2" y="88.4" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="376.7" y="108.1" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 축 받침 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="385.0" y="108.6" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 축 받침 판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="376.7" y="87.9" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 축 받침 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="385.0" y="88.4" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 축 받침 판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="201.4" y="225.4" width="238.1" height="3.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>차체 앞판 (메인 PCB 8×12) (frame-main-pcb)</title></rect>
 <rect x="261.9" y="228.6" width="117.0" height="37.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 배터리 (배터리케이스 AA 4개) (battery-case-4aa)</title></rect>
+<rect x="379.8" y="86.2" width="3.2" height="36.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른쪽 축 받침 판 (중프레임 PCB 세움) (frame-mid-pcb)</title></rect>
+<rect x="339.4" y="97.9" width="40.4" height="12.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른쪽 팔 축 받침 (서포트 20) (support-spacer)</title></rect>
+<rect x="383.0" y="98.5" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른쪽 팔 축 받침 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="282.1" y="74.1" width="16.1" height="60.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 허브 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
-<rect x="298.2" y="-145.8" width="3.2" height="318.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 팔 (중16 PCB) (frame-m16-pcb)</title></rect>
+<rect x="298.2" y="-145.8" width="3.2" height="318.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 손잡이 왼쪽 (중16 PCB) (frame-m16-pcb)</title></rect>
+<rect x="336.2" y="-145.8" width="3.2" height="318.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 손잡이 오른쪽 (중16 PCB) (frame-m16-pcb)</title></rect>
 <rect x="281.3" y="118.2" width="23.2" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 팔 허브 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="288.6" y="118.7" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 팔 허브 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="281.3" y="77.8" width="23.2" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 팔 허브 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="288.6" y="78.3" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 팔 허브 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="281.3" y="96.9" width="23.8" height="14.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 팔 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
+<rect x="333.2" y="98.0" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른쪽 팔 축 볼트 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="207.5" y="84.2" width="66.6" height="40.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 서보 OUT1 (서보모터) (servo-digital)</title></rect>
 <rect x="283.8" y="222.4" width="12.7" height="23.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 배터리 귀 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="284.3" y="233.7" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 배터리 귀 체결 (M3 너트) (nut-m3)</title></rect>
@@ -69,14 +85,45 @@
 <rect x="244.0" y="228.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="223.2" y="203.2" width="12.9" height="20.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 받침 (서포트 10) (support-spacer)</title></rect>
 <rect x="223.8" y="230.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="221.6" y="86.2" width="36.3" height="117.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 앞 (L자 2×6) (l-frame-2x6)</title></rect>
+<rect x="221.6" y="86.2" width="36.3" height="117.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 왼 앞 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="243.5" y="198.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 앞 발 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="223.3" y="198.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 앞 발 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="384.6" y="203.2" width="12.9" height="20.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 받침 (서포트 10) (support-spacer)</title></rect>
+<rect x="385.2" y="228.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="404.8" y="203.2" width="12.9" height="20.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 받침 (서포트 10) (support-spacer)</title></rect>
+<rect x="405.4" y="230.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="383.0" y="86.2" width="36.3" height="117.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 오른 앞 (L자 2×6) (l-frame-2x6)</title></rect>
+<rect x="384.7" y="198.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 앞 발 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="404.9" y="198.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 앞 발 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="245.8" y="108.1" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="246.2" y="108.6" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="245.8" y="87.9" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="246.2" y="88.4" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="201.4" y="247.6" width="238.1" height="16.1" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 스키드 (소12 PCB) (frame-s12-pcb)</title></rect>
+<rect x="376.7" y="108.1" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 축 받침 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="385.0" y="108.6" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 축 받침 판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="376.7" y="87.9" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 축 받침 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="385.0" y="88.4" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 축 받침 판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="221.6" y="225.4" width="197.7" height="40.4" rx="1.2" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 스키드 (배틀무기 G) (battle-g)</title></rect>
+<circle cx="229.7" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="249.8" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="270.0" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="290.2" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="310.4" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="330.5" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="350.7" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="370.9" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="391.1" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="411.2" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="229.7" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="249.8" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="270.0" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="290.2" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="310.4" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="330.5" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="350.7" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="370.9" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="391.1" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="411.2" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="229.7" cy="255.6" r="6.4" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>뒤 스키드 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <path d="M 226.2 255.6 H 233.1 M 229.7 252.2 V 259.1" stroke="#1d2230" stroke-width="0.6"/>
 <circle cx="411.2" cy="255.6" r="6.4" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>뒤 스키드 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -215,7 +262,27 @@
 <path d="M 226.2 255.6 H 233.1 M 229.7 252.2 V 259.1" stroke="#1d2230" stroke-width="0.6"/>
 <circle cx="411.2" cy="255.6" r="6.4" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>앞 스키드 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <path d="M 407.7 255.6 H 414.7 M 411.2 252.2 V 259.1" stroke="#1d2230" stroke-width="0.6"/>
-<rect x="201.4" y="247.6" width="238.1" height="16.1" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 스키드 (소12 PCB) (frame-s12-pcb)</title></rect>
+<rect x="221.6" y="225.4" width="197.7" height="40.4" rx="1.2" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 스키드 (배틀무기 G) (battle-g)</title></rect>
+<circle cx="229.7" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="249.8" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="270.0" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="290.2" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="310.4" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="330.5" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="350.7" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="370.9" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="391.1" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="411.2" cy="255.6" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="229.7" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="249.8" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="270.0" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="290.2" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="310.4" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="330.5" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="350.7" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="370.9" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="391.1" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="411.2" cy="235.5" r="3.2" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 </svg>
 <polyline points="229.7,197.1 66.0,118.5 63.0,118.5" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="229.7" cy="197.1" r="1.7" fill="#e8432a"/>
@@ -257,12 +324,12 @@
 <circle cx="229.7" cy="255.6" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="289.5" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
 <text x="54.0" y="293.1" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">28</text>
-<polyline points="320.4,255.6 574.9,190.0 577.9,190.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
-<circle cx="320.4" cy="255.6" r="1.7" fill="#e8432a"/>
+<polyline points="320.4,245.6 574.9,190.0 577.9,190.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="320.4" cy="245.6" r="1.7" fill="#e8432a"/>
 <circle cx="586.9" cy="190.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
 <text x="586.9" y="193.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">23</text>
-<polyline points="320.4,255.6 574.9,218.0 577.9,218.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
-<circle cx="320.4" cy="255.6" r="1.7" fill="#e8432a"/>
+<polyline points="320.4,245.6 574.9,218.0 577.9,218.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="320.4" cy="245.6" r="1.7" fill="#e8432a"/>
 <circle cx="586.9" cy="218.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
 <text x="586.9" y="221.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">26</text>
 <line x1="113.0" y1="300.0" x2="527.8" y2="300.0" stroke="#3a7bd5" stroke-width="0.8"/>
@@ -282,8 +349,8 @@
 <rect x="844.6" y="228.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="743.2" y="198.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 앞 발 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="844.1" y="198.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 뒤 발 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="741.5" y="86.2" width="16.1" height="117.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 앞 (L자 2×6) (l-frame-2x6)</title></rect>
-<rect x="842.4" y="86.2" width="16.1" height="117.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 뒤 (L자 2×6) (l-frame-2x6)</title></rect>
+<rect x="741.5" y="86.2" width="16.1" height="117.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 왼 앞 (L자 2×6) (l-frame-2x6)</title></rect>
+<rect x="842.4" y="86.2" width="16.1" height="117.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 왼 뒤 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="759.7" y="84.2" width="80.7" height="40.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 서보 OUT1 (서보모터) (servo-digital)</title></rect>
 <polygon points="754.6,117.3 749.6,120.3 744.5,117.3 744.5,111.5 749.6,108.6 754.6,111.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>망치 서보 귀 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="754.6,97.2 749.6,100.1 744.5,97.2 744.5,91.3 749.6,88.4 754.6,91.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>망치 서보 귀 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -323,7 +390,7 @@
 <circle cx="820.2" cy="124.5" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>망치 팔 허브 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <circle cx="820.2" cy="84.2" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>망치 팔 허브 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <circle cx="820.2" cy="104.3" r="7.5" fill="none" stroke="#1d2230" stroke-width="0.7"><title>망치 팔 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></circle>
-<rect x="802.0" y="-145.8" width="36.3" height="318.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 팔 (중16 PCB) (frame-m16-pcb)</title></rect>
+<rect x="802.0" y="-145.8" width="36.3" height="318.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 손잡이 왼쪽 (중16 PCB) (frame-m16-pcb)</title></rect>
 <rect x="741.5" y="225.4" width="157.4" height="3.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>차체 앞판 (메인 PCB 8×12) (frame-main-pcb)</title></rect>
 <rect x="902.9" y="225.4" width="157.4" height="3.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>차체 뒤판 (메인 PCB 8×12) (frame-main-pcb)</title></rect>
 <rect x="882.7" y="222.2" width="36.3" height="3.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>차체 이음 판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
@@ -331,6 +398,8 @@
 <rect x="901.3" y="228.6" width="160.6" height="37.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤 배터리 (배터리케이스 AA 4개) (battery-case-4aa)</title></rect>
 <rect x="840.4" y="203.0" width="56.5" height="19.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>블루투스 (블루투스 모듈) (bt-module)</title></rect>
 <rect x="935.2" y="155.8" width="123.1" height="27.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 보드 (CPU보드 8M) (cpu-board-8m)</title></rect>
+<rect x="802.0" y="-145.8" width="36.3" height="318.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 손잡이 오른쪽 (중16 PCB) (frame-m16-pcb)</title></rect>
+<circle cx="820.2" cy="104.3" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>오른쪽 팔 축 볼트 (볼트 3×6) (bolt-m3x6)</title></circle>
 <rect x="743.2" y="222.4" width="12.7" height="23.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 배터리 귀 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="743.7" y="233.7" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 배터리 귀 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="904.6" y="219.1" width="12.7" height="23.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤 배터리 귀 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
@@ -339,13 +408,38 @@
 <rect x="1046.3" y="233.7" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤 배터리 귀 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="884.4" y="215.9" width="12.7" height="23.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>블루투스 · 앞 배터리 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="884.9" y="233.7" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>블루투스 · 앞 배터리 체결 (M3 너트) (nut-m3)</title></rect>
+<circle cx="820.2" cy="104.3" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른쪽 팔 축 받침 (서포트 20) (support-spacer)</title></circle>
+<rect x="741.5" y="86.2" width="157.4" height="36.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른쪽 축 받침 판 (중프레임 PCB 세움) (frame-mid-pcb)</title></rect>
+<circle cx="749.6" cy="114.4" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>오른 축 받침 판 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="749.6" cy="94.2" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>오른 축 받침 판 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="850.4" cy="114.4" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>오른 축 받침 판 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="850.4" cy="94.2" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>오른 축 받침 판 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<polygon points="825.2,107.3 820.2,110.2 815.1,107.3 815.1,101.4 820.2,98.5 825.2,101.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>오른쪽 팔 축 받침 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="754.6,117.3 749.6,120.3 744.5,117.3 744.5,111.5 749.6,108.6 754.6,111.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>오른 축 받침 판 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="754.6,97.2 749.6,100.1 744.5,97.2 744.5,91.3 749.6,88.4 754.6,91.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>오른 축 받침 판 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="855.5,117.3 850.4,120.3 845.4,117.3 845.4,111.5 850.4,108.6 855.5,111.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>오른 축 받침 판 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="855.5,97.2 850.4,100.1 845.4,97.2 845.4,91.3 850.4,88.4 855.5,91.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>오른 축 받침 판 체결 (M3 너트) (nut-m3)</title></polygon>
 <rect x="884.4" y="219.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>차체 이음 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="884.9" y="228.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>차체 이음 판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="904.6" y="219.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>차체 이음 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="905.1" y="228.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>차체 이음 판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="743.1" y="203.2" width="12.9" height="20.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 받침 (서포트 10) (support-spacer)</title></rect>
+<rect x="743.7" y="228.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="844.0" y="203.2" width="12.9" height="20.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 받침 (서포트 10) (support-spacer)</title></rect>
+<rect x="844.6" y="228.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="743.2" y="198.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 앞 발 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="844.1" y="198.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 뒤 발 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="1045.7" y="183.0" width="12.9" height="40.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 20) (support-spacer)</title></rect>
 <rect x="1046.3" y="228.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="1045.8" y="176.8" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="741.5" y="86.2" width="16.1" height="117.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 오른 앞 (L자 2×6) (l-frame-2x6)</title></rect>
+<rect x="842.4" y="86.2" width="16.1" height="117.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 오른 뒤 (L자 2×6) (l-frame-2x6)</title></rect>
+<rect x="743.1" y="203.2" width="12.9" height="20.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 받침 (서포트 10) (support-spacer)</title></rect>
+<rect x="743.7" y="230.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="844.0" y="203.2" width="12.9" height="20.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 받침 (서포트 10) (support-spacer)</title></rect>
+<rect x="844.6" y="228.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="743.2" y="198.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 앞 발 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="844.1" y="198.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 기둥 뒤 발 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <circle cx="779.8" cy="204.0" r="7.5" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>왼 앞 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></circle>
 <path d="M 775.7 204.0 H 783.9 M 779.8 199.9 V 208.1" stroke="#1d2230" stroke-width="0.6"/>
 <circle cx="1021.9" cy="204.0" r="7.5" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>왼 뒤 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></circle>
@@ -432,8 +526,8 @@
 <rect x="1053.4" y="249.3" width="15.1" height="12.7" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤 스키드 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="1068.5" y1="248.0" x2="1068.5" y2="263.3" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="1055.4" y="249.8" width="4.8" height="11.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤 스키드 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="736.2" y="247.6" width="3.2" height="16.1" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 스키드 (소12 PCB) (frame-s12-pcb)</title></rect>
-<rect x="1062.3" y="247.6" width="3.2" height="16.1" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 스키드 (소12 PCB) (frame-s12-pcb)</title></rect>
+<rect x="736.2" y="225.4" width="3.2" height="40.4" rx="1.2" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 스키드 (배틀무기 G) (battle-g)</title></rect>
+<rect x="1062.3" y="225.4" width="3.2" height="40.4" rx="1.2" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 스키드 (배틀무기 G) (battle-g)</title></rect>
 <rect x="741.5" y="168.9" width="16.1" height="56.5" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 앞 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="739.5" y="228.6" width="36.3" height="36.3" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 스키드 받침 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="743.2" y="220.3" width="12.7" height="15.1" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 앞 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -593,9 +687,13 @@
 <circle cx="290.2" cy="773.3" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>뒤 배터리 귀 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <circle cx="350.7" cy="773.3" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>뒤 배터리 귀 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <polygon points="234.7,473.6 229.7,476.5 224.6,473.6 224.6,467.8 229.7,464.8 234.7,467.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="416.3,473.6 411.2,476.5 406.2,473.6 406.2,467.8 411.2,464.8 416.3,467.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="254.9,473.6 249.8,476.5 244.8,473.6 244.8,467.8 249.8,464.8 254.9,467.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="254.9,574.5 249.8,577.4 244.8,574.5 244.8,568.6 249.8,565.7 254.9,568.6" fill="none" stroke="#1d2230" stroke-width="0.65"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="234.7,574.5 229.7,577.4 224.6,574.5 224.6,568.6 229.7,565.7 234.7,568.6" fill="none" stroke="#1d2230" stroke-width="0.65"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="396.1,473.6 391.1,476.5 386.0,473.6 386.0,467.8 391.1,464.8 396.1,467.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="396.1,574.5 391.1,577.4 386.0,574.5 386.0,568.6 391.1,565.7 396.1,568.6" fill="none" stroke="#1d2230" stroke-width="0.65"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="416.3,574.5 411.2,577.4 406.2,574.5 406.2,568.6 411.2,565.7 416.3,568.6" fill="none" stroke="#1d2230" stroke-width="0.65"><title>망치 기둥 받침 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="254.9,675.4 249.8,678.3 244.8,675.4 244.8,669.5 249.8,666.6 254.9,669.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="254.9,776.2 249.8,779.2 244.8,776.2 244.8,770.4 249.8,767.5 254.9,770.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="396.1,776.2 391.1,779.2 386.0,776.2 386.0,770.4 391.1,767.5 396.1,770.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></polygon>
@@ -618,11 +716,19 @@
 <circle cx="229.7" cy="470.7" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 받침 (서포트 10) (support-spacer)</title></circle>
 <circle cx="249.8" cy="571.6" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 받침 (서포트 10) (support-spacer)</title></circle>
 <circle cx="229.7" cy="571.6" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 받침 (서포트 10) (support-spacer)</title></circle>
+<circle cx="391.1" cy="470.7" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 받침 (서포트 10) (support-spacer)</title></circle>
+<circle cx="411.2" cy="470.7" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 받침 (서포트 10) (support-spacer)</title></circle>
+<circle cx="391.1" cy="571.6" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 받침 (서포트 10) (support-spacer)</title></circle>
+<circle cx="411.2" cy="571.6" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 받침 (서포트 10) (support-spacer)</title></circle>
 <rect x="272.0" y="561.5" width="96.8" height="56.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>블루투스 (블루투스 모듈) (bt-module)</title></rect>
 <circle cx="249.8" cy="470.7" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>망치 기둥 앞 발 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="229.7" cy="470.7" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>망치 기둥 앞 발 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="249.8" cy="571.6" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>망치 기둥 뒤 발 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="229.7" cy="571.6" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>망치 기둥 뒤 발 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="391.1" cy="470.7" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>망치 기둥 앞 발 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="411.2" cy="470.7" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>망치 기둥 앞 발 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="391.1" cy="571.6" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>망치 기둥 뒤 발 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="411.2" cy="571.6" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>망치 기둥 뒤 발 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="249.8" cy="672.4" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 20) (support-spacer)</title></circle>
 <circle cx="249.8" cy="773.3" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 20) (support-spacer)</title></circle>
 <circle cx="391.1" cy="773.3" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 20) (support-spacer)</title></circle>
@@ -630,59 +736,125 @@
 <circle cx="249.8" cy="773.3" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="391.1" cy="773.3" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <rect x="243.8" y="656.3" width="163.4" height="123.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 보드 (CPU보드 8M) (cpu-board-8m)</title></rect>
-<rect x="221.6" y="462.6" width="36.3" height="16.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 앞 (L자 2×6) (l-frame-2x6)</title></rect>
-<rect x="221.6" y="563.5" width="36.3" height="16.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 뒤 (L자 2×6) (l-frame-2x6)</title></rect>
+<rect x="221.6" y="462.6" width="36.3" height="16.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 왼 앞 (L자 2×6) (l-frame-2x6)</title></rect>
+<rect x="221.6" y="563.5" width="36.3" height="16.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 왼 뒤 (L자 2×6) (l-frame-2x6)</title></rect>
+<rect x="383.0" y="462.6" width="36.3" height="16.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 오른 앞 (L자 2×6) (l-frame-2x6)</title></rect>
+<rect x="383.0" y="563.5" width="36.3" height="16.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 기둥 오른 뒤 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="281.3" y="534.9" width="23.2" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 팔 허브 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="288.6" y="535.4" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 팔 허브 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="245.8" y="464.3" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="246.2" y="464.8" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="245.8" y="565.2" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="246.2" y="565.7" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="376.7" y="464.3" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 축 받침 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="385.0" y="464.8" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 축 받침 판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="376.7" y="565.2" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 축 받침 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="385.0" y="565.7" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 축 받침 판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="207.5" y="480.8" width="66.6" height="80.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 서보 OUT1 (서보모터) (servo-digital)</title></rect>
+<rect x="379.8" y="462.6" width="3.2" height="157.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른쪽 축 받침 판 (중프레임 PCB 세움) (frame-mid-pcb)</title></rect>
+<rect x="339.4" y="534.8" width="40.4" height="12.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른쪽 팔 축 받침 (서포트 20) (support-spacer)</title></rect>
+<rect x="383.0" y="535.4" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른쪽 팔 축 받침 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="282.1" y="511.0" width="16.1" height="60.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 허브 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
 <rect x="281.3" y="533.8" width="23.8" height="14.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 팔 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
+<rect x="333.2" y="534.9" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른쪽 팔 축 볼트 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="245.8" y="464.3" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="246.2" y="464.8" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="245.8" y="565.2" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="246.2" y="565.7" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="376.7" y="464.3" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 축 받침 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="385.0" y="464.8" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 축 받침 판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="376.7" y="565.2" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 축 받침 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="385.0" y="565.7" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 축 받침 판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="281.3" y="534.9" width="23.2" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 팔 허브 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="288.6" y="535.4" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 팔 허브 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="298.2" y="523.1" width="3.2" height="36.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 팔 (중16 PCB) (frame-m16-pcb)</title></rect>
-<rect x="301.5" y="523.1" width="36.3" height="36.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 머리 받침 안 (L자 2×2) (l-frame-2x2)</title></rect>
-<rect x="291.4" y="524.9" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 받침 팔 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="293.4" y="525.4" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 받침 팔 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="291.4" y="545.0" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 받침 팔 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="293.4" y="545.5" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 받침 팔 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="303.2" y="513.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="303.7" y="515.1" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="323.4" y="513.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="323.9" y="515.1" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="220.8" y="519.9" width="197.7" height="3.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 머리 (배틀무기 G) (battle-g)</title></rect>
-<rect x="301.5" y="523.1" width="36.3" height="36.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 머리 받침 바깥 (L자 2×2) (l-frame-2x2)</title></rect>
-<rect x="291.4" y="524.9" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 받침 팔 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="293.4" y="525.4" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 받침 팔 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="291.4" y="545.0" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 받침 팔 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="293.4" y="545.5" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 받침 팔 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="303.2" y="513.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="303.7" y="515.1" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="323.4" y="513.1" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="323.9" y="515.1" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="222.5" y="511.0" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 돌기 볼트 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="222.4" y="507.8" width="12.9" height="12.1" rx="1.4" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 돌기 (캡너트) (cap-nut-m3)</title></rect>
-<rect x="242.7" y="511.0" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 돌기 볼트 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="242.6" y="507.8" width="12.9" height="12.1" rx="1.4" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 돌기 (캡너트) (cap-nut-m3)</title></rect>
-<rect x="383.9" y="511.0" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 돌기 볼트 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="383.8" y="507.8" width="12.9" height="12.1" rx="1.4" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 돌기 (캡너트) (cap-nut-m3)</title></rect>
-<rect x="404.1" y="511.0" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 돌기 볼트 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="404.0" y="507.8" width="12.9" height="12.1" rx="1.4" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 돌기 (캡너트) (cap-nut-m3)</title></rect>
-<rect x="201.4" y="457.4" width="238.1" height="3.2" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 스키드 (소12 PCB) (frame-s12-pcb)</title></rect>
+<rect x="298.2" y="523.1" width="3.2" height="36.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 손잡이 왼쪽 (중16 PCB) (frame-m16-pcb)</title></rect>
+<rect x="336.2" y="523.1" width="3.2" height="36.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 손잡이 오른쪽 (중16 PCB) (frame-m16-pcb)</title></rect>
+<rect x="291.8" y="460.6" width="3.2" height="181.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 머리 아래 왼쪽 볼 (배틀무기 I) (battle-i)</title></rect>
+<rect x="339.4" y="460.6" width="3.2" height="181.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 머리 아래 오른쪽 볼 (배틀무기 I) (battle-i)</title></rect>
+<rect x="292.0" y="524.9" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 왼쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="301.5" y="525.4" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 왼쪽 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="330.5" y="524.9" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 오른쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="331.3" y="525.4" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 오른쪽 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="292.0" y="545.0" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 왼쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="301.5" y="545.5" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 왼쪽 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="330.5" y="545.0" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 오른쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="331.3" y="545.5" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 오른쪽 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="298.2" y="464.2" width="40.4" height="12.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 머리 가로대 (서포트 20) (support-spacer)</title></rect>
+<rect x="290.2" y="464.8" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 가로대 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="330.5" y="464.3" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 가로대 볼트 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="258.7" y="460.6" width="36.3" height="36.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개판 받침 아래 왼 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="290.0" y="462.3" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 왼 볼 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="298.2" y="462.8" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 왼 볼 판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="290.0" y="482.5" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 왼 볼 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="298.2" y="483.0" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 왼 볼 판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="280.6" y="454.3" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 왼 날개판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="281.1" y="462.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 왼 날개판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="260.4" y="454.3" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 왼 날개판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="260.9" y="462.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 왼 날개판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="342.6" y="460.6" width="36.3" height="36.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개판 받침 아래 오른 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="332.5" y="462.3" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 오른 볼 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="334.6" y="462.8" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 오른 볼 판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="332.5" y="482.5" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 오른 볼 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="334.6" y="483.0" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 오른 볼 판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="344.3" y="454.3" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 오른 날개판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="344.9" y="462.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 오른 날개판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="364.5" y="454.3" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 오른 날개판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="365.0" y="462.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 오른 날개판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="220.0" y="457.4" width="197.7" height="3.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 타격 날개판 아래 (배틀무기 G) (battle-g)</title></rect>
+<rect x="292.0" y="524.9" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 왼쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="301.5" y="525.4" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 왼쪽 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="330.5" y="524.9" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 오른쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="331.3" y="525.4" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 오른쪽 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="292.0" y="545.0" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 왼쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="301.5" y="545.5" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 왼쪽 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="330.5" y="545.0" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 오른쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="331.3" y="545.5" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 오른쪽 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="291.8" y="460.6" width="3.2" height="181.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 머리 위 왼쪽 볼 (배틀무기 I) (battle-i)</title></rect>
+<rect x="339.4" y="460.6" width="3.2" height="181.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 머리 위 오른쪽 볼 (배틀무기 I) (battle-i)</title></rect>
+<rect x="292.0" y="524.9" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 왼쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="301.5" y="525.4" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 왼쪽 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="330.5" y="524.9" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 오른쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="331.3" y="525.4" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 오른쪽 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="292.0" y="545.0" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 왼쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="301.5" y="545.5" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 왼쪽 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="330.5" y="545.0" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 오른쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="331.3" y="545.5" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 오른쪽 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="298.2" y="464.2" width="40.4" height="12.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 머리 가로대 (서포트 20) (support-spacer)</title></rect>
+<rect x="290.2" y="464.8" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 가로대 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="330.5" y="464.3" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 가로대 볼트 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="220.0" y="457.4" width="197.7" height="3.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>망치 타격 날개판 위 (배틀무기 G) (battle-g)</title></rect>
+<rect x="292.0" y="524.9" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 왼쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="301.5" y="525.4" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 왼쪽 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="330.5" y="524.9" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 오른쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="331.3" y="525.4" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 오른쪽 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="292.0" y="545.0" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 왼쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="301.5" y="545.5" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 왼쪽 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="330.5" y="545.0" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 오른쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="331.3" y="545.5" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>망치 머리 오른쪽 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="258.7" y="460.6" width="36.3" height="36.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개판 받침 위 왼 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="290.0" y="462.3" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 왼 볼 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="298.2" y="462.8" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 왼 볼 판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="290.0" y="482.5" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 왼 볼 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="298.2" y="483.0" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 왼 볼 판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="280.6" y="454.3" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 왼 날개판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="281.1" y="462.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 왼 날개판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="260.4" y="454.3" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 왼 날개판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="260.9" y="462.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 왼 날개판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="342.6" y="460.6" width="36.3" height="36.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개판 받침 위 오른 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="332.5" y="462.3" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 오른 볼 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="334.6" y="462.8" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 오른 볼 판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="332.5" y="482.5" width="15.1" height="12.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 오른 볼 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="334.6" y="483.0" width="4.8" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 오른 볼 판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="344.3" y="454.3" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 오른 날개판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="344.9" y="462.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 오른 날개판 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="364.5" y="454.3" width="12.7" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 오른 날개판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="365.0" y="462.6" width="11.7" height="4.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개판 받침 오른 날개판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="223.3" y="454.3" width="12.7" height="15.1" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 스키드 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="222.0" y1="454.3" x2="237.3" y2="454.3" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="223.8" y="462.6" width="11.7" height="4.8" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 스키드 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="404.9" y="454.3" width="12.7" height="15.1" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 스키드 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="403.6" y1="454.3" x2="418.9" y2="454.3" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="405.4" y="462.6" width="11.7" height="4.8" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 스키드 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="201.4" y="783.4" width="238.1" height="3.2" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 스키드 (소12 PCB) (frame-s12-pcb)</title></rect>
 <rect x="223.3" y="774.5" width="12.7" height="15.1" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤 스키드 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="222.0" y1="789.7" x2="237.3" y2="789.7" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="223.8" y="776.5" width="11.7" height="4.8" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤 스키드 체결 (M3 너트) (nut-m3)</title></rect>
@@ -693,6 +865,8 @@
 <rect x="221.6" y="747.1" width="16.1" height="36.3" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 스키드 받침 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="403.2" y="460.6" width="16.1" height="36.3" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 스키드 받침 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="403.2" y="747.1" width="16.1" height="36.3" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 스키드 받침 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="221.6" y="457.4" width="197.7" height="3.2" rx="1.2" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 스키드 (배틀무기 G) (battle-g)</title></rect>
+<rect x="221.6" y="783.4" width="197.7" height="3.2" rx="1.2" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 스키드 (배틀무기 G) (battle-g)</title></rect>
 <polygon points="234.7,776.2 229.7,779.2 224.6,776.2 224.6,770.4 229.7,767.5 234.7,770.4" fill="#7e8694" stroke="#1d2230" stroke-width="0.65"><title>왼 뒤 모터 받침 체결 (M3 너트) (nut-m3)</title></polygon>
 <circle cx="229.7" cy="773.3" r="2.6" fill="#fff" stroke="#1d2230" stroke-width="0.45"/>
 <polygon points="416.3,473.6 411.2,476.5 406.2,473.6 406.2,467.8 411.2,464.8 416.3,467.8" fill="#7e8694" stroke="#1d2230" stroke-width="0.65"><title>오른 앞 모터 받침 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -988,7 +1162,7 @@
 <circle cx="652.8800000000001" cy="766.0" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="652.9" y="769.0" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">23</text>
 <text x="668.9" y="769.5" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">앞 스키드</text>
-<text x="966.5" y="769.5" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">frame-s12-pcb</text>
+<text x="966.5" y="769.5" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">battle-g</text>
 <text x="1176.9" y="769.5" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <rect x="638.8800000000001" y="774.0" width="546.0" height="16" fill="#eef2f7"/>
 <circle cx="652.8800000000001" cy="782.0" r="6.5" fill="#fff" stroke="#e8432a"/>
@@ -1005,7 +1179,7 @@
 <circle cx="652.8800000000001" cy="814.0" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="652.9" y="817.0" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">26</text>
 <text x="668.9" y="817.5" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 스키드</text>
-<text x="966.5" y="817.5" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">frame-s12-pcb</text>
+<text x="966.5" y="817.5" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">battle-g</text>
 <text x="1176.9" y="817.5" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <circle cx="652.8800000000001" cy="830.0" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="652.9" y="833.0" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">27</text>

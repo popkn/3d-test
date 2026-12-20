@@ -2,7 +2,7 @@
 <rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
 <text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">배틀로봇 썬더 해머 · 도면 07</text>
 <text x="279.0" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
-<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 130 × 4 · 서보 1 · 센서 0 · 926 g</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 130 × 4 · 서보 1 · 센서 0 · 1041 g</text>
 <text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
 <rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0.1 · 0.7 기본 차체</text>
@@ -18,10 +18,10 @@
 <text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개 (블루투스는 조종용)</text>
 <rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 망치 동작</text>
-<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">+110° ~ -35° 땅 위 최소 5.1 mm · 부품 겹침은 check-overlap --sweep</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">+115° ~ -10° 땅 위 최소 25.6 mm · 부품 겹침은 check-overlap --sweep</text>
 <rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
-<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 넘어짐 여유</text>
-<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">바퀴만 최소 1.24 (기준 1.2) · 스키드 최소 1.74 (기준 1.6)</text>
+<text x="60.0" y="264.0" font-size="10.2" fill="#c8202b" font-weight="700" text-anchor="start">✘ 넘어짐 여유</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">바퀴만 최소 1.13 (기준 1.2) · 스키드 최소 1.69 (기준 1.6)</text>
 <rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 전선</text>
 <text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D 전선 없음 (포트 배정표만)</text>
@@ -43,7 +43,7 @@
 <rect x="58" y="411" width="58" height="16" rx="3" fill="#f2c21b"/>
 <text x="87.0" y="422.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
 <text x="160.0" y="422.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">망치 서보 (Digital)</text>
-<text x="520.0" y="422.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">망치 +110° (젖힘) ~ -35° (끝 멈춤), 기본 +90°</text>
+<text x="520.0" y="422.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">망치 +115° (젖힘) ~ -10° (끝 멈춤), 기본 +90°</text>
 <rect x="58" y="435" width="58" height="16" rx="3" fill="#f2c21b"/>
 <text x="87.0" y="446.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
 <text x="160.0" y="446.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
@@ -55,20 +55,20 @@
 <text x="520.0" y="470.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">차체 아래 앞 · 뒤 (전압 스위치 12V)</text>
 <text x="50.0" y="503.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
 <rect x="50" y="519" width="1160" height="36" fill="#eef2f7"/>
-<text x="60.0" y="534.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">망치 축 높이 · 앞뒤 · 1단계: (0, 109, -20)</text>
-<text x="60.0" y="549.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">2단계: (x -11, 89, -40) · 기둥이 모터 받침 위 서포트 10에 서서 맨 위 구멍 = 서보 귀. 축이 낮아 무게중심도 낮아짐</text>
-<text x="60.0" y="572.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">망치 팔 · 머리 · 1단계: 소12 2장 · 프레임 2×6 상자 머리 (R 95)</text>
-<text x="60.0" y="587.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">2단계: 중16 PCB 1장(두 줄 구멍) · L자 2×2 × 2 + 배틀무기 G 머리 + 캡너트 돌기 4 (R 115) · 머리 약 26 g</text>
+<text x="60.0" y="534.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">전면 재설계 · 이전: 얇은 판 하나 머리 (표지판 모양)</text>
+<text x="60.0" y="549.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 손잡이 2줄 + 두 겹 큰 머리 (옆에서 보면 T자 망치) + 앞끝 날개판. 기능만 보이던 모양을 버림</text>
+<text x="60.0" y="572.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">망치 손잡이 · 이전: 중16 PCB 1장 (왼쪽만)</text>
+<text x="60.0" y="587.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 중16 PCB 2장 (왼쪽 = 서보 허브, 오른쪽 = 서포트 20 축) → 양쪽에서 받쳐 튼튼하고 굵어 보임. 축 (x -11, y 89, z -40)</text>
 <rect x="50" y="595" width="1160" height="36" fill="#eef2f7"/>
-<text x="60.0" y="610.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">동작 범위 · 1단계: +110° ~ -45°, 때리기 -30°</text>
-<text x="60.0" y="625.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">2단계: +110° ~ -35°, 때리기 -30° (팔이 길어 -35°에서 머리 돌기가 땅 위 5 mm)</text>
-<text x="60.0" y="648.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">배터리 · 1단계: 차체 아래 가로 (z -30 · +50)</text>
-<text x="60.0" y="663.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">2단계: 차체 아래 90° 돌려 가운데 (z ±40) — 가로로 두면 귀 볼트 머리가 모터 몸통 밑에 들어감</text>
+<text x="60.0" y="610.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">망치 머리 · 이전: 배틀무기 G 1장 (98 × 20)</text>
+<text x="60.0" y="625.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 배틀무기 I 4장 (위아래 2겹 × 양쪽, 90 × 60 × 24) + 앞끝 날개판 배틀무기 G 2장 (98 폭) · 머리 중심 R 95</text>
+<text x="60.0" y="648.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">기둥 · 이전: 왼쪽만 L자 2×6 × 2</text>
+<text x="60.0" y="663.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 양쪽 L자 2×6 × 4 + 오른쪽 축 받침 판(중프레임 PCB) — 오른쪽 손잡이 축을 잡음</text>
 <rect x="50" y="671" width="1160" height="36" fill="#eef2f7"/>
-<text x="60.0" y="686.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">CPU · 1단계: 90° 돌려 서포트 10 × 4</text>
-<text x="60.0" y="701.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">2단계: 돌리지 않고 뒤 모터 위 서포트 20 × 3 (모터프레임 바닥 구멍을 같이 씀, 아래는 배터리라 너트 자리 없음)</text>
-<text x="60.0" y="724.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 · 1단계: 앞판 위 서포트 5</text>
-<text x="60.0" y="739.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">2단계: 이음 판 위에 바로, 볼트 2개가 이음 판 · 차체 · 앞 배터리 귀를 같이 조임</text>
+<text x="60.0" y="686.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">앞뒤 범퍼 · 이전: 소12 PCB (검정)</text>
+<text x="60.0" y="701.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 배틀무기 G (붉은 불꽃, 98 × 20) 앞뒤 스키드 겸 범퍼</text>
+<text x="60.0" y="724.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">동작 범위 · 이전: +110° ~ -45°</text>
+<text x="60.0" y="739.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: +115° (젖힘) ~ +0° (때리기) ~ -10° (끝 멈춤) — 큰 머리가 차체 앞에서 땅 위 26 mm 이상 유지</text>
 <rect x="50" y="747" width="1160" height="36" fill="#eef2f7"/>
-<text x="60.0" y="762.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">스키드 · 1단계: 앞 배틀무기 G · 뒤 소8</text>
-<text x="60.0" y="777.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">2단계: 앞뒤 모두 소12 PCB (배틀무기 G는 망치 머리로), L자 2×2는 모터 받침 바깥 볼트로 같이 조임</text></svg>
+<text x="60.0" y="762.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">센서 · 캡너트 · 이전: 센서 0, 캡너트 4</text>
+<text x="60.0" y="777.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 센서 0, 캡너트 0 (꾸밈은 붉은 배틀 판으로만)</text></svg>

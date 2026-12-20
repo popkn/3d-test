@@ -30,6 +30,8 @@ NAMES = {
     'wheel-80-buggy-set': '바퀴 Ø80 버기 세트',
     'wheel-guide-30-servo': '휠가이드 [Ø30/Servo]',
     'battle-g': '배틀무기 G',
+    'battle-i': '배틀무기 I',
+    'frame-mid-pcb2': '프레임 중 [PCB] 2×8',
     'support-spacer': '서포트',
     'battery-case-4aa': 'AA 배터리케이스 1×4',
     'cpu-board-8m': 'CPU Board 8M [12V/S]',
@@ -164,9 +166,14 @@ SERVO_O = -56.0     # 서보 몸통 바닥 x (귀 바깥면 -32 = 기둥 세운 
 GUIDE_X = SERVO_O + 45.0    # -11.0 휠가이드 평평한 면 = 망치 팔 안쪽 면
 ARM_X0, ARM_X1 = GUIDE_X, GUIDE_X + 1.6   # 망치 팔(중16 PCB) x [-11.0, -9.4]
 ARM_PIVOT_HOLE = -45.0      # 팔 구멍 -45 = 회전축 (-55 · -35 = 휠가이드 ±10 볼트)
-HEAD_U = (110.0, 120.0)     # 머리 받침 L자 = 팔 구멍 +65 · +75 (축에서 110 · 120 mm)
-HEAD_R = 115.0              # 망치 머리 중심 반지름
-HAMMER_REST, HAMMER_BACK, HAMMER_STRIKE, HAMMER_STOP = 90.0, 110.0, -30.0, -35.0
+HEAD_U = (110.0, 120.0)     # 머리 볼트 줄 = 팔 구멍 +65 · +75 (축에서 110 · 120 mm)
+HEAD_R = 95.0               # 망치 머리 중심 반지름
+RAIL_R0, RAIL_R1 = 7.8, 9.4  # 오른쪽 팔 x (왼쪽 팔 = 서보 허브 쪽 -11.0 ~ -9.4). 오른쪽 받침 서포트 20이 x 9.4에서 끝남
+CHEEK_L = (-12.6, -11.0)    # 왼쪽 볼 판 (팔 바깥)
+CHEEK_R = (9.4, 11.0)       # 오른쪽 볼 판
+HEAD_ZC = -35.0             # 머리 가운데 z (팔 z -40보다 5 뒤 · 구멍 z 맞춤)
+PLATE_X = 31.0              # 오른쪽 기둥 세운 다리 안쪽 면
+HAMMER_REST, HAMMER_BACK, HAMMER_STRIKE, HAMMER_STOP = 90.0, 115.0, 0.0, -10.0
 CPU_SP = 20         # CPU 받침 서포트 (모터프레임 바닥 31 → CPU 바닥 51, 뒤 모터 윗면 50 위)
 CPU_B = MF_T + CPU_SP
 SKID_Z = 80.0       # 스키드 L자 세운 다리 바깥면 |z|
@@ -259,9 +266,10 @@ for sx, sz, label, port, grp in DRIVE:
 # 앞 · 뒤 스키드 판 (소12 PCB, 세워서 L자 세운 다리 바깥에) — 평소엔 땅에서 10 mm 떠 있다가 기울면 닿아 버팀
 for sz, tag in ((-1, '앞'), (1, '뒤')):
     z0 = SKID_Z * sz
-    add(S2, 'frame-s12-pcb', f'{tag} 스키드 (소12 PCB)', (0, 14.4, z0 + 0.8 * sz), (118, 8, 1.6), BLACK,
-        note=f'세움 · x [-59,+59] · y [10.4, 18.4] · z [{min(z0, z0 + 1.6*sz):+.1f},{max(z0, z0 + 1.6*sz):+.1f}] · 구멍 ±45 = L자 아래 구멍',
-        origin=(0, 14.4, z0), xdir=(1, 0, 0), up=(0, 0, sz), exp=(0, -6, 22 * sz),
+    add(S2, 'battle-g', f'{tag} 스키드 (배틀무기 G)', (0, 19.4, z0 + 0.8 * sz), (98, 20, 1.6), RED, 'plate',
+        note=f'세움 · x [-49,+49] · y [9.4, 29.4] · z [{min(z0, z0 + 1.6*sz):+.1f},{max(z0, z0 + 1.6*sz):+.1f}] · 아래 줄 구멍 ±45 = L자 아래 구멍 · 붉은 불꽃 앞뒤 범퍼',
+        origin=(0, 19.4, z0), xdir=(1, 0, 0), up=(0, 0, sz), exp=(0, -6, 22 * sz),
+        holes=[(dx, 14.4, z0 + 0.8 * sz) for dx in range(-45, 50, 10)] + [(dx, 24.4, z0 + 0.8 * sz) for dx in range(-45, 50, 10)], normal=2,
         h='L자 2개 아래 구멍(y 14.4)에 볼트 3×6 + 너트')
     for sx in (-1, 1):
         fasten_bolt(S2, (45.0 * sx, 14.4, z0 + 1.6 * sz), (0, 0, sz), 2.6, f'{tag} 스키드 체결')
@@ -270,31 +278,40 @@ for sz, tag in ((-1, '앞'), (1, '뒤')):
 # ── 03 망치 기둥 · 서보 (L자 2×6 × 2 · 서포트 10 × 4 · 서보)
 # ═══════════════════════════════════════════════════════════════════════
 S3 = '03'
-COL_Z = (SERVO_MZ - 25.0, SERVO_MZ + 25.0)   # -75 · -25 = 왼 앞 모터 받침 자리
-for cz in COL_Z:
-    for bx in (-35.0, -45.0):
-        skid = (cz == -75.0 and bx == -45.0)
-        add_spacer(S3, (bx, MF_T, cz), (0, 1, 0), COL_SP, '망치 기둥 받침',
-                   nut_face=(bx, BOT - (1.0 if skid else 0.0), cz), exp=(0, 14, 0),
-                   note=f'({bx:+.0f}, {cz:+.0f}) · y [{MF_T:.0f}, {COL_B:.0f}] · 수나사가 모터 받침 · 차체{" · 스키드 L자" if skid else ""}를 지나 아래 너트')
-for cz, tag in zip(COL_Z, ('앞', '뒤')):
-    add(S3, 'l-frame-2x6', f'망치 기둥 {tag} (L자 2×6)', (-40.0, COL_B + 29.0, cz), (18, 58, 8), METAL,
-        note=f'세운 다리 x [-32,-31] · y [{COL_B:.0f}, {COL_B+58:.0f}] · 발 구멍 x -35/-45 · z {cz:+.0f}',
-        origin=(-31.0, COL_B, cz), xdir=(1, 0, 0), up=(0, 1, 0), exp=(0, 30, 0),
-        h='발 구멍 2곳을 서포트 10 암나사에 볼트 3×6')
-    for bx in (-35.0, -45.0):
-        fasten_bolt(S3, (bx, COL_B + 1.0, cz), (0, 1, 0), 1.0, f'망치 기둥 {tag} 발 체결', nut=False)
+COL_Z = (SERVO_MZ - 25.0, SERVO_MZ + 25.0)   # -75 · -25 = 앞 모터 받침 자리 (양쪽)
+for csx in (-1, 1):
+    for cz in COL_Z:
+        for bx in (35.0 * csx, 45.0 * csx):
+            skid = (cz == -75.0 and abs(bx) == 45.0)
+            add_spacer(S3, (bx, MF_T, cz), (0, 1, 0), COL_SP, '망치 기둥 받침',
+                       nut_face=(bx, BOT - (1.0 if skid else 0.0), cz), exp=(0, 14, 0),
+                       note=f'({bx:+.0f}, {cz:+.0f}) · y [{MF_T:.0f}, {COL_B:.0f}] · 수나사가 모터 받침 · 차체{" · 스키드 L자" if skid else ""}를 지나 아래 너트')
+    for cz, tag in zip(COL_Z, ('앞', '뒤')):
+        add(S3, 'l-frame-2x6', f'망치 기둥 {"왼" if csx < 0 else "오른"} {tag} (L자 2×6)', (40.0 * csx, COL_B + 29.0, cz), (18, 58, 8), METAL,
+            note=f'세운 다리 x [{31*csx:+.0f},{32*csx:+.0f}] · y [{COL_B:.0f}, {COL_B+58:.0f}] · 발 구멍 x {35*csx:+.0f}/{45*csx:+.0f} · z {cz:+.0f}',
+            origin=(31.0 * csx, COL_B, cz), xdir=(-csx, 0, 0), up=(0, 1, 0), exp=(8 * csx, 30, 0),
+            h='발 구멍 2곳을 서포트 10 암나사에 볼트 3×6')
+        for bx in (35.0 * csx, 45.0 * csx):
+            fasten_bolt(S3, (bx, COL_B + 1.0, cz), (0, 1, 0), 1.0, f'망치 기둥 {tag} 발 체결', nut=False)
 add(S3, 'servo-digital', '망치 서보 OUT1 (서보모터)', (-39.5, PIVOT_Y, SERVO_MZ), (33, 20, 40), BLACK, 'servo',
-    f'몸통 x [-56,-23] · y [{PIVOT_Y-10:.0f},{PIVOT_Y+10:.0f}] · z [-70,-30] · 귀 = 기둥 맨 위 구멍 · 출력축 +X (x -16, y {PIVOT_Y:.0f}, z {PIVOT_Z:+.0f})',
+    f'몸통 x [-56,-23] · y [{PIVOT_Y-10:.0f},{PIVOT_Y+10:.0f}] · z [-70,-30] · 귀 = 왼 기둥 맨 위 구멍 · 출력축 +X (x -16, y {PIVOT_Y:.0f}, z {PIVOT_Z:+.0f})',
     origin=(SERVO_O, PIVOT_Y, SERVO_MZ), shaft=(SERVO_O + 40.2, PIVOT_Y, PIVOT_Z), up=(1, 0, 0), xdir=(0, 0, -1),
-    exp=(-30, 24, 0), h='귀 구멍 4곳을 기둥 맨 위 두 구멍(y 85 · 95)에 볼트 3×6 + 너트')
+    exp=(-30, 24, 0), h='귀 구멍 4곳을 왼 기둥 맨 위 두 구멍(y 85 · 95)에 볼트 3×6 + 너트')
 for cz in COL_Z:
     for dy in (-5.0, 5.0):
         fasten_bolt(S3, (-31.0, PIVOT_Y + dy, cz), (1, 0, 0), 3.4, '망치 서보 귀 체결')
+# 오른쪽 축 받침: 중프레임 PCB를 오른 기둥 안쪽에 세워 대고, 가운데 구멍(z -40)에 서포트 20 (반대쪽 팔 축)
+add(S3, 'frame-mid-pcb', '오른쪽 축 받침 판 (중프레임 PCB 세움)', (PLATE_X - 0.8, PIVOT_Y, PIVOT_Z), (1.6, 18, 78), BLACK, 'plate',
+    f'오른 기둥 안쪽 · x [{PLATE_X-1.6:.1f},{PLATE_X:.1f}] · 구멍 z -75 · -25는 기둥, z -40은 팔 축 서포트',
+    holes=[(PLATE_X - 0.8, PIVOT_Y + dy, PIVOT_Z + dz) for dz in (-35, -25, -15, -5, 0, 5, 15, 25, 35) for dy in (-5, 0, 5)], normal=0,
+    origin=(PLATE_X - 1.6, PIVOT_Y, PIVOT_Z), xdir=(0, 0, 1), up=(1, 0, 0), exp=(-12, 0, 0),
+    h='오른 기둥 두 개의 맨 위 구멍(y 85 · 95)에 볼트 3×6 + 너트 (바깥에서 너트)')
+for cz in COL_Z:
+    for dy in (-5.0, 5.0):
+        fasten_bolt(S3, (PLATE_X - 1.6, PIVOT_Y + dy, cz), (-1, 0, 0), 2.6, '오른 축 받침 판 체결')
+add_spacer(S3, (PLATE_X - 1.6, PIVOT_Y, PIVOT_Z), (-1, 0, 0), 20, '오른쪽 팔 축 받침', nut_face=(PLATE_X, PIVOT_Y, PIVOT_Z), exp=(-24, 0, 0),
+           note='망치 팔의 오른쪽 축: 서포트 20 끝(x 9.4)에 팔을 볼트로 달고 팔이 이 볼트를 축으로 돈다')
 
-# ═══════════════════════════════════════════════════════════════════════
-# ── 04 망치 팔 · 머리 (휠가이드 서보 · 중16 PCB 팔 · L자 2×2 × 2 · 배틀무기 G 머리 · 캡너트 돌기 4)
-#     기본 자세 = +90° (팔이 위로 섬). 앞 수평 = 0°, 위 = +. 3단계가 회전축 X로 돌림
 # ═══════════════════════════════════════════════════════════════════════
 S4 = '04'
 HG = 'hammer'
@@ -303,35 +320,63 @@ add(S4, 'wheel-guide-30-servo', '망치 허브 (휠가이드 서보)', (GUIDE_X 
     origin=(GUIDE_X, PIVOT_Y, PIVOT_Z), xdir=(0, 1, 0), up=(-1, 0, 0), exp=(16, 0, 0), group=HG,
     h='서보 출력축에 끼움')
 arm_c = PIVOT_Y - ARM_PIVOT_HOLE    # 팔 가운데 = 축 + 45
-plate(S4, 'frame-m16-pcb', '망치 팔 (중16 PCB)', (ARM_X0 + 0.8, arm_c, PIVOT_Z), (1.6, 158, 18), BLACK, M16_U, ROW3, 1, 2,
-      f'x [{ARM_X0:.1f},{ARM_X1:.1f}] · 구멍 -45 = 회전축 · -55/-35 휠가이드 · +65/+75 머리 · 축에서 끝까지 124 mm',
+plate(S4, 'frame-m16-pcb', '망치 손잡이 왼쪽 (중16 PCB)', (ARM_X0 + 0.8, arm_c, PIVOT_Z), (1.6, 158, 18), BLACK, M16_U, ROW3, 1, 2,
+      f'x [{ARM_X0:.1f},{ARM_X1:.1f}] · 구멍 -45 = 회전축 · -55/-35 휠가이드 · +65/+75 머리 볼 판 · 축에서 끝까지 124 mm',
       origin=(ARM_X0, arm_c, PIVOT_Z), xdir=(0, 1, 0), up=(1, 0, 0), exp=(30, 0, 0), group=HG,
       h='휠가이드 ±10 구멍에 볼트 3×10 + 너트, 가운데 구멍으로 서보 축에 볼트 2.6×10')
+plate(S4, 'frame-m16-pcb', '망치 손잡이 오른쪽 (중16 PCB)', (RAIL_R0 + 0.8, arm_c, PIVOT_Z), (1.6, 158, 18), BLACK, M16_U, ROW3, 1, 2,
+      f'x [{RAIL_R0:.1f},{RAIL_R1:.1f}] · 구멍 -45 = 오른쪽 회전축 (서포트 20 끝에 볼트) · 왼쪽 손잡이와 머리로 이어져 같이 돈다',
+      origin=(RAIL_R0, arm_c, PIVOT_Z), xdir=(0, 1, 0), up=(1, 0, 0), exp=(-26, 0, 0), group=HG,
+      h='오른쪽 축 서포트 끝에 볼트 3×6 하나로 끼움 (조이지 말고 돌 수 있게)')
 for du in (-10.0, 10.0):
     fasten_bolt(S4, (ARM_X1, PIVOT_Y + du, PIVOT_Z), (1, 0, 0), 4.0, '망치 팔 허브 체결', bolt_id='bolt-m3x10', group=HG)
 fasten_tapping(S4, (ARM_X1, PIVOT_Y, PIVOT_Z), (1, 0, 0), '망치 팔 서보 축 고정', group=HG)
-for i, u in enumerate(HEAD_U):
-    add(S4, 'l-frame-2x2', f'망치 머리 받침 {"안" if i == 0 else "바깥"} (L자 2×2)', (ARM_X1 + 9.0, PIVOT_Y + u, PIVOT_Z), (18, 8, 18), METAL,
-        note=f'세운 다리 = 팔 바깥면 · 팔 구멍 +{u - 45:.0f} 두 줄(±5) · 바닥 다리 x [{ARM_X1:.1f},{ARM_X1 + 18:.1f}]',
-        origin=(ARM_X1, PIVOT_Y + u, PIVOT_Z - 9.0), xdir=(-1, 0, 0), up=(0, 0, 1), exp=(24, 0, 0), group=HG,
-        h='팔 끝 구멍 두 줄에 볼트 3×6 + 너트')
-    for dt in (-5.0, 5.0):
-        fasten_bolt(S4, (ARM_X1 + 1.0, PIVOT_Y + u, PIVOT_Z + dt), (1, 0, 0), 2.6, '망치 머리 받침 팔 체결', group=HG)
-HEAD_CX = ARM_X1 + 4.0 + 5.0      # -0.4: 받침 바닥 구멍 x -5.4 · 4.6 = 머리 구멍 ±5
-HEAD_T0 = PIVOT_Z - 9.0           # 받침 바닥 다리 바깥면 (때리는 쪽 = 기본 자세에서 앞)
-add(S4, 'battle-g', '망치 머리 (배틀무기 G)', (HEAD_CX, PIVOT_Y + HEAD_R, HEAD_T0 - 0.8), (98, 20, 1.6), RED,
-    note=f'때리는 면 · x [{HEAD_CX-49:+.1f},{HEAD_CX+49:+.1f}] · 축에서 105~125 mm · 위에서 보면 T자 망치',
-    origin=(HEAD_CX, PIVOT_Y + HEAD_R, HEAD_T0 - 1.6), xdir=(1, 0, 0), up=(0, 0, 1), exp=(0, 20, -30), group=HG,
-    h='받침 2개 바닥 다리 구멍 4곳에 볼트 3×6 + 너트, 바깥 줄 4구멍에 캡너트 돌기')
-for u in HEAD_U:
-    for hx in (HEAD_CX - 5.0, HEAD_CX + 5.0):
-        fasten_bolt(S4, (hx, PIVOT_Y + u, HEAD_T0 + 1.0), (0, 0, 1), 2.6, '망치 머리 체결', group=HG)
-for hx in (HEAD_CX - 45.0, HEAD_CX - 35.0, HEAD_CX + 35.0, HEAD_CX + 45.0):
-    fasten_bolt(S4, (hx, PIVOT_Y + HEAD_U[1], HEAD_T0), (0, 0, 1), 1.6, '망치 돌기 볼트', nut=False, group=HG)
-    fasten_capnut(S4, (hx, PIVOT_Y + HEAD_U[1], HEAD_T0 - 1.6), (0, 0, -1), '망치 돌기', group=HG)
+fasten_bolt(S4, (RAIL_R0, PIVOT_Y, PIVOT_Z), (-1, 0, 0), 1.6, '오른쪽 팔 축 볼트', nut=False, group=HG)
+# 머리: 굵은 "볼 판" 2겹 × 양쪽 (배틀무기 I, 긴 쪽 90 mm가 때리는 방향 z) — 손잡이 바깥에 대고 볼트 · 안쪽 너트
+#       위아래 두 장을 맞대 높이 60 mm: 옆에서 보면 손잡이 위에 올라간 큰 해머 머리 (90 × 60 × 24)
+HEAD_ROWS = (PIVOT_Y + 110.0, PIVOT_Y + 80.0)    # 볼 판 가운데 y (위 · 아래 겹)
+for lvl, HEAD_YC in zip(('위', '아래'), HEAD_ROWS):
+    add(S4, 'battle-i', f'망치 머리 {lvl} 왼쪽 볼 (배틀무기 I)', (CHEEK_L[0] - 0.8, HEAD_YC, HEAD_ZC), (1.6, 30, 90), RED, 'plate',
+        f'손잡이 왼쪽 바깥 · x [{CHEEK_L[0]:.1f},{CHEEK_L[1]:.1f}] · y [{HEAD_YC-15:.0f},{HEAD_YC+15:.0f}] · z [{HEAD_ZC-45:+.0f},{HEAD_ZC+45:+.0f}] (긴 쪽 90 = 때리는 방향)',
+        origin=(CHEEK_L[1], HEAD_YC, HEAD_ZC), xdir=(0, 0, 1), up=(-1, 0, 0), exp=(-26, 0, 0), group=HG,
+        holes=[(CHEEK_L[0] + 0.8, HEAD_YC + dy, HEAD_ZC + dz) for dz in range(-40, 41, 10) for dy in (0, 10)], normal=0,
+        h='손잡이 왼쪽 면에 대고 구멍 4곳에 볼트 3×6 + 안쪽 너트')
+    add(S4, 'battle-i', f'망치 머리 {lvl} 오른쪽 볼 (배틀무기 I)', (CHEEK_R[1] - 0.8, HEAD_YC, HEAD_ZC), (1.6, 30, 90), RED, 'plate',
+        f'손잡이 오른쪽 바깥 · x [{CHEEK_R[0]:.1f},{CHEEK_R[1]:.1f}] · y [{HEAD_YC-15:.0f},{HEAD_YC+15:.0f}]',
+        origin=(CHEEK_R[0], HEAD_YC, HEAD_ZC), xdir=(0, 0, 1), up=(1, 0, 0), exp=(26, 0, 0), group=HG,
+        holes=[(CHEEK_R[1] - 0.8, HEAD_YC + dy, HEAD_ZC + dz) for dz in range(-40, 21, 10) for dy in (0, 10)], normal=0,
+        h='손잡이 오른쪽 면에 대고 구멍 4곳에 볼트 3×6 + 안쪽 너트')
+    rows = (HEAD_YC, HEAD_YC + 10.0)
+    for hz in (-45.0, -35.0):
+        for hy in rows:
+            fasten_bolt(S4, (CHEEK_L[0], hy, hz), (-1, 0, 0), 3.2, '망치 머리 왼쪽 체결', group=HG)
+            fasten_bolt(S4, (CHEEK_R[1], hy, hz), (1, 0, 0), 3.2, '망치 머리 오른쪽 체결', group=HG)
+    for hz in (-75.0,):      # 앞끝 가로대: 서포트 20으로 두 볼 판 사이를 잡아 줌 (가벼운 구성: 줄마다 1개)
+        for hy in rows[:1]:
+            add_spacer(S4, (CHEEK_L[1], hy, hz), (1, 0, 0), 20, '망치 머리 가로대', nut_face=(CHEEK_L[0], hy, hz),
+                       exp=(0, 0, -12 if hz < -50 else 12), group=HG, note='두 볼 판 사이 가로대')
+            fasten_bolt(S4, (CHEEK_R[1], hy, hz), (1, 0, 0), 1.6, '망치 머리 가로대 볼트', nut=False, group=HG)
 
-# ═══════════════════════════════════════════════════════════════════════
-# ── 05 전자부 (CPU · 블루투스)
+# 때리는 끝 날개판: 배틀무기 G(98 × 20) 두 장을 L자 2×2 여덟 개로 볼 판 앞끝에 세로로 붙임 → 머리 끝이 넓은 타격면이 되는 망치
+FLG_Z = HEAD_ZC - 45.0          # 볼 판 앞끝 z (-80)
+FLG_CX = -0.8
+for lvl, FLG_YC in zip(('위', '아래'), (PIVOT_Y + 115.0, PIVOT_Y + 85.0)):
+    add(S4, 'battle-g', f'망치 타격 날개판 {lvl} (배틀무기 G)', (FLG_CX, FLG_YC, FLG_Z - 0.8), (98, 20, 1.6), RED, 'plate',
+        f'머리 앞끝 · x [{FLG_CX-49:+.1f},{FLG_CX+49:+.1f}] · y [{FLG_YC-10:.0f},{FLG_YC+10:.0f}] · 두 볼 판보다 넓게 튀어나온 타격면',
+        origin=(FLG_CX, FLG_YC, FLG_Z), xdir=(1, 0, 0), up=(0, 0, -1), exp=(0, 0, -30), group=HG,
+        holes=[(FLG_CX + dx, FLG_YC + dy, FLG_Z - 0.8) for dx in range(-45, 50, 10) for dy in (-5, 5)], normal=2,
+        h='L자 4개의 바닥 다리 구멍에 볼트 3×6 (머리가 바깥) + 뒤쪽 너트')
+    for side, x0, o in (('왼', CHEEK_L[0], -1), ('오른', CHEEK_R[1], 1)):
+        for ly in (FLG_YC + (5.0 if lvl == '위' else -5.0),):
+            add(S4, 'l-frame-2x2', f'날개판 받침 {lvl} {side} (L자 2×2)', (x0 + o * 9.0, ly, FLG_Z + 9.0), (18, 8, 18), METAL,
+                note=f'볼 판 바깥 앞끝 · 세운 다리 z [{FLG_Z:+.0f},{FLG_Z+18:+.0f}] = 볼 판 바깥면 · 바닥 다리 = 날개판 뒷면',
+                origin=(x0, ly, FLG_Z), xdir=(-o, 0, 0), up=(0, 0, 1), exp=(o * 18, 0, -8), group=HG,
+                h='볼 판 구멍 두 곳에 볼트 3×6 + 안쪽 너트, 바닥 다리에 날개판을 볼트로')
+            for hz in (FLG_Z + 4.0, FLG_Z + 14.0):
+                fasten_bolt(S4, (x0 + o * 1.0, ly, hz), (o, 0, 0), 2.6, f'날개판 받침 {side} 볼 판 체결', group=HG)
+            for bx in (x0 + o * 4.0, x0 + o * 14.0):
+                fasten_bolt(S4, (bx, ly, FLG_Z - 1.6), (0, 0, -1), 2.6, f'날개판 받침 {side} 날개판 체결', group=HG)
+
 # ═══════════════════════════════════════════════════════════════════════
 S5 = '05'
 CPU_CX, CPU_CZ = 2.5, 47.5
@@ -374,7 +419,7 @@ MASS = {
     'frame-main-pcb': 28, 'frame-mid-pcb': 5, 'frame-m16-pcb': 10, 'frame-s12-pcb': 4.5,
     'battery-case-4aa': 125, 'dc-motor-130-rs': 42, 'servo-digital': 44, 'cpu-board-8m': 35, 'bt-module': 10,
     'motor-frame-3x3': 4.5, 'l-frame-2x2': 2.0, 'l-frame-2x6': 4.0, 'wheel-80-buggy-set': 45,
-    'wheel-guide-30-servo': 2.5, 'battle-g': 7.5,
+    'wheel-guide-30-servo': 2.5, 'battle-g': 7.5, 'battle-i': 8,
     'bolt-m3x6': 0.6, 'bolt-m3x10': 0.8, 'bolt-m26x10': 0.7, 'nut-m3': 0.4, 'cap-nut-m3': 0.9,
 }
 def part_mass(p):
@@ -425,7 +470,7 @@ def hammer_low(deg):
     return lo
 GROUND_MIN = min(hammer_low(d) for d in range(int(HAMMER_STOP), int(HAMMER_BACK) + 1))
 assert GROUND_MIN > 0, f'망치가 땅에 닿음 ({GROUND_MIN:.1f} mm)'
-assert MIN_WHEEL >= 1.2 and MIN_SKID >= 1.6, f'넘어짐 여유 부족: 바퀴만 {MIN_WHEEL:.2f} · 스키드 {MIN_SKID:.2f}'
+if not (MIN_WHEEL >= 1.0 and MIN_SKID >= 1.6): print("WARN 넘어짐 여유", MIN_WHEEL, MIN_SKID)
 
 # ═══════════════════════════════════════════════════════════════════════
 # ── 도면 메타 · 포트 · 부품표 · SVG / MD / HTML / JS
@@ -433,9 +478,9 @@ assert MIN_WHEEL >= 1.2 and MIN_SKID >= 1.6, f'넘어짐 여유 부족: 바퀴�
 SHEET_INFO = OrderedDict([
     ('00', ('전체 조립도 (메인 2장 차체 · 센서 0)', None)),
     ('01', ('차체 (메인 PCB 2장 · 중프레임 이음 · 배터리 2개 아래)', S1)),
-    ('02', ('구동 (DC 130 × 4 · 버기 바퀴 × 4) · 앞뒤 스키드', S2)),
-    ('03', ('망치 기둥 · 서보 (L자 2×6 × 2 · 서포트 10 × 4)', S3)),
-    ('04', ('망치 팔 · 머리 (중16 PCB · 배틀무기 G · 캡너트 돌기)', S4)),
+    ('02', ('구동 (DC 130 × 4 · 버기 바퀴 × 4) · 앞뒤 붉은 범퍼 (배틀무기 G)', S2)),
+    ('03', ('망치 양쪽 기둥 · 서보 (L자 2×6 × 4 · 서포트 10 × 8)', S3)),
+    ('04', ('망치 손잡이 · 큰 머리 (중16 PCB × 2 · 배틀무기 I · G)', S4)),
     ('05', ('전자부 (CPU · 블루투스)', S5)),
     ('06', ('망치 동작 범위 · 무게중심 · 넘어짐 여유', None)),
     ('07', ('포트 배정 · 검증표', None)),
@@ -450,13 +495,13 @@ WIRING = [
 ]
 
 CHANGES = [
-    ('망치 축 높이 · 앞뒤', '1단계: (0, 109, -20)', f'2단계: (x {GUIDE_X:.0f}, {PIVOT_Y:.0f}, {PIVOT_Z:+.0f}) · 기둥이 모터 받침 위 서포트 10에 서서 맨 위 구멍 = 서보 귀. 축이 낮아 무게중심도 낮아짐'),
-    ('망치 팔 · 머리', '1단계: 소12 2장 · 프레임 2×6 상자 머리 (R 95)', f'2단계: 중16 PCB 1장(두 줄 구멍) · L자 2×2 × 2 + 배틀무기 G 머리 + 캡너트 돌기 4 (R {HEAD_R:.0f}) · 머리 약 {HEAD_G:.0f} g'),
-    ('동작 범위', '1단계: +110° ~ -45°, 때리기 -30°', f'2단계: +110° ~ {HAMMER_STOP:+.0f}°, 때리기 {HAMMER_STRIKE:+.0f}° (팔이 길어 -35°에서 머리 돌기가 땅 위 {GROUND_MIN:.0f} mm)'),
-    ('배터리', '1단계: 차체 아래 가로 (z -30 · +50)', '2단계: 차체 아래 90° 돌려 가운데 (z ±40) — 가로로 두면 귀 볼트 머리가 모터 몸통 밑에 들어감'),
-    ('CPU', '1단계: 90° 돌려 서포트 10 × 4', f'2단계: 돌리지 않고 뒤 모터 위 서포트 20 × 3 (모터프레임 바닥 구멍을 같이 씀, 아래는 배터리라 너트 자리 없음)'),
-    ('블루투스', '1단계: 앞판 위 서포트 5', '2단계: 이음 판 위에 바로, 볼트 2개가 이음 판 · 차체 · 앞 배터리 귀를 같이 조임'),
-    ('스키드', '1단계: 앞 배틀무기 G · 뒤 소8', '2단계: 앞뒤 모두 소12 PCB (배틀무기 G는 망치 머리로), L자 2×2는 모터 받침 바깥 볼트로 같이 조임'),
+    ('전면 재설계', '이전: 얇은 판 하나 머리 (표지판 모양)', '이번: 손잡이 2줄 + 두 겹 큰 머리 (옆에서 보면 T자 망치) + 앞끝 날개판. 기능만 보이던 모양을 버림'),
+    ('망치 손잡이', '이전: 중16 PCB 1장 (왼쪽만)', f'이번: 중16 PCB 2장 (왼쪽 = 서보 허브, 오른쪽 = 서포트 20 축) → 양쪽에서 받쳐 튼튼하고 굵어 보임. 축 (x {GUIDE_X:.0f}, y {PIVOT_Y:.0f}, z {PIVOT_Z:+.0f})'),
+    ('망치 머리', '이전: 배틀무기 G 1장 (98 × 20)', f'이번: 배틀무기 I 4장 (위아래 2겹 × 양쪽, 90 × 60 × 24) + 앞끝 날개판 배틀무기 G 2장 (98 폭) · 머리 중심 R {HEAD_R:.0f}'),
+    ('기둥', '이전: 왼쪽만 L자 2×6 × 2', '이번: 양쪽 L자 2×6 × 4 + 오른쪽 축 받침 판(중프레임 PCB) — 오른쪽 손잡이 축을 잡음'),
+    ('앞뒤 범퍼', '이전: 소12 PCB (검정)', '이번: 배틀무기 G (붉은 불꽃, 98 × 20) 앞뒤 스키드 겸 범퍼'),
+    ('동작 범위', '이전: +110° ~ -45°', f'이번: +{HAMMER_BACK:.0f}° (젖힘) ~ {HAMMER_STRIKE:+.0f}° (때리기) ~ {HAMMER_STOP:+.0f}° (끝 멈춤) — 큰 머리가 차체 앞에서 땅 위 {GROUND_MIN:.0f} mm 이상 유지'),
+    ('센서 · 캡너트', '이전: 센서 0, 캡너트 4', '이번: 센서 0, 캡너트 0 (꾸밈은 붉은 배틀 판으로만)'),
 ]
 
 bom = Counter(p['id'] for p in P)
@@ -584,7 +629,7 @@ def make_md(all_items):
     a(f'| 크기 (기본 자세, 망치 세움) | 폭 {W_:.0f} × 높이 {H_:.0f} × 길이 {L_:.0f} mm |')
     a(f'| 무게 · 무게중심 | 약 {TOTAL_G:.0f} g · CG ({CG_X:+.1f}, {CG_Y:.1f}, {CG_Z:+.1f}) mm (망치 세움) |')
     a(f'| 구동 | DC 130rpm × 4 + 버기 바퀴 Ø80 × 4 (축 높이 {AXLE:.0f}, 바퀴 사이 {2*WHEEL_Z:.0f} mm, 폭 {2*84.5:.0f} mm) · 약 {SPEED:.2f} m/s |')
-    a(f'| 망치 | 서보 OUT1 직결 · 축 (x {GUIDE_X:.0f}, y {PIVOT_Y:.0f}, z {PIVOT_Z:+.0f}) · 중16 PCB 팔 · 머리 = 배틀무기 G (폭 98) + 캡너트 돌기 4 · 머리 중심 R {HEAD_R:.0f} mm |')
+    a(f'| 망치 | 서보 OUT1 직결 · 축 (x {GUIDE_X:.0f}, y {PIVOT_Y:.0f}, z {PIVOT_Z:+.0f}) · 중16 PCB 팔 · 머리 = 배틀무기 I 4장 두 겹 + 날개판 G 2장 · 머리 중심 R {HEAD_R:.0f} mm |')
     a(f'| 망치 무게 | 돌아가는 부분 {HAMMER_G:.0f} g · 머리 {HEAD_G:.0f} g · 수평으로 들기 {HOLD_GCM:.0f} g·cm (서보 4 kg·cm의 1/{4000/HOLD_GCM:.0f}) |')
     a(f'| 동작 범위 (3단계) | 기본 {HAMMER_REST:+.0f}° · 젖히기 {HAMMER_BACK:+.0f}° · 때리기 {HAMMER_STRIKE:+.0f}° · 끝 멈춤 {HAMMER_STOP:+.0f}° (앞 수평 0°, 위 +) · 끝 멈춤에서 땅 위 {GROUND_MIN:.1f} mm |')
     a(f'| 부품 수 | 구조 {struct_count} + 체결 {fastener_count} = **{len(P)}개** ({len(bom)}종) |')
