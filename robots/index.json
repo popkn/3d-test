@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T11:05:14.000Z",
+  "updated": "2026-12-22T11:18:06.000Z",
   "robots": [
     {
       "id": "bot",
@@ -324,6 +324,15 @@
       "version": "d13ec15f81",
       "size": 159322,
       "parts": 27
+    },
+    {
+      "id": "three-finger-gripper",
+      "name": "세 손가락 집게",
+      "mods": 6,
+      "file": "three-finger-gripper.js",
+      "version": "99286dc5b3",
+      "size": 163767,
+      "parts": 25
     },
     {
       "id": "train",
