@@ -19,6 +19,7 @@ const ROBOTS = {
   hammer: async () => (await imp('src/hammer/assembly.js')).default.map((a) => a.id),
   elephant: async () => (await imp('src/elephant/assembly.js')).default.map((a) => a.id),
   excavator: async () => (await imp('src/excavator/assembly.js')).default.map((a) => a.id),
+  turtle: async () => (await imp('src/turtle/assembly.js')).default.map((a) => a.id),
   train: async () => {
     const { A } = (await imp('src/train/tree.js')).buildTrainTree();
     return [...A.parts.map((p) => p.pid), ...A.fastens.flatMap((f) => [f.item, f.nut]).filter(Boolean)];
