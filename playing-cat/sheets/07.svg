@@ -7,7 +7,7 @@
 <text x="72.0" y="92.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">정면도 (앞에서)</text>
 <svg x="72" y="100" width="571" height="537" viewBox="72 100 571 537" overflow="hidden">
 <rect x="768.6" y="212.7" width="73.2" height="317.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>북 기둥 (중프레임 PCB) (frame-mid-pcb)</title></rect>
-<circle cx="805.2" cy="229.0" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>북 축 (s-hook-35)</title></circle>
+<circle cx="805.2" cy="229.0" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>북 축 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="784.9" cy="513.8" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>북 기둥 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="784.9" cy="473.1" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>북 기둥 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <polygon points="795.1,519.7 784.9,525.6 774.7,519.7 774.7,507.9 784.9,502.0 795.1,507.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>북 기둥 받침 벽 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -39,8 +39,8 @@
 <rect x="626.2" y="159.0" width="398.7" height="6.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>북 가죽 (배틀무기 G) (battle-g)</title></rect>
 <rect x="199.0" y="570.8" width="317.4" height="6.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 이음판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
 <polygon points="-111.2,240.6 181.5,117.9 194.1,147.9 -98.6,270.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>꼬리 긴 막대 (소7 78mm PCB) (frame-s8-pcb)</title></polygon>
-<circle cx="60.2" cy="186.4" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>긴 막대와 버팀 팔 (s-hook-35)</title></circle>
-<circle cx="172.7" cy="139.2" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>긴 막대와 잇는 막대 (s-hook-35)</title></circle>
+<circle cx="60.2" cy="186.4" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>긴 막대와 버팀 팔 (후크 S35) (s-hook-35)</title></circle>
+<circle cx="172.7" cy="139.2" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>긴 막대와 잇는 막대 (후크 S35) (s-hook-35)</title></circle>
 <polygon points="39.3,195.9 50.6,165.4 195.5,219.4 184.1,249.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>꼬리 버팀 팔 (소4 PCB) (frame-s4-pcb)</title></polygon>
 <polygon points="150.0,142.7 169.2,116.4 392.4,279.9 373.2,306.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>꼬리 잇는 막대 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <polygon points="486.9,-4.9 688.7,-310.4 790.6,-243.2 588.8,62.4" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>꼬리 깃 (배틀무기 I) (battle-i)</title></polygon>
@@ -62,14 +62,14 @@
 <rect x="325.5" y="583.8" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 이음판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="365.2" y="564.7" width="25.6" height="30.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 이음판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="366.2" y="583.8" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 이음판 체결 (M3 너트) (nut-m3)</title></rect>
-<circle cx="369.7" cy="283.4" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>잇는 막대와 꼬리 (s-hook-35)</title></circle>
-<circle cx="174.6" cy="229.0" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>버팀 팔 축 (s-hook-35)</title></circle>
+<circle cx="369.7" cy="283.4" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>잇는 막대와 꼬리 (후크 S35) (s-hook-35)</title></circle>
+<circle cx="174.6" cy="229.0" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>버팀 팔 축 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="549.1" cy="11.8" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>꼬리 깃 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="593.9" cy="-56.1" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>꼬리 깃 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="-89.9" cy="249.3" r="13.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>꼬리 크랭크 핀 (서포트 5) (support-spacer)</title></circle>
 <polygon points="347.1,288.0 611.7,-112.6 638.9,-94.7 374.3,306.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>꼬리 (소12 PCB) (frame-s12-pcb)</title></polygon>
 <rect x="158.3" y="212.7" width="32.5" height="195.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>버팀 팔 받침 (소7 48mm PCB) (frame-s5-pcb)</title></rect>
-<circle cx="459.4" cy="147.6" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>꼬리 축 (s-hook-35)</title></circle>
+<circle cx="459.4" cy="147.6" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>꼬리 축 (후크 S35) (s-hook-35)</title></circle>
 <polygon points="835.8,519.7 825.6,525.6 815.4,519.7 815.4,507.9 825.6,502.0 835.8,507.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>북 기둥 받침 벽 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="835.8,479.0 825.6,484.9 815.4,479.0 815.4,467.2 825.6,461.3 835.8,467.2" fill="none" stroke="#1d2230" stroke-width="0.65"><title>북 기둥 받침 벽 체결 (M3 너트) (nut-m3)</title></polygon>
 <rect x="422.8" y="131.3" width="73.2" height="317.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>꼬리 축 기둥 (중프레임 PCB) (frame-mid-pcb)</title></rect>
@@ -80,7 +80,7 @@
 <circle cx="825.6" cy="473.1" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>북 기둥 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="459.4" cy="391.7" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>꼬리 축 기둥 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="459.4" cy="351.0" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>꼬리 축 기둥 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<circle cx="805.2" cy="229.0" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>북 축 (s-hook-35)</title></circle>
+<circle cx="805.2" cy="229.0" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>북 축 (후크 S35) (s-hook-35)</title></circle>
 <rect x="117.6" y="334.8" width="642.9" height="73.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>꼬리 가로대 (중16 PCB) (frame-m16-pcb)</title></rect>
 <rect x="-106.2" y="233.1" width="154.6" height="32.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>꼬리 크랭크 막대 2 (소4 PCB) (frame-s4-pcb)</title></rect>
 <circle cx="-89.9" cy="249.3" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>꼬리 크랭크 핀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -390,7 +390,7 @@
 <rect x="727.5" y="188.3" width="32.5" height="122.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒷발 크랭크 원판 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></rect>
 <rect x="725.9" y="234.3" width="48.0" height="30.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒷발 크랭크 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <rect x="773.5" y="50.0" width="6.5" height="73.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엉덩이 가로대 (중프레임 PCB) (frame-mid-pcb)</title></rect>
-<rect x="761.7" y="53.0" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엉덩이 축 (s-hook-35)</title></rect>
+<rect x="761.7" y="53.0" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엉덩이 축 (후크 S35) (s-hook-35)</title></rect>
 <rect x="195.7" y="583.8" width="323.9" height="76.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>가운데 배터리 (배터리케이스 AA 4개) (battery-case-4aa)</title></rect>
 <rect x="760.1" y="192.4" width="6.5" height="154.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒷발 크랭크 막대 (소4 PCB) (frame-s4-pcb)</title></rect>
 <rect x="725.9" y="277.2" width="46.8" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒷발 크랭크 막대 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
@@ -453,8 +453,8 @@
 <rect x="599.8" y="365.1" width="30.5" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>캠 오른 모터 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="619.7" y="366.1" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>캠 오른 모터 귀 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="424.8" y="341.3" width="6.5" height="154.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>캠 이음판 2 (옵션 PCB) (frame-option-pcb)</title></rect>
-<rect x="192.1" y="-143.9" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>어깨 왼 (s-hook-35)</title></rect>
-<rect x="490.7" y="-143.9" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>어깨 오른 (s-hook-35)</title></rect>
+<rect x="192.1" y="-143.9" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>어깨 왼 (후크 S35) (s-hook-35)</title></rect>
+<rect x="490.7" y="-143.9" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>어깨 오른 (후크 S35) (s-hook-35)</title></rect>
 <rect x="206.3" y="-147.0" width="6.5" height="195.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>어깨 받침 왼 (소7 48mm PCB) (frame-s5-pcb)</title></rect>
 <rect x="212.8" y="-21.7" width="20.3" height="26.0" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>어깨 받침 기둥 왼 (서포트 5) (support-spacer)</title></rect>
 <rect x="239.7" y="-20.4" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>어깨 받침 기둥 왼 고정 (M3 너트) (nut-m3)</title></rect>
@@ -492,7 +492,7 @@
 <polygon points="200.6,265.2 273.8,265.2 273.8,302.4 200.6,302.4" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 왼 (중프레임 PCB) (frame-mid-pcb)</title></polygon>
 <polygon points="321.0,256.5 394.3,256.5 394.3,296.1 321.0,296.1" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 가운데 (중프레임 PCB) (frame-mid-pcb)</title></polygon>
 <rect x="441.5" y="268.7" width="73.2" height="34.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 고리 오른 (L자 2×1) (l-frame-2x1)</title></rect>
-<rect x="497.2" y="272.7" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 아래 오른 (s-hook-35)</title></rect>
+<rect x="497.2" y="272.7" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 아래 오른 (후크 S35) (s-hook-35)</title></rect>
 <rect x="446.0" y="288.4" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 막대 고리 오른 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="444.9" y="284.3" width="25.6" height="30.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 막대 고리 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="226.7" y="-106.3" width="6.5" height="32.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>버팀 막대 받침 끼움판 왼 (소3 PCB) (frame-s3-pcb)</title></rect>
@@ -513,10 +513,10 @@
 <rect x="245.8" y="268.8" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 막대 고리 왼 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="324.5" y="257.3" width="25.6" height="30.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 막대 고리 가운데 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="200.6" y="248.6" width="73.2" height="35.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 고리 왼 (L자 2×1) (l-frame-2x1)</title></rect>
-<rect x="185.6" y="253.1" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 아래 왼 (s-hook-35)</title></rect>
+<rect x="185.6" y="253.1" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 아래 왼 (후크 S35) (s-hook-35)</title></rect>
 <rect x="325.5" y="261.4" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 막대 고리 가운데 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="321.0" y="241.1" width="73.2" height="35.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 고리 가운데 (L자 2×1) (l-frame-2x1)</title></rect>
-<rect x="376.0" y="245.8" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고개 막대 아래 (s-hook-35)</title></rect>
+<rect x="376.0" y="245.8" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고개 막대 아래 (후크 S35) (s-hook-35)</title></rect>
 <polygon points="394.3,-327.9 400.8,-327.9 400.8,317.6 394.3,317.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고개 미는 막대 (중16 PCB) (frame-m16-pcb)</title></polygon>
 <polygon points="515.5,-131.3 522.0,-131.3 522.0,345.1 515.5,345.1" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 오른 (소12 PCB) (frame-s12-pcb)</title></polygon>
 <rect x="220.1" y="-106.3" width="6.5" height="32.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>버팀 막대 받침 왼 (소7 48mm PCB) (frame-s5-pcb)</title></rect>
@@ -550,8 +550,8 @@
 <polygon points="193.3,-152.8 199.8,-152.8 199.8,325.3 193.3,325.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 왼 (소12 PCB) (frame-s12-pcb)</title></polygon>
 <rect x="-85.8" y="570.8" width="73.2" height="6.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 이음판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
 <rect x="768.6" y="570.8" width="73.2" height="6.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 이음판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
-<rect x="497.2" y="-125.2" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>윗팔 미는 자리 오른 (s-hook-35)</title></rect>
-<rect x="185.6" y="-147.1" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>윗팔 미는 자리 왼 (s-hook-35)</title></rect>
+<rect x="497.2" y="-125.2" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>윗팔 미는 자리 오른 (후크 S35) (s-hook-35)</title></rect>
+<rect x="185.6" y="-147.1" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>윗팔 미는 자리 왼 (후크 S35) (s-hook-35)</title></rect>
 <rect x="280.4" y="504.0" width="73.2" height="73.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>기둥 안 왼 받침 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="324.5" y="559.4" width="25.6" height="30.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>기둥 안 왼 받침 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="325.5" y="563.4" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>기둥 안 왼 받침 바닥 체결 (M3 너트) (nut-m3)</title></rect>
@@ -609,8 +609,8 @@
 <rect x="500.9" y="549.2" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>기둥 바깥 오른 받침 벽 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="496.8" y="507.5" width="30.5" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>기둥 바깥 오른 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="500.9" y="508.5" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>기둥 바깥 오른 받침 벽 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="186.4" y="344.3" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 왼 축 바깥 (s-hook-35)</title></rect>
-<rect x="496.4" y="344.3" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 오른 축 바깥 (s-hook-35)</title></rect>
+<rect x="186.4" y="344.3" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 왼 축 바깥 (후크 S35) (s-hook-35)</title></rect>
+<rect x="496.4" y="344.3" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 오른 축 바깥 (후크 S35) (s-hook-35)</title></rect>
 <rect x="263.7" y="344.7" width="30.5" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 막대 안쪽 축 왼 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="284.4" y="345.8" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 막대 안쪽 축 왼 (M3 너트) (nut-m3)</title></rect>
 <rect x="421.1" y="344.7" width="30.5" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 막대 안쪽 축 오른 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -638,11 +638,11 @@
 <rect x="203.5" y="593.9" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 배터리 귀 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="487.3" y="571.2" width="25.6" height="46.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 배터리 귀 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="488.3" y="593.9" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 배터리 귀 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="484.2" y="-186.3" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>버팀 막대 앞발 쪽 오른 (s-hook-35)</title></rect>
+<rect x="484.2" y="-186.3" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>버팀 막대 앞발 쪽 오른 (후크 S35) (s-hook-35)</title></rect>
 <rect x="-126.5" y="577.3" width="480.1" height="6.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 앞 왼 (메인 PCB 8×12) (frame-main-pcb)</title></rect>
 <rect x="361.7" y="577.3" width="480.1" height="6.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 앞 오른 (메인 PCB 8×12) (frame-main-pcb)</title></rect>
-<rect x="490.7" y="-100.2" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>팔꿈치 오른 (s-hook-35)</title></rect>
-<rect x="192.1" y="-151.4" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>팔꿈치 왼 (s-hook-35)</title></rect>
+<rect x="490.7" y="-100.2" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>팔꿈치 오른 (후크 S35) (s-hook-35)</title></rect>
+<rect x="192.1" y="-151.4" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>팔꿈치 왼 (후크 S35) (s-hook-35)</title></rect>
 <rect x="812.5" y="455.2" width="26.0" height="122.1" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>페달 멈춤 기둥 (서포트 30) (support-spacer)</title></rect>
 <rect x="813.8" y="583.8" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>페달 멈춤 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="39.7" y="563.0" width="25.6" height="30.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>블루투스 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -665,7 +665,7 @@
 <rect x="812.8" y="559.4" width="25.6" height="30.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>페달 받침 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="813.8" y="563.4" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>페달 받침 바닥 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="764.5" y="497.7" width="73.2" height="45.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>페달 고리 (L자 2×1) (l-frame-2x1)</title></rect>
-<rect x="817.0" y="507.1" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>페달 축 (s-hook-35)</title></rect>
+<rect x="817.0" y="507.1" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>페달 축 (후크 S35) (s-hook-35)</title></rect>
 <rect x="324.5" y="564.7" width="25.6" height="30.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 이음판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="325.5" y="583.8" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 이음판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="365.2" y="564.7" width="25.6" height="30.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 이음판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -745,7 +745,7 @@
 <rect x="145.7" y="297.5" width="30.5" height="25.6" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>건반 왼 기둥 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="145.7" y1="295.0" x2="145.7" y2="325.7" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="162.4" y="298.6" width="9.8" height="23.6" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>건반 왼 기둥 받침 벽 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="144.1" y="215.8" width="32.5" height="26.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 축 (s-hook-35)</title></rect>
+<rect x="144.1" y="215.8" width="32.5" height="26.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 축 (후크 S35) (s-hook-35)</title></rect>
 <rect x="239.7" y="294.1" width="73.2" height="32.5" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 기둥 받침 (L자 2×1) (l-frame-2x1)</title></rect>
 <rect x="283.8" y="308.7" width="25.6" height="30.5" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>건반 왼 기둥 받침 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="281.3" y1="339.2" x2="312.0" y2="339.2" stroke="#1d2230" stroke-width="1.3"/>
@@ -753,7 +753,7 @@
 <rect x="295.0" y="297.5" width="30.5" height="25.6" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>건반 왼 기둥 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="325.5" y1="295.0" x2="325.5" y2="325.7" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="299.1" y="298.6" width="9.8" height="23.6" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>건반 왼 기둥 받침 벽 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="294.6" y="215.8" width="32.5" height="26.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 축 (s-hook-35)</title></rect>
+<rect x="294.6" y="215.8" width="32.5" height="26.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 축 (후크 S35) (s-hook-35)</title></rect>
 <rect x="402.4" y="294.1" width="73.2" height="32.5" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 기둥 받침 (L자 2×1) (l-frame-2x1)</title></rect>
 <rect x="405.9" y="308.7" width="25.6" height="30.5" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>건반 오른 기둥 받침 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="403.3" y1="339.2" x2="434.1" y2="339.2" stroke="#1d2230" stroke-width="1.3"/>
@@ -761,7 +761,7 @@
 <rect x="389.8" y="297.5" width="30.5" height="25.6" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>건반 오른 기둥 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="389.8" y1="295.0" x2="389.8" y2="325.7" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="406.5" y="298.6" width="9.8" height="23.6" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>건반 오른 기둥 받침 벽 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="388.2" y="215.8" width="32.5" height="26.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 축 (s-hook-35)</title></rect>
+<rect x="388.2" y="215.8" width="32.5" height="26.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 축 (후크 S35) (s-hook-35)</title></rect>
 <rect x="483.8" y="294.1" width="73.2" height="32.5" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 기둥 받침 (L자 2×1) (l-frame-2x1)</title></rect>
 <rect x="527.9" y="308.7" width="25.6" height="30.5" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>건반 오른 기둥 받침 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="525.4" y1="339.2" x2="556.1" y2="339.2" stroke="#1d2230" stroke-width="1.3"/>
@@ -769,7 +769,7 @@
 <rect x="539.1" y="297.5" width="30.5" height="25.6" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>건반 오른 기둥 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="569.6" y1="295.0" x2="569.6" y2="325.7" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="543.2" y="298.6" width="9.8" height="23.6" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>건반 오른 기둥 받침 벽 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="538.7" y="215.8" width="32.5" height="26.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 축 (s-hook-35)</title></rect>
+<rect x="538.7" y="215.8" width="32.5" height="26.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 축 (후크 S35) (s-hook-35)</title></rect>
 <rect x="158.3" y="171.3" width="73.2" height="74.8" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 고리 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="239.7" y="171.3" width="73.2" height="74.8" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 고리 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="402.4" y="171.0" width="73.2" height="75.5" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 고리 (L자 2×2) (l-frame-2x2)</title></rect>
@@ -979,19 +979,19 @@
 <polygon points="815.4,-55.9 805.2,-50.0 794.9,-55.9 794.9,-67.7 805.2,-73.6 815.4,-67.7" fill="none" stroke="#1d2230" stroke-width="0.65"><title>앞발 아래 받침 왼 바닥 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="1223.3,-147.0 1255.3,-152.8 1341.5,319.5 1309.5,325.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 왼 (소12 PCB) (frame-s12-pcb)</title></polygon>
 <rect x="1185.2" y="259.9" width="73.2" height="317.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 기둥 바깥 왼 (중프레임 PCB) (frame-mid-pcb)</title></rect>
-<circle cx="1242.2" cy="-133.9" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>윗팔 미는 자리 왼 (s-hook-35)</title></circle>
-<circle cx="1315.3" cy="266.4" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 아래 왼 (s-hook-35)</title></circle>
+<circle cx="1242.2" cy="-133.9" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>윗팔 미는 자리 왼 (후크 S35) (s-hook-35)</title></circle>
+<circle cx="1315.3" cy="266.4" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 아래 왼 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="833.4" cy="-111.9" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>앞발 위 받침 왼 바닥 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <circle cx="805.2" cy="-61.8" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>앞발 아래 받침 왼 바닥 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
-<circle cx="1201.5" cy="357.6" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 왼 축 바깥 (s-hook-35)</title></circle>
+<circle cx="1201.5" cy="357.6" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 왼 축 바깥 (후크 S35) (s-hook-35)</title></circle>
 <rect x="1062.8" y="-154.9" width="318.1" height="40.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>윗팔 왼 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <polygon points="735.0,-101.4 883.9,-142.9 903.6,-72.3 754.6,-30.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 바깥 판 왼 (옵션 PCB) (frame-option-pcb)</title></polygon>
 <circle cx="1201.5" cy="561.0" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>기둥 바깥 왼 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="1201.5" cy="520.3" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>기둥 바깥 왼 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <polygon points="768.5,-117.5 846.9,-139.3 848.7,-133.1 770.3,-111.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 위 왼 (옵션 플라스틱) (frame-option-plastic)</title></polygon>
 <polygon points="789.9,-40.7 868.3,-62.5 870.1,-56.2 791.7,-34.4" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 아래 왼 (옵션 플라스틱) (frame-option-plastic)</title></polygon>
-<circle cx="1364.2" cy="-130.7" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>어깨 왼 (s-hook-35)</title></circle>
-<circle cx="1079.5" cy="-138.2" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>팔꿈치 왼 (s-hook-35)</title></circle>
+<circle cx="1364.2" cy="-130.7" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>어깨 왼 (후크 S35) (s-hook-35)</title></circle>
+<circle cx="1079.5" cy="-138.2" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>팔꿈치 왼 (후크 S35) (s-hook-35)</title></circle>
 <polygon points="1211.7,566.9 1201.5,572.8 1191.3,566.9 1191.3,555.1 1201.5,549.2 1211.7,555.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>기둥 바깥 왼 받침 벽 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="1211.7,526.2 1201.5,532.1 1191.3,526.2 1191.3,514.4 1201.5,508.5 1211.7,514.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>기둥 바깥 왼 받침 벽 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="852.6,-134.1 1158.3,-219.3 1178.0,-148.7 872.2,-63.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>아랫팔 왼 (중프레임 PCB) (frame-mid-pcb)</title></polygon>
@@ -1106,7 +1106,7 @@
 <rect x="1026.9" y="583.8" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 이음판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="985.2" y="564.7" width="25.6" height="30.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 이음판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="986.3" y="583.8" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 이음판 체결 (M3 너트) (nut-m3)</title></rect>
-<circle cx="1313.9" cy="259.0" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고개 막대 아래 (s-hook-35)</title></circle>
+<circle cx="1313.9" cy="259.0" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고개 막대 아래 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="1343.9" cy="357.6" r="13.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>캠 원판 2 오른 기둥 (서포트 15) (support-spacer)</title></circle>
 <circle cx="1384.6" cy="398.2" r="13.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>캠 원판 2 오른 기둥 (서포트 15) (support-spacer)</title></circle>
 <polygon points="1250.6,-324.6 1323.8,-327.9 1353.1,314.3 1279.9,317.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고개 미는 막대 (중16 PCB) (frame-m16-pcb)</title></polygon>
@@ -1182,26 +1182,26 @@
 <rect x="1230.4" y="593.9" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 배터리 귀 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="1107.3" y="571.2" width="25.6" height="46.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 배터리 귀 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="1108.3" y="593.9" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 배터리 귀 체결 (M3 너트) (nut-m3)</title></rect>
-<circle cx="1112.1" cy="-173.1" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>버팀 막대 앞발 쪽 오른 (s-hook-35)</title></circle>
+<circle cx="1112.1" cy="-173.1" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>버팀 막대 앞발 쪽 오른 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="1384.6" cy="398.2" r="13.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>캠축 오른 기둥 (서포트 10) (support-spacer)</title></circle>
 <circle cx="1425.3" cy="438.9" r="13.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>캠축 오른 기둥 (서포트 10) (support-spacer)</title></circle>
 <polygon points="886.5,27.0 1112.2,-196.1 1163.7,-144.0 938.0,79.1" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>아랫팔 오른 (중프레임 PCB) (frame-mid-pcb)</title></polygon>
 <rect x="1348.0" y="-147.0" width="32.5" height="195.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>어깨 받침 오른 (소7 48mm PCB) (frame-s5-pcb)</title></rect>
 <polygon points="1211.7,566.9 1201.5,572.8 1191.3,566.9 1191.3,555.1 1201.5,549.2 1211.7,555.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>기둥 바깥 오른 받침 벽 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="1211.7,526.2 1201.5,532.1 1191.3,526.2 1191.3,514.4 1201.5,508.5 1211.7,514.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>기둥 바깥 오른 받침 벽 체결 (M3 너트) (nut-m3)</title></polygon>
-<circle cx="1364.2" cy="-130.7" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>어깨 오른 (s-hook-35)</title></circle>
-<circle cx="1082.8" cy="-87.0" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>팔꿈치 오른 (s-hook-35)</title></circle>
+<circle cx="1364.2" cy="-130.7" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>어깨 오른 (후크 S35) (s-hook-35)</title></circle>
+<circle cx="1082.8" cy="-87.0" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>팔꿈치 오른 (후크 S35) (s-hook-35)</title></circle>
 <polygon points="821.2,82.4 879.0,25.2 883.6,29.8 825.7,87.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 위 오른 (옵션 플라스틱) (frame-option-plastic)</title></polygon>
 <polygon points="877.2,139.1 935.1,81.9 939.7,86.6 881.8,143.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 아래 오른 (옵션 플라스틱) (frame-option-plastic)</title></polygon>
 <circle cx="1201.5" cy="561.0" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>기둥 바깥 오른 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="1201.5" cy="520.3" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>기둥 바깥 오른 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <polygon points="1064.2,-100.5 1377.8,-149.3 1382.8,-117.1 1069.2,-68.4" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>윗팔 오른 (소7 78mm PCB) (frame-s8-pcb)</title></polygon>
 <polygon points="799.7,112.8 909.7,4.1 961.1,56.2 851.2,164.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 바깥 판 오른 (옵션 PCB) (frame-option-pcb)</title></polygon>
-<circle cx="1201.5" cy="357.6" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 오른 축 바깥 (s-hook-35)</title></circle>
+<circle cx="1201.5" cy="357.6" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 오른 축 바깥 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="880.6" cy="55.7" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>앞발 위 받침 오른 바닥 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <circle cx="880.2" cy="113.3" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>앞발 아래 받침 오른 바닥 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
-<circle cx="1243.6" cy="-112.0" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>윗팔 미는 자리 오른 (s-hook-35)</title></circle>
-<circle cx="1328.5" cy="286.0" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 아래 오른 (s-hook-35)</title></circle>
+<circle cx="1243.6" cy="-112.0" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>윗팔 미는 자리 오른 (후크 S35) (s-hook-35)</title></circle>
+<circle cx="1328.5" cy="286.0" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 아래 오른 (후크 S35) (s-hook-35)</title></circle>
 <rect x="1185.2" y="259.9" width="73.2" height="317.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 기둥 바깥 오른 (중프레임 PCB) (frame-mid-pcb)</title></rect>
 <polygon points="1224.3,-124.5 1256.2,-131.3 1356.3,338.3 1324.5,345.1" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 오른 (소12 PCB) (frame-s12-pcb)</title></polygon>
 <polygon points="890.8,61.6 880.6,67.5 870.4,61.6 870.4,49.8 880.6,43.9 890.8,49.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>앞발 위 받침 오른 바닥 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -1275,7 +1275,7 @@
 <polygon points="1397.9,395.5 1387.7,401.4 1377.5,395.5 1377.5,383.7 1387.7,377.8 1397.9,383.7" fill="none" stroke="#1d2230" stroke-width="0.65"><title>뒷다리 막음 막대 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="1458.6,402.5 1448.3,408.4 1438.1,402.5 1438.1,390.7 1448.3,384.8 1458.6,390.7" fill="none" stroke="#1d2230" stroke-width="0.65"><title>뒷다리 막음 막대 체결 (M3 너트) (nut-m3)</title></polygon>
 <rect x="1266.6" y="50.0" width="317.4" height="73.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엉덩이 가로대 (중프레임 PCB) (frame-mid-pcb)</title></rect>
-<circle cx="1425.3" cy="66.2" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엉덩이 축 (s-hook-35)</title></circle>
+<circle cx="1425.3" cy="66.2" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엉덩이 축 (후크 S35) (s-hook-35)</title></circle>
 <rect x="938.1" y="413.9" width="155.2" height="119.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>페달 추 (휠가이드 40 노랑) (wheel-guide-40-yellow)</title></rect>
 <rect x="975.3" y="482.2" width="25.6" height="46.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>페달 추 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="982.2" y="509.3" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>페달 추 체결 (M3 너트) (nut-m3)</title></rect>
@@ -1312,7 +1312,7 @@
 <rect x="1230.4" y="583.8" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 이음판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="944.3" y="583.8" width="26.0" height="101.7" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 다리 (서포트 25) (support-spacer)</title></rect>
 <rect x="945.6" y="567.5" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 다리 고정 (M3 너트) (nut-m3)</title></rect>
-<circle cx="998.1" cy="520.3" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>페달 축 (s-hook-35)</title></circle>
+<circle cx="998.1" cy="520.3" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>페달 축 (후크 S35) (s-hook-35)</title></circle>
 <rect x="1363.9" y="468.7" width="25.6" height="30.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒷발 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="1365.7" y="472.8" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒷발 받침 벽 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="1424.6" y="475.7" width="25.6" height="30.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒷발 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -1336,7 +1336,7 @@
 <circle cx="1120.1" cy="229.0" r="6.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="1079.4" cy="188.3" r="6.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="1120.1" cy="188.3" r="6.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
-<circle cx="1120.1" cy="229.0" r="13.2" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 축 (s-hook-35)</title></circle>
+<circle cx="1120.1" cy="229.0" r="13.2" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 축 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="1120.1" cy="310.4" r="12.8" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>건반 왼 기둥 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <path d="M 1113.1 310.4 H 1127.2 M 1120.1 303.3 V 317.4" stroke="#1d2230" stroke-width="0.6"/>
 <circle cx="1079.4" cy="310.4" r="12.8" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>건반 왼 기둥 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -1406,7 +1406,7 @@
 <path d="M 1113.1 310.4 H 1127.2 M 1120.1 303.3 V 317.4" stroke="#1d2230" stroke-width="0.6"/>
 <circle cx="1079.4" cy="310.4" r="12.8" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>건반 왼 기둥 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <path d="M 1072.4 310.4 H 1086.5 M 1079.4 303.3 V 317.4" stroke="#1d2230" stroke-width="0.6"/>
-<circle cx="1120.1" cy="229.0" r="13.2" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 축 (s-hook-35)</title></circle>
+<circle cx="1120.1" cy="229.0" r="13.2" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 축 (후크 S35) (s-hook-35)</title></circle>
 <rect x="1063.2" y="172.0" width="73.2" height="154.6" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 기둥 (옵션 PCB) (frame-option-pcb)</title></rect>
 <circle cx="1120.1" cy="310.4" r="6.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="1079.4" cy="310.4" r="6.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
@@ -1426,7 +1426,7 @@
 <circle cx="1120.1" cy="229.0" r="6.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="1079.4" cy="188.3" r="6.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="1120.1" cy="188.3" r="6.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
-<circle cx="1120.1" cy="229.0" r="13.2" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 축 (s-hook-35)</title></circle>
+<circle cx="1120.1" cy="229.0" r="13.2" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 축 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="1120.1" cy="310.4" r="12.8" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>건반 오른 기둥 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <path d="M 1113.1 310.4 H 1127.2 M 1120.1 303.3 V 317.4" stroke="#1d2230" stroke-width="0.6"/>
 <circle cx="1079.4" cy="310.4" r="12.8" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>건반 오른 기둥 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -1496,7 +1496,7 @@
 <path d="M 1113.1 310.4 H 1127.2 M 1120.1 303.3 V 317.4" stroke="#1d2230" stroke-width="0.6"/>
 <circle cx="1079.4" cy="310.4" r="12.8" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>건반 오른 기둥 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <path d="M 1072.4 310.4 H 1086.5 M 1079.4 303.3 V 317.4" stroke="#1d2230" stroke-width="0.6"/>
-<circle cx="1120.1" cy="229.0" r="13.2" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 축 (s-hook-35)</title></circle>
+<circle cx="1120.1" cy="229.0" r="13.2" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 축 (후크 S35) (s-hook-35)</title></circle>
 <rect x="1063.2" y="172.0" width="73.2" height="154.6" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 기둥 (옵션 PCB) (frame-option-pcb)</title></rect>
 <circle cx="1120.1" cy="310.4" r="6.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="1079.4" cy="310.4" r="6.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
@@ -1643,7 +1643,7 @@
 <rect x="417.1" y="1205.1" width="30.5" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>기둥 안 오른 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="421.1" y="1206.1" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>기둥 안 오른 받침 벽 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="764.5" y="951.2" width="73.2" height="45.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>페달 고리 (L자 2×1) (l-frame-2x1)</title></rect>
-<rect x="817.0" y="960.5" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>페달 축 (s-hook-35)</title></rect>
+<rect x="817.0" y="960.5" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>페달 축 (후크 S35) (s-hook-35)</title></rect>
 <circle cx="581.4" cy="1299.3" r="13.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른 갑판 기둥 (서포트 30) (support-spacer)</title></circle>
 <circle cx="703.5" cy="1299.3" r="13.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른 갑판 기둥 (서포트 30) (support-spacer)</title></circle>
 <circle cx="825.6" cy="1055.1" r="13.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>페달 멈춤 기둥 (서포트 30) (support-spacer)</title></circle>
@@ -1728,8 +1728,8 @@
 <rect x="363.8" y="1306.6" width="61.0" height="26.0" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>캠 원판 2 오른 기둥 (서포트 15) (support-spacer)</title></rect>
 <rect x="341.8" y="1307.8" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>캠 원판 2 오른 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="406.9" y="1306.8" width="30.5" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>캠 이음판 2 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="186.4" y="1164.0" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 왼 축 바깥 (s-hook-35)</title></rect>
-<rect x="496.4" y="1164.0" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 오른 축 바깥 (s-hook-35)</title></rect>
+<rect x="186.4" y="1164.0" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 왼 축 바깥 (후크 S35) (s-hook-35)</title></rect>
+<rect x="496.4" y="1164.0" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 오른 축 바깥 (후크 S35) (s-hook-35)</title></rect>
 <rect x="263.7" y="1164.4" width="30.5" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 막대 안쪽 축 왼 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="284.4" y="1165.4" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 막대 안쪽 축 왼 (M3 너트) (nut-m3)</title></rect>
 <rect x="421.1" y="1164.4" width="30.5" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 막대 안쪽 축 오른 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -1785,7 +1785,7 @@
 <rect x="738.1" y="1389.2" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒷발 크랭크 막대 체결 (M3 너트) (nut-m3)</title></rect>
 <polygon points="780.0,1331.3 786.5,1331.3 786.5,1419.0 780.0,1419.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒷다리 막대 1 (소12 PCB) (frame-s12-pcb)</title></polygon>
 <rect x="441.5" y="1286.9" width="73.2" height="34.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 고리 오른 (L자 2×1) (l-frame-2x1)</title></rect>
-<rect x="497.2" y="1291.0" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 아래 오른 (s-hook-35)</title></rect>
+<rect x="497.2" y="1291.0" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 아래 오른 (후크 S35) (s-hook-35)</title></rect>
 <polygon points="200.6,1154.9 273.8,1154.9 273.8,1471.4 200.6,1471.4" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 왼 (중프레임 PCB) (frame-mid-pcb)</title></polygon>
 <rect x="312.9" y="860.7" width="89.5" height="130.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>부저 (부저 보드) (buzzer-board-s)</title></rect>
 <circle cx="257.6" cy="1292.3" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>미는 막대 고리 왼 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -1797,10 +1797,10 @@
 <rect x="655.5" y="1328.2" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒷발 모터 귀 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="760.1" y="1384.7" width="6.5" height="32.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒷발 크랭크 막대 (소4 PCB) (frame-s4-pcb)</title></rect>
 <rect x="200.6" y="1273.2" width="73.2" height="35.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 고리 왼 (L자 2×1) (l-frame-2x1)</title></rect>
-<rect x="185.6" y="1277.7" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 아래 왼 (s-hook-35)</title></rect>
+<rect x="185.6" y="1277.7" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 아래 왼 (후크 S35) (s-hook-35)</title></rect>
 <polygon points="347.5,1296.3 337.3,1302.2 327.1,1296.3 327.1,1284.5 337.3,1278.6 347.5,1284.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>미는 막대 고리 가운데 체결 (M3 너트) (nut-m3)</title></polygon>
 <rect x="321.0" y="1271.7" width="73.2" height="35.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 고리 가운데 (L자 2×1) (l-frame-2x1)</title></rect>
-<rect x="376.0" y="1276.4" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고개 막대 아래 (s-hook-35)</title></rect>
+<rect x="376.0" y="1276.4" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고개 막대 아래 (후크 S35) (s-hook-35)</title></rect>
 <rect x="577.4" y="1360.3" width="134.3" height="162.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒷발 모터 M4 (DC 130rpm) (dc-motor-130-rs)</title></rect>
 <rect x="727.5" y="1340.0" width="32.5" height="122.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒷발 크랭크 원판 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></rect>
 <rect x="725.9" y="1385.9" width="48.0" height="30.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒷발 크랭크 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
@@ -1826,7 +1826,7 @@
 <rect x="767.0" y="1242.3" width="6.5" height="32.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒷발 틀 끼움판 (소3 PCB) (frame-s3-pcb)</title></rect>
 <rect x="739.3" y="1245.8" width="46.8" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒷발 틀 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="750.7" y="1246.8" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒷발 틀 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="761.7" y="1387.8" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엉덩이 축 (s-hook-35)</title></rect>
+<rect x="761.7" y="1387.8" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엉덩이 축 (후크 S35) (s-hook-35)</title></rect>
 <polygon points="430.1,796.9 592.8,796.9 592.8,859.3 430.1,859.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 위 오른 (옵션 플라스틱) (frame-option-plastic)</title></polygon>
 <rect x="474.8" y="901.0" width="46.8" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞발 판 오른 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="486.2" y="902.0" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞발 판 오른 체결 (M3 너트) (nut-m3)</title></rect>
@@ -1866,7 +1866,7 @@
 <rect x="219.3" y="847.5" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞발 판 왼 체결 (M3 너트) (nut-m3)</title></rect>
 <polygon points="212.8,710.7 219.3,710.7 219.3,879.3 212.8,879.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 안 판 왼 (옵션 PCB) (frame-option-pcb)</title></polygon>
 <polygon points="199.8,710.7 206.3,710.7 206.3,879.3 199.8,879.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 바깥 판 왼 (옵션 PCB) (frame-option-pcb)</title></polygon>
-<rect x="490.7" y="1045.3" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>팔꿈치 오른 (s-hook-35)</title></rect>
+<rect x="490.7" y="1045.3" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>팔꿈치 오른 (후크 S35) (s-hook-35)</title></rect>
 <rect x="207.5" y="1164.4" width="30.5" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>버팀 막대 몸통 쪽 축 왼 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="228.3" y="1165.4" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>버팀 막대 몸통 쪽 축 왼 (M3 너트) (nut-m3)</title></rect>
 <rect x="477.3" y="1164.4" width="30.5" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>버팀 막대 몸통 쪽 축 오른 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -1889,14 +1889,14 @@
 <rect x="402.4" y="1364.4" width="73.2" height="32.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>몸통 위판 받침 오른 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="178.6" y="796.3" width="46.8" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞발 위 받침 왼 바닥 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="186.0" y="797.4" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞발 위 받침 왼 바닥 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="497.2" y="1206.1" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>윗팔 미는 자리 오른 (s-hook-35)</title></rect>
+<rect x="497.2" y="1206.1" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>윗팔 미는 자리 오른 (후크 S35) (s-hook-35)</title></rect>
 <polygon points="153.1,813.1 142.8,819.0 132.6,813.1 132.6,801.3 142.8,795.4 153.1,801.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>앞발 위 받침 왼 벽 체결 (M3 너트) (nut-m3)</title></polygon>
 <rect x="193.7" y="835.5" width="46.8" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞발 판 왼 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="219.3" y="836.6" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞발 판 왼 체결 (M3 너트) (nut-m3)</title></rect>
 <circle cx="142.8" cy="805.5" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>앞발 위 받침 왼 벽 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <polygon points="122.5,744.2 285.2,744.2 285.2,824.4 122.5,824.4" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 위 왼 (옵션 플라스틱) (frame-option-plastic)</title></polygon>
-<rect x="192.1" y="1326.7" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>어깨 왼 (s-hook-35)</title></rect>
-<rect x="490.7" y="1326.7" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>어깨 오른 (s-hook-35)</title></rect>
+<rect x="192.1" y="1326.7" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>어깨 왼 (후크 S35) (s-hook-35)</title></rect>
+<rect x="490.7" y="1326.7" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>어깨 오른 (후크 S35) (s-hook-35)</title></rect>
 <rect x="220.5" y="1449.2" width="30.5" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>목 기둥 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="239.7" y="1450.2" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>목 기둥 왼 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="464.3" y="1449.2" width="30.5" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>목 기둥 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -1906,28 +1906,28 @@
 <rect x="457.8" y="1367.8" width="30.5" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>몸통 위판 받침 오른 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="461.8" y="1368.8" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>몸통 위판 받침 오른 바닥 체결 (M3 너트) (nut-m3)</title></rect>
 <polygon points="495.2,1064.8 501.7,1064.8 501.7,1200.2 495.2,1200.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>버팀 막대 오른 (소4 PCB) (frame-s4-pcb)</title></polygon>
-<rect x="185.6" y="1204.7" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>윗팔 미는 자리 왼 (s-hook-35)</title></rect>
+<rect x="185.6" y="1204.7" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>윗팔 미는 자리 왼 (후크 S35) (s-hook-35)</title></rect>
 <rect x="199.8" y="1038.5" width="6.5" height="318.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>윗팔 왼 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <polygon points="306.9,1386.5 296.6,1392.4 286.4,1386.5 286.4,1374.7 296.6,1368.8 306.9,1374.7" fill="none" stroke="#1d2230" stroke-width="0.65"><title>몸통 위판 받침 왼 벽 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="428.9,1386.5 418.7,1392.4 408.5,1386.5 408.5,1374.7 418.7,1368.8 428.9,1374.7" fill="none" stroke="#1d2230" stroke-width="0.65"><title>몸통 위판 받침 오른 벽 체결 (M3 너트) (nut-m3)</title></polygon>
-<rect x="192.1" y="1042.0" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>팔꿈치 왼 (s-hook-35)</title></rect>
+<rect x="192.1" y="1042.0" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>팔꿈치 왼 (후크 S35) (s-hook-35)</title></rect>
 <polygon points="206.3,828.3 212.8,828.3 212.8,1153.7 206.3,1153.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>아랫팔 왼 (중프레임 PCB) (frame-mid-pcb)</title></polygon>
 <circle cx="296.6" cy="1380.6" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>몸통 위판 받침 왼 벽 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="418.7" cy="1380.6" r="12.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>몸통 위판 받침 오른 벽 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <polygon points="213.6,1100.9 220.1,1100.9 220.1,1199.0 213.6,1199.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>버팀 막대 왼 (소4 PCB) (frame-s4-pcb)</title></polygon>
 <rect x="226.7" y="1405.1" width="6.5" height="73.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>목 기둥 왼 (중6 PCB) (frame-m6-pcb)</title></rect>
 <rect x="482.2" y="1405.1" width="6.5" height="73.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>목 기둥 오른 (중6 PCB) (frame-m6-pcb)</title></rect>
-<rect x="484.2" y="1074.6" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>버팀 막대 앞발 쪽 오른 (s-hook-35)</title></rect>
-<rect x="198.6" y="1109.5" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>버팀 막대 앞발 쪽 왼 (s-hook-35)</title></rect>
-<rect x="218.9" y="1408.1" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>목 축 왼 (s-hook-35)</title></rect>
-<rect x="463.9" y="1408.1" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>목 축 오른 (s-hook-35)</title></rect>
+<rect x="484.2" y="1074.6" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>버팀 막대 앞발 쪽 오른 (후크 S35) (s-hook-35)</title></rect>
+<rect x="198.6" y="1109.5" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>버팀 막대 앞발 쪽 왼 (후크 S35) (s-hook-35)</title></rect>
+<rect x="218.9" y="1408.1" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>목 축 왼 (후크 S35) (s-hook-35)</title></rect>
+<rect x="463.9" y="1408.1" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>목 축 오른 (후크 S35) (s-hook-35)</title></rect>
 <polygon points="233.2,1399.3 239.7,1399.3 239.7,1447.6 233.2,1447.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>목 막대 왼 (소4 PCB) (frame-s4-pcb)</title></polygon>
 <polygon points="475.7,1399.3 482.2,1399.3 482.2,1447.6 475.7,1447.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>목 막대 오른 (소4 PCB) (frame-s4-pcb)</title></polygon>
 <rect x="227.1" y="1412.7" width="30.5" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>목 고리 왼 벽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="243.7" y="1413.7" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>목 고리 왼 벽 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="457.8" y="1412.7" width="30.5" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>목 고리 오른 벽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="461.8" y="1413.7" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>목 고리 오른 벽 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="376.0" y="1250.4" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고개 막대 위 (s-hook-35)</title></rect>
+<rect x="376.0" y="1250.4" width="32.5" height="26.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고개 막대 위 (후크 S35) (s-hook-35)</title></rect>
 <rect x="239.7" y="1407.7" width="73.2" height="39.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>목 고리 왼 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="402.4" y="1407.7" width="73.2" height="39.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>목 고리 오른 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="321.0" y="1245.8" width="73.2" height="39.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고개 막대 고리 (L자 2×2) (l-frame-2x2)</title></rect>
@@ -1956,7 +1956,7 @@
 <rect x="583.9" y="1341.0" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>머리 옆판 받침 오른 벽 체결 (M3 너트) (nut-m3)</title></rect>
 <polygon points="184.8,1277.0 174.6,1282.9 164.4,1277.0 164.4,1265.2 174.6,1259.3 184.8,1265.2" fill="none" stroke="#1d2230" stroke-width="0.65"><title>얼굴 받침 왼 바닥 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="551.0,1277.0 540.8,1282.9 530.5,1277.0 530.5,1265.2 540.8,1259.3 551.0,1265.2" fill="none" stroke="#1d2230" stroke-width="0.65"><title>얼굴 받침 오른 바닥 체결 (M3 너트) (nut-m3)</title></polygon>
-<rect x="329.1" y="1441.9" width="28.9" height="32.7" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>서보 팔 끝 왼 (s-hook-35)</title></rect>
+<rect x="329.1" y="1441.9" width="28.9" height="32.7" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>서보 팔 끝 왼 (후크 S35) (s-hook-35)</title></rect>
 <rect x="162.8" y="1219.2" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>얼굴 받침 왼 벽 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="529.0" y="1219.2" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>얼굴 받침 오른 벽 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="161.8" y="1202.6" width="25.6" height="30.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>얼굴 받침 왼 벽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -1973,8 +1973,8 @@
 <rect x="583.9" y="1345.2" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>머리 옆판 받침 오른 벽 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="337.8" y="1423.8" width="25.6" height="46.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 허브 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="338.8" y="1438.5" width="23.6" height="9.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 허브 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="178.1" y="1448.2" width="28.9" height="32.7" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 막대 아래 왼 (s-hook-35)</title></rect>
-<rect x="488.7" y="1448.5" width="28.9" height="32.7" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 막대 아래 오른 (s-hook-35)</title></rect>
+<rect x="178.1" y="1448.2" width="28.9" height="32.7" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 막대 아래 왼 (후크 S35) (s-hook-35)</title></rect>
+<rect x="488.7" y="1448.5" width="28.9" height="32.7" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 막대 아래 오른 (후크 S35) (s-hook-35)</title></rect>
 <polygon points="324.7,1452.4 356.7,1451.8 390.6,1471.7 390.6,1478.2 358.6,1478.7 324.7,1458.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>서보 팔 (소7 48mm PCB) (frame-s5-pcb)</title></polygon>
 <rect x="342.6" y="1427.9" width="30.1" height="48.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <rect x="296.6" y="1429.6" width="122.1" height="32.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>서보 허브 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
@@ -1997,11 +1997,11 @@
 <polygon points="111.1,1213.5 117.6,1213.5 117.6,1481.0 111.1,1481.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>머리 옆판 왼 (반판 PCB 6×8) (frame-half-pcb)</title></polygon>
 <polygon points="597.7,1213.5 604.2,1213.5 604.2,1481.0 597.7,1481.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>머리 옆판 오른 (반판 PCB 6×8) (frame-half-pcb)</title></polygon>
 <polygon points="117.6,1207.1 597.7,1207.1 597.7,1246.3 117.6,1246.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>얼굴 판 (메인 PCB 8×12) (frame-main-pcb)</title></polygon>
-<rect x="357.3" y="1458.4" width="28.9" height="32.7" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>서보 팔 끝 오른 (s-hook-35)</title></rect>
+<rect x="357.3" y="1458.4" width="28.9" height="32.7" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>서보 팔 끝 오른 (후크 S35) (s-hook-35)</title></rect>
 <polygon points="143.1,1489.1 178.2,1456.6 210.5,1457.0 210.5,1463.4 175.5,1496.0 143.1,1495.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 막대 왼 (소7 78mm PCB) (frame-s8-pcb)</title></polygon>
 <polygon points="483.6,1457.5 515.2,1456.8 588.6,1488.6 588.6,1495.1 556.9,1495.9 483.6,1464.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 막대 오른 (소7 78mm PCB) (frame-s8-pcb)</title></polygon>
-<rect x="160.1" y="1456.8" width="28.9" height="32.7" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 축 왼 (s-hook-35)</title></rect>
-<rect x="526.3" y="1456.8" width="28.9" height="32.7" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 축 오른 (s-hook-35)</title></rect>
+<rect x="160.1" y="1456.8" width="28.9" height="32.7" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 축 왼 (후크 S35) (s-hook-35)</title></rect>
+<rect x="526.3" y="1456.8" width="28.9" height="32.7" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 축 오른 (후크 S35) (s-hook-35)</title></rect>
 <rect x="105.0" y="1446.1" width="30.5" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>귀 받침 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="121.7" y="1447.1" width="9.8" height="23.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>귀 받침 왼 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="579.8" y="1446.1" width="30.5" height="25.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>귀 받침 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -2281,10 +2281,10 @@
 <rect x="557.0" y="1038.9" width="6.5" height="73.2" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 기둥 (옵션 PCB) (frame-option-pcb)</title></rect>
 <rect x="162.4" y="957.5" width="113.9" height="195.3" rx="1.2" fill="#2fae67" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 접촉 센서 (접촉 센서 보드) (sensor-touch)</title></rect>
 <rect x="406.5" y="957.5" width="113.9" height="195.3" rx="1.2" fill="#2fae67" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 접촉 센서 (접촉 센서 보드) (sensor-touch)</title></rect>
-<rect x="144.1" y="1082.6" width="32.5" height="26.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 축 (s-hook-35)</title></rect>
-<rect x="294.6" y="1082.6" width="32.5" height="26.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 축 (s-hook-35)</title></rect>
-<rect x="388.2" y="1082.6" width="32.5" height="26.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 축 (s-hook-35)</title></rect>
-<rect x="538.7" y="1082.6" width="32.5" height="26.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 축 (s-hook-35)</title></rect>
+<rect x="144.1" y="1082.6" width="32.5" height="26.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 축 (후크 S35) (s-hook-35)</title></rect>
+<rect x="294.6" y="1082.6" width="32.5" height="26.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 축 (후크 S35) (s-hook-35)</title></rect>
+<rect x="388.2" y="1082.6" width="32.5" height="26.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 축 (후크 S35) (s-hook-35)</title></rect>
+<rect x="538.7" y="1082.6" width="32.5" height="26.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 축 (후크 S35) (s-hook-35)</title></rect>
 <rect x="402.4" y="1075.3" width="73.2" height="37.9" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 고리 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="483.8" y="1075.3" width="73.2" height="37.9" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 오른 고리 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="158.3" y="1076.7" width="73.2" height="36.2" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>건반 왼 고리 (L자 2×2) (l-frame-2x2)</title></rect>
