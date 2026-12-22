@@ -5,10 +5,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const src = resolve(dirname(fileURLToPath(import.meta.url)), '../src/motor1');
 const { MECHS } = await import(pathToFileURL(`${src}/mechs.js`).href);
 const { MULTI } = await import(pathToFileURL(`${src}/multi.js`).href);
+const { LINKS } = await import(pathToFileURL(`${src}/../motormech/links.js`).href);
+const { SLOTS } = await import(pathToFileURL(`${src}/../motormech/slots.js`).href);
+const { LINKS_MULTI } = await import(pathToFileURL(`${src}/../motormech/links-multi.js`).href);
 const { checkAny } = await import(pathToFileURL(`${src}/engine.js`).href);
 const only = process.argv.slice(2);
 let bad = 0;
-for (const m of [...MECHS, ...MULTI].filter((x) => !only.length || only.includes(x.code))) {
+for (const m of [...MECHS, ...MULTI, ...LINKS, ...SLOTS, ...LINKS_MULTI].filter((x) => !only.length || only.includes(x.code))) {
   const r = checkAny(m);
   if (!r.ok) bad++;
   console.log(`${r.ok ? '✓' : '✗'} ${m.code} ${m.name}: 가장 좁은 틈 ${r.minGap.toFixed(1)} mm (${r.minGapAt}) · 힘 전달 각도 ${r.minAngle.toFixed(0)}° 이상`);

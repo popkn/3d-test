@@ -45,6 +45,7 @@ const ROBOTS = {
   scorpion: async () => (await imp('src/scorpion/assembly.js')).default.map((a) => a.id),
   mechlab: async () => (await imp('src/servolab/assemble.js')).SERVOLAB_PART_IDS,
   motorlab: async () => (await imp('src/motor1/build.js')).PART_IDS,
+  motormech: async () => (await imp('src/motormech/build.js')).ALL_PART_IDS,
   combolab: async () => (await imp('src/combo/build.js')).PART_IDS,
   dualservo: async () => (await imp('src/servolab/assemble.js')).SERVOLAB_PART_IDS,
   servomech: async () => (await imp('src/servolab/assemble.js')).STAND_PART_IDS,

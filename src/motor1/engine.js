@@ -11,6 +11,8 @@ export const PIN_LVL = 2;
 
 // 모터 목록. 1개면 ground.S와 핀 C, 2개면 spec.motors에 적는다.
 //   { s: 축 점, c: 핀 점, dir: 모터 몸통이 뻗는 방향, tall: true면 크랭크 막대를 2장 겹쳐 핀에 걸리는 층이 3층 }
+//   slotPin: L  → 핀에 막대를 걸지 않고, 길이 L 서포트를 홈 속에 넣는다 (홈은 spec.slots)
+//   cam: { at: [앞, 옆] }  → 크랭크 막대 없이, 원판 구멍에 서포트 2개를 세우고 그 위에 큰 원판(Ø40)을 축에서 벗어나게 붙인다
 const ONE = [{ s: 'S', c: 'C' }];
 export const motorsOf = (spec) => (spec.motors || ONE).map((m, i) => ({ dir: [1, 0], tall: false, ...m, id: i ? `crank${i + 1}` : 'crank', body: i ? `motor${i + 1}` : 'motor' }));
 export const pinLvl = (m) => PIN_LVL + (m.tall ? 1 : 0);
@@ -18,6 +20,14 @@ export const pinOf = (b) => (b.pin === true ? ['C'] : b.pin ? [].concat(b.pin) :
 // 모터 몸통에서 앞으로 d, 옆으로 e 떨어진 점
 export const motorPt = (S, dir, d, e) => [S[0] + dir[0] * d - dir[1] * e, S[1] + dir[1] * d + dir[0] * e];
 export const MOTOR_POSTS = [[-15, -5], [-15, 5], [35, -5], [35, 5]];
+
+// 편심 원판(휠가이드 Ø40, 모델 테두리까지 지름 40.6). 휠가이드 구멍은 가운데에서 (±10, 0) · (0, ±10)
+export const CAM_R = 20.3;
+export const GUIDE_HOLES = [[10, 0], [0, 10], [-10, 0], [0, -10]];
+// 편심 원판을 at에 놓을 때 아래 원판 구멍과 겹치는 자리 (여기에만 서포트를 세울 수 있다)
+export const camPosts = ([x, z]) => GUIDE_HOLES.filter(([a, b]) => GUIDE_HOLES.some(([c, d]) => x + c === a && z + d === b));
+export const PIN_R = 3.2;      // 서포트 핀(육각 맞변 5.5, 대각 6.35)의 반지름
+export const BAR_W = 8;        // 막대 폭
 
 // 막대 부품: 첫 구멍에서 잰 구멍 위치
 const seq = (n) => Array.from({ length: n }, (_, i) => i * 10);
@@ -59,6 +69,9 @@ export function meet(a, ra, b, rb, sgn) {
 //   { p, on: [A, B, d] }              A→B 직선에서 A로부터 d (음수 = 뒤쪽)
 //   { p, add: [A, dx, dz] }           A에서 (dx, dz)만큼 옮긴 점 (레일 위 막대의 반대쪽 끝)
 //   { p, slide: [A, r, z, sgn] }      A에서 r 떨어지고 z = 일정한 줄 위의 점 (레일)
+//   { p, rel: [A, B, d, n] }          A→B를 앞으로 본 자리: A에서 앞으로 d, 옆(+z 쪽)으로 n
+//   { p, atz: [A, z] }                A와 x가 같고 z = 일정한 줄 위의 점 (홈 · 틀이 달린 미끄럼 막대)
+//   { p, slot: [P, C, off, L] }       P에서 도는 홈 팔: 홈 가운데 줄이 핀 C를 지난다. 팔 막대는 그 줄에서 off만큼 옆. p = 팔 위 L 자리
 //   { body: { pts: { 점: 구멍 위치 }, links: [[점, 상대 점, 길이] ×3], guess: [x, z, 각] } }
 //                                     막대 하나가 세 연결에 매달려 자리가 정해진다 (뉴턴법으로 푼다)
 // degs: 모터 각 하나(모두 같은 각) 또는 모터마다의 각 목록
@@ -71,6 +84,14 @@ export function solve(spec, degs) {
     if (j.meet) { const [a, ra, b, rb, s] = j.meet; q = meet(pts[a], ra, pts[b], rb, s); }
     else if (j.add) q = [pts[j.add[0]][0] + j.add[1], pts[j.add[0]][1] + j.add[2]];
     else if (j.on) q = along(pts[j.on[0]], pts[j.on[1]], j.on[2]);
+    else if (j.rel) { const [a, b, d, n] = j.rel, A = pts[a], [ux, uz] = sub(pts[b], A).map((v) => v / dist(A, pts[b])); q = [A[0] + ux * d - uz * n, A[1] + uz * d + ux * n]; }
+    else if (j.atz) q = [pts[j.atz[0]][0], j.atz[1]];
+    else if (j.slot) {
+      const [a, c, off, L] = j.slot, A = pts[a], v = sub(pts[c], A), rho = Math.hypot(...v);
+      if (rho <= Math.abs(off)) return null;
+      const t = Math.atan2(v[1], v[0]) - Math.asin(off / rho);
+      q = [A[0] + L * Math.cos(t), A[1] + L * Math.sin(t)];
+    }
     else { const [a, L, z, s] = j.slide; const dz = z - pts[a][1]; if (Math.abs(dz) > L) return null; q = [pts[a][0] + s * Math.sqrt(L * L - dz * dz), z]; }
     if (!q) return null;
     pts[j.p] = q;
@@ -115,9 +136,17 @@ export function movingBodies(spec, pts) {
     const S = pts[m.s], C = pts[m.c], id = m.id, no = two ? ` ${i + 1}` : '', up = m.tall ? 1.6 : 0;
     const dirPt = (d) => along(S, C, d);
     out.push(cap(id, `원판${no}`, S, S, 15, 49.1, DISC));
+    if (m.cam) return camBodies(out, m, pts, no);
     out.push(cap(id, `크랭크 막대${no}`, dirPt(-10), dirPt(r), 4, DISC, DISC + 1.6 + up));
     out.push(cap(id, `가운데 볼트${no}`, S, S, 3.7, DISC + 1.6 + up, DISC + 3.6 + up));
     for (const d of [-10, 10]) out.push(cap(id, `크랭크 볼트${no}`, dirPt(d), dirPt(d), 3.2, DISC + 1.6 + up, DISC + 3.2 + up));
+    if (m.slotPin) {
+      // 홈에 넣는 핀: 아래 너트로 조이고, 홈 막대와는 맞닿으므로 빼고 slotCheck가 틈을 따로 본다
+      const walls = (spec.slots || []).filter((s) => s.pin === m.c).flatMap((s) => s.walls);
+      out.push(cap(id, `핀 아래 너트${no}`, C, C, 3.2, DISC - 2.4, DISC));
+      out.push(cap([id, ...walls], `크랭크 핀${no}`, C, C, PIN_R, DISC + 1.6 + up, DISC + 1.6 + up + m.slotPin));
+      return;
+    }
     out.push(cap(id, `핀 아래 볼트${no}`, C, C, 3.2, DISC - 1.6, DISC));
     const onPin = spec.bars.filter((b) => pinOf(b).includes(m.c)), own = [id, ...onPin.map((b) => b.id)], top = lvlY(pinLvl(m) + onPin.length);
     out.push(cap(own, `크랭크 핀${no}`, C, C, 3.2, DISC + 1.6 + up, lvlY(pinLvl(m))));
@@ -130,7 +159,29 @@ export function movingBodies(spec, pts) {
     out.push(cap(h.join, `후크 머리 ${h.p}`, P, P, 3.25, top, top + 2.6));
     out.push(cap(h.join, `후크 꼬리 ${h.p}`, P, P, 2.6, top - 6.1, top - 3.2));
   }
+  // 볼트 + 너트로 꽉 조인 곳 { p, join: [위 막대, 아래 막대] } — 머리는 위, 너트는 아래 (맞닿은 두 장과는 높이가 안 겹친다)
+  for (const b of spec.bolts || []) {
+    const [up, low] = b.join.map((id) => spec.bars.find((x) => x.id === id).lvl), P = pts[b.p];
+    out.push(cap(`bolt ${b.p}`, `볼트 머리 ${b.p}`, P, P, 3.2, lvlY(up) + 1.6, lvlY(up) + 3.6));
+    out.push(cap(`bolt ${b.p}`, `너트 ${b.p}`, P, P, 3.2, lvlY(low) - 2.4, lvlY(low)));
+  }
   return out;
+}
+
+// 편심 원판: 아래 원판 구멍에 서포트 5 mm 2개 → 그 위에 원판 Ø40 (허브는 위로)
+function camBodies(out, m, pts, no) {
+  const S = pts[m.s], C = pts[m.c], id = m.id, r = dist(S, C);
+  const ux = (C[0] - S[0]) / r, uz = (C[1] - S[1]) / r;
+  const at = ([d, n]) => [S[0] + ux * d - uz * n, S[1] + uz * d + ux * n];
+  const D = at(m.cam.at);
+  out.push(cap(id, `가운데 볼트${no}`, S, S, 3.7, DISC, DISC + 2));
+  for (const h of camPosts(m.cam.at)) {
+    const q = at(h);
+    out.push(cap(id, `원판 받침${no}`, q, q, 3.2, DISC, DISC + 5));
+    out.push(cap(id, `편심 볼트${no}`, q, q, 3.2, DISC + 8, DISC + 10));
+  }
+  out.push(cap(id, `편심 원판${no}`, D, D, CAM_R, DISC + 5, DISC + 8));
+  out.push(cap(id, `편심 원판 허브${no}`, D, D, 4, DISC + 8, DISC + 13.3));
 }
 
 // 받침 { id: 'base:..', part, at: 첫 구멍 [x,z], dir: [1,0].., posts: [구멍 위치, 구멍 위치] }
@@ -155,6 +206,20 @@ export function staticBodies(spec) {
     }
     out.push(cap(own, `레일 덮개 ${x}`, [x, z0], [x, zEnd], 4, lvlY(1) + 5, lvlY(1) + 6.6));
   }
+  // 레일 여러 줄 spec.rails: [{ bars: [미끄러지는 막대], z, side, gates: [x..], posts: [받침 막대의 구멍 2개] }]
+  (spec.rails || []).forEach((rail, i) => {
+    const { z, side, gates, bars, posts = [0, 15] } = rail, z0 = z - side * 7.5, zEnd = z0 + side * 60, own = [`rail${i}`, ...bars];
+    for (const x of gates) {
+      out.push(cap(own, `레일 받침 ${x}`, [x, z0], [x, zEnd], 4, lvlY(0), lvlY(1)));
+      for (const h of posts) {
+        const q = [x, z0 + side * h];
+        out.push(cap(own, `레일 기둥 ${x}`, q, q, 3.2, 6.6, lvlY(0)));
+        if (h !== 0 && h !== 15) out.push(cap(own, `레일 기둥 너트 ${x}`, q, q, 3.2, lvlY(1), lvlY(1) + 2.4));
+      }
+      for (const h of [0, 15]) { const q = [x, z0 + side * h]; out.push(cap(own, `레일 벽 ${x}`, q, q, 3.2, lvlY(1), lvlY(1) + 11)); }
+      out.push(cap(own, `레일 덮개 ${x}`, [x, z0], [x, zEnd], 4, lvlY(1) + 5, lvlY(1) + 6.6));
+    }
+  });
   for (const m of motorsOf(spec)) {
     const S = spec.ground[m.s];
     out.push(cap(m.body, '모터 몸통', S, motorPt(S, m.dir, 20, 0), 10, 10, 43));
@@ -222,8 +287,27 @@ export function check(spec, step = 3) {
     for (const [d, e] of MOTOR_POSTS) if (!onBench(spec, motorPt(p0[m.s], m.dir, d, e))) errors.push(`${m.body} 기둥: 바닥판에 구멍 없음`);
     const on = spec.bars.filter((b) => pinOf(b).includes(m.c));
     for (const b of on) if (!holeOk(b.id, m.c)) errors.push(`핀: ${b.id}에 구멍 없음`);
-    if (!on.length || on.some((b, i) => !on.find((x) => x.lvl === pinLvl(m) + i))) errors.push(`핀 ${m.c}: 걸린 막대의 층이 맞지 않음`);
+    if (!m.slotPin && !m.cam && (!on.length || on.some((b, i) => !on.find((x) => x.lvl === pinLvl(m) + i)))) errors.push(`핀 ${m.c}: 걸린 막대의 층이 맞지 않음`);
+    if (m.slotPin && (on.length || !(spec.slots || []).some((s) => s.pin === m.c))) errors.push(`핀 ${m.c}: 홈 핀에는 막대를 걸지 않고 홈(slots)이 있어야 함`);
+    if (m.cam) {
+      if (camPosts(m.cam.at).length < 2) errors.push(`편심 원판 ${m.c}: 볼트 구멍이 2곳 겹치지 않음`);
+      if (!(spec.cams || []).some((s) => s.pin === m.c)) errors.push(`편심 원판 ${m.c}: 감싸는 틀(cams)이 없음`);
+    }
   }
+  for (const b of spec.bolts || []) {
+    for (const id of b.join) if (!holeOk(id, b.p)) errors.push(`볼트 ${b.p}: ${id}에 구멍 없음`);
+    const lv = b.join.map((id) => barById[id].lvl);
+    if (lv[0] - lv[1] !== 1) errors.push(`볼트 ${b.p}: 두 장이 맞닿은 층이 아님 (위, 아래 = ${lv})`);
+  }
+  (spec.rails || []).forEach((r, i) => {
+    const z0 = r.z - r.side * 7.5, posts = r.posts || [0, 15];
+    for (const x of r.gates) {
+      for (const h of posts) {
+        if (!BARS['frame-s7-pcb'].includes(h) || (h > 0 && h < 15)) errors.push(`레일 ${i + 1}: 기둥 자리 ${h} 불가`);
+        if (!onBench(spec, [x, z0 + r.side * h])) errors.push(`레일 ${x}: 바닥판에 구멍 없음 (z ${z0 + r.side * h})`);
+      }
+    }
+  });
   for (const s of spec.supports || []) for (const d of s.posts) {
     const q = [s.at[0] + s.dir[0] * d, s.at[1] + s.dir[1] * d];
     if (!onBench(spec, q)) errors.push(`기둥 ${s.id}: 바닥판에 구멍 없음 ${q}`);
@@ -231,6 +315,7 @@ export function check(spec, step = 3) {
   }
   if (spec.rail) for (const x of spec.rail.gates) for (const q of [-7.5, 7.5]) if (!onBench(spec, [x, spec.rail.z + q])) errors.push(`레일 ${x}: 바닥판에 구멍 없음`);
   for (const l of spec.limits || []) l.range = null;
+  const grooves = spec.slots || spec.cams || spec.rails ? { errors: new Set(), side: Infinity, total: [Infinity, -Infinity], end: Infinity, angle: 90, angleAt: '', offset: 0, span: Infinity } : null;
   const st = staticBodies(spec);
   for (let i = 0; i < st.length; i++) for (let j = i + 1; j < st.length; j++) if (gap(st[i], st[j]) < -0.05) errors.push(`고정 부품 겹침: ${st[i].name} ↔ ${st[j].name}`);
   const angle = (pts, a, p, b, name, at) => {
@@ -242,6 +327,7 @@ export function check(spec, step = 3) {
   for (const degs of poses(spec, step)) {
     const pts = solve(spec, degs), at = `${(spec.sync ? degs.slice(0, 1) : degs).join('° · ')}°`;
     if (!pts) { errors.push(`${at}에서 조립 불가`); break; }
+    if (grooves) grooveCheck(spec, pts, at, grooves);
     const mv = movingBodies(spec, pts);
     for (let i = 0; i < mv.length; i++) for (const q of [...mv.slice(i + 1), ...st]) {
       const g = gap(mv[i], q);
@@ -261,9 +347,76 @@ export function check(spec, step = 3) {
     }
   }
   for (const l of spec.limits || []) if (l.range[0] < l.min || l.range[1] > l.max) errors.push(`${l.name} 범위 벗어남 ${l.range.map((x) => x.toFixed(0))}`);
+  if (grooves) {
+    errors.push(...grooves.errors);
+    if (grooves.angle < minAngle) { minAngle = grooves.angle; minAngleAt = grooves.angleAt; }
+    // 레일 끼임: 미는 힘이 레일 줄에서 h만큼 비껴 있고 문 사이가 L이면, L > 2×마찰계수(0.3)×h여야 안 낀다 (여유 2배 → L ≥ 1.2h)
+    if (spec.rails && grooves.span < 1.2 * grooves.offset) errors.push(`레일이 비틀려 낄 수 있음 (문 사이 ${grooves.span}, 비낌 ${grooves.offset.toFixed(0)})`);
+  }
   for (const [k, [g, deg]] of hit) errors.push(`부딪힘 ${k} (${g.toFixed(1)} mm, ${deg})`);
   if (minAngle < 30) errors.push(`힘 전달 각도 부족 ${minAngle.toFixed(0)}° (${minAngleAt})`);
-  return { ok: !errors.length, errors, minGap, minGapAt, minAngle, minAngleAt };
+  const groove = grooves && { side: grooves.side, total: grooves.total, end: grooves.end, offset: grooves.offset, span: grooves.span };
+  return { ok: !errors.length, errors, minGap, minGapAt, minAngle, minAngleAt, groove };
+}
+
+// 홈(slots) · 감싸는 틀(cams) · 레일(rails) 검사 — 짝끼리는 맞닿으므로 여기서 틈을 따로 잰다
+//   slots: [{ pin, walls: [막대, 막대], ends: [가로 막대, 가로 막대], pivot?: 홈 팔이 도는 점 }]
+//   cams:  [{ pin, walls, ends }]  — pin은 편심 원판을 돌리는 모터의 핀 점
+function grooveCheck(spec, pts, at, g) {
+  const bar = (id) => spec.bars.find((b) => b.id === id);
+  // 점 q를 막대 줄 기준으로: s = 첫 끝(구멍)에서 잰 길이 방향 자리, n = 옆으로 벗어난 거리(부호 있음), L = 막대 구멍 길이
+  const local = (id, q, ref) => {
+    const [a, b] = barEnds(bar(id), pts), L = dist(a, b);
+    let u = sub(b, a).map((v) => v / L);
+    const flip = ref && u[0] * ref[0] + u[1] * ref[1] < 0 ? -1 : 1;
+    const v = sub(q, a);
+    return { s: v[0] * u[0] + v[1] * u[1], n: flip * (v[1] * u[0] - v[0] * u[1]), L, u: u.map((x) => x * flip) };
+  };
+  const push = (kind, spec2, q, r, name) => {
+    const [w1, w2] = spec2.walls, p = local(w1, q), o = local(w2, q, p.u);
+    const gaps = [Math.abs(p.n), Math.abs(o.n)].map((d) => d - BAR_W / 2 - r);
+    if (p.n * o.n >= 0) g.errors.add(`${name}: ${kind} 홈 밖에 있음`);
+    g.side = Math.min(g.side, ...gaps);
+    const total = gaps[0] + gaps[1];
+    g.total = [Math.min(g.total[0], total), Math.max(g.total[1], total)];
+    if (Math.min(...gaps) < 0.05) g.errors.add(`${name}: ${kind} 홈 벽을 뚫음 (${Math.min(...gaps).toFixed(2)} mm, ${at})`);
+    if (total < 0.4 || total > 1.5) g.errors.add(`${name}: 홈 틈 ${total.toFixed(2)} mm (0.4~1.5 벗어남)`);
+    for (const w of [p, o]) if (w.s - r < -BAR_W / 2 || w.s + r > w.L + BAR_W / 2) g.errors.add(`${name}: ${kind} 홈 막대 끝을 벗어남 (${at})`);
+    // 양 끝 가로 막대까지 남는 거리
+    const e = spec2.ends.map((id) => local(id, q));
+    const ends = e.map((x) => Math.abs(x.n) - BAR_W / 2 - r);
+    g.end = Math.min(g.end, ...ends);
+    const mid = spec2.ends.map((id) => { const [a, b] = barEnds(bar(id), pts); return local(w1, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]).s; });
+    if ((p.s - mid[0]) * (p.s - mid[1]) >= 0 || Math.min(...ends) < 0.5) g.errors.add(`${name}: ${kind} 홈 끝에 닿음 (${Math.min(...ends).toFixed(1)} mm, ${at})`);
+    // 힘 전달 각도: 벽이 미는 방향(홈에 수직)과, 밀리는 쪽이 갈 수 있는 방향 사이
+    const force = [-p.u[1], p.u[0]];
+    let move = [1, 0];
+    if (spec2.pivot) { const v = sub(q, pts[spec2.pivot]); move = [-v[1], v[0]]; }
+    const ang = Math.asin(Math.min(1, Math.abs(force[0] * move[1] - force[1] * move[0]) / Math.hypot(...move)));
+    const transmit = 90 - ang / DEG;
+    if (transmit < g.angle) { g.angle = transmit; g.angleAt = `${name} @${at}`; }
+  };
+  for (const s of spec.slots || []) push('핀이', s, pts[s.pin], 3.175, `홈 ${s.pin}`);
+  const contact = (spec.slots || []).map((s) => pts[s.pin][1]);
+  for (const c of spec.cams || []) {
+    const m = motorsOf(spec).find((x) => x.c === c.pin), S = pts[m.s], C = pts[m.c], r = dist(S, C);
+    const ux = (C[0] - S[0]) / r, uz = (C[1] - S[1]) / r, [d, n] = m.cam.at;
+    const D = [S[0] + ux * d - uz * n, S[1] + uz * d + ux * n];
+    contact.push(D[1]);
+    push('편심 원판이', c, D, CAM_R, `틀 ${c.pin}`);
+    for (const id of c.walls) if (lvlY(bar(id).lvl) >= DISC + 8 || lvlY(bar(id).lvl) + 1.6 <= DISC + 5) g.errors.add(`틀 ${id}: 원판 높이에 닿지 않음`);
+  }
+  if (spec.rails) {
+    const gates = spec.rails.flatMap((r) => r.gates), mean = spec.rails.reduce((a, r) => a + r.z, 0) / spec.rails.length;
+    g.span = Math.max(...gates) - Math.min(...gates);
+    for (const z of contact) g.offset = Math.max(g.offset, Math.abs(z - mean));
+    spec.rails.forEach((r, i) => {
+      // 미끄러지는 막대는 내내 문 안에 걸쳐 있어야 한다
+      const [a, b] = barEnds(bar(r.bars[0]), pts), lo = Math.min(a[0], b[0]) - 4, hi = Math.max(a[0], b[0]) + 4;
+      for (const x of r.gates) if (lo > x - 3.2 || hi < x + 3.2) g.errors.add(`레일 ${i + 1}: 막대가 문 ${x}에서 빠짐 (${at})`);
+      if (Math.abs(a[1] - r.z) > 0.01 || Math.abs(b[1] - r.z) > 0.01) g.errors.add(`레일 ${i + 1}: 막대가 레일 줄에서 벗어남`);
+    });
+  }
 }
 
 // 받침 자동 찾기: 점 names를 모두 구멍으로 지나고, 기둥 2개가 바닥판 구멍에 서고, 한 바퀴 내내 안 부딪히는 막대

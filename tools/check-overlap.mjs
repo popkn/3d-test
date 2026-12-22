@@ -134,6 +134,11 @@ for (const c of ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3']) ROBOTS[`motor-${c}`]
   mod: '/src/motor1/build.js', data: '/src/motor1/mechs.js', fn: 'buildCheck', arg: c,
   poses: 'const P=[]; for(let d=0;d<360;d+=5) P.push({label:`크랭크 ${d}°`, set:()=>e.setAngle(d)}); return P;',
 };
+// 모터 메커니즘(막대 · 홈 · 캠): mech-L1 ~ mech-W4. 홈의 핀 · 캠 원판은 벽과 스치듯 붙어 있어 여기서 1 mm 안팎으로 잡힌다 (틈은 engine.js check가 따로 잰다)
+for (const c of ['L1', 'L2', 'L3', 'L4', 'L6', 'L7', 'S1', 'S2', 'S3', 'W1', 'W2', 'W3', 'W4']) ROBOTS[`mech-${c}`] = {
+  mod: '/src/motormech/build.js', data: '/src/motor1/mechs.js', fn: 'buildCheck', arg: c,
+  poses: 'const P=[]; for(const v of e.samples(72)) P.push({label:`모터 ${v.map((x)=>Math.round(x)).join(" · ")}°`, set:()=>e.setDegs(v)}); return P;',
+};
 // 모터 + 서보 메커니즘: combo-A1 ~ combo-B4, 데모 한 바퀴 60자세
 for (const c of ['A1', 'A2', 'A3', 'A4', 'A5', 'B1', 'B2', 'B3', 'B4']) ROBOTS[`combo-${c}`] = {
   mod: '/src/combo/build.js', data: '/src/combo/mechs.js', fn: 'buildCheck', arg: c,
