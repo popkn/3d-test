@@ -5,7 +5,7 @@
 //   Playwright(chromium)로 부품 모델을 실제로 만들어, 메시마다 방향 상자(OBB)를 잡고 다른 부품의 메시와 겹치는지 본다.
 //   볼트 · 너트 · 캡너트는 구멍을 지나가므로 빼고, 서포트 수나사처럼 구멍을 지나는 가는 메시(지름 ≤ 3.4 mm)도 뺀다.
 //   로봇 조립 데이터의 TRACK.allowedPairs(축 ↔ 허브처럼 끼워지는 짝)는 겹쳐도 된다.
-//   둥근 메시(원판 · 원통)는 팔각기둥, 나머지는 방향 상자로 근사하므로 0.5 mm 이하는 맞닿음으로 본다 (--tol로 바꿈).
+//   둥근 메시(원판 · 원통)는 24각기둥, 나머지는 방향 상자로 근사하므로 0.5 mm 이하는 맞닿음으로 본다 (--tol로 바꿈).
 //   --sweep: 움직이는 부품을 동작 범위 전체로 돌려 가며 다시 검사 (규칙 10.7, 3단계 확인용)
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -42,6 +42,21 @@ const ROBOTS = {
     mod: '/src/turtle/assemble.js', data: '/src/turtle/assembly.js', fn: 'buildTurtle',
     // 움직임: 크랭크 한 바퀴(5° 간격, 고개 0° · 박자 180°), 박자 90° · 0°(15° 간격), 고개 전 범위(5° 간격 + 끝) × 크랭크 0 · 90 · 180 · 270°
     poses: 'const P=[]; const H={restDeg:0, minDeg:-5, maxDeg:20, ...D.TRACK.head}; const add=(d,w,h)=>P.push({label:`박자 ${d}° · 크랭크 ${w}° · 고개 ${h}°`, set:()=>{e.setPhase(d); e.setWalk(w); e.setHead(h);}}); for(let w=0; w<360; w+=5) add(180,w,H.restDeg); for(const d of [90,0]) for(let w=0; w<360; w+=15) add(d,w,H.restDeg); const hs=[]; for(let h=H.minDeg; h<H.maxDeg; h+=5) hs.push(h); hs.push(H.maxDeg); for(const h of hs) for(const w of [0,90,180,270]) add(180,w,h); return P;',
+  },
+  crocodile: {
+    mod: '/src/crocodile/assemble.js', data: '/src/crocodile/assembly.js', fn: 'buildCrocodile',
+    // 움직임: 턱 0 ~ 40°(2° 간격, 꼬리 0° · 혀 쉼), 꼬리 −20 ~ 20°(2° 간격, 턱 0°), 혀 눌림 0 ~ 1(5단계) × 턱 0 · 40°, 턱 · 꼬리 · 혀 끝끼리
+    poses: 'const P=[]; const J={minDeg:0, maxDeg:40, ...D.TRACK.jaw}, T={minDeg:-20, maxDeg:20, ...D.TRACK.tail}; const add=(j,t,g)=>P.push({label:`턱 ${j}° · 꼬리 ${t}° · 혀 눌림 ${g}`, set:()=>{e.setJaw(j); e.setTail(t); e.setTongue(g);}}); for(let j=J.minDeg; j<=J.maxDeg; j+=2) add(j,0,0); for(let t=T.minDeg; t<=T.maxDeg; t+=2) add(0,t,0); for(let k=0; k<=5; k++) for(const j of [J.minDeg,J.maxDeg]) add(j,0,k/5); for(const j of [J.minDeg,J.maxDeg]) for(const t of [T.minDeg,T.maxDeg]) for(const g of [0,1]) add(j,t,g); return P;',
+  },
+  penguin: {
+    mod: '/src/penguin/assemble.js', data: '/src/penguin/assembly.js', fn: 'buildPenguin',
+    // 움직임: 날개 서보 전 범위 (2° 간격)
+    poses: 'const P=[]; const W=D.TRACK.wing; for(let a=W.minDeg; a<=W.maxDeg; a+=2) P.push({label:`날개 서보 ${a}°`, set:()=>e.setWings(a)}); P.push({label:`날개 서보 ${W.maxDeg}°`, set:()=>e.setWings(W.maxDeg)}); return P;',
+  },
+  windmill: {
+    mod: '/src/windmill/assemble.js', data: '/src/windmill/assembly.js', fn: 'buildWindmill',
+    // 움직임: 날개 한 바퀴 (5° 간격)
+    poses: 'const P=[]; for(let a=0; a<360; a+=5) P.push({label:`날개 ${a}°`, set:()=>e.setRotor(a)}); return P;',
   },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
@@ -104,7 +119,7 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
       const dims = [sz.x, sz.y, sz.z].sort((a, b) => a - b);
       // 구멍을 지나는 수나사 · 핀처럼 가는 메시는 뺀다 (지름 ≤ 3.4)
       if (dims[1] <= 3.4 && /support-spacer|s-hook|shaft/.test(h.userData.id)) return;
-      // 둥근 메시인지 (두 변이 같고, 모든 꼭짓점이 그 원 안에 있음) → 상자 대신 팔각기둥으로 본다
+      // 둥근 메시인지 (두 변이 같고, 모든 꼭짓점이 그 원 안에 있음) → 상자 대신 24각기둥으로 본다
       let round = -1;
       const hs = [sz.x, sz.y, sz.z];
       for (let k = 0; k < 3 && round < 0; k++) {
@@ -156,15 +171,17 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
         p.box.union(box);
         const ob = { c: bb.getCenter(new THREE.Vector3()).applyMatrix4(m), ax: axs, h: [sz.x / 2 * sc[0], sz.y / 2 * sc[1], sz.z / 2 * sc[2]], name: o.name };
         // 원통 · 원판(두 변 길이가 같은 둥근 메시)은 상자 모서리가 튀어나와 가짜 겹침이 생긴다 →
-        // 축 둘레로 45° 돌린 상자를 하나 더 만들어 두 상자 모두와 겹칠 때만 겹침으로 본다 (팔각기둥 근사)
+        // 축 둘레로 15°씩 돌린 상자를 더 만들어 모든 상자와 겹칠 때만 겹침으로 본다 (24각기둥 근사)
         if (round >= 0) {
           const k = round;
           const a1 = ob.ax[(k + 1) % 3], a2 = ob.ax[(k + 2) % 3];
-          const r = ob.h[(k + 1) % 3];
-          const b1 = a1.clone().add(a2).normalize(), b2 = a2.clone().sub(a1).normalize();
-          const ax2 = []; ax2[k] = ob.ax[k]; ax2[(k + 1) % 3] = b1; ax2[(k + 2) % 3] = b2;
-          ob.alt = { c: ob.c, ax: ax2, h: ob.h.slice(), name: ob.name };
-          ob.alt.h[(k + 1) % 3] = r; ob.alt.h[(k + 2) % 3] = r;
+          ob.alts = [15, 30, 45, 60, 75].map((deg) => {
+            const c = Math.cos(deg * Math.PI / 180), n = Math.sin(deg * Math.PI / 180);
+            const ax2 = []; ax2[k] = ob.ax[k];
+            ax2[(k + 1) % 3] = a1.clone().multiplyScalar(c).addScaledVector(a2, n);
+            ax2[(k + 2) % 3] = a2.clone().multiplyScalar(c).addScaledVector(a1, -n);
+            return { c: ob.c, ax: ax2, h: ob.h };
+          });
         }
         return ob;
       });
@@ -178,8 +195,7 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
         let depth = 0, why = '';
         for (const oa of a.obbs) for (const ob of b.obbs) {
           let d = depthOf(oa, ob);
-          if (d > 0 && oa.alt) d = Math.min(d, depthOf(oa.alt, ob), ob.alt ? depthOf(oa.alt, ob.alt) : Infinity);
-          if (d > 0 && ob.alt) d = Math.min(d, depthOf(oa, ob.alt));
+          for (const qa of [oa, ...(oa.alts || [])]) for (const qb of [ob, ...(ob.alts || [])]) if (d > 0) d = Math.min(d, depthOf(qa, qb));
           if (d > depth) { depth = d; why = `${oa.name || '?'}[${oa.h.map((x) => (2 * x).toFixed(1)).join('×')}] / ${ob.name || '?'}[${ob.h.map((x) => (2 * x).toFixed(1)).join('×')}]`; }
         }
         if (depth > tol) hits.push({ label, a: a.name, b: b.name, depth: Math.round(depth * 10) / 10, why });
