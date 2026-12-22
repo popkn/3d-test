@@ -103,6 +103,11 @@ const ROBOTS = {
     // 움직임: 서보 0 ~ 50° (2.5° 간격). 고개와 물고기가 함께 움직인다. 실험 = 물고기를 낚싯대 안쪽 구멍에 단 모습
     poses: 'const P=[], A=D.TRACK.arm; for(const x of [false, true]) for(let a=A.minDeg; a<=A.maxDeg; a+=2.5) P.push({label:`${x?"안쪽 구멍 · ":""}팔 ${a}°`, set:()=>{ e.setExperiment(x); e.setArm(a); }}); return P;',
   },
+  'fire-truck': {
+    mod: '/src/fire-truck/assemble.js', data: '/src/fire-truck/assembly.js', fn: 'buildFireTruck',
+    // 움직임: 세우기 0 ~ 70° × 돌리기 ±50° (10° 간격, 바퀴도 함께 돌림)
+    poses: 'const P=[], T=D.TRACK; for(let u=T.ladder.minDeg; u<=T.ladder.maxDeg; u+=10) for(let a=T.turn.minDeg; a<=T.turn.maxDeg; a+=10) P.push({label:`세우기 ${u}° 돌리기 ${a}°`, set:()=>{ e.setLadder(u); e.setTurn(a); e.setWheels(a, -a); }}); return P;',
+  },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
     // 움직임: 팔 전 범위(5° 간격) × 버킷(그 팔 각의 최소 ~ 90°, 15° 간격 + 양 끝), 실험 모드 팔 전 범위 × 같은 버킷, 궤도 0 · 2.5 · 5 · 7.5 mm
