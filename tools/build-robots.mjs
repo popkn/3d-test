@@ -40,6 +40,7 @@ const ROBOTS = {
   crab: async () => (await imp('src/crab/assembly.js')).default.map((a) => a.id),
   carousel: async () => (await imp('src/carousel/assembly.js')).default.map((a) => a.id),
   spider: async () => (await imp('src/spider/assembly.js')).default.map((a) => a.id),
+  drawbridge: async () => (await imp('src/drawbridge/assembly.js')).default.map((a) => a.id),
   train: async () => {
     const { A } = (await imp('src/train/tree.js')).buildTrainTree();
     return [...A.parts.map((p) => p.pid), ...A.fastens.flatMap((f) => [f.item, f.nut]).filter(Boolean)];
