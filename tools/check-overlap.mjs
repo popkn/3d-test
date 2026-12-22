@@ -114,6 +114,11 @@ for (const c of ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3']) ROBOTS[`motor-${c}`]
   mod: '/src/motor1/build.js', data: '/src/motor1/mechs.js', fn: 'buildCheck', arg: c,
   poses: 'const P=[]; for(let d=0;d<360;d+=5) P.push({label:`크랭크 ${d}°`, set:()=>e.setAngle(d)}); return P;',
 };
+// 모터 + 서보 메커니즘: combo-A1 ~ combo-B4, 데모 한 바퀴 60자세
+for (const c of ['A1', 'A2', 'A3', 'A4', 'A5', 'B1', 'B2', 'B3', 'B4']) ROBOTS[`combo-${c}`] = {
+  mod: '/src/combo/build.js', data: '/src/combo/mechs.js', fn: 'buildCheck', arg: c,
+  poses: 'const P=[]; for(let i=0;i<60;i++){const t=e.T*i/60; P.push({label:`데모 ${t.toFixed(1)}초`, set:()=>e.showDemo(t)});} return P;',
+};
 const cfg = ROBOTS[robot];
 if (!cfg) { console.error(`모르는 로봇: ${robot} (가능: ${Object.keys(ROBOTS).join(', ')})`); process.exit(2); }
 
