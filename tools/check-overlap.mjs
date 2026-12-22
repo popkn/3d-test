@@ -158,6 +158,11 @@ const ROBOTS = {
     // 움직임: 집게 서보 79 ~ 29° (2.5° 간격, 바퀴도 함께 돌림) × 기본 · 실험(안쪽 다리를 떼고 집게 바를 바깥 다리에 고정)
     poses: 'const P=[]; for(const x of [false,true]) for(let a=79; a>=29; a-=2.5) P.push({label:`${x?"실험 · ":""}집게 ${a}°`, set:()=>{ e.setExperiment(x); e.setGrip(a); e.setWheels(a*3, -a*3); }}); return P;',
   },
+  'clay-press': {
+    mod: '/src/clay-press/assemble.js', data: '/src/clay-press/assembly.js', fn: 'buildClayPress',
+    // 움직임: 누름 서보 63 ~ 107° (2° 간격) × 기본 · 실험(받침을 10 올림, 판이 닿기 전까지)
+    poses: 'const P=[], T=D.TRACK.press; for(const x of [false,true]) for(let a=T.upDeg; a<=(x?T.expDownDeg:T.downDeg); a+=2) P.push({label:`${x?"실험 · ":""}누름 ${a}°`, set:()=>{ e.setExperiment(x); e.setPress(a); }}); return P;',
+  },
   carousel: {
     mod: '/src/carousel/assemble.js', data: '/src/carousel/assembly.js', fn: 'buildCarousel',
     // 움직임: 15° 간격으로 90° (네 말이 똑같아서 한 바퀴의 모든 자리를 지남) + 판을 평평하게 한 실험
