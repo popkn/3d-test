@@ -228,6 +228,11 @@ const ROBOTS = {
     // 움직임: 몸 세우기 3° 간격 (팔 내림), 팔 들기 5° 간격 (다 일어선 자세), 머리를 고정한 실험
     poses: 'const P=[]; const T=D.TRACK; const add=(l,b,a,x)=>P.push({label:l, set:()=>{e.setFixed(!!x); e.setBody(b); e.setArm(a);}}); for(let b=0;b<=90;b+=3) add(`몸 ${b}°`,b,T.arm[0]); for(const b of [90]) for(let a=T.arm[0];a<=T.arm[1];a+=5) add(`몸 ${b}° 팔 ${a}°`,b,a); for(let b=0;b<=90;b+=15) add(`실험 ${b}°`,b,T.arm[0],true); return P;',
   },
+  'feeling-hand': {
+    mod: '/src/feeling-hand/assemble.js', data: '/src/feeling-hand/assembly.js', fn: 'buildFeelingHand',
+    // 움직임: 검지 · 중지 4° 간격, 약지 · 새끼와 벌리기 크랭크 15° 간격 한 바퀴, 엄지 5° 간격, 손목 크랭크 15° 간격 한 바퀴 (손 폄 · 벌린 손 · 꽉 쥔 손), 벌린 채 굽히기, 롤러 두 개를 쥐는 동안
+    poses: 'const P=[]; const F=D.TRACK.finger, H=D.TRACK.hold; const add=(l,o={})=>P.push({label:l, set:()=>{e.reset(); e.setRoller(o.r||null); if(o.i!=null) e.setIndex(o.i); if(o.g!=null) e.setRing(o.g); if(o.t!=null) e.setThumb(o.t); if(o.s!=null) e.setSpread(o.s); if(o.w!=null) e.setWrist(o.w);}}); add("편 손"); for(let i=F.open;i<=F.max;i+=4) add(`검지 ${i}°`,{i}); for(let g=0;g<360;g+=15) add(`약지 ${g}°`,{g}); for(let s=0;s<360;s+=15) add(`벌리기 ${s}°`,{s}); for(let t=80;t>=0;t-=5) add(`엄지 ${t}°`,{t}); for(let w=0;w<360;w+=15){ add(`손목 ${w}°`,{w}); add(`벌린 손 손목 ${w}°`,{w,s:180}); } for(let w=0;w<=180;w+=30) add(`꽉 쥔 손 손목 ${w}°`,{w,i:F.max,g:180}); for(let g=0;g<360;g+=30) add(`벌린 손 약지 ${g}° 손목 듦`,{g,s:180,w:180}); for(let i=F.open;i<=F.max;i+=14) add(`벌린 손 검지 ${i}°`,{i,s:180}); for(const r of ["thick","thin"]) for(let k=0;k<=5;k++) add(`롤러 ${r} ${k}`,{r,i:F.open+(H.index-F.open)*Math.min(1,k/2),g:180*Math.min(1,.44+.56*k/2),t:k<3?80:80+(H[r]-80)*(k-2)/3}); return P;',
+  },
   carousel: {
     mod: '/src/carousel/assemble.js', data: '/src/carousel/assembly.js', fn: 'buildCarousel',
     // 움직임: 15° 간격으로 90° (네 말이 똑같아서 한 바퀴의 모든 자리를 지남) + 판을 평평하게 한 실험

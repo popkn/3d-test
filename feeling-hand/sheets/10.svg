@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1420" width="1260" height="1420" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="1392" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">느끼는 로봇 손 · 도면 10</text>
+<text x="246.5" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 4 · 서보 2 · 센서 2 · 1463 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0장 기본 차체</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">빅 메인 PCB 2장을 중프레임으로 이음 (메인 PCB 2장보다 큼)</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2 모터</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">DC 4개 · 서보 2개</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.2 경첩</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 5.2 관절</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">후크 43개 (하나에 판 2장씩), 핀 축 4개</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">접촉 2개: 손바닥에 물건이 놓였는지, 엄지가 물건에 닿았는지</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">다섯 가지 움직임의 전 범위와 롤러 두 개 쥐기: check-overlap --sweep</text>
+<rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 손목 모터에 드는 힘</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">하나에 가장 클 때 0.33 kg·cm (굵은 롤러를 들고, 마찰 빼고)</text>
+<rect x="50" y="355" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 서보에 드는 힘</text>
+<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">검지 · 중지 0.33, 엄지 0.15 + 센서 누르기 1.4 kg·cm (서보 4, 마찰 빼고)</text>
+<rect x="50" y="382" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="399.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 약지 · 새끼 모터</text>
+<text x="350.0" y="399.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0.11 kg·cm (마찰 빼고)</text>
+<rect x="50" y="409" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="426.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 넘어짐</text>
+<text x="350.0" y="426.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">모든 자세에서 앞 32° 뒤 39° 옆 25°까지 버팀</text>
+<rect x="50" y="436" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="453.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 구조 부품</text>
+<text x="350.0" y="453.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">263개 (300개 안)</text>
+<rect x="50" y="463" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="480.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
+<text x="350.0" y="480.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선 없음. 설명용 물체 없음. 롤러는 진짜 부품</text>
+<text x="50.0" y="512.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="526" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="541.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="541.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="541.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="548" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="552" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="563.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="563.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">검지 · 중지 서보 (Digital)</text>
+<text x="520.0" y="563.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">206 (폄) ~ 223 (쥠) ~ 262° (꽉)</text>
+<rect x="58" y="576" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="587.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT2</text>
+<text x="160.0" y="587.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">엄지 서보 (Digital)</text>
+<text x="520.0" y="587.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">첫 마디 80 (폄) ~ 20°. 엄지 센서가 눌리면 멈춤 (굵은 롤러 31°, 가는 롤러 22°)</text>
+<rect x="50" y="596" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="600" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="611.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
+<text x="160.0" y="611.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">약지 · 새끼 모터 (DC 130)</text>
+<text x="520.0" y="611.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">크랭크 한 바퀴에 한 번 굽혔다 폄. 가장 굽은 자리에서 버팀</text>
+<rect x="58" y="624" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="635.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M2</text>
+<text x="160.0" y="635.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">벌리기 모터 (DC 130)</text>
+<text x="520.0" y="635.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">크랭크 반 바퀴에 모음 ↔ 벌림. 쥐기 전에는 모음</text>
+<rect x="50" y="644" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="648" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="659.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M3</text>
+<text x="160.0" y="659.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">손목 모터 왼 (DC 130)</text>
+<text x="520.0" y="659.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">M4와 마주 보므로 배선을 서로 반대로</text>
+<rect x="58" y="672" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="683.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M4</text>
+<text x="160.0" y="683.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">손목 모터 오른 (DC 130)</text>
+<text x="520.0" y="683.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">크랭크 반 바퀴에 내림 ↔ 듦</text>
+<rect x="50" y="692" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="696" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="707.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN1</text>
+<text x="160.0" y="707.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">손바닥 접촉 센서</text>
+<text x="520.0" y="707.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">지렛대 끝에 20 g이 놓이면 눌림</text>
+<rect x="58" y="720" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="731.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN2</text>
+<text x="160.0" y="731.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">엄지 접촉 센서</text>
+<text x="520.0" y="731.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">엄지가 물건을 160 g으로 누르면 눌림</text>
+<rect x="50" y="740" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="744" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="755.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="755.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="755.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">받침 뒤 왼쪽 · 스마트폰 조종</text>
+<rect x="58" y="768" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="779.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="779.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 2</text>
+<text x="520.0" y="779.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">받침 밑 앞쪽</text>
+<text x="50.0" y="812.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="828" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="843.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">높이 · 손목 축 y 150</text>
+<text x="60.0" y="858.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">손목 축 y 182, 손가락 뿌리 y 215. 벌리기 모터가 크랭크 위로 지나갈 높이</text>
+<text x="60.0" y="881.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">손가락 묶음 축 · x ±30</text>
+<text x="60.0" y="896.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">x ±40. 가운데에 엄지와 지렛대가 들어감</text>
+<rect x="50" y="904" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="919.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">검지 · 중지 쥐는 각 · 서보 242° (첫 마디 53°)</text>
+<text x="60.0" y="934.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">서보 223° (첫 마디 34°). 바깥 판이 넓어 롤러가 더 높이 얹힘</text>
+<text x="60.0" y="957.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">약지 · 새끼 크랭크 · 모터 축 (5, −45), 16 ~ 55°</text>
+<text x="60.0" y="972.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">모터 축 (-15, -45), -5 ~ 34°. 가장 굽은 자리가 검지 · 중지의 쥐는 각과 같음</text>
+<rect x="50" y="980" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="995.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">새끼 고정 판 · 한 장</text>
+<text x="60.0" y="1010.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">앞 옵션 PCB와 뒤 소4를 띠로 이음. 크랭크가 도는 동안 꼬리의 후크가 그 사이로 지나감</text>
+<text x="60.0" y="1033.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">엄지 · 축 (−75, 25), 첫 마디 60, 막대 50</text>
+<text x="60.0" y="1048.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">축 (-65, 36.2), 첫 마디 50, 막대 40, 막대 축 (-80, 31.2). 80 ~ 20°</text>
+<rect x="50" y="1056" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1071.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">엄지가 닿는 각 · 굵은 31°, 가는 34° (굽힌 각)</text>
+<text x="60.0" y="1086.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">첫 마디 각 굵은 31°, 가는 22° (작을수록 더 굽힘). 두 롤러의 차이가 10°로 커져 실험이 잘 보임</text>
+<text x="60.0" y="1109.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">손바닥 지렛대 · 소7 78mm, 물건 자리 65 : 센서 15</text>
+<text x="60.0" y="1124.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">소12, 물건 자리 80 : 센서 10. 끝에 누름 판을 달아 롤러 가운데 원판이 얹힘</text>
+<rect x="50" y="1132" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1147.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">벌리기 · 크랭크 (−110, 0), 핀 2개, 막대 30</text>
+<text x="60.0" y="1162.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">크랭크 (-135, 0), 핀 1개에 막대 45 두 개를 두 층으로. 0 ~ 15°</text>
+<text x="60.0" y="1185.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">손목 · 막대 70, −6 ~ 50°</text>
+<text x="60.0" y="1200.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">막대 100, 0 ~ 53°. 두 모터가 한 핀을 함께 돌림</text>
+<rect x="50" y="1208" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1223.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">받침 · 메인 PCB 4장 (156 × 236)</text>
+<text x="60.0" y="1238.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">빅 메인 PCB 2장 (158 × 238). 발 8개</text>
+<text x="60.0" y="1261.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">굵은 · 가는 롤러 · 원판 4개씩</text>
+<text x="60.0" y="1276.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">원판 5개씩. 가운데 원판이 엄지와 지렛대에 닿음</text></svg>
