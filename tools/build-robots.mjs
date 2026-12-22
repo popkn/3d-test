@@ -51,6 +51,7 @@ const ROBOTS = {
   'drawing-robot': async () => (await imp('src/drawing-robot/assembly.js')).default.map((a) => a.id),
   chameleon: async () => { const m = await imp('src/chameleon/assembly.js'); return [...m.default, ...m.EXPERIMENT].map((a) => a.id); },
   'sorting-conveyor': async () => (await imp('src/sorting-conveyor/assembly.js')).default.map((a) => a.id),
+  'palletizer-arm': async () => (await imp('src/palletizer-arm/assembly.js')).default.map((a) => a.id),
   train: async () => {
     const { A } = (await imp('src/train/tree.js')).buildTrainTree();
     return [...A.parts.map((p) => p.pid), ...A.fastens.flatMap((f) => [f.item, f.nut]).filter(Boolean)];
