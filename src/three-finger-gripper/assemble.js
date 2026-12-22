@@ -180,7 +180,7 @@ export async function buildThreeFingerGripper(loadPart, onProgress, { merge = fa
       pivots[n].position.set(...flat(p));
       pivots[n].rotation.y = -(a - restGrip[n][1]) * DEG;
     }
-    spin(0, k.d - T.open);
+    spin(0, T.open - k.d);
     moved();
     return getGrip();
   }

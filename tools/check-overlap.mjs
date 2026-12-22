@@ -180,7 +180,7 @@ const ROBOTS = {
   },
   chameleon: {
     mod: '/src/chameleon/assemble.js', data: '/src/chameleon/assembly.js', fn: 'buildChameleon',
-    // 움직임: 두 혀 서보 16 ~ 46° (5° 간격, 차이 20° 안쪽) × X자 2칸 · 3칸(실험)
+    // 움직임: 두 혀 서보 16 ~ 44° (5° 간격, 차이 20° 안쪽) × X자 2칸 · 3칸(실험)
     poses: 'const P=[], T=D.TRACK.tongue; for(const x of [false,true]) for(let l=T.in; l<=T.out; l+=5) for(let r=T.in; r<=T.out; r+=5) if(Math.abs(l-r)<=T.aim) P.push({label:`${x?"실험 · ":""}혀 ${l}° ${r}°`, set:()=>{ e.setExperiment(x); e.setTongue(l,r); }}); return P;',
   },
   'sorting-conveyor': {

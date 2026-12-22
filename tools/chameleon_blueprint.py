@@ -229,7 +229,7 @@ CF, CT = DT + 78, DT + 79.6         # 140.0 · 141.6 머리 천장 (서보가 �
 HY = CF - 35 - 23.4         # 81.6 서보 허브 아랫면 = 혀 1층의 윗면. 층은 1.6씩 내려감
 SX, SZ = 40.0, -60.0        # 혀 서보 축 (±40, −60)
 RA, HB = 40.0, 30.0         # 서보 팔 · X자 막대의 반 길이
-A_IN, A_OUT = 16, 46        # 서보 팔이 안쪽으로 오므린 각 (앞 0°): 접음 · 폄
+A_IN, A_OUT = 16, 44        # 서보 팔이 안쪽으로 오므린 각 (앞 0°): 접음 · 폄
 AIM = 20                    # 두 각의 차이 한도
 def tongue(l, r, n=2):
     """왼 · 오른 팔이 안쪽으로 l° · r° 오므렸을 때의 혀. 점 = (x, 서보 축에서 앞으로 u)"""
@@ -387,7 +387,7 @@ for sx, sd, e, g in ((-1.0, '왼', K0['L'], 'armL'), (1.0, '오른', K0['R'], 'a
             add_spacer(S4, (x, CF, z), DN, 35, f'서보 기둥 {sd}', nut_face=(x, CT, z), exp=(0, 50, 0))
             fasten_bolt(S4, (x, HY + 21.0, z), DN, 2.4, f'서보 귀 {sd} 체결', nut=False)
     add(S4, 'wheel-guide-30-servo', f'서보 허브 {sd} (휠가이드 서보)', (X, HY + 4, SZ), (30, 8, 30), WHITE, 'disc', '서보 출력축에 끼움', axis=1, origin=(X, HY, SZ), xdir=D, up=UP, exp=(10 * sx, 14, 0), group=g, h='서보 출력축에 끼움')
-    if sx < 0: at = bar('frame-s7-pcb', '왼 서보 팔 (소7 68mm PCB)', o, e, Y1, 20, exp=(-10, 6, -10), group=g, note='축에서 관절 구멍까지 40')
+    if sx < 0: at = bar('frame-s7-pcb', '왼 서보 팔 (소7 68mm PCB)', o, e, Y1, 10, exp=(-10, 6, -10), group=g, note='축에서 관절 구멍까지 40')
     else:
         at = bar('frame-option-pcb', '오른 서보 팔 (옵션 PCB)', o, e, Y1, 15, -5.0, exp=(10, 6, -10), group=g, note='끝을 한 층 낮춰 X자 막대 두 장이 위아래로 만나게 함')
         bar('frame-option-pcb', '오른 서보 팔 끝 (옵션 PCB)', o, e, Y2, 25, -5.0, exp=(10, 0, -14), group=g, note='축에서 관절 구멍까지 40')

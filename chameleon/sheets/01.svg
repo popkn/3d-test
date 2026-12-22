@@ -473,6 +473,7 @@
 <rect x="394.6" y="45.8" width="6.1" height="14.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>머리 밑 오른 벽 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="419.1" y="-124.6" width="20.2" height="102.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>눈 오른 (휠가이드 40 노랑) (wheel-guide-40-yellow)</title></rect>
 <rect x="440.1" y="-111.2" width="20.2" height="75.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>눈동자 오른 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></rect>
+<polygon points="126.5,13.7 193.3,13.7 193.3,17.7 126.5,17.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 서보 팔 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="151.9" y="-7.6" width="15.9" height="29.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 허브 왼 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="152.6" y="1.5" width="14.7" height="6.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 허브 왼 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="340.2" y="-3.5" width="15.9" height="29.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 허브 오른 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
@@ -518,7 +519,6 @@
 <rect x="399.4" y="19.9" width="19.0" height="15.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 다리 오른 벽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="409.8" y="20.5" width="6.1" height="14.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 다리 오른 벽 체결 (M3 너트) (nut-m3)</title></rect>
 <polygon points="321.8,13.7 392.0,13.7 392.0,17.7 321.8,17.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른 서보 팔 (옵션 PCB) (frame-option-pcb)</title></polygon>
-<polygon points="133.4,13.7 200.3,13.7 200.3,17.7 133.4,17.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 서보 팔 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="333.3" y="9.9" width="15.9" height="19.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 서보 팔 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="333.9" y="21.8" width="14.7" height="6.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 서보 팔 이음 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="357.6" y="9.9" width="15.9" height="19.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 서보 팔 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -898,6 +898,7 @@
 <rect x="591.1" y="-100.1" width="101.1" height="83.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>혀 서보 왼 OUT1 (서보모터) (servo-digital)</title></rect>
 <rect x="578.5" y="-6.6" width="75.8" height="20.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>서보 허브 왼 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
 <rect x="607.1" y="-7.6" width="18.7" height="29.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 축 고정 왼 (볼트 2.6×10) (bolt-m26x10)</title></rect>
+<polygon points="506.7,13.7 677.5,13.7 677.5,17.7 506.7,17.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 서보 팔 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="584.1" y="-7.6" width="15.9" height="29.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 허브 왼 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="584.8" y="1.5" width="14.7" height="6.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 허브 왼 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="621.1" y="59.4" width="15.9" height="19.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>몸 바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -918,7 +919,6 @@
 <rect x="1022.4" y="119.9" width="25.3" height="16.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엉덩이 기둥 (서포트 10) (support-spacer)</title></rect>
 <rect x="1012.3" y="120.6" width="6.1" height="14.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>엉덩이 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="1036.6" y="120.0" width="19.0" height="15.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>엉덩이 무늬 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<polygon points="482.4,13.7 653.2,13.7 653.2,17.7 482.4,17.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 서보 팔 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="511.0" y="8.9" width="16.4" height="20.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 팔 관절 (후크 S35) (s-hook-35)</title></rect>
 <rect x="471.7" y="12.9" width="16.4" height="20.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>X자 1칸 왼 앞 (후크 S35) (s-hook-35)</title></rect>
 <rect x="432.3" y="12.9" width="16.4" height="20.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>X자 2칸 왼 앞 (후크 S35) (s-hook-35)</title></rect>
@@ -1793,7 +1793,7 @@
 <circle cx="341.2" cy="328.5" r="8.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>오른 서보 팔 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="365.5" cy="321.5" r="8.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>오른 서보 팔 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="180.8" cy="279.9" r="8.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 팔 관절 (후크 S35) (s-hook-35)</title></circle>
-<polygon points="133.4,408.3 180.8,243.1 200.3,248.6 152.9,413.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 서보 팔 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="126.5,432.6 173.9,267.4 193.3,272.9 145.9,438.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 서보 팔 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <polygon points="321.8,297.3 365.5,284.7 392.0,377.1 348.2,389.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른 서보 팔 (옵션 PCB) (frame-option-pcb)</title></polygon>
 <rect x="55.3" y="329.1" width="45.5" height="20.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 다리 왼 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="55.3" y="404.9" width="45.5" height="20.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 다리 왼 (L자 2×2) (l-frame-2x2)</title></rect>

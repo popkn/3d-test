@@ -102,9 +102,16 @@ export async function buildWaveBoat(loadPart, onProgress, { merge = false } = {}
   const at = { crankL: T.axes[0], crankR: T.axes[1], rodL: rest.pins[0], rodR: rest.pins[1], arm: T.pivot, hull: [rest.x, rest.y] };
   for (const [k, p] of Object.entries(at)) pivot(k).position.set(p[0], p[1], 0);
 
+  const crankHubs = [];
+
   for (const a of ASSEMBLY) {
-    const { holder: h } = placePart(a, mods, shared);
+    const { holder: h, handles } = placePart(a, mods, shared);
     let parent = groups[a.s] ??= new THREE.Group();
+    // 모터 허브(모델 축 +Y)가 세계 Z를 볼 때의 부호. i = 0 왼쪽 모터, 1 오른쪽 모터
+    for (const { hub } of (a.id.startsWith('dc-motor') && handles?.hubs) || []) {
+      const v = new THREE.Vector3(0, 1, 0).applyQuaternion(hub.quaternion.clone().premultiply(h.quaternion));
+      crankHubs.push({ spin: hub.userData.spin, sign: Math.sign(v.z), i: a.c[0] < 0 ? 0 : 1 });
+    }
     (order[a.s] ??= []).push(h);
     if (a.group) {
       if (!pivots[a.group]) throw new Error(`모르는 묶음: ${a.group} (${a.n})`);
@@ -157,6 +164,7 @@ export async function buildWaveBoat(loadPart, onProgress, { merge = false } = {}
       pivots[`rod${k}`].position.set(p.pins[i][0], p.pins[i][1], 0);
       pivots[`rod${k}`].rotation.z = dir(p.pins[i], p.ends[i]) - dir(rest.pins[i], rest.ends[i]);
     });
+    for (const m of crankHubs) m.spin.rotation.y = m.sign * (cranks[m.i] - T.rest) * DEG;
     pivots.arm.rotation.z = dir(T.pivot, [p.x, p.y]) - dir(T.pivot, [rest.x, rest.y]);
     pivots.hull.position.set(p.x, p.y, 0);
     pivots.hull.rotation.z = p.tilt * DEG;

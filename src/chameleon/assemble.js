@@ -175,7 +175,7 @@ export async function buildChameleon(loadPart, onProgress, { merge = false } = {
 
   const spin = (i, deg) => { const h = servos[i]?.hub?.userData?.spin; if (h) h.rotation.y = deg * DEG; };
 
-  // 왼 · 오른 혀 서보가 안쪽으로 오므린 각도 (°, 16 = 접음, 46 = 폄, 두 각의 차이는 20까지). 돌려주는 값 = 혀 끝 [x, 앞으로 u] mm와 겨눈 각
+  // 왼 · 오른 혀 서보가 안쪽으로 오므린 각도 (°, 16 = 접음, 44 = 폄, 두 각의 차이는 20까지). 돌려주는 값 = 혀 끝 [x, 앞으로 u] mm와 겨눈 각
   function setTongue(l, r) {
     tongue = limitTongue(l, r, T);
     const { p, at } = links(...tongue, T.cells + (experiment ? 1 : 0));

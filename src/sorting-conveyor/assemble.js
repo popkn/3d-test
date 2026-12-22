@@ -104,12 +104,18 @@ export async function buildSortingConveyor(loadPart, onProgress, { merge = false
   const base = Object.fromEntries(Object.entries(pivots).map(([k, g]) => [k, g.position.clone()]));      // 조립 자세에서 묶음의 자리
   pivots.aim.add(pivots.inL, pivots.inR);
 
-  const servos = [];
+  const servos = [], wheelHubs = [];
+  const MOTOR_WHEEL = [[/^입구 모터 왼/, 'inL'], [/^입구 모터 오른/, 'inR'], [/^출구 모터 가운데/, 'outC'], [/^출구 모터 왼/, 'outL'], [/^출구 모터 오른/, 'outR']];
 
   for (const a of ASSEMBLY) {
     const { holder: h, handles } = placePart(a, mods, shared);
     let parent = groups[a.s] ??= new THREE.Group();
     if (a.id === 'servo-digital') servos.push(handles);      // [길 바꾸기]
+    // 바퀴 모터 허브(모델 축 +Y)가 세계 Y를 볼 때의 부호
+    for (const { hub } of (a.id.startsWith('dc-motor') && handles?.hubs) || []) {
+      const v = new THREE.Vector3(0, 1, 0).applyQuaternion(hub.quaternion.clone().premultiply(h.quaternion));
+      wheelHubs.push({ spin: hub.userData.spin, sign: Math.sign(v.y), k: MOTOR_WHEEL.find(([re]) => re.test(a.n))[1] });
+    }
     (order[a.s] ??= []).push(h);
     if (a.group) {
       if (!pivots[a.group]) throw new Error(`모르는 묶음: ${a.group} (${a.n})`);
@@ -165,9 +171,10 @@ export async function buildSortingConveyor(loadPart, onProgress, { merge = false
     return aimDeg;
   }
 
-  // 바퀴 다섯 개를 돌린 각 (°, 위에서 보아 시계 방향 +). 상자를 앞으로 보낼 때 왼쪽에 닿는 바퀴는 +, 오른쪽에 닿는 바퀴는 -
+  // 바퀴 다섯 개를 돌린 각 (°, 위에서 보아 시계 반대 방향 +). 상자를 앞으로 보낼 때 왼쪽에 닿는 바퀴는 +, 오른쪽에 닿는 바퀴는 -
   function setWheels(deg) {
-    for (const k of Object.keys(wheelDeg)) if (deg[k] !== undefined) pivots[k].rotation.y = -(wheelDeg[k] = deg[k]) * DEG;
+    for (const k of Object.keys(wheelDeg)) if (deg[k] !== undefined) pivots[k].rotation.y = (wheelDeg[k] = deg[k]) * DEG;
+    for (const m of wheelHubs) m.spin.rotation.y = m.sign * wheelDeg[m.k] * DEG;
     moved();
   }
 

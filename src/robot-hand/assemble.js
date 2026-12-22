@@ -161,7 +161,7 @@ export async function buildRobotHand(loadPart, onProgress, { merge = false } = {
       g.position.set(...world(k[n][0]));
       g.rotation.x = -(k[n][1] - rest[n][1]) * DEG;
     }
-    spin(key === 'A' ? 0 : 1, now[key] - T.open);
+    spin(key === 'A' ? 0 : 1, T.open - now[key]);
   }
 
   // 두 서보 각도 (°, 206 = 폄, 234 = 절반, 262 = 쥠). a = 검지 · 중지, b = 약지 · 새끼 · 엄지. 돌려주는 값 = 막은 뒤의 두 각도

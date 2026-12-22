@@ -17,6 +17,8 @@ const KEYS = Object.keys(STOPS);
 const NAMES = { rock: '바위', scissors: '가위', paper: '보', four: '네 번째' };
 const RODS = ['crank', 'rod', 'c1', 'c2', 'trod'];      // 서보의 힘을 마디까지 보내는 막대
 
+// 서보에 넣는 값: 허브를 반 바퀴 돌려 끼워서, 팔 각도에서 180°를 뺀 값 (서보는 0 ~ 180°만 돈다)
+const servoText = (x) => `${Math.round(x - 180)}°`;
 // 두 서보의 자리 → 모양 이름
 const nameOf = (a, b) => NAMES[Object.keys(SHAPES).find((k) => SHAPES[k][0] === a && SHAPES[k][1] === b)] || '중간 모양';
 const nearest = (d) => KEYS.reduce((m, k) => (Math.abs(T[k] - d) < Math.abs(T[m] - d) ? k : m));
@@ -144,8 +146,8 @@ function handFn(e) {
         { type: 'actions', items: [{ id: 'game', label: '가위바위보', hot: true }, { id: 'all', label: '모든 모양 보기' }] },
         { type: 'toggles', items: [{ id: 'show', label: '막대 보기' }] },
         { type: 'note', text: note() },
-        { type: 'bar', id: 's1', label: '서보 1', col: 'ca', min: T.open, max: T.close, step: 1, fmt: (x) => `${Math.round(x)}°` },
-        { type: 'bar', id: 's2', label: '서보 2', col: 'cb', min: T.open, max: T.close, step: 1, fmt: (x) => `${Math.round(x)}°` },
+        { type: 'bar', id: 's1', label: '서보 1', col: 'ca', min: T.open, max: T.close, step: 1, fmt: servoText },
+        { type: 'bar', id: 's2', label: '서보 2', col: 'cb', min: T.open, max: T.close, step: 1, fmt: servoText },
         { type: 'bar', id: 'shape', label: '모양', col: 'ca', min: 0, max: 9, step: 1, fmt: (x) => (x >= 9 ? '바꾸는 중' : nameOf(KEYS[Math.floor(x / 3)], KEYS[x % 3])) },
         { type: 'bar', id: 'made', label: '만든 모양', col: 'cb', min: 0, max: 9, step: 1, fmt: (x) => `${x}가지` },
       ];
@@ -203,7 +205,7 @@ function handFn(e) {
     },
     live,
     stats: () => [
-      ['두 서보', `${Math.round(live.s1)}° · ${Math.round(live.s2)}°`],
+      ['두 서보', `${servoText(live.s1)} · ${servoText(live.s2)}`],
       ['모양', live.shape >= 9 ? '바꾸는 중' : nameOf(KEYS[Math.floor(live.shape / 3)], KEYS[live.shape % 3])],
       ['만든 모양', `${live.made}가지`],
     ],
