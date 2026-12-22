@@ -7,9 +7,10 @@ const http = require('node:http'), fs = require('node:fs'), path = require('node
 const root = path.resolve(__dirname, '..'), www = path.join(root, 'www'), out = path.join(root, 'robots/thumbs');
 const only = process.argv.slice(2);
 // 완성 상태 그대로는 무슨 로봇인지 잘 안 보이는 로봇: 기능 조작에서 버튼을 눌러 자세를 잡고 찍는다
-// press = 누를 버튼, wait = 움직임이 끝날 때까지(ms), dir = 카메라 방향 (로봇 앞 = -z)
+// press = 누를 버튼 (없으면 기능 조작의 첫 자세 그대로), wait = 움직임이 끝날 때까지(ms), dir = 카메라 방향 (로봇 앞 = -z)
 const POSE = {
   elephant: { press: '코 말기', wait: 8000, dir: [1.3, 0.4, -1.2] },
+  crocodile: { wait: 1000, dir: [1.4, 0.45, -1.1] },
   excavator: { press: '들어 올리기', wait: 5000, dir: [1.1, 0.35, -1.1] },
 };
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
@@ -36,7 +37,7 @@ const server = http.createServer((q, s) => {
     // 조립 단계가 있으면 완성 상태(마지막 단계), 없으면 기능 조작 화면 그대로
     const pose = POSE[id];
     if (pose) {
-      await p.getByText(pose.press, { exact: true }).click();
+      if (pose.press) await p.getByText(pose.press, { exact: true }).click();
       await p.waitForTimeout(pose.wait);
     } else if (await p.isVisible('#modeSw [data-to="asm"]')) {
       await p.click('#modeSw [data-to="asm"]');
