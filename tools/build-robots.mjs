@@ -35,6 +35,7 @@ const ROBOTS = {
   'fire-truck': async () => (await imp('src/fire-truck/assembly.js')).default.map((a) => a.id),
   'scissor-lift': async () => (await imp('src/scissor-lift/assembly.js')).default.map((a) => a.id),
   mantis: async () => (await imp('src/mantis/assembly.js')).default.map((a) => a.id),
+  'drum-panda': async () => (await imp('src/drum-panda/assembly.js')).default.map((a) => a.id),
   caterpillar: async () => (await imp('src/caterpillar/assembly.js')).default.map((a) => a.id),
   train: async () => {
     const { A } = (await imp('src/train/tree.js')).buildTrainTree();
