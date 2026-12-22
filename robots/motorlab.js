@@ -5,7 +5,7 @@ import { loadPart } from 'virtual:parts';
 const COUNTS = [1, 2, 3, 4, 5, 6].map((n) => [String(n), `${n}개`]);
 const KINDS = [['base', '기본 움직임'], ['hand', '손 움직임']];
 const kindOf = (m) => ('BD'.includes(m.code[0]) ? 'hand' : 'base');
-export const meta = { id: 'motorlab', name: '모터 메커니즘', mods: COUNTS.length, fnOnly: true };
+export const meta = { id: 'motorlab', name: '손 모터 메커니즘', mods: COUNTS.length, fnOnly: true };
 
 export async function makeAdapter(ctx) {
   const lab = await buildMotor1(loadPart, ctx.onProgress);
@@ -19,7 +19,7 @@ export async function makeAdapter(ctx) {
     mods: COUNTS.map(([id, name]) => ({ no: id, name: `모터 ${name}`, short: `모터 ${name}` })),
     pose() {}, setExplode() {}, setHidden() {},
     stepName: () => '모터 1~6개로 움직이는 메커니즘',
-    stepShort: () => '모터 메커니즘',
+    stepShort: () => '손 모터 메커니즘',
     modOfStep: () => 0,
     focus: () => start.box.getCenter(new THREE.Vector3()),
   };
