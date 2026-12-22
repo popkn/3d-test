@@ -173,6 +173,11 @@ const ROBOTS = {
     // 움직임: 두 크랭크의 박자 차이 0 · 90 · 180 · 270° × 한 바퀴 (15° 간격)
     poses: 'const P=[]; for(const d of [0,90,180,270]) for(let a=0; a<360; a+=15) P.push({label:`크랭크 ${a}° · 박자 차이 ${d}°`, set:()=>e.setCranks(a, a+d)}); return P;',
   },
+  'drawing-robot': {
+    mod: '/src/drawing-robot/assemble.js', data: '/src/drawing-robot/assembly.js', fn: 'buildDrawingRobot',
+    // 움직임: 그리는 네모 안 13 × 13자리 (5 mm 간격) + 꼭짓점만 이은 네모 (변마다 8자리)
+    poses: 'const P=[], T=D.TRACK.draw, [x0,x1,d0,d1]=T.box; for(let x=x0; x<=x1; x+=5) for(let d=d0; d<=d1; d+=5) P.push({label:`펜 (${x}, ${d})`, set:()=>e.setPen(x,d)}); const c=[[x0,d0],[x1,d0],[x1,d1],[x0,d1],[x0,d0]].map((p)=>e.setPen(...p)); for(let i=0;i<4;i++) for(let k=1;k<8;k++) P.push({label:`꼭짓점만 ${i+1}변 ${k}/8`, set:()=>e.setArms(c[i].left+(c[i+1].left-c[i].left)*k/8, c[i].right+(c[i+1].right-c[i].right)*k/8)}); return P;',
+  },
   carousel: {
     mod: '/src/carousel/assemble.js', data: '/src/carousel/assembly.js', fn: 'buildCarousel',
     // 움직임: 15° 간격으로 90° (네 말이 똑같아서 한 바퀴의 모든 자리를 지남) + 판을 평평하게 한 실험

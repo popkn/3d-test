@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1010" width="1260" height="1010" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="982" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">그림 그리는 로봇 · 도면 08</text>
+<text x="262.7" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · 서보 2 · 센서 0 · 1437 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0.1 · 0.7 기본 받침</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">메인 PCB 2장을 앞뒤로 이음</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.6 모터</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">DC 모터 0개. 달리는 로봇이 아니라 서보로만 움직임</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.2 경첩</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">네모 60 × 60 안 13 × 13자리: check-overlap --sweep</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 서보가 도는 각</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">왼 47 ~ 134° · 오른 54 ~ 125°</text>
+<rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 막대 사이 각</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">가장 작을 때 48°. 꺾여 굳지 않음</text>
+<rect x="50" y="355" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 네모가 휘는 정도</text>
+<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">꼭짓점만 4.7 mm · 변마다 4번 0.4 mm</text>
+<rect x="50" y="382" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="399.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 넘어짐</text>
+<text x="350.0" y="399.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">앞 30° 뒤 42° 옆 28°까지 기울어도 버팀</text>
+<rect x="50" y="409" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="426.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 5.2 후크 S35</text>
+<text x="350.0" y="426.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3개. 모두 맞닿은 2장</text>
+<rect x="50" y="436" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="453.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
+<text x="350.0" y="453.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선, 펜, 종이, 그린 선 없음</text>
+<text x="50.0" y="485.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="499" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="514.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="514.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="514.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="521" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="525" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="536.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="536.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">왼 어깨 서보 (Digital)</text>
+<text x="520.0" y="536.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">47° ~ 134°. 90° = 팔이 왼쪽에서 앞으로 30°</text>
+<rect x="58" y="549" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="560.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT2</text>
+<text x="160.0" y="560.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">오른 어깨 서보 (Digital)</text>
+<text x="520.0" y="560.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">54° ~ 125°. 90° = 팔이 오른쪽에서 앞으로 50°</text>
+<rect x="50" y="569" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="573" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="584.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="584.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="584.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">허리 뒤 · 스마트폰 조종</text>
+<rect x="58" y="597" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="608.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="608.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 2</text>
+<text x="520.0" y="608.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">받침 밑 뒤쪽</text>
+<text x="50.0" y="641.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="657" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="672.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">서보 축 · (±20, z −62)</text>
+<text x="60.0" y="687.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">(±20, z −60). 가슴 바닥 구멍에 맞춤</text>
+<text x="60.0" y="710.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">팔 높이 · y 약 40</text>
+<text x="60.0" y="725.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">맨 윗층 46. 서보는 가슴 바닥에서 서포트 35로 매닮</text>
+<rect x="50" y="733" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="748.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">오른 서보 팔 · 소7 78mm + 소4</text>
+<text x="60.0" y="763.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">소7 68mm + 소4. 팔꿈치 후크 머리가 윗 막대에 닿지 않음. 길이 60은 같음</text>
+<text x="60.0" y="786.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">펜 자리 · 가운데 관절에서 20</text>
+<text x="60.0" y="801.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">20.6. 막대 끝에 붙인 집게 두께만큼</text>
+<rect x="50" y="809" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="824.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">펜 집게 · L자 2×2 네 개</text>
+<text x="60.0" y="839.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">L자 2×1 두 개와 소3 띠 네 장. 막대 위와 아래 두 높이에서 지름 10 안팎의 펜을 잡음</text>
+<text x="60.0" y="862.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">어깨 · 120도로 비스듬하게</text>
+<text x="60.0" y="877.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">넓은 어깨 판 양 끝에 하얀 덮개를 120도로 매닮</text>
+<rect x="50" y="885" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="900.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">모자 · 한쪽으로 기울임</text>
+<text x="60.0" y="915.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">옆으로 10 치우쳐 얹고 한쪽에 하얀 판을 120도로 늘어뜨림</text>
+<text x="60.0" y="938.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">종이 자리 · 없음</text>
+<text x="60.0" y="953.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">받침 앞에 중16 막대 2개. 폭 118 안에 종이를 밀어 넣어 늘 같은 자리에 둠</text></svg>

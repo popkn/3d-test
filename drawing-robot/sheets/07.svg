@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 960" width="1300" height="960" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1272" height="932" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1272" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">그림 그리는 로봇 · 도면 07</text>
+<text x="262.7" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">두 팔과 펜의 자리 · 네모 그리기 실험</text>
+<text x="1272.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">왼 어깨 OUT1 · 오른 어깨 OUT2</text>
+<text x="40.0" y="96.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">① 위에서 본 두 팔 (위쪽이 종이). 주황 = 왼 서보 팔, 파랑 = 오른 서보 팔, 검은 점 = 펜</text>
+<line x1="172.5" y1="223.8" x2="247.5" y2="223.8" stroke="#c3cad6" stroke-width="2" stroke-linecap="round"/>
+<line x1="247.5" y1="223.8" x2="247.5" y2="148.8" stroke="#c3cad6" stroke-width="2" stroke-linecap="round"/>
+<line x1="247.5" y1="148.8" x2="172.5" y2="148.8" stroke="#c3cad6" stroke-width="2" stroke-linecap="round"/>
+<line x1="172.5" y1="148.8" x2="172.5" y2="223.8" stroke="#c3cad6" stroke-width="2" stroke-linecap="round"/>
+<polyline points="172.5,223.8 180.3,222.2 188.1,221.1 195.7,220.3 203.3,220.0 210.9,219.9 218.3,220.1 225.7,220.6 233.0,221.4 240.3,222.4 247.5,223.8 247.5,223.8 248.2,215.5 248.7,207.2 249.2,199.0 249.5,190.9 249.6,183.0 249.6,175.4 249.4,168.1 249.0,161.2 248.4,154.8 247.5,148.8 247.5,148.8 240.1,147.4 232.6,146.4 225.1,145.6 217.6,145.2 210.0,145.0 202.5,145.2 195.0,145.6 187.4,146.4 179.9,147.4 172.5,148.7 172.5,148.7 170.3,155.2 168.6,162.2 167.4,169.5 166.8,177.1 166.6,184.9 167.0,192.9 167.8,200.8 169.1,208.7 170.6,216.4 172.5,223.8" fill="none" stroke="#d92525" stroke-width="2"/>
+<line x1="298.1" y1="289.4" x2="227.2" y2="202.1" stroke="#2fae67" stroke-width="7" stroke-linecap="round"/>
+<line x1="138.4" y1="271.2" x2="237.0" y2="194.4" stroke="#e0a800" stroke-width="7" stroke-linecap="round"/>
+<line x1="185.0" y1="330.0" x2="138.4" y2="271.2" stroke="#d9542b" stroke-width="8" stroke-linecap="round"/>
+<line x1="235.0" y1="330.0" x2="298.1" y2="289.4" stroke="#2f6fd6" stroke-width="8" stroke-linecap="round"/>
+<circle cx="185.0" cy="330.0" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.3"/>
+<circle cx="235.0" cy="330.0" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.3"/>
+<circle cx="138.4" cy="271.2" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.3"/>
+<circle cx="227.2" cy="202.1" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.3"/>
+<circle cx="298.1" cy="289.4" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.3"/>
+<circle cx="247.5" cy="186.2" r="6" fill="#1d2230"/>
+<text x="210.0" y="366.0" font-size="11.5" fill="#1d2230" font-weight="700" text-anchor="middle">꼭짓점 4개의 각도만 이었을 때</text>
+<line x1="552.5" y1="223.8" x2="627.5" y2="223.8" stroke="#c3cad6" stroke-width="2" stroke-linecap="round"/>
+<line x1="627.5" y1="223.8" x2="627.5" y2="148.8" stroke="#c3cad6" stroke-width="2" stroke-linecap="round"/>
+<line x1="627.5" y1="148.8" x2="552.5" y2="148.8" stroke="#c3cad6" stroke-width="2" stroke-linecap="round"/>
+<line x1="552.5" y1="148.8" x2="552.5" y2="223.8" stroke="#c3cad6" stroke-width="2" stroke-linecap="round"/>
+<polyline points="552.5,223.8 553.5,223.7 554.4,223.7 555.3,223.7 556.3,223.7 557.2,223.7 558.2,223.7 559.1,223.7 560.0,223.7 561.0,223.7 561.9,223.7 561.9,223.7 562.8,223.7 563.8,223.7 564.7,223.7 565.7,223.7 566.6,223.7 567.5,223.7 568.5,223.7 569.4,223.7 570.3,223.7 571.2,223.7 571.2,223.7 572.2,223.7 573.1,223.7 574.1,223.7 575.0,223.7 576.0,223.7 576.9,223.7 577.8,223.7 578.8,223.7 579.7,223.7 580.6,223.7 580.6,223.7 581.6,223.7 582.5,223.7 583.5,223.7 584.4,223.7 585.3,223.7 586.3,223.7 587.2,223.7 588.1,223.7 589.1,223.7 590.0,223.8 590.0,223.8 590.9,223.7 591.9,223.7 592.8,223.7 593.8,223.7 594.7,223.7 595.6,223.7 596.6,223.7 597.5,223.7 598.4,223.7 599.4,223.7 599.4,223.7 600.3,223.7 601.2,223.7 602.2,223.7 603.1,223.7 604.1,223.7 605.0,223.7 605.9,223.7 606.9,223.7 607.8,223.7 608.8,223.8 608.8,223.8 609.7,223.7 610.6,223.7 611.5,223.7 612.5,223.7 613.4,223.7 614.4,223.7 615.3,223.7 616.2,223.7 617.2,223.7 618.1,223.7 618.1,223.7 619.1,223.7 620.0,223.7 620.9,223.7 621.8,223.7 622.8,223.7 623.7,223.7 624.7,223.7 625.6,223.7 626.6,223.7 627.5,223.8 627.5,223.8 627.5,222.8 627.5,221.9 627.5,221.0 627.5,220.0 627.5,219.1 627.5,218.1 627.5,217.2 627.5,216.3 627.5,215.3 627.5,214.4 627.5,214.4 627.5,213.4 627.5,212.5 627.5,211.6 627.5,210.6 627.5,209.7 627.5,208.7 627.5,207.8 627.5,206.9 627.5,205.9 627.5,205.0 627.5,205.0 627.5,204.1 627.5,203.1 627.5,202.2 627.5,201.2 627.5,200.3 627.5,199.4 627.5,198.4 627.5,197.5 627.5,196.6 627.5,195.6 627.5,195.6 627.5,194.7 627.5,193.7 627.5,192.8 627.5,191.8 627.5,190.9 627.5,190.0 627.5,189.0 627.5,188.1 627.5,187.2 627.5,186.2 627.5,186.2 627.5,185.3 627.5,184.3 627.5,183.4 627.5,182.4 627.5,181.5 627.5,180.6 627.5,179.6 627.5,178.7 627.5,177.8 627.5,176.9 627.5,176.9 627.5,175.9 627.5,175.0 627.5,174.0 627.5,173.1 627.5,172.1 627.5,171.2 627.5,170.2 627.5,169.3 627.5,168.4 627.5,167.5 627.5,167.5 627.5,166.5 627.5,165.6 627.5,164.6 627.5,163.7 627.5,162.7 627.5,161.8 627.5,160.9 627.5,159.9 627.5,159.0 627.5,158.1 627.5,158.1 627.5,157.1 627.5,156.2 627.6,155.2 627.6,154.2 627.6,153.3 627.6,152.4 627.6,151.4 627.5,150.5 627.5,149.6 627.5,148.8 627.5,148.8 626.6,148.7 625.6,148.7 624.7,148.7 623.8,148.7 622.8,148.7 621.9,148.7 620.9,148.7 620.0,148.7 619.1,148.7 618.1,148.8 618.1,148.8 617.2,148.7 616.3,148.7 615.3,148.7 614.4,148.7 613.4,148.7 612.5,148.7 611.6,148.7 610.6,148.7 609.7,148.7 608.8,148.7 608.8,148.7 607.8,148.7 606.9,148.7 605.9,148.7 605.0,148.7 604.1,148.7 603.1,148.7 602.2,148.7 601.3,148.7 600.3,148.7 599.4,148.8 599.4,148.8 598.4,148.7 597.5,148.7 596.6,148.7 595.6,148.7 594.7,148.7 593.8,148.7 592.8,148.7 591.9,148.7 590.9,148.7 590.0,148.8 590.0,148.8 589.1,148.7 588.1,148.7 587.2,148.7 586.3,148.7 585.3,148.7 584.4,148.7 583.4,148.7 582.5,148.7 581.6,148.7 580.6,148.8 580.6,148.8 579.7,148.7 578.7,148.7 577.8,148.7 576.9,148.7 575.9,148.7 575.0,148.7 574.1,148.7 573.1,148.7 572.2,148.7 571.2,148.7 571.2,148.7 570.3,148.7 569.4,148.7 568.4,148.7 567.5,148.7 566.6,148.7 565.6,148.7 564.7,148.7 563.7,148.7 562.8,148.7 561.9,148.8 561.9,148.8 560.9,148.7 560.0,148.7 559.1,148.7 558.1,148.7 557.2,148.7 556.2,148.7 555.3,148.7 554.4,148.7 553.4,148.7 552.5,148.7 552.5,148.7 552.4,149.6 552.4,150.5 552.4,151.4 552.4,152.4 552.4,153.3 552.4,154.2 552.4,155.2 552.4,156.2 552.4,157.1 552.5,158.1 552.5,158.1 552.5,159.0 552.4,159.9 552.4,160.9 552.4,161.8 552.4,162.7 552.4,163.7 552.4,164.6 552.4,165.6 552.5,166.5 552.5,167.5 552.5,167.5 552.5,168.4 552.4,169.3 552.4,170.3 552.4,171.2 552.4,172.1 552.4,173.1 552.4,174.0 552.4,175.0 552.5,175.9 552.5,176.9 552.5,176.9 552.5,177.8 552.4,178.7 552.4,179.7 552.4,180.6 552.4,181.5 552.4,182.5 552.4,183.4 552.4,184.4 552.5,185.3 552.5,186.2 552.5,186.2 552.5,187.2 552.4,188.1 552.4,189.1 552.4,190.0 552.4,190.9 552.4,191.9 552.4,192.8 552.4,193.7 552.5,194.7 552.5,195.6 552.5,195.6 552.5,196.6 552.4,197.5 552.4,198.5 552.4,199.4 552.4,200.3 552.4,201.3 552.4,202.2 552.5,203.1 552.5,204.1 552.5,205.0 552.5,205.0 552.5,206.0 552.4,206.9 552.4,207.8 552.4,208.8 552.4,209.7 552.4,210.7 552.4,211.6 552.5,212.5 552.5,213.5 552.5,214.4 552.5,214.4 552.5,215.3 552.5,216.3 552.4,217.3 552.4,218.2 552.4,219.1 552.4,220.1 552.4,221.0 552.5,221.9 552.5,222.8 552.5,223.8" fill="none" stroke="#d92525" stroke-width="2"/>
+<line x1="641.8" y1="260.0" x2="541.3" y2="209.4" stroke="#2fae67" stroke-width="7" stroke-linecap="round"/>
+<line x1="492.5" y1="310.8" x2="546.7" y2="198.2" stroke="#e0a800" stroke-width="7" stroke-linecap="round"/>
+<line x1="565.0" y1="330.0" x2="492.5" y2="310.8" stroke="#d9542b" stroke-width="8" stroke-linecap="round"/>
+<line x1="615.0" y1="330.0" x2="641.8" y2="260.0" stroke="#2f6fd6" stroke-width="8" stroke-linecap="round"/>
+<circle cx="565.0" cy="330.0" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.3"/>
+<circle cx="615.0" cy="330.0" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.3"/>
+<circle cx="492.5" cy="310.8" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.3"/>
+<circle cx="541.3" cy="209.4" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.3"/>
+<circle cx="641.8" cy="260.0" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.3"/>
+<circle cx="552.5" cy="186.2" r="6" fill="#1d2230"/>
+<text x="590.0" y="366.0" font-size="11.5" fill="#1d2230" font-weight="700" text-anchor="middle">변마다 8번으로 나눴을 때</text>
+<text x="40.0" y="410.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">② 펜 자리와 서보에 넣을 각도</text>
+<text x="40.0" y="434.0" font-size="10.5" fill="#6b7280" font-weight="400" text-anchor="start">펜 자리 (옆, 앞) mm</text>
+<text x="220.0" y="434.0" font-size="10.5" fill="#6b7280" font-weight="400" text-anchor="start">왼 OUT1</text>
+<text x="340.0" y="434.0" font-size="10.5" fill="#6b7280" font-weight="400" text-anchor="start">오른 OUT2</text>
+<text x="40.0" y="454.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">(-30, 85)</text>
+<text x="220.0" y="454.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">134°</text>
+<text x="340.0" y="454.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">100°</text>
+<text x="40.0" y="474.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">(0, 85)</text>
+<text x="220.0" y="474.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">112°</text>
+<text x="340.0" y="474.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">77°</text>
+<text x="40.0" y="494.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">(30, 85)</text>
+<text x="220.0" y="494.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">84°</text>
+<text x="340.0" y="494.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">54°</text>
+<text x="40.0" y="514.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">(30, 115)</text>
+<text x="220.0" y="514.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">68°</text>
+<text x="340.0" y="514.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">73°</text>
+<text x="40.0" y="534.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">(30, 145)</text>
+<text x="220.0" y="534.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">47°</text>
+<text x="340.0" y="534.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">93°</text>
+<text x="40.0" y="554.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">(0, 145)</text>
+<text x="220.0" y="554.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">65°</text>
+<text x="340.0" y="554.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">107°</text>
+<text x="40.0" y="574.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">(-30, 145)</text>
+<text x="220.0" y="574.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">78°</text>
+<text x="340.0" y="574.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">125°</text>
+<text x="40.0" y="594.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">(-30, 115)</text>
+<text x="220.0" y="594.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">105°</text>
+<text x="340.0" y="594.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">109°</text>
+<text x="40.0" y="614.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">(0, 115)</text>
+<text x="220.0" y="614.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">89°</text>
+<text x="340.0" y="614.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">90°</text>
+<text x="470.0" y="410.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">③ 한 변을 나눈 수와 휘는 정도</text>
+<text x="470.0" y="434.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">1번</text>
+<text x="560.0" y="434.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">최대 4.7 mm</text>
+<text x="470.0" y="454.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">2번</text>
+<text x="560.0" y="454.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">최대 1.3 mm</text>
+<text x="470.0" y="474.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">4번</text>
+<text x="560.0" y="474.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">최대 0.4 mm</text>
+<text x="470.0" y="494.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">8번</text>
+<text x="560.0" y="494.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">최대 0.1 mm</text>
+<text x="850.0" y="110.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">④ 펜이 어디로든 가는 까닭</text>
+<text x="860.0" y="133.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">서보 하나만 돌면 펜은 정해진 곡선만 따라간다</text>
+<text x="860.0" y="153.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">두 서보의 각도를 짝지으면 평면의 한 점이 정해진다</text>
+<text x="860.0" y="173.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">점을 이어 가면 네모도 동그라미도 그려진다</text>
+<text x="850.0" y="207.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">⑤ 실험: 점의 수를 바꿔 네모 그리기</text>
+<text x="860.0" y="230.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">꼭짓점 4개의 각도만 넣고 두 서보를 고르게 돌리면 변이 휜다</text>
+<text x="860.0" y="250.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">변마다 가운데 점을 넣어 주면 변이 곧아진다</text>
+<text x="860.0" y="270.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">한 변 1번과 4번을 비교한다</text>
+<text x="850.0" y="304.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">⑥ 꼭 지킬 것</text>
+<text x="860.0" y="327.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">두 서보를 90°에 맞추고 팔을 끼운다</text>
+<text x="860.0" y="347.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">왼팔은 왼쪽에서 앞으로 30°, 오른팔은 오른쪽에서 앞으로 50°</text>
+<text x="860.0" y="367.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">펜은 지름 10 안팎. 끝이 종이에 살짝 닿을 높이로 끼운다</text>
+<text x="860.0" y="387.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">펜을 들지 못하니 한 번에 이어 그리는 모양만 그린다</text>
+<text x="850.0" y="421.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">⑦ 떨림과 넘어짐</text>
+<text x="860.0" y="444.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">서보 1°에 펜이 최대 1.3 mm 움직인다. 큰 모양만 그린다</text>
+<text x="860.0" y="464.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">앞 30° · 뒤 42° · 옆 28°까지 기울어도 넘어지지 않음</text>
+<text x="860.0" y="484.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">셈한 값이다. 선이 떨리는 정도는 실물에서 확인한다</text></svg>
