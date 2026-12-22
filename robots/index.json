@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T02:35:58.000Z",
+  "updated": "2026-12-22T02:59:12.000Z",
   "robots": [
     {
       "id": "bot",
@@ -45,6 +45,15 @@
       "version": "d45f0a5907",
       "size": 214650,
       "parts": 29
+    },
+    {
+      "id": "crocodile",
+      "name": "악어 로봇",
+      "mods": 8,
+      "file": "crocodile.js",
+      "version": "08e87bd082",
+      "size": 258139,
+      "parts": 35
     },
     {
       "id": "train",
