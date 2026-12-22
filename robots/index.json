@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T17:15:00.000Z",
+  "updated": "2026-12-22T17:51:32.000Z",
   "robots": [
     {
       "id": "bot",
@@ -427,6 +427,16 @@
       "file": "transformer-robot.js",
       "version": "1548c3346d",
       "size": 186214,
+      "parts": 34
+    },
+    {
+      "id": "feeling-hand",
+      "name": "느끼는 로봇 손",
+      "level": 4,
+      "mods": 8,
+      "file": "feeling-hand.js",
+      "version": "9161a08440",
+      "size": 222032,
       "parts": 34
     },
     {
