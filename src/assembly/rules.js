@@ -1,5 +1,5 @@
-// 기본 조립 규칙 검사 (ASSEMBLY_RULES.md 0 · 1 · 2 · 4.2 · 10.7장)
-// 1) checkRobot(parts, name): 기본 차체 메인 프레임 2장(경고), 센서 기능 표시(경고), CPU 1개, 모터 수 · 연결 자리, 배틀 무기 400rpm, 전륜 모터 구동
+// 기본 조립 규칙 검사 (ASSEMBLY_RULES.md 0 · 1 · 2 · 3.1 · 4.2 · 10.7장)
+// 1) checkRobot(parts, name): 기본 차체 메인 프레임 2장(경고), 센서 기능 표시(경고), CPU 1개, 모터 수 · 연결 자리, 5×13 프레임 수, 배틀 무기 400rpm, 전륜 모터 구동
 // 2) checkHoleAlignment(placements, partConnectors, tol): 규칙 4.2 — 부품별 조립 가능 구멍(mountHoles) 외 체결 금지
 // 3) checkDynamicCollisions(poses): 규칙 10.7 — 동작·이동 반경 전 구간 3D 충돌(관통) 0건 검증
 export const LIMITS = { cpu: 1, motorPerCpu: 6, controlPerCpu: 4, alwaysPerCpu: 2, perDriveBoard: 4, stock: { 'dc-motor-130-rs': 4, 'dc-motor-400-rs': 2, 'motor-drive-set': 1 } };
@@ -7,6 +7,8 @@ const DC = new Set(['dc-motor-130-rs', 'dc-motor-130-dual', 'dc-motor-400-rs']);
 const WHEELS = new Set(['wheel-80-buggy-set', 'wheel-50-set', 'wheel-set-130', 'wheel-50-v2', 'wheel-buggy-80']);
 // 규칙 7.1: 기능에 꼭 필요한 것만 다는 센서 · 입출력 보드
 export const IO_BOARDS = new Set(['sensor-touch', 'sensor-ir-tr', 'sensor-sound', 'sensor-color', 'led-board-red-s', 'led-board-green-s', 'led-board-orange-s', 'buzzer-board-s', 'rgb-led-bright', 'melody-board']);
+// 규칙 3.1: 5×13 프레임은 실제로 4개뿐 — 보통 2~3개, 디자인에 꼭 필요할 때만 4개. 규칙 전에 설계한 로봇은 예외 (3.1.4)
+export const FRAME_5X13 = { usual: 3, max: 4, exempt: new Set(['elephant', 'excavator', 'turtle', 'engine']) };
 const FASTENER_IDS = new Set(['bolt-m3x6', 'bolt-m3x10', 'bolt-m26x10', 'nut-m3', 'cap-nut-m3', 's-nut-blue']);
 const BOLT_HOLE_TYPES = new Set(['M3', 'H4.2', 'TAP', 'TAP_M3', 'HEXNUT', 'M3_NUT', 'M26']);
 
@@ -29,6 +31,11 @@ export function checkRobot(parts, name = '로봇') {
   const wheels = parts.filter((p) => WHEELS.has(p.pid) && p.role !== 'idler');
   if (cpu !== 1) errors.push(`${name}: CPU 보드 ${cpu}개 — 로봇 1대당 1개 (규칙 1.1)`);
   for (const [pid, max] of Object.entries(LIMITS.stock)) if (n(pid) > max) errors.push(`${name}: ${pid} ${n(pid)}개 — 키트 수량 ${max}개 초과 (규칙 2.3)`);
+  const n513 = n('frame-5x13-pcb');
+  if (!FRAME_5X13.exempt.has(name)) {
+    if (n513 > FRAME_5X13.max) errors.push(`${name}: 5×13 프레임 ${n513}개 — 최대 ${FRAME_5X13.max}개 (규칙 3.1)`);
+    else if (n513 > FRAME_5X13.usual) warnings.push(`${name}: 5×13 프레임 ${n513}개 — 보통 2~3개, 디자인에 꼭 필요할 때만 4개 (규칙 3.1)`);
+  }
   const weapon = motors.filter((m) => m.role === 'weapon');
   for (const m of weapon) if (m.pid !== 'dc-motor-400-rs') errors.push(`${name}: ${m.name || m.pid} — 배틀 무기는 400 rpm 모터에 장착 (규칙 2.4.1)`);
   // 규칙 2.5: 모든 바퀴는 모터 직접 구동 필수 (헛바퀴 금지)
