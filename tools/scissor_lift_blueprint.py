@@ -512,7 +512,7 @@ def part_mass(p): return p['length'] * 0.14 if p['id'] == 'support-spacer' else 
 TOTAL_G = sum(part_mass(p) for p in P)
 CG_X, CG_Y, CG_Z = (sum(p['c'][i] * part_mass(p) for p in P) / TOTAL_G for i in range(3))
 CG_X, CG_Y, CG_Z = (sum(p['c'][i] * part_mass(p) for p in P) / TOTAL_G for i in range(3))
-PM = [(part_mass(p), p.get('group'), *p['c']) for p in P] + [(92.0, None, 0.0, BOT - 9.4, z) for z in (-40.0, 40.0)]      # + 건전지 8개
+PM = [(part_mass(p), p.get('group'), *p['c']) for p in P]      # 배터리케이스 125 g는 건전지 4개를 넣은 무게
 PIN = dict(up1='A', dn1='R0', up2='F1', dn2='R1', roll1='R0', roll2='R2', lift='F2')     # 묶음마다 기준 핀
 def move(g, y, z, a, load=False):
     """조립 자세의 점 (y, z)가 서보 a°일 때 가는 자리"""
@@ -647,7 +647,7 @@ def make_motion():
         y += 20
     y += 14
     for head, lines in (
-        ('③ 놀이와 실험', ('X자를 한 층 더 쌓으면 얼마나 더 높이 올라갈까?', '1층만 만들고 발판을 1층 위 핀에 건다. 올라간 높이를 자로 잰다', '2층을 끼우고 다시 잰다. 올라간 높이가 두 배가 된다', '힘도 두 배쯤 든다. 그래서 3층은 만들지 않는다', '짐은 AA 건전지 1개까지. 부품 무게로 셈한 값이라 실물에서 다시 확인한다')),
+        ('③ 놀이와 실험', ('X자를 한 층 더 쌓으면 얼마나 더 높이 올라갈까?', '서보를 끝까지 올리며 1층 위 핀이 올라간 높이를 자로 잰다', '2층 위 핀이 올라간 높이도 잰다. 두 배가 된다', '힘도 두 배쯤 든다. 그래서 3층은 만들지 않는다', '짐은 AA 건전지 1개까지. 부품 무게로 셈한 값이라 실물에서 다시 확인한다')),
         ('④ 꼭 지킬 것', ('서보를 12°에 맞추고 X자를 내린 채 휠가이드 끼우기', '서보는 12° 아래로 내리지 않는다 (막대가 거의 누우면 다시 올리기 힘들다)', '축 75는 노란 휠가이드 2개를 안쪽에 끼운 뒤 막대 구멍에 꿴다', '발판을 올린 채로는 천천히 달린다')),
         ('⑤ 넘어짐', (f'앞 {TILT[0]:.0f}° · 뒤 {TILT[1]:.0f}° · 옆 {TILT[2]:.0f}°까지 기울어도 넘어지지 않음 (가장 나쁜 자세)',)),
     ):
