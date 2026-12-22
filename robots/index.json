@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T05:38:46.000Z",
+  "updated": "2026-12-22T05:58:23.000Z",
   "robots": [
     {
       "id": "bot",
@@ -144,6 +144,15 @@
       "version": "b97f5c30c9",
       "size": 203324,
       "parts": 32
+    },
+    {
+      "id": "fishing-bear",
+      "name": "낚시하는 곰 로봇",
+      "mods": 6,
+      "file": "fishing-bear.js",
+      "version": "84200bc030",
+      "size": 195143,
+      "parts": 30
     },
     {
       "id": "train",
