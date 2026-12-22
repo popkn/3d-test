@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T06:17:17.000Z",
+  "updated": "2026-12-22T06:30:42.000Z",
   "robots": [
     {
       "id": "bot",
@@ -153,6 +153,15 @@
       "version": "a44da37699",
       "size": 193339,
       "parts": 30
+    },
+    {
+      "id": "fire-truck",
+      "name": "사다리 소방차 로봇",
+      "mods": 6,
+      "file": "fire-truck.js",
+      "version": "150b34a3b4",
+      "size": 182924,
+      "parts": 34
     },
     {
       "id": "train",
