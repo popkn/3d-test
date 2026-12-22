@@ -208,6 +208,11 @@ const ROBOTS = {
     // 움직임: 캠축 한 바퀴 (5° 간격, 꼬리 · 뒷발은 같은 각), 꼬리 · 뒷발을 90 · 180 · 270° 어긋나게 (15° 간격), 귀 끝 · 끝 × 고개, 센서 실험 2가지와 같은 각도 실험 (15° 간격)
     poses: 'const P=[]; const add=(c,t,f,r=0,s=0,m=false)=>P.push({label:`캠 ${c}° · 꼬리 ${t}° · 뒷발 ${f}° · 귀 ${r}°${s?` · 센서 +${s}`:""}${m?" · 같은 각도":""}`, set:()=>{e.setSame(m);e.setSensor(s);e.setCam(c);e.setTail(t);e.setFoot(f);e.setEars(r);}}); for(let a=0;a<360;a+=5) add(a,a,a); for(const o of [90,180,270]) for(let a=0;a<360;a+=15) add(a,a+o,a-o); for(const r of [-20,-10,10,20]) for(let a=0;a<360;a+=30) add(a,0,0,r); for(let a=0;a<360;a+=15){ add(a,0,0,0,10); add(a,0,0,0,20); add(a,0,0,0,0,true); } return P;',
   },
+  'walking-horse': {
+    mod: '/src/walking-horse/assemble.js', data: '/src/walking-horse/assembly.js', fn: 'buildWalkingHorse',
+    // 움직임: 걸음 3가지 × 한 바퀴 (5° 간격, 꼬리는 같은 각 · 고개는 양 끝을 번갈아), 잇는 막대를 뺐을 때 앞뒤 축의 어긋난 각 45° × 한 바퀴 (15° 간격)
+    poses: 'const P=[]; const add=(g,c,t,r=0,d=null)=>P.push({label:`${g} ${c}° · 꼬리 ${t}° · 고개 ${r}°${d===null?"":` · 막대 없이 뒤 축 +${d}`}`, set:()=>{e.setGait(g);e.setTie(d===null);e.setDrift(d||0);e.setCam(c);e.setTail(t);e.setTurn(r);}}); let n=0; for(const g of ["walk","trot","pace"]) for(let a=0;a<360;a+=5) add(g,a,a,[-30,0,30][n++%3]); for(let d=45;d<360;d+=45) for(let a=0;a<360;a+=15) add("walk",a,0,0,d); return P;',
+  },
   carousel: {
     mod: '/src/carousel/assemble.js', data: '/src/carousel/assembly.js', fn: 'buildCarousel',
     // 움직임: 15° 간격으로 90° (네 말이 똑같아서 한 바퀴의 모든 자리를 지남) + 판을 평평하게 한 실험

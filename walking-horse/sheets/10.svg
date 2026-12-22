@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1270" width="1260" height="1270" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="1242" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">걸음을 바꾸는 말 · 도면 10</text>
+<text x="262.7" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 5 · 서보 1 · 센서 0 · 1995 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0.1 · 0.7 기본 받침</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">메인 PCB 4장을 중프레임과 옵션 PCB로 이음</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2 모터</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">DC 5개 · 서보 1개. 다섯 번째 DC는 확장 보드에 꽂음</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.6 움직이는 모터</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">다리를 움직이는 모터 4개</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3개</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.2 경첩</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 5.2 관절</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">후크 25개. 하나에 판 2장씩</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">걸음 3가지 · 꼬리 · 고개 · 잇는 막대 빼기: check-overlap --sweep</text>
+<rect x="50" y="355" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 다리와 목에 드는 힘</text>
+<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">모터 4개가 함께 걷기 0.32 · 속보 0.29 · 측대보 0.30 kg·cm (마찰 빼고)</text>
+<rect x="50" y="382" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="399.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 발이 받침에 닿지 않음</text>
+<text x="350.0" y="399.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">가장 낮을 때도 6 mm 떠 있음</text>
+<rect x="50" y="409" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="426.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 넘어짐</text>
+<text x="350.0" y="426.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">앞 33° 뒤 43° 옆 27°까지 기울어도 버팀</text>
+<rect x="50" y="436" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="453.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
+<text x="350.0" y="453.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선 없음. 설명용 물체 없음</text>
+<text x="50.0" y="485.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="499" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="514.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="514.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="514.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="521" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="525" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="536.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
+<text x="160.0" y="536.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">앞 축 왼 모터 (DC 130)</text>
+<text x="520.0" y="536.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">앞다리 2개와 목. M2와 마주 보므로 도는 방향은 반대</text>
+<rect x="58" y="549" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="560.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M2</text>
+<text x="160.0" y="560.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">앞 축 오른 모터 (DC 130)</text>
+<text x="520.0" y="560.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">1분에 40바퀴쯤</text>
+<rect x="50" y="569" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="573" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="584.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M3</text>
+<text x="160.0" y="584.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">뒤 축 왼 모터 (DC 130)</text>
+<text x="520.0" y="584.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">뒷다리 2개. M4와 마주 보므로 도는 방향은 반대</text>
+<rect x="58" y="597" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="608.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M4</text>
+<text x="160.0" y="608.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">뒤 축 오른 모터 (DC 130)</text>
+<text x="520.0" y="608.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">앞 축과 같은 빠르기</text>
+<rect x="50" y="617" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="621" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="632.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M5</text>
+<text x="160.0" y="632.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">꼬리 모터 (DC 400, 확장 보드)</text>
+<text x="520.0" y="632.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">느리게 돌림</text>
+<rect x="58" y="645" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="656.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="656.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">고개 서보 (Digital)</text>
+<text x="520.0" y="656.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">가운데에서 ±30°</text>
+<rect x="50" y="665" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="669" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="680.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">확장</text>
+<text x="160.0" y="680.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">모터 드라이브 확장 세트</text>
+<text x="520.0" y="680.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">받침 뒤 왼쪽. DC 모터 5번째 자리</text>
+<rect x="58" y="693" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="704.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="704.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="704.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">받침 뒤 오른쪽 · 스마트폰 조종</text>
+<rect x="50" y="713" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="717" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="728.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="728.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 2</text>
+<text x="520.0" y="728.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">받침 밑</text>
+<text x="50.0" y="761.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="777" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="792.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">축 높이 · y 135</text>
+<text x="60.0" y="807.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">y 140.6. 받침 윗면을 26.6로 올려 배터리 2개를 밑에 매닮</text>
+<text x="60.0" y="830.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">앞뒤 축 간격 · 150 (잇는 막대 1장)</text>
+<text x="60.0" y="845.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">160. 150이면 잇는 막대를 뺐을 때 앞 다리 핀과 뒷다리 커플러 끝이 0.9 mm 겹침. 막대는 중프레임 2장 + 이음판</text>
+<rect x="50" y="853" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="868.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">크랭크축 층 · 다리 핀 서포트 5 + 5, 바깥 막대 1장</text>
+<text x="60.0" y="883.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">서포트 5 + 7, 바깥 크랭크 막대 2장 (29.8 ~ 33.0). 볼트 머리와 버팀 팔이 닿지 않음</text>
+<text x="60.0" y="906.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">다리 길이 · 커플러 핀에서 발까지 100</text>
+<text x="60.0" y="921.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">무릎에서 발까지 146 (커플러 핀에서 96). 정강이는 다리 막대 안쪽에 바로 붙임. 바깥으로 띄우면 벽과 겹침</text>
+<rect x="50" y="929" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="944.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">목 · 막대 구멍과 축</text>
+<text x="60.0" y="959.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">축 (f 125, y 190.2) · 짧은 팔 50 · 미는 막대 70 · 목 90 · 나란한 막대 간격 20. 52 ~ 78°</text>
+<text x="60.0" y="982.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">꼬리 · S1 치수 그대로</text>
+<text x="60.0" y="997.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">모터 축 y 135.6, 꼬리 축 y 180.6, 핀 반지름 20. 두 막대 사이 홈으로 핀이 지나감</text>
+<rect x="50" y="1005" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1020.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">5×13 프레임 · 0개</text>
+<text x="60.0" y="1035.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">3개 (등판 2, 얼굴 바닥 1)</text>
+<text x="60.0" y="1058.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">전기 · 자리만 정함</text>
+<text x="60.0" y="1073.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">CPU는 등에 안장처럼 얹음. 확장 보드와 블루투스는 받침 뒤</text></svg>
