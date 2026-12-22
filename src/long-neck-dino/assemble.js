@@ -159,7 +159,10 @@ export async function buildLongNeckDino(loadPart, onProgress, { merge = false } 
   const guide = createGuideLines(items.length, 0xef4444, 0.55);
   root.add(guide.object);
 
-  let explode = 0, boltsPref = true, guidesOn = true;
+  // 꼬리 균형 실험: 위아래 팔의 '떼는 볼트' 4개를 풀면 떨어지는 부품 (도면 생성기의 TAIL_OFF와 같은 기준)
+  const tailOff = new Set(items.filter(({ a }) => a.group === 'tail' && (a.c || a.o)[2] > TAIL.axis[1] + 25));
+
+  let explode = 0, boltsPref = true, guidesOn = true, experiment = false;
   let neckDeg = 0, tailDeg = 0, wheelDist = [0, 0];
   const hidden = {};
   const qSpin = new THREE.Quaternion(), invQ = new THREE.Quaternion();
@@ -199,13 +202,16 @@ export async function buildLongNeckDino(loadPart, onProgress, { merge = false } 
     moved();
   }
 
+  // 실험: 꼬리를 뗀 모습
+  function setExperiment(on) { experiment = !!on; applyPose(); }
+
   function applyPose() {
     const t = explode;
     const showBoltNow = boltsPref || t > 0.001;
     root.updateMatrixWorld(true);
     const segs = [];
     for (const it of items) {
-      const vis = !hidden[it.a.s] && (!it.fastener || showBoltNow);
+      const vis = !hidden[it.a.s] && !(experiment && tailOff.has(it)) && (!it.fastener || showBoltNow);
       it.h.visible = vis;
       if (t <= 0.0001) {
         it.h.position.copy(it.p0);
@@ -235,12 +241,12 @@ export async function buildLongNeckDino(loadPart, onProgress, { merge = false } 
   function showBolts(on) { boltsPref = !!on; applyPose(); }
   function setGuides(on) { guidesOn = !!on; applyPose(); }
   function setHidden(sheet, hide) { hidden[sheet] = !!hide; applyPose(); }
-  function reset() { explode = 0; setNeck(0); setTail(0); setWheels(0, 0); applyPose(); }
+  function reset() { explode = 0; experiment = false; setNeck(0); setTail(0); setWheels(0, 0); applyPose(); }
 
   reset();
   return {
     root, groups, order, pivots,
-    setNeck, setTail, setWheels, setExplode, showBolts, setGuides, setHidden, reset,
+    setNeck, setTail, setWheels, setExperiment, setExplode, showBolts, setGuides, setHidden, reset,
     getNeck: () => neckDeg, getTail: () => tailDeg,
     getWheels: () => [...wheelDist],
     count: ASSEMBLY.length,
