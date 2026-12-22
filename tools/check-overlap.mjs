@@ -128,6 +128,11 @@ const ROBOTS = {
     // 움직임: 크랭크 한 바퀴 (15° 간격) × 번갈아 치기 · 실험(함께 치기). 발바닥은 쉴 때와 눌렀을 때
     poses: 'const P=[]; for(const x of [false,true]) for(let a=0; a<360; a+=15) P.push({label:`${x?"실험 · ":""}크랭크 ${a}°`, set:()=>{ e.setExperiment(x); e.setCrank(a); e.setFoot((a/15)%2); }}); return P;',
   },
+  'crab': {
+    mod: '/src/crab/assemble.js', data: '/src/crab/assembly.js', fn: 'buildCrab',
+    // 움직임: 집게 서보 −25 ~ 20° (5° 간격, 바퀴도 함께 돌림) + 실험(오른쪽 막대 60) −20 ~ 20°
+    poses: 'const P=[], C=D.TRACK.claw; for(const x of [false,true]) for(let a=x?C.exMin:C.minDeg; a<=C.maxDeg; a+=5) P.push({label:`${x?"실험 · ":""}집게 서보 ${a}°`, set:()=>{ e.setExperiment(x); e.setClaw(a); e.setWheels(a*3, -a*3); }}); return P;',
+  },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
     // 움직임: 팔 전 범위(5° 간격) × 버킷(그 팔 각의 최소 ~ 90°, 15° 간격 + 양 끝), 실험 모드 팔 전 범위 × 같은 버킷, 궤도 0 · 2.5 · 5 · 7.5 mm
