@@ -85,8 +85,8 @@ const ROBOTS = {
   },
   'treasure-chest': {
     mod: '/src/treasure-chest/assemble.js', data: '/src/treasure-chest/assembly.js', fn: 'buildTreasureChest',
-    // 움직임: 뚜껑 서보 0 ~ 40° (2.5° 간격)
-    poses: 'const P=[]; for(let a=D.TRACK.chest.minDeg; a<=D.TRACK.chest.maxDeg; a+=2.5) P.push({label:`뚜껑 서보 ${a}°`, set:()=>e.setLid(a)}); return P;',
+    // 움직임: 뚜껑 서보 0 ~ 40° (2.5° 간격), 실험 모드(왼쪽 경첩 뗌)도 같은 범위
+    poses: 'const P=[]; for(const x of [false,true]) for(let a=D.TRACK.chest.minDeg; a<=D.TRACK.chest.maxDeg; a+=2.5) P.push({label:`${x?"실험 모드 · ":""}뚜껑 서보 ${a}°`, set:()=>{e.setExperiment(x); e.setLid(a);}}); return P;',
   },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
@@ -142,6 +142,7 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
   const measured = new Map();
   const meshesOf = (h) => {
     const meshes = [];
+    if (!h.visible) return meshes;                      // 실험 모드에서 뗀 부품
     h.traverse((o) => {
       if (!o.isMesh || !o.geometry) return;
       for (let q = o; q && q !== h; q = q.parent) if (q.visible === false || q.userData?.noBounds) return;

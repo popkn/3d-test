@@ -157,6 +157,15 @@ export async function buildTreasureChest(loadPart, onProgress, { merge = false }
   const qSpin = new THREE.Quaternion(), invQ = new THREE.Quaternion();
   const locOff = new THREE.Vector3(), w0 = new THREE.Vector3(), w1 = new THREE.Vector3();
 
+  // 실험: 왼쪽 뚜껑 경첩(띠 · 볼트까지)을 뗀다. 뚜껑은 오른쪽 경첩에만 매달려 왼쪽이 처진다.
+  // 처지는 각(TWIST)은 눈에 보이게 정한 어림값이고 힘으로 계산한 값이 아니다
+  const TWIST = 4;
+  const leftHinge = new Set(items.filter(({ a }) => a.n.startsWith('뚜껑 경첩') && a.o[0] < 0));
+  const hingeX = items.find(({ a }) => a.id === 'hinge-3x3' && a.bendBy === 'lid' && a.o[0] > 0).a.o[0];
+  const lidPos = pivots.lid.position.clone(), sag = new THREE.Vector3();
+  const qTilt = new THREE.Quaternion(), X_AXIS = new THREE.Vector3(1, 0, 0);
+  let experiment = false;
+
   const moved = () => { if (explode > 0.0001) applyPose(); };
 
   // 서보 각도 (°, 0 = 닫힘, 40 = 열림). 뚜껑과 보물 받침이 함께 움직인다. TRACK.chest의 범위 안으로 자른다
@@ -168,13 +177,26 @@ export async function buildTreasureChest(loadPart, onProgress, { merge = false }
       const open = s[k].open - rest[k].open;
       pivots[k].rotation.x = -CHEST[k].side * open * DEG;
       pivots[rod].position.set(0, s[k].pin[1], s[k].pin[0]);
-      pivots[rod].rotation.x = -(s[k].rod - rest[k].rod);
+      pivots[rod].rotation.set(-(s[k].rod - rest[k].rod), 0, 0);
       // 뚜껑 경첩은 열리는 쪽이 +, 받침 경첩은 90°로 접혔다가 펴진다
       for (const h of hinges) if (h.by === k) h.pivot.rotation.z = (h.bend - CHEST[k].side * open) * DEG;
     }
+    // 오른쪽 경첩을 가운데로 뚜껑 판 안에서 기울인다. 닫혀 있을 때는 벽에 얹혀 반듯하다
+    const lid = pivots.lid, tw = experiment ? TWIST * DEG * Math.sin(lid.rotation.x) : 0;
+    lid.rotation.y = tw;
+    // 뚜껑 막대는 관절이 헐거워 기울기의 절반만큼 따라 눕는다 (뚜껑 판에 수직인 축 둘레)
+    qTilt.setFromAxisAngle(sag.set(0, 1, 0).applyAxisAngle(X_AXIS, lid.rotation.x), tw / 2);
+    pivots.rodLid.quaternion.premultiply(qTilt);
+    lid.position.copy(lidPos).add(sag.set(hingeX, 0, 0)).sub(sag.set(hingeX, 0, 0).applyEuler(lid.rotation));
     if (lidServo?.hub?.userData?.spin) lidServo.hub.userData.spin.rotation.y = servoDeg * DEG;
     moved();
     return servoDeg;
+  }
+
+  function setExperiment(on) {
+    experiment = !!on;
+    setLid(servoDeg);
+    applyPose();
   }
 
   function applyPose() {
@@ -183,7 +205,7 @@ export async function buildTreasureChest(loadPart, onProgress, { merge = false }
     root.updateMatrixWorld(true);
     const segs = [];
     for (const it of items) {
-      const vis = !hidden[it.a.s] && (!it.fastener || showBoltNow);
+      const vis = !hidden[it.a.s] && !(experiment && leftHinge.has(it)) && (!it.fastener || showBoltNow);
       it.h.visible = vis;
       if (t <= 0.0001) {
         it.h.position.copy(it.p0);
@@ -213,12 +235,12 @@ export async function buildTreasureChest(loadPart, onProgress, { merge = false }
   function showBolts(on) { boltsPref = !!on; applyPose(); }
   function setGuides(on) { guidesOn = !!on; applyPose(); }
   function setHidden(sheet, hide) { hidden[sheet] = !!hide; applyPose(); }
-  function reset() { explode = 0; setLid(0); applyPose(); }
+  function reset() { explode = 0; experiment = false; setLid(0); applyPose(); }
 
   reset();
   return {
     root, groups, order, pivots,
-    setLid, setExplode, showBolts, setGuides, setHidden, reset,
+    setLid, setExperiment, setExplode, showBolts, setGuides, setHidden, reset,
     getLid: () => servoDeg, getOpen: () => { const s = solveChest(servoDeg, CHEST); return { lid: s.lid.open, tray: s.tray.open }; },
     count: ASSEMBLY.length,
   };
