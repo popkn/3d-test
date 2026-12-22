@@ -212,6 +212,7 @@ const ROBOTS = {
     mod: '/src/walking-horse/assemble.js', data: '/src/walking-horse/assembly.js', fn: 'buildWalkingHorse',
     // 움직임: 걸음 3가지 × 한 바퀴 (5° 간격, 꼬리는 같은 각 · 고개는 양 끝을 번갈아), 잇는 막대를 뺐을 때 앞뒤 축의 어긋난 각 45° × 한 바퀴 (15° 간격)
     poses: 'const P=[]; const add=(g,c,t,r=0,d=null)=>P.push({label:`${g} ${c}° · 꼬리 ${t}° · 고개 ${r}°${d===null?"":` · 막대 없이 뒤 축 +${d}`}`, set:()=>{e.setGait(g);e.setTie(d===null);e.setDrift(d||0);e.setCam(c);e.setTail(t);e.setTurn(r);}}); let n=0; for(const g of ["walk","trot","pace"]) for(let a=0;a<360;a+=5) add(g,a,a,[-30,0,30][n++%3]); for(let d=45;d<360;d+=45) for(let a=0;a<360;a+=15) add("walk",a,0,0,d); return P;',
+  },
   'vending-machine': {
     mod: '/src/vending-machine/assemble.js', data: '/src/vending-machine/assembly.js', fn: 'buildVendingMachine',
     // 움직임: 크랭크축 한 바퀴 (3° 간격), 상자가 온 뒤 승강대 (3° 간격), 문 (3° 간격, 승강대 아래 · 위), 상자가 나가는 길 (20단계), 두 번째 · 세 번째 상자 (10° 간격), 같은 각도 실험 (10° 간격, 상자가 걸리는 구간이라 상자는 뺌)
