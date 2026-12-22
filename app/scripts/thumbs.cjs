@@ -6,6 +6,11 @@ const http = require('node:http'), fs = require('node:fs'), path = require('node
 
 const root = path.resolve(__dirname, '..'), www = path.join(root, 'www'), out = path.join(root, 'robots/thumbs');
 const only = process.argv.slice(2);
+// 완성 상태 그대로는 무슨 로봇인지 잘 안 보이는 로봇: 기능 조작에서 버튼을 눌러 자세를 잡고 찍는다
+// press = 누를 버튼, wait = 움직임이 끝날 때까지(ms), dir = 카메라 방향 (로봇 앞 = -z)
+const POSE = {
+  elephant: { press: '코 말기', wait: 8000, dir: [1.3, 0.4, -1.2] },
+};
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
 const server = http.createServer((q, s) => {
   let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
@@ -26,7 +31,11 @@ const server = http.createServer((q, s) => {
     await p.waitForFunction(() => document.querySelector('#loading').hidden && window.__mode, null, { timeout: 120000 });
     await p.waitForTimeout(800);
     // 조립 단계가 있으면 완성 상태(마지막 단계), 없으면 기능 조작 화면 그대로
-    if (await p.isVisible('#modeSw [data-to="asm"]')) {
+    const pose = POSE[id];
+    if (pose) {
+      await p.getByText(pose.press, { exact: true }).click();
+      await p.waitForTimeout(pose.wait);
+    } else if (await p.isVisible('#modeSw [data-to="asm"]')) {
       await p.click('#modeSw [data-to="asm"]');
       await p.waitForTimeout(300);
       await p.evaluate(() => { const s = window.__state; s.play = false; s.goal = null; s.T = 1e9; });
@@ -35,14 +44,18 @@ const server = http.createServer((q, s) => {
     }
     await p.addStyleTag({ content: '.hud,.ttlbar,.trc,.topsw,.now,.drop,.toast,.tip,.loading,.sheets{display:none!important}' });
     // 로봇이 화면 밖으로 나가지 않게 카메라를 뒤로 뺀 뒤, 로봇 둘레만 잘라 4:3으로 맞춘다
-    await p.evaluate(() => {
+    await p.evaluate((dir) => {
       const v = window.__getView(), t = v.controls.target;
+      if (dir) {
+        const k = v.camera.position.distanceTo(t) / Math.hypot(...dir);
+        v.camera.position.set(t.x + dir[0] * k, t.y + dir[1] * k, t.z + dir[2] * k);
+      }
       v.camera.position.sub(t).multiplyScalar(1.7).add(t);
       v.camera.far *= 2; v.camera.updateProjectionMatrix();
       v.controls.maxDistance *= 3; v.controls.update();
       v.renderer.shadowMap.needsUpdate = true;
       v.renderer.render(v.scene, v.camera);
-    });
+    }, pose?.dir);
     await p.waitForTimeout(1200);
     const png = (await p.screenshot({ type: 'png' })).toString('base64');
     const jpg = await p.evaluate(async (src) => {
