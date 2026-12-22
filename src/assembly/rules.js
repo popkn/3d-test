@@ -145,7 +145,13 @@ function axisDistance(b, h) {
   const t = d.reduce((m, v, i) => m + v * b.up[i] / l, 0);
   return Math.hypot(...d.map((v, i) => v - t * b.up[i] / l));
 }
+const L_FRAME = /^l-frame-\d+x\d+$/;
 function outsideRealShape(b, s, connMap) {
+  if (L_FRAME.test(s.id) && s.o) {   // 90° L자는 두 다리만 있고 그 사이는 비어 있다. 원점 = 모서리, 다리 두께 1 mm
+    const { xd, up } = partBasis(s), half = (b.id === 'bolt-m3x10' ? 5 : 3) + 2;
+    const at = (v) => v[0] * (b.c[0] - s.o[0]) + v[1] * (b.c[1] - s.o[1]) + v[2] * (b.c[2] - s.o[2]);
+    if (Math.abs(at(xd)) > half && Math.abs(at(up)) > half) return true;
+  }
   if (WHEELS.has(s.id)) return Math.hypot(b.c[1] - s.c[1], b.c[2] - s.c[2]) > Math.max(s.z[1], s.z[2]) / 2 + 1;   // 바퀴는 둥글다 (축 X)
   const size = connMap?.[s.id]?.size;
   // 휠가이드: 판은 2.7 mm뿐이고 그 뒤는 가는 허브(반지름 5)라, 판 뒤쪽 허브 바깥은 빈 곳이다
