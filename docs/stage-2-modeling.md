@@ -99,7 +99,7 @@
 
 | 검사 | 방법 | 통과 기준 |
 |---|---|---|
-| 구성 · 구멍 맞춤 | `node tools/check-rules.mjs <로봇>` (`checkRobot` 규칙 0 · 1 · 2 · 3.1 · 7.1, `checkHoleAlignment` 규칙 4.2) | 오류 0 |
+| 구성 · 구멍 맞춤 | `node tools/check-rules.mjs <로봇>` (`checkRobot` 규칙 0 · 1 · 2 · 3.1 · 3.2 · 7.1, `checkHoleAlignment` 규칙 4.2) | 오류 0 |
 | 겹침 | `node tools/check-overlap.mjs <로봇>` — 실제 부품 3D 모델의 메시끼리 겹침을 잰다 | 정지 자세 겹침 0 |
 | 부품표 | `assembly.js`의 `BOM` = 1단계 부품표 | 개수 일치 |
 | 화면 | 뷰어(`index.html#<로봇>`)로 열어 로딩 오류 없음 | 콘솔 오류 0 |
