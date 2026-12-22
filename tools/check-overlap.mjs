@@ -114,6 +114,11 @@ for (const c of ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3']) ROBOTS[`motor-${c}`]
   mod: '/src/motor1/build.js', data: '/src/motor1/mechs.js', fn: 'buildCheck', arg: c,
   poses: 'const P=[]; for(let d=0;d<360;d+=5) P.push({label:`크랭크 ${d}°`, set:()=>e.setAngle(d)}); return P;',
 };
+// 모터 + 서보 메커니즘: combo-A1 ~ combo-B4, 데모 한 바퀴 60자세
+for (const c of ['A1', 'A2', 'A3', 'A4', 'A5', 'B1', 'B2', 'B3', 'B4']) ROBOTS[`combo-${c}`] = {
+  mod: '/src/combo/build.js', data: '/src/combo/mechs.js', fn: 'buildCheck', arg: c,
+  poses: 'const P=[]; for(let i=0;i<60;i++){const t=e.T*i/60; P.push({label:`데모 ${t.toFixed(1)}초`, set:()=>e.showDemo(t)});} return P;',
+};
 // 모터 2~6개 메커니즘: motor-C1 ~ motor-H2, 모터 각의 짝을 고르게 흩어 120가지
 for (const c of ['C1', 'C2', 'C3', 'D1', 'D2', 'E1', 'E2', 'F1', 'F2', 'F3', 'G1', 'H1', 'H2']) ROBOTS[`motor-${c}`] = {
   mod: '/src/motor1/build.js', data: '/src/motor1/mechs.js', fn: 'buildCheck', arg: c,
