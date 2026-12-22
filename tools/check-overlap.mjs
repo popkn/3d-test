@@ -80,8 +80,8 @@ const ROBOTS = {
   },
   butterfly: {
     mod: '/src/butterfly/assemble.js', data: '/src/butterfly/assembly.js', fn: 'buildButterfly',
-    // 움직임: 날개 서보 0 ~ 28° (2° 간격)
-    poses: 'const P=[]; for(let a=D.TRACK.wing.minDeg; a<=D.TRACK.wing.maxDeg; a+=2) P.push({label:`날개 서보 ${a}°`, set:()=>e.setWings(a)}); return P;',
+    // 움직임: 날개 서보 0 ~ 28°, 실험 모드(오른쪽 막대 소8) 0 ~ 12° (2° 간격)
+    poses: 'const P=[]; const W=D.TRACK.wing; for(const x of [false,true]) for(let a=W.minDeg; a<=(x?W.expMaxDeg:W.maxDeg); a+=2) P.push({label:`${x?"실험 모드 · ":""}날개 서보 ${a}°`, set:()=>{e.setExperiment(x); e.setWings(a);}}); return P;',
   },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
@@ -133,11 +133,15 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
   const allowed = new Set((D.TRACK?.allowedPairs || []).flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
   // 부품 = order에 든 홀더 하나 (궤도 고리는 마디 전체를 한 부품으로)
   const holders = Object.values(e.order).flat().filter((h) => !h.userData.fastener && !FAST.has(h.userData.id));
-  const parts = holders.map((h) => {
+  // 자세마다 다시 모은다: 실험 모드에서 부품을 바꿔 끼우면(막대 길이 등) 메시도 바뀐다. 모양 재기는 메시마다 한 번만
+  const measured = new Map();
+  const meshesOf = (h) => {
     const meshes = [];
     h.traverse((o) => {
       if (!o.isMesh || !o.geometry) return;
       for (let q = o; q && q !== h; q = q.parent) if (q.visible === false || q.userData?.noBounds) return;
+      if (measured.has(o)) { if (measured.get(o)) meshes.push(measured.get(o)); return; }
+      measured.set(o, null);
       o.geometry.computeBoundingBox();
       const bb = o.geometry.boundingBox;
       const sz = bb.getSize(new THREE.Vector3());
@@ -158,10 +162,12 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
         }
         if (maxR <= hs[i] / 2 * 1.02) round = k;
       }
-      meshes.push({ o, bb, round });
+      measured.set(o, { o, bb, round });
+      meshes.push(measured.get(o));
     });
-    return { h, id: h.userData.id, name: h.userData.name, meshes };
-  });
+    return meshes;
+  };
+  const parts = holders.map((h) => ({ h, id: h.userData.id, name: h.userData.name, meshes: meshesOf(h) }));
   // 두 방향 상자(OBB)의 겹친 깊이 (분리축 15개 중 가장 얕게 겹친 값, 떨어져 있으면 0)
   const ax = (m) => [0, 1, 2].map((i) => new THREE.Vector3().setFromMatrixColumn(m, i));
   function depthOf(A, B) {
@@ -186,6 +192,7 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
     const box = new THREE.Box3();
     for (const p of parts) {
       p.box = new THREE.Box3();
+      p.meshes = meshesOf(p.h);
       p.obbs = p.meshes.map(({ o, bb, round }) => {
         const m = o.matrixWorld;
         const axs = ax(m);
