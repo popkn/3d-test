@@ -1,4 +1,3 @@
-import * as THREE from 'three';
 import { buildLongNeckDino, EXPLODE } from '../src/long-neck-dino/assemble.js';
 import { SHEETS, TRACK } from '../src/long-neck-dino/assembly.js';
 import { solveNeck } from '../src/long-neck-dino/linkage.js';
@@ -20,13 +19,13 @@ const TEST_RATE = 0.3;      // 조립 중 움직임 시험 단계의 재생 속�
 const AXLE = [TRACK.wheels.wheel_FR.pivot[2], TRACK.wheelR];       // [z, y]
 const CELL_G = 23;                                                 // AA 건전지 하나 (g). 배터리케이스에 8개
 const TAIL_G = 73;                                                 // 떼는 꼬리 (g)
-const MOUTH_Z = -240;                                              // 목이 수평일 때 먹이를 매다는 자리
+const MOUTH_Z = -240;                                              // 목이 수평일 때 먹이를 무는 자리
 const CHEST = [-126.9, 9.4];                                       // 앞으로 기울면 바닥에 닿는 가슴 배터리 밑 [z, y]
 const cos = (deg) => Math.cos(deg * DEG);
 
 const TAILS = {
-  on: { label: '꼬리 달기', key: 'tail', gram: 0, note: '긴 꼬리가 긴 목과 균형을 맞춰요. 먹이를 물고 목을 숙여도 뒷바퀴가 바닥에 있을까요?' },
-  off: { label: '꼬리 떼기', key: 'none', gram: TAIL_G, note: '볼트 4개를 풀어 꼬리를 뗐어요. 목을 숙이면 무게중심이 앞바퀴보다 앞으로 가요.' },
+  on: { label: '꼬리 달기', key: 'tail', gram: 0 },
+  off: { label: '꼬리 떼기', key: 'none', gram: TAIL_G },
 };
 
 // 무게중심이 앞바퀴 축보다 뒤로 있는 거리 (mm). 목을 숙인 값과 든 값 사이는 목의 수평 길이(cos)로 잇는다
@@ -38,6 +37,10 @@ function margin(deg, tail) {
 // 이 목 각도에서 뒷바퀴가 뜨기 시작하는 먹이 무게 (g). 0보다 작으면 먹이가 없어도 뜬다
 const feedLimit = (deg, tail) => (TRACK.massG + 8 * CELL_G - TAILS[tail].gram) * margin(deg, tail)
   / (AXLE[0] - MOUTH_Z - NECK.arm * (1 - cos(deg)));
+
+const note = (tail) => (tail === 'on'
+  ? `긴 꼬리가 긴 목과 균형을 맞춰요. 목을 숙이고 ${Math.round(feedLimit(NECK.minDeg, 'on'))} g보다 무거운 먹이를 물면 뒷바퀴가 떠요. (계산값)`
+  : '볼트 4개를 풀어 꼬리를 뗐어요. 이제 먹이가 없어도 목을 숙이면 뒷바퀴가 떠요. (계산값)');
 
 // 앞바퀴 축을 가운데로 앞으로 기울 때, 점 [z, y]가 바닥에 닿는 각 (rad)
 function touchAngle([z, y]) {
@@ -122,83 +125,16 @@ export async function makeAdapter(ctx) {
   return ad;
 }
 
-// ── 먹이 바구니(건전지) · 받침점 표시. 처음 쓸 때 만든다 ──
-function createProps(e) {
-  const mat = (color, o) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...o });
-  const helper = (o, parent) => { o.traverse((m) => { m.userData.noBounds = true; }); parent.add(o); return o; };
-  let feed = null, cells = null, mark = null, tilt = 0;
-
-  function makeFeed() {
-    feed = new THREE.Group();
-    const green = mat(0x3fa34d), rope = mat(0x8a6d3b);
-    const put = (w, h, d, x, y, z, m) => {
-      const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
-      b.position.set(x, y, z);
-      feed.add(b);
-    };
-    // 건전지 4개를 눕혀 담는 낮은 바구니. 목을 숙여 몸이 기울어도 바닥에 닿지 않는 높이
-    put(64, 1.6, 56, 0, -41, 0, green);
-    for (const s of [-1, 1]) {
-      put(64, 10, 1.6, 0, -36, s * 27.2, green);
-      put(1.6, 10, 56, s * 31.2, -36, 0, green);
-      put(1, 32, 1, s * 31.2, -16, 0, rope);
-    }
-    put(63.4, 1, 1, 0, 0, 0, rope);
-    cells = [-22.5, -7.5, 7.5, 22.5].map((x) => {
-      const c = new THREE.Group();
-      const a = new THREE.Mesh(new THREE.CylinderGeometry(7.1, 7.1, 36, 20), mat(0x2b2f36));
-      const b = new THREE.Mesh(new THREE.CylinderGeometry(7.1, 7.1, 12.5, 20), mat(0xd99a2b, { metalness: 0.3 }));
-      const n = new THREE.Mesh(new THREE.CylinderGeometry(2.7, 2.7, 2, 12), mat(0xc9ced6, { metalness: 0.5 }));
-      a.position.y = -7; b.position.y = 17.25; n.position.y = 24.5;
-      c.add(a, b, n);
-      c.rotation.x = -Math.PI / 2;
-      c.position.set(x, -33, 0);
-      feed.add(c);
-      return c;
-    });
-    // 머리 묶음의 원점은 아래 관절. 아래턱 밑에 매단다
-    const [z0, y0] = solveNeck(0, NECK);
-    feed.position.set(0, 83.2 - y0, MOUTH_Z - z0);
-    helper(feed, e.pivots.head);
-  }
-  function makeMark() {             // 앞바퀴 양옆의 세모: 시소의 받침점
-    mark = new THREE.Group();
-    const shape = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(-24, -AXLE[1]), new THREE.Vector2(24, -AXLE[1])]);
-    const geo = new THREE.ExtrudeGeometry(shape, { depth: 6, bevelEnabled: false }), red = mat(0xe0314b);
-    for (const x of [134, -140]) {
-      const m = new THREE.Mesh(geo, red);
-      m.rotation.y = Math.PI / 2;
-      m.position.x = x;
-      mark.add(m);
-    }
-    mark.position.set(0, AXLE[1], AXLE[0]);
-    helper(mark, e.root);
-  }
-  const level = () => { for (const o of [feed, mark]) if (o) o.rotation.x = tilt; };
-  return {
-    feed(on, n) {
-      if (on && !feed) makeFeed();
-      if (!feed) return;
-      feed.visible = !!on;
-      cells.forEach((c, i) => { c.visible = i < n; });
-      level();
-    },
-    mark(on) { if (on && !mark) makeMark(); if (mark) mark.visible = !!on; level(); },
-    tilt(a) { tilt = a; level(); },   // 몸이 기울어도 세모는 바닥에 서고 바구니는 곧게 매달린다
-  };
-}
-
-// 기능 조작: 펼침 = 꼬리 · 먹이 물어 보기 · 먹이 · 꼬리 흔들기 · 바퀴 · 받침점 · 접힘 = 조절바
+// 기능 조작: 펼침 = 꼬리 · 먹이 물어 보기 · 먹이 · 꼬리 흔들기 · 바퀴 · 접힘 = 조절바
 function dinoFn(e) {
-  const props = createProps(e);
-  const start = { tail: 'on', fed: false, wag: false, roll: false, mark: false, neck: NECK_HOME, feed: 2 };
+  const start = { tail: 'on', fed: false, wag: false, roll: false, neck: NECK_HOME, feed: 2 };
   const v = { ...start };
   const live = { neck: 0, feed: start.feed };
   let on = false, tilt = 0, dist = 0, speed = 0;        // tilt: 앞으로 기운 각 (rad)
   let wagT = 0, wagAmp = 0;                             // 꼬리 흔들기: 지난 시간 · 폭 (0~1)
   let step = -1, t = 0;                                 // 먹이 물어 보기: 몇 번째 동작 · 지난 시간
 
-  function setFed(x) { v.fed = x; props.feed(x, v.feed); }
+  function setFed(x) { v.fed = x; }
   const goNeck = (deg) => () => { v.neck = deg; return live.neck === deg; };
   const STEPS = [
     goNeck(NECK.minDeg),
@@ -218,7 +154,6 @@ function dinoFn(e) {
     const c = Math.cos(a), s = Math.sin(a), [z, y] = AXLE;
     e.root.rotation.x = -a;
     e.root.position.set(0, y - (y * c + z * s), z - (z * c - y * s) - TRACK.wheelR * a);
-    props.tilt(a);
   }
 
   return {
@@ -227,22 +162,21 @@ function dinoFn(e) {
       return [
         { type: 'seg', id: 'tail', label: '꼬리 균형 실험', wide: true, options: Object.entries(TAILS).map(([id, x]) => [id, x.label]) },
         { type: 'actions', items: [{ id: 'try', label: '먹이 물어 보기', hot: true }] },
-        { type: 'toggles', items: [{ id: 'fed', label: '먹이' }, { id: 'wag', label: '꼬리' }, { id: 'roll', label: '바퀴' }, { id: 'mark', label: '받침점' }] },
-        { type: 'note', text: TAILS[v.tail].note },
+        { type: 'toggles', items: [{ id: 'fed', label: '먹이 물기' }, { id: 'wag', label: '꼬리 흔들기' }, { id: 'roll', label: '바퀴 굴리기' }] },
+        { type: 'note', text: note(v.tail) },
         { type: 'bar', id: 'neck', label: '목 서보', col: 'ca', min: NECK.minDeg, max: NECK.maxDeg, step: 1, fmt: (x) => `${Math.round(x)}°` },
-        { type: 'bar', id: 'feed', label: '먹이 건전지', col: 'cb', min: 1, max: 4, step: 1, fmt: (x) => `${Math.round(x)}개` },
+        { type: 'bar', id: 'feed', label: '먹이 무게', col: 'cb', min: 1, max: 4, step: 1, fmt: (x) => `${Math.round(x) * CELL_G} g` },
       ];
     },
     v,
     set(id, x) {
-      if (id === 'mark') { v.mark = !!x; props.mark(v.mark); return; }
       if (id === 'tail') {                              // 목을 숙인 채로 떼어 볼 수 있다
         v.tail = x;
         if (x === 'off') v.wag = false;
         e.setExperiment(x === 'off');
         return 'rebuild';
       }
-      if (id === 'feed') { v.feed = live.feed = Math.round(x); props.feed(v.fed, v.feed); return; }
+      if (id === 'feed') { v.feed = live.feed = Math.round(x); return; }
       if (id === 'try') { if (step < 0) { step = 0; t = 0; v.roll = false; setFed(false); } return; }
       if (id === 'roll') { v.roll = !!x; if (v.roll) stopTry(); return; }
       if (id === 'wag') {
@@ -301,8 +235,6 @@ function dinoFn(e) {
       dist = speed = wagT = wagAmp = 0;
       on = false;
       setTilt(0);
-      props.feed(false, v.feed);
-      props.mark(false);
       e.reset();
     },
   };

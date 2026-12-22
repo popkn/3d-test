@@ -1,4 +1,3 @@
-import * as THREE from 'three';
 import { buildButterfly, EXPLODE } from '../src/butterfly/assemble.js';
 import { SHEETS, TRACK } from '../src/butterfly/assembly.js';
 import { detailAdapter, partBounds, V3 } from './lib.js';
@@ -14,7 +13,7 @@ const HALF_TRACK = TRACK.wheels.wheel_FR.pivot[0];
 
 // 실험: 오른쪽 미는 막대의 길이
 const RODS = {
-  same: { label: '알맞은 막대', max: WING.maxDeg, note: '두 날개가 거울처럼 똑같이 움직여요. 대칭 거울을 켜고 왼쪽과 오른쪽을 비교해 보세요.' },
+  same: { label: '알맞은 막대', max: WING.maxDeg, note: '두 날개가 거울처럼 똑같이 움직여요. 왼쪽과 오른쪽을 비교해 보세요.' },
   long: { label: '긴 막대', max: WING.expMaxDeg, note: `오른쪽 막대만 ${WING.expLenR - WING.R.len} mm 길어요. 두 날개의 모양이 어떻게 달라졌나요? (서보는 ${WING.expMaxDeg}°까지)` },
 };
 // 춤추기: 날갯짓하고, 날개를 펴고 조금 돌기를 되풀이한다 (달릴 때는 날개를 편다)
@@ -89,28 +88,9 @@ export async function makeAdapter(ctx) {
   return ad;
 }
 
-// ── 대칭 거울: 몸 한가운데 세운 투명한 판 ──
-function createMirror(e) {
-  let m = null;
-  return (on) => {
-    if (on && !m) {
-      m = new THREE.Mesh(
-        new THREE.PlaneGeometry(250, 215),
-        new THREE.MeshBasicMaterial({ color: 0x2f7de1, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false }),
-      );
-      m.rotation.y = Math.PI / 2;
-      m.position.y = 107.5;
-      m.userData.noBounds = true;
-      e.root.add(m);
-    }
-    if (m) m.visible = !!on;
-  };
-}
-
-// 기능 조작: 펼침 = 오른쪽 막대 바꾸기 · 춤추기 · 날갯짓 · 바퀴 · 대칭 거울 · 접힘 = 조절바
+// 기능 조작: 펼침 = 오른쪽 막대 바꾸기 · 춤추기 · 날갯짓 · 바퀴 · 접힘 = 조절바
 function butterflyFn(e) {
-  const showMirror = createMirror(e);
-  const start = { rod: 'same', flap: false, roll: false, mirror: false, wing: WING.minDeg, tempo: 0.6 };
+  const start = { rod: 'same', flap: false, roll: false, wing: WING.minDeg, tempo: 0.6 };
   const v = { ...start };
   const live = { wing: start.wing, tempo: start.tempo };
   let on = false, rod = 'same', beat = 0;               // rod: 지금 달린 막대 · beat: 날갯짓 박자
@@ -126,7 +106,7 @@ function butterflyFn(e) {
       return [
         { type: 'seg', id: 'rod', label: '오른쪽 날개를 미는 막대', wide: true, options: Object.entries(RODS).map(([id, x]) => [id, x.label]) },
         { type: 'actions', items: [{ id: 'dance', label: '팔랑팔랑 춤추기', hot: true }] },
-        { type: 'toggles', items: [{ id: 'flap', label: '날갯짓' }, { id: 'roll', label: '바퀴 굴리기' }, { id: 'mirror', label: '대칭 거울' }] },
+        { type: 'toggles', items: [{ id: 'flap', label: '날갯짓' }, { id: 'roll', label: '바퀴 굴리기' }] },
         { type: 'note', text: RODS[v.rod].note },
         { type: 'bar', id: 'wing', label: '날개 서보', col: 'ca', min: WING.minDeg, max: RODS[v.rod].max, step: 1, fmt: (x) => `${Math.round(x)}°` },
         { type: 'bar', id: 'tempo', label: '날갯짓 빠르기', col: 'cb', min: 0.3, max: 1.2, step: 0.1, fmt: (x) => `1초 ${x.toFixed(1)}번` },
@@ -134,7 +114,6 @@ function butterflyFn(e) {
     },
     v,
     set(id, x) {
-      if (id === 'mirror') { v.mirror = !!x; showMirror(v.mirror); return; }
       if (id === 'tempo') { v.tempo = live.tempo = x; return; }
       if (id === 'dance') {
         if (step < 0) { spread(); v.roll = false; step = 0; beat = 0; }
@@ -201,7 +180,6 @@ function butterflyFn(e) {
       dist = speed = 0;
       rod = 'same';
       on = false;
-      showMirror(false);
       e.reset();
     },
   };

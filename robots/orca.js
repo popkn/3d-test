@@ -1,12 +1,11 @@
-import * as THREE from 'three';
 import { buildOrca, EXPLODE } from '../src/orca/assemble.js';
 import { SHEETS, TRACK } from '../src/orca/assembly.js';
+import { setHighlight } from '../src/assembly/render.js';
 import { detailAdapter, ease, partBounds, V3 } from './lib.js';
 import { loadPart } from 'virtual:parts';
 
 export const meta = { id: 'orca', name: '범고래 로봇', mods: 6 };
 
-const DEG = Math.PI / 180;
 const ROLL_SPEED = 0.4 * 130 / 60 * Math.PI * 2 * TRACK.wheelR;   // 바퀴 굴리기: DC 모터 130 rpm의 40% (mm/s)
 const TAIL_SPEED = 90;      // 조절바로 움직일 때 서보 빠르기 (°/s)
 const TEST_RATE = 0.3;      // 조립 중 움직임 시험 단계의 재생 속도 (단계/초)
@@ -93,42 +92,11 @@ export async function makeAdapter(ctx) {
   return ad;
 }
 
-// ── 경첩 보기: 접히는 축(빨간 줄)과 꼬리가 접히는 범위(파란 부채꼴). 처음 켤 때 만든다 ──
-function createHingeMark(e) {
-  let g = null;
-  function make() {
-    const now = e.getTail();
-    const at = (deg) => { e.setTail(deg); return e.getTailAngle(); };
-    const lo = at(TAIL.minDeg), hi = at(TAIL.maxDeg);
-    e.setTail(0);
-    const b = partBounds(e.pivots.tail);
-    e.setTail(now);
-    g = new THREE.Group();
-    g.position.set(0, TAIL.hinge[1], TAIL.hinge[0]);
-    const axis = new THREE.Mesh(
-      new THREE.CylinderGeometry(2.2, 2.2, 96, 16),
-      new THREE.MeshBasicMaterial({ color: 0xe0314b, depthTest: false, transparent: true }),
-    );
-    axis.rotation.z = Math.PI / 2;
-    axis.renderOrder = 2;
-    const fan = new THREE.Mesh(
-      new THREE.RingGeometry(12, b.max.z - TAIL.hinge[0], 32, 1, lo * DEG, (hi - lo) * DEG),
-      new THREE.MeshBasicMaterial({ color: 0x2f7de1, transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false }),
-    );
-    fan.rotation.y = -Math.PI / 2;                      // 부채꼴의 0°가 뒤(+Z)를 본다. 꼬리 한가운데에 세운다
-    g.add(axis, fan);
-    for (const o of [g, axis, fan]) o.userData.noBounds = true;
-    e.root.add(g);
-  }
-  return (on) => {
-    if (on && !g) make();
-    if (g) g.visible = !!on;
-  };
-}
-
 // 기능 조작: 펼침 = 젓는 빠르기 · 헤엄치기 · 꼬리 · 바퀴 · 경첩 보기 · 접힘 = 조절바
 function orcaFn(e) {
-  const showHinge = createHingeMark(e);
+  // 경첩 보기: 접히는 부품(경첩)을 파랗게 밝힌다
+  const hinges = e.order['05'].filter((h) => h.userData.id === 'hinge-3x3');
+  const showHinge = (on) => hinges.forEach((h) => setHighlight(h, on));
   const start = { pace: 'slow', stroke: false, roll: false, hinge: false, tail: 0, tempo: PACES.slow.tempo };
   const v = { ...start };
   const live = { tail: 0, tempo: start.tempo };
