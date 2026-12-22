@@ -143,6 +143,11 @@ const ROBOTS = {
     // 움직임: 다리 서보 −60 ~ 30° (5° 간격, 센서 세 자리를 번갈아), 다리를 다 올리고 배가 지나감 (10 mm 간격, 센서 세 자리)
     poses: 'const P=[], B=D.TRACK.bridge, T=D.TRACK.boat; let n=0; for(let a=B.minDeg; a<=B.maxDeg; a+=5){ const i=n++%3; P.push({label:`서보 ${a}°`, set:()=>{ e.setBoat(T.z); e.setSensor(i); e.setBridge(a); }}); } for(let z=T.min; z<=T.max; z+=10){ const i=n++%3; P.push({label:`배 z ${z}`, set:()=>{ e.setBridge(B.maxDeg); e.setSensor(i); e.setBoat(z); }}); } return P;',
   },
+  wiper: {
+    mod: '/src/wiper/assemble.js', data: '/src/wiper/assembly.js', fn: 'buildWiper',
+    // 움직임: 크랭크 한 바퀴 (15° 간격) × 크랭크 길이 20 · 실험 10
+    poses: 'const P=[]; for(const x of [false,true]) for(let a=0; a<360; a+=15) P.push({label:`${x?"실험 · ":""}크랭크 ${a}°`, set:()=>{ e.setExperiment(x); e.setCrank(a); }}); return P;',
+  },
   carousel: {
     mod: '/src/carousel/assemble.js', data: '/src/carousel/assembly.js', fn: 'buildCarousel',
     // 움직임: 15° 간격으로 90° (네 말이 똑같아서 한 바퀴의 모든 자리를 지남) + 판을 평평하게 한 실험
