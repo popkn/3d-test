@@ -1,5 +1,5 @@
-// 기본 조립 규칙 검사 (ASSEMBLY_RULES.md 0 · 1 · 2 · 3.1 · 3.2 · 4.2 · 10.7장)
-// 1) checkRobot(parts, name): 기본 차체 메인 프레임 2장(경고), 센서 기능 표시(경고), CPU 1개, 모터 수(움직이는 모터 2개 이상) · 연결 자리, 5×13 프레임 · 경첩 수, 배틀 무기 400rpm, 전륜 모터 구동
+// 기본 조립 규칙 검사 (ASSEMBLY_RULES.md 0 · 1 · 2 · 3.1 · 3.2 · 3.3 · 4.2 · 10.7장)
+// 1) checkRobot(parts, name): 기본 차체 메인 프레임 2장(경고), 센서 기능 표시(경고), CPU 1개, 모터 수(움직이는 모터 2개 이상) · 연결 자리, 5×13 프레임 · 경첩 수, 없는 부품 · 규격 이름, 배틀 무기 400rpm, 전륜 모터 구동
 // 2) checkHoleAlignment(placements, partConnectors, tol): 규칙 4.2 — 부품별 조립 가능 구멍(mountHoles) 외 체결 금지
 // 3) checkDynamicCollisions(poses): 규칙 10.7 — 동작·이동 반경 전 구간 3D 충돌(관통) 0건 검증
 export const LIMITS = { cpu: 1, motorPerCpu: 6, controlPerCpu: 4, alwaysPerCpu: 2, perDriveBoard: 4, stock: { 'dc-motor-130-rs': 4, 'dc-motor-400-rs': 2, 'motor-drive-set': 1 } };
@@ -12,11 +12,26 @@ export const SCARCE = {
   usual: 3, max: 4, exempt: new Set(['elephant', 'excavator', 'turtle', 'engine']),
   parts: { 'frame-5x13-pcb': ['5×13 프레임', '3.1'], 'hinge-3x3': ['경첩', '3.2'] },
 };
+// 규칙 3.3: 이름에 "8×12 PCB"처럼 규격을 적을 때 실제 부품과 같아야 하는 프레임. 4×12 프레임은 없는 부품
+const FRAME_SIZE = { 'frame-main-pcb': '8×12', 'frame-main-plastic': '8×12', 'frame-half-pcb': '6×8', 'frame-m-pcb': '4×8', 'frame-5x13-pcb': '5×13', 'frame-big-main': '12×16' };
+const NO_SUCH_SIZE = '4×12';
 const FASTENER_IDS = new Set(['bolt-m3x6', 'bolt-m3x10', 'bolt-m26x10', 'nut-m3', 'cap-nut-m3', 's-nut-blue']);
 const BOLT_HOLE_TYPES = new Set(['M3', 'H4.2', 'TAP', 'TAP_M3', 'HEXNUT', 'M3_NUT', 'M26']);
 
-export function checkRobot(parts, name = '로봇') {
+// catalogIds: 부품 목록 id (Set). 넘기면 목록에 없는 부품도 오류로 잡는다 (규칙 3.3.1)
+export function checkRobot(parts, name = '로봇', catalogIds = null) {
   const errors = [], warnings = [];
+  // 규칙 3.3: 없는 부품 · 실제와 다른 규격 이름
+  const missing = catalogIds ? [...new Set(parts.map((p) => p.pid).filter((pid) => !catalogIds.has(pid)))] : [];
+  if (missing.length) errors.push(`${name}: 부품 목록에 없는 부품 ${missing.join(', ')} (규칙 3.3.1)`);
+  const wrongSize = new Set();
+  for (const p of parts) {
+    for (const [, a, b] of String(p.name || '').matchAll(/(\d+) ?[×x] ?(\d+)/g)) {
+      const size = `${a}×${b}`, real = FRAME_SIZE[p.pid];
+      if (size === NO_SUCH_SIZE || (real && size !== real)) wrongSize.add(`${p.pid} "${p.name}"${real ? ` → ${real}` : ''}`);
+    }
+  }
+  for (const w of wrongSize) errors.push(`${name}: 실제와 다른 규격 이름 ${w} (규칙 3.3.3)`);
   const n = (pid) => parts.filter((p) => p.pid === pid).length;
   // 규칙 0: 창작 로봇 기본 차체 = 메인 프레임 2장 이어 붙이기 (빅 메인도 허용 → 경고만)
   const mains = n('frame-main-pcb') + n('frame-main-plastic'), big = n('frame-big-main');

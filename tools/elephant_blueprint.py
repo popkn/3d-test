@@ -21,7 +21,7 @@ NAMES = {
     'frame-main-pcb': '프레임 Main PCB 8×12',
     'frame-main-plastic': '프레임 Main 플라스틱 8×12',
     'frame-half-pcb': '프레임 반판 [PCB] 6×8',
-    'frame-5x13-pcb': '프레임 [PCB] 4×12',
+    'frame-5x13-pcb': '프레임 [PCB] 5×13',
     'frame-mid-pcb': '프레임 중 [PCB] 2×8',
     'frame-mid-plastic': '프레임 중 [플라스틱] 4×9',
     'frame-m6-pcb': '프레임 중6 [PCB]',
@@ -406,7 +406,7 @@ for sx, sd in SIDES:
         bracket(S4, 'l-frame-2x2', f'옆구리 받침 {sd} (L자 2×2)', (SIDE_X * sx, DECK_B, bz), (-sx, 0, 0), (0, -1, 0), exp=(0, -14, 0))
         for bx in (45.0, 55.0):
             fasten_bolt(S4, (bx * sx, DECK_T, bz), (0, 1, 0), 2.6, f'옆구리 받침 {sd} 체결')
-    panel(S4, 'frame-5x13-pcb', f'옆구리 {sd} (4×12 PCB)', (SIDE_X * sx, DECK_B - 19, 0), (0, 0, 1), (sx, 0, 0), exp=(24 * sx, 0, 0), note='y [89, 127] · z [-59, 59]')
+    panel(S4, 'frame-5x13-pcb', f'옆구리 {sd} (5×13 PCB)', (SIDE_X * sx, DECK_B - 19, 0), (0, 0, 1), (sx, 0, 0), exp=(24 * sx, 0, 0), note='y [89, 127] · z [-59, 59]')
     for bz in (-15.0, 15.0):
         fasten_bolt(S4, ((SIDE_X + 1.6) * sx, DECK_B - 14, bz), (sx, 0, 0), 2.6, f'옆구리 {sd} 체결')
 # 다리: 옆구리에서 서포트 40 + 5로 바퀴 바깥까지 나감. 겉판을 15 mm 띄워 두툼한 다리
@@ -420,7 +420,7 @@ for sx, sd in SIDES:
         for y, z in spots:
             add_spacer(S4, ((SIDE_X + 1.6) * sx, y, z), (sx, 0, 0), 40, f'{nm} 다리 기둥', nut_face=(SIDE_X * sx, y, z), note='옆구리에서 바퀴 위로 나감')
             add_spacer(S4, ((SIDE_X + 41.6) * sx, y, z), (sx, 0, 0), 5, f'{nm} 다리 기둥 끝', exp=(30 * sx, 0, 0), note='기둥 암나사에 이어 끼움')
-        panel(S4, 'frame-5x13-pcb', f'{nm} 다리 (4×12 PCB)', (LEG_X * sx, LEG_CY, cz), (0, 1, 0), (sx, 0, 0), exp=(44 * sx, 0, 0), note='세로 · y [9, 127] · 바퀴 바깥')
+        panel(S4, 'frame-5x13-pcb', f'{nm} 다리 (5×13 PCB)', (LEG_X * sx, LEG_CY, cz), (0, 1, 0), (sx, 0, 0), exp=(44 * sx, 0, 0), note='세로 · y [9, 127] · 바퀴 바깥')
         for y, z in spots:
             fasten_bolt(S4, ((LEG_X + 1.6) * sx, y, z), (sx, 0, 0), 1.6, f'{nm} 다리 체결', nut=False)
         corners = [(y, z) for y in (SHELL_CY - 40, SHELL_CY + 40) for z in (cz - 15, cz + 15)]
@@ -439,7 +439,7 @@ for sz, tag in ((-1.0, '가슴판'), (1.0, '엉덩이판')):
         bracket(S4, 'l-frame-2x2', f'{tag} 받침 (L자 2×2)', (bx, DECK_B, 79.0 * sz), (0, 0, -sz), (0, -1, 0), exp=(0, -14, 0))
         for bz in (65.0, 75.0):
             fasten_bolt(S4, (bx, DECK_T, bz * sz), (0, 1, 0), 2.6, f'{tag} 받침 체결')
-    panel(S4, 'frame-5x13-pcb', f'{tag} (4×12 PCB)', (0, DECK_B - 19, 79.0 * sz), (1, 0, 0), (0, 0, sz), exp=(0, 0, 24 * sz), note='y [89, 127] · x [-59, 59]')
+    panel(S4, 'frame-5x13-pcb', f'{tag} (5×13 PCB)', (0, DECK_B - 19, 79.0 * sz), (1, 0, 0), (0, 0, sz), exp=(0, 0, 24 * sz), note='y [89, 127] · x [-59, 59]')
     for bx in (-15.0, 15.0):
         fasten_bolt(S4, (bx, DECK_B - 14, 80.6 * sz), (0, 0, sz), 2.6, f'{tag} 체결')
 # 가슴 아래판: 앞 기둥 묶음 판 밑 L자에 / 엉덩이 아래판: 옵션 PCB로 엉덩이판에 이어 붙임
@@ -447,12 +447,12 @@ for bx in (-25.0, 25.0):
     bracket(S4, 'l-frame-2x2', '가슴 아래판 받침 (L자 2×2)', (bx, SHIM_B, -84.0), (0, 0, 1), (0, -1, 0), exp=(0, -14, 0))
     for bz in (-80.0, -70.0):
         fasten_bolt(S4, (bx, SHIM_B + 1.6, bz), (0, 1, 0), 2.6, '가슴 아래판 받침 체결')
-panel(S4, 'frame-5x13-pcb', '가슴 아래판 (4×12 PCB)', (0, SHIM_B + 1, -84.0), (1, 0, 0), (0, 0, -1), exp=(0, 0, -34), note='y [52, 90] · 가슴판 아래로 이어지는 앞면')
+panel(S4, 'frame-5x13-pcb', '가슴 아래판 (5×13 PCB)', (0, SHIM_B + 1, -84.0), (1, 0, 0), (0, 0, -1), exp=(0, 0, -34), note='y [52, 90] · 가슴판 아래로 이어지는 앞면')
 for bx in (-25.0, 25.0):
     fasten_bolt(S4, (bx, SHIM_B - 14, -85.6), (0, 0, -1), 2.6, '가슴 아래판 체결')
 for sx, sd in SIDES:
     panel(S4, 'frame-option-pcb', f'엉덩이 이음 판 {sd} (옵션 PCB)', (20.0 * sx, DECK_B - 39, 79.0), (0, 1, 0), (0, 0, -1), exp=(0, 0, -14), note='엉덩이판과 아래판을 안쪽에서 이음')
-panel(S4, 'frame-5x13-pcb', '엉덩이 아래판 (4×12 PCB)', (0, DECK_B - 57.8, 79.0), (1, 0, 0), (0, 0, 1), exp=(0, 0, 34), note='y [50, 88] · 뒤 모터 귀 위')
+panel(S4, 'frame-5x13-pcb', '엉덩이 아래판 (5×13 PCB)', (0, DECK_B - 57.8, 79.0), (1, 0, 0), (0, 0, 1), exp=(0, 0, 34), note='y [50, 88] · 뒤 모터 귀 위')
 for sx in (-1, 1):
     for bx, dy in ((25.0, 24), (15.0, 34), (15.0, 44), (25.0, 54)):
         fasten_bolt(S4, (bx * sx, DECK_B - dy, 80.6), (0, 0, 1), 3.2, '엉덩이 이음 체결')
@@ -509,7 +509,7 @@ fasten_bolt(S4, (0, DECK_B - 9, TAIL_Z + 4.6), (0, 0, 1), 2.6, '꼬리 체결', 
 S5 = '05'
 COL_Z = (-135.0, -85.0)
 for sx, sd in SIDES:
-    panel(S5, 'frame-5x13-pcb', f'머리 받침 {sd} (4×12 PCB)', (40.0 * sx, DECK_T, -80.0), (0, 0, 1), (0, 1, 0), exp=(0, 26, -20),
+    panel(S5, 'frame-5x13-pcb', f'머리 받침 {sd} (5×13 PCB)', (40.0 * sx, DECK_T, -80.0), (0, 0, 1), (0, 1, 0), exp=(0, 26, -20),
           note='등판 앞에서 60 mm 나옴 · 가운데 42 mm는 코 자리')
 for bx, bz in FRONT_POSTS:
     fasten_bolt(S5, (bx, HB_T, bz), (0, 1, 0), 3.2, '머리 받침 · 등판 체결', nut=False)
@@ -695,7 +695,7 @@ for sx, sd in SIDES:
     bracket(S8, 'l-frame-2x2', f'볼 아래 받침 {sd} (L자 2×2)', (25.0 * sx, DECK_T, FACE_Z), (0, 0, 1), (0, -1, 0), exp=(0, -16, 0))
     for bz in (-135.0, -125.0):
         fasten_bolt(S8, (25.0 * sx, HB_T, bz), (0, 1, 0), 2.6, f'볼 아래 받침 {sd} 체결')
-    panel(S8, 'frame-5x13-pcb', f'볼 {sd} (4×12 PCB)', (40.0 * sx, CHEEK_CY, FACE_Z), (0, 1, 0), (0, 0, -1), exp=(0, 0, -34), note='얼굴 앞면 · 가운데 42 mm 틈으로 코가 나옴')
+    panel(S8, 'frame-5x13-pcb', f'볼 {sd} (5×13 PCB)', (40.0 * sx, CHEEK_CY, FACE_Z), (0, 1, 0), (0, 0, -1), exp=(0, 0, -34), note='얼굴 앞면 · 가운데 42 mm 틈으로 코가 나옴')
     fasten_bolt(S8, (25.0 * sx, DECK_T - 14, FACE_Z - 1.6), (0, 0, -1), 2.6, f'볼 {sd} 아래 체결')
 # 옆머리: 머리 받침과 정수리를 잇는 옆판 (정수리를 받치고 옆을 채움)
 WALL_CY = CROWN_B - 45.2        # 165.0 → y [120, 210]

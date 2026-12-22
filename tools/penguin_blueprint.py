@@ -20,7 +20,7 @@ NAMES = {
     'frame-main-pcb': '프레임 Main PCB 8×12',
     'frame-main-plastic': '프레임 Main 플라스틱 8×12',
     'frame-half-pcb': '프레임 반판 [PCB] 6×8',
-    'frame-5x13-pcb': '프레임 [PCB] 4×12',
+    'frame-5x13-pcb': '프레임 [PCB] 5×13',
     'frame-mid-pcb': '프레임 중 [PCB] 2×8',
     'frame-m6-pcb': '프레임 중6 [PCB]',
     'frame-option-pcb': '프레임 옵션 [PCB] 2×4',
@@ -412,7 +412,7 @@ for sx, sd in SIDES:
     hinge(S4, f'날개 경첩 {sd} (경첩 3×3)', W(59.0 * sx, EAR_CY, EAR_HZ), D((0, 0, 1)), (sx, 0, 0), EAR_OPEN[int(sx)], EG, exp=(24 * sx, 0, 0))
     for dy in (-5.0, 5.0): fasten_bolt(S4, W(60.0 * sx, EAR_CY + dy, -75.0), (sx, 0, 0), 2.0, f'날개 경첩 {sd} 기둥 쪽 체결')
     out, dwn = ear_dir(sx, 1, 0, 0), ear_dir(sx, 0, 0, 1)
-    panel(S4, 'frame-5x13-pcb', f'{sd} 날개 (4×12 PCB)', ear_pt(sx, 57.4, EAR_CY, -10.0), dwn, out, exp=(40 * sx, 0, 0), group=EG, note='경첩에 달려 파닥임')
+    panel(S4, 'frame-5x13-pcb', f'{sd} 날개 (5×13 PCB)', ear_pt(sx, 57.4, EAR_CY, -10.0), dwn, out, exp=(40 * sx, 0, 0), group=EG, note='경첩에 달려 파닥임')
     for dy in (-5.0, 5.0): fasten_bolt(S4, ear_pt(sx, 60.0, EAR_CY + dy, -65.0), out, 2.6, f'날개 경첩 {sd} 날개 쪽 체결', group=EG)
     bracket(S4, 'l-frame-2x2', f'{sd} 날개 손잡이 (L자 2×2)', ear_pt(sx, 57.4, CRANK_Y + 3.2, -45.0), neg(out), BK, exp=(-10 * sx, 0, 14), group=EG, note='미는 막대가 걸리는 자리')
     for y in (CRANK_Y + 7.2, CRANK_Y + 17.2): fasten_bolt(S4, ear_pt(sx, 59.0, y, -45.0), out, 2.6, f'{sd} 날개 손잡이 체결', group=EG)

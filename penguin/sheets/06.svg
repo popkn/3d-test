@@ -47,9 +47,9 @@
 <rect x="33.8" y="516.0" width="241.9" height="106.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 미는 막대 왼 (소7 PCB) (frame-s7-pcb)</title></rect>
 <rect x="238.8" y="441.0" width="240.6" height="111.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 미는 막대 오른 (소7 PCB) (frame-s7-pcb)</title></rect>
 <rect x="22.6" y="381.8" width="21.7" height="83.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 경첩 왼 (경첩 3×3) (hinge-3x3)</title></rect>
-<rect x="-152.6" y="431.5" width="199.2" height="382.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 날개 (4×12 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="-152.6" y="431.5" width="199.2" height="382.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 날개 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <rect x="470.5" y="381.8" width="21.7" height="83.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 경첩 오른 (경첩 3×3) (hinge-3x3)</title></rect>
-<rect x="468.0" y="431.4" width="193.2" height="385.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른 날개 (4×12 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="468.0" y="431.4" width="193.2" height="385.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른 날개 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <circle cx="52.1" cy="534.4" r="11.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 막대 바깥 관절 왼 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="460.9" cy="534.1" r="11.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 막대 바깥 관절 오른 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="257.4" cy="604.0" r="11.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 막대 안쪽 관절 왼 (후크 S35) (s-hook-35)</title></circle>
@@ -592,7 +592,7 @@
 <rect x="533" y="100" width="484" height="288" fill="url(#g)" stroke="#aab4c3" stroke-dasharray="4 3"/>
 <text x="532.8" y="92.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">측면도 (오른쪽에서 · 왼쪽 = 앞)</text>
 <svg x="533" y="100" width="484" height="288" viewBox="533 100 484 288" overflow="hidden">
-<rect x="839.6" y="431.5" width="137.3" height="382.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 날개 (4×12 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="839.6" y="431.5" width="137.3" height="382.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 날개 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <circle cx="926.3" cy="512.4" r="11.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>왼 날개 손잡이 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="962.4" cy="512.4" r="11.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>왼 날개 손잡이 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <polygon points="935.4,520.2 926.3,525.4 917.2,520.2 917.2,509.7 926.3,504.5 935.4,509.7" fill="none" stroke="#1d2230" stroke-width="0.65"><title>왼 날개 손잡이 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -733,7 +733,7 @@
 <polygon points="971.5,520.5 962.4,525.7 953.3,520.5 953.3,510.0 962.4,504.8 971.5,510.0" fill="none" stroke="#1d2230" stroke-width="0.65"><title>오른 날개 손잡이 체결 (M3 너트) (nut-m3)</title></polygon>
 <circle cx="926.3" cy="512.8" r="11.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>오른 날개 손잡이 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="962.4" cy="512.8" r="11.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>오른 날개 손잡이 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<rect x="839.6" y="431.4" width="137.3" height="385.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른 날개 (4×12 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="839.6" y="431.4" width="137.3" height="385.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른 날개 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <rect x="755.8" y="247.8" width="209.5" height="65.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>옆머리 왼 아래 (중6 PCB) (frame-m6-pcb)</title></rect>
 <circle cx="770.2" cy="262.3" r="5.8" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="770.2" cy="280.3" r="5.8" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
@@ -1285,8 +1285,8 @@
 <rect x="116.5" y="647.3" width="65.0" height="5.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배 이음 왼 (중프레임 PCB) (frame-mid-pcb)</title></rect>
 <rect x="333.2" y="647.3" width="65.0" height="5.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배 이음 오른 (중프레임 PCB) (frame-mid-pcb)</title></rect>
 <rect x="224.9" y="935.6" width="65.0" height="5.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 이음 (중프레임 PCB) (frame-mid-pcb)</title></rect>
-<rect x="468.0" y="767.2" width="193.2" height="137.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른 날개 (4×12 PCB) (frame-5x13-pcb)</title></rect>
-<rect x="-152.6" y="767.2" width="199.2" height="137.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 날개 (4×12 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="468.0" y="767.2" width="193.2" height="137.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른 날개 (5×13 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="-152.6" y="767.2" width="199.2" height="137.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 날개 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <rect x="245.6" y="817.4" width="23.5" height="28.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 막대 안쪽 관절 왼 (후크 S35) (s-hook-35)</title></rect>
 <rect x="227.8" y="653.1" width="23.1" height="72.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 서보 기둥 (서포트 20) (support-spacer)</title></rect>
 <rect x="228.8" y="632.8" width="21.0" height="8.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 서보 기둥 고정 (M3 너트) (nut-m3)</title></rect>
