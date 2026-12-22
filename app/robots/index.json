@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T07:06:49.000Z",
+  "updated": "2026-12-22T07:15:55.000Z",
   "robots": [
     {
       "id": "bot",
@@ -265,6 +265,16 @@
       "version": "a2333f2968",
       "size": 220570,
       "parts": 27
+    },
+    {
+      "id": "servomech",
+      "name": "서보 메커니즘",
+      "mods": 4,
+      "fnOnly": true,
+      "file": "servomech.js",
+      "version": "21e7373c61",
+      "size": 76932,
+      "parts": 19
     }
   ]
 }
