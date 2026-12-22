@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1010" width="1260" height="1010" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="982" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">고소작업차 로봇 · 도면 09</text>
+<text x="254.7" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 130 × 4 · 서보 1 · 센서 0 · 1590 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0.1 · 0.7 기본 차체</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">메인 PCB 2장 + 중프레임 PCB 이음 4볼트</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.5 · 2.6 바퀴</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">바퀴 4개 모두 DC 모터에 직접 끼움</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.2 경첩</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">센서 0개</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">서보 12° ~ 55° (약 5° 간격): check-overlap --sweep</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 넘어짐</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">가장 나쁜 자세에서 앞 45° 뒤 44° 옆 54°까지 기울어도 버팀</text>
+<rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 5.2 후크 S35</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">11개. 모두 맞닿은 2장</text>
+<rect x="50" y="355" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 올리기 서보 힘</text>
+<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">발판 94 g · 링크 89 g을 내린 자세에서 드는 데 2.50 kg·cm (서보 4)</text>
+<rect x="50" y="382" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="399.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 오르는 높이</text>
+<text x="350.0" y="399.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">발판이 122 mm 올라감. 핀 간격 100이 모두 같아 늘 수평</text>
+<rect x="50" y="409" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="426.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 전선</text>
+<text x="350.0" y="426.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D 전선 없음 (포트 배정표만)</text>
+<text x="50.0" y="458.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="472" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="487.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="487.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="487.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="494" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="498" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="509.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
+<text x="160.0" y="509.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">왼쪽 바퀴 모터 × 2</text>
+<text x="520.0" y="509.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">앞 · 뒤 모터를 한 포트에</text>
+<rect x="58" y="522" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="533.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M2</text>
+<text x="160.0" y="533.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">오른쪽 바퀴 모터 × 2</text>
+<text x="520.0" y="533.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">앞 · 뒤 모터를 한 포트에</text>
+<rect x="50" y="542" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="546" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="557.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="557.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">올리기 서보 (Digital)</text>
+<text x="520.0" y="557.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">12° (내림) ~ 55° (올림), 조립 자세 12°</text>
+<rect x="58" y="570" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="581.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="581.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="581.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">갑판 뒤쪽 밑 · 스마트폰 조종</text>
+<rect x="50" y="590" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="594" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="605.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="605.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 2</text>
+<text x="520.0" y="605.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">차체 밑 앞 · 뒤</text>
+<text x="50.0" y="638.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="654" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="669.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">고정 축 · y 76, z −45</text>
+<text x="60.0" y="684.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">y 77.6, z −50. 서보 귀와 아래 굴림 축이 갑판 구멍에 맞는 자리</text>
+<text x="60.0" y="707.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">갑판 · 메인 플라스틱 2장</text>
+<text x="60.0" y="722.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">메인 PCB와 반판 PCB를 긴 쪽이 앞뒤로. 폭 78이라 모터 받침 안쪽에 들어감</text>
+<rect x="50" y="730" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="745.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">X자 폭 · x 30.0부터</text>
+<text x="60.0" y="760.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">x 29.0부터. 좌우 묶음 L자가 구멍에 맞음</text>
+<text x="60.0" y="783.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">돌리는 막대 구멍 · −55 · −5 · 45</text>
+<text x="60.0" y="798.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">−65 · −15 · 35. 올렸을 때 앞 꼬리가 갑판에 닿지 않게. 왼쪽 막대도 중16</text>
+<rect x="50" y="806" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="821.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">굴림 · 막대 바깥</text>
+<text x="60.0" y="836.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">막대 안쪽. 갑판 기둥 볼트를 피함</text>
+<text x="60.0" y="859.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">발판 고정 · L자 2×2에 후크</text>
+<text x="60.0" y="874.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">옵션 PCB에 후크, 그 판을 L자 2×1로 매닮. 뒤 굴림과 높이가 같음</text>
+<rect x="50" y="882" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="897.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">난간 · 서포트와 소12 · 소7 78mm</text>
+<text x="60.0" y="912.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">배틀무기 G 2장과 소7 78mm 2장. 가볍게</text>
+<text x="60.0" y="935.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">CPU · 세로로 세움</text>
+<text x="60.0" y="950.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">가로로 세워 뒤판과 뚜껑 사이에. 돌리는 막대 뒤 끝이 위로 지나감</text>
+<rect x="50" y="958" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="973.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">옆판 · 갑판 옆 배틀무기</text>
+<text x="60.0" y="988.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">바퀴 덮개 4장과 바퀴 사이 발디딤으로 바꿈. 갑판 옆은 X자 핀이 지나감</text></svg>
