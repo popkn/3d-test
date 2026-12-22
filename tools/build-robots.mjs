@@ -43,6 +43,7 @@ const ROBOTS = {
   drawbridge: async () => (await imp('src/drawbridge/assembly.js')).default.map((a) => a.id),
   wiper: async () => (await imp('src/wiper/assembly.js')).default.map((a) => a.id),
   peacock: async () => (await imp('src/peacock/assembly.js')).default.map((a) => a.id),
+  'gripper-carrier': async () => (await imp('src/gripper-carrier/assembly.js')).default.map((a) => a.id),
   train: async () => {
     const { A } = (await imp('src/train/tree.js')).buildTrainTree();
     return [...A.parts.map((p) => p.pid), ...A.fastens.flatMap((f) => [f.item, f.nut]).filter(Boolean)];
