@@ -714,7 +714,7 @@ def make_motion():
     W_px, H_px = 1260, 960
     sv = Svg(W_px, H_px)
     title_block(sv, '09', '턱 · 꼬리 움직임 · 무게중심', f'턱 {JAW_MIN:.0f}° ~ {JAW_MAX:.0f}° · 꼬리 {TAIL_MIN:.0f}° ~ {TAIL_MAX:+.0f}°')
-    S, ox, oy = 1.5, 640, 400
+    S, ox, oy = 1.35, 640, 405
     X = lambda z: ox + z * S
     Y = lambda y: oy - y * S
     sv.text(60, 96, '① 오른쪽에서 본 모습 (왼쪽 = 앞) · 회색 = 몸통, 초록 = 다문 턱, 빨강 = 벌린 턱', 12, '#1d2230', 700)
