@@ -90,14 +90,37 @@ function worldHolesOf(a, connMap) {
   const { xd, up, zd } = partBasis(a);
   // 연결점 좌표는 off만큼 밀려 있다 (L자 · 모터프레임: 모델 원점 = 꺾인 모서리) → 모델 좌표 = p - off
   const off = def.off || [0, 0, 0];
+  // 접힌 경첩: +X 쪽 날개의 구멍은 핀(0, 3)을 축으로 bend°만큼 돌아가 있다
+  const bend = a.bend ? a.bend * Math.PI / 180 : 0, cb = Math.cos(bend), sb = Math.sin(bend);
   return holes.map((pt) => {
-    const px = pt.p[0] - off[0], py = pt.p[1] - off[1], pz = pt.p[2] - off[2];
+    let px = pt.p[0] - off[0], py = pt.p[1] - off[1];
+    const pz = pt.p[2] - off[2];
+    if (bend && px > 0) [px, py] = [px * cb - (py - 3) * sb, 3 + px * sb + (py - 3) * cb];
     return [
       o[0] + xd[0] * px + up[0] * py + zd[0] * pz,
       o[1] + xd[1] * px + up[1] * py + zd[1] * pz,
       o[2] + xd[2] * px + up[2] * py + zd[2] * pz,
     ];
   });
+}
+
+// 비스듬히 놓인 부품 · 볼트(경사 장갑)는 축 방향 상자(AABB)가 실제보다 커서, 부품 좌표로 다시 본다
+const tilted = (v) => !!v && Math.max(...v.map(Math.abs)) < 0.999;
+function axisDistance(b, h) {
+  const l = Math.hypot(...b.up), d = [0, 1, 2].map((i) => h[i] - b.c[i]);
+  const t = d.reduce((m, v, i) => m + v * b.up[i] / l, 0);
+  return Math.hypot(...d.map((v, i) => v - t * b.up[i] / l));
+}
+function outsideRealShape(b, s, connMap) {
+  if (WHEELS.has(s.id)) return Math.hypot(b.c[1] - s.c[1], b.c[2] - s.c[2]) > Math.max(s.z[1], s.z[2]) / 2 + 1;   // 바퀴는 둥글다 (축 X)
+  const size = connMap?.[s.id]?.size;
+  if ((!tilted(s.up) && !tilted(s.xdir)) || s.bend || !size || !s.o) return false;
+  const { xd, up, zd } = partBasis(s), off = connMap[s.id].off || [0, 0, 0];
+  const d = [0, 1, 2].map((i) => b.c[i] - s.o[i]);
+  const dot = (v) => v[0] * d[0] + v[1] * d[1] + v[2] * d[2];
+  const half = b.id === 'bolt-m3x10' ? 5 : 3;   // 볼트 반 길이: 가운데가 판 밖이어도 몸통은 판을 지난다
+  return Math.abs(dot(xd) + off[0]) > size[0] / 2 + 1 || Math.abs(dot(zd) + off[2]) > size[2] / 2 + 1
+    || dot(up) + off[1] < -half - 1 || dot(up) + off[1] > size[1] + half + 1;
 }
 
 // 규칙 4.2: 모든 볼트·너트·캡너트는 겹치는 구조 부품의 실제 조립 가능 구멍(mountHoles)에만 체결되어야 한다
@@ -118,6 +141,7 @@ export function checkHoleAlignment(placements, connMap, tol = 1.8) {
       if (Math.abs(bx - sx) > wx / 2 + 1 || Math.abs(by - sy) > wy / 2 + 1 || Math.abs(bz - sz) > wz / 2 + 1) continue;
       const wh = holeCache.get(s);
       if (!wh) continue;
+      if (outsideRealShape(b, s, connMap)) continue;
       if (wh.length === 0) {
         errors.push(`규칙 4.2 위반: '${s.n}'(${s.id})은 볼트 체결 구멍이 없는 부품인데 '${b.n}'(${b.id})가 배치됨`);
         continue;
@@ -125,7 +149,8 @@ export function checkHoleAlignment(placements, connMap, tol = 1.8) {
       // 볼트 축에 수직인 평면(2D) 거리로 가장 가까운 실제 구멍 검사
       let best = Infinity;
       for (const h of wh) {
-        const d2 = ax === 0 ? Math.hypot(by - h[1], bz - h[2])
+        const d2 = tilted(b.up) ? axisDistance(b, h)
+          : ax === 0 ? Math.hypot(by - h[1], bz - h[2])
           : ax === 1 ? Math.hypot(bx - h[0], bz - h[2])
             : Math.hypot(bx - h[0], by - h[1]);
         if (d2 < best) best = d2;

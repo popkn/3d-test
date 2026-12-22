@@ -17,6 +17,7 @@ const ROBOTS = {
   eagle: async () => (await imp('src/eagle/assembly.js')).default.map((a) => a.id),
   bot: async () => (await imp('src/battlebot/assembly.js')).default.map((a) => a.id),
   hammer: async () => (await imp('src/hammer/assembly.js')).default.map((a) => a.id),
+  elephant: async () => (await imp('src/elephant/assembly.js')).default.map((a) => a.id),
   train: async () => {
     const { A } = (await imp('src/train/tree.js')).buildTrainTree();
     return [...A.parts.map((p) => p.pid), ...A.fastens.flatMap((f) => [f.item, f.nut]).filter(Boolean)];
@@ -41,7 +42,7 @@ for (const [id, partsOf] of Object.entries(ROBOTS)) {
     + `\nconst P = { ${ids.map((p, i) => `'${p}': { build: b${i} }`).join(', ')} };\nexport async function loadPart(id) { if (!P[id]) throw new Error('로봇 파일에 없는 부품: ' + id); return P[id]; }\n`);
   writeFileSync(resolve(gen, `${id}.entry.js`), readFileSync(resolve(root, `robots/${id}.js`), 'utf8').replaceAll("'virtual:parts'", `'./${id}.parts.js'`).replaceAll("'./lib.js'", "'../lib.js'").replaceAll("'../src/", "'../../src/"));
   const file = resolve(out, `${id}.js`);
-  execFileSync('npx', ['--yes', 'esbuild@0.25.0', resolve(gen, `${id}.entry.js`), '--bundle', '--format=esm', '--minify', '--external:three', '--external:three/addons/*', '--log-level=warning', `--outfile=${file}`], { cwd: root, stdio: 'inherit' });
+  execFileSync('npx', ['--yes', 'esbuild@0.25.0', resolve(gen, `${id}.entry.js`), '--bundle', '--format=esm', '--minify', '--charset=utf8', '--external:three', '--external:three/addons/*', '--log-level=warning', `--outfile=${file}`], { cwd: root, stdio: 'inherit' });
   const code = readFileSync(file, 'utf8');
   const m = (await import(pathToFileURL(file).href + `?v=${Date.now()}`)).meta;   // 만든 파일에서 이름 · 모듈 수
   index.robots.push({ ...m, file: `${id}.js`, version: createHash('sha1').update(code).digest('hex').slice(0, 10), size: code.length, parts: ids.length });
