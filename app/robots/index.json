@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T09:00:02.000Z",
+  "updated": "2026-12-22T09:12:13.000Z",
   "robots": [
     {
       "id": "bot",
@@ -251,6 +251,15 @@
       "file": "peacock.js",
       "version": "366c2fa489",
       "size": 205185,
+      "parts": 36
+    },
+    {
+      "id": "gripper-carrier",
+      "name": "집게 운반차",
+      "mods": 7,
+      "file": "gripper-carrier.js",
+      "version": "88c45a70b2",
+      "size": 205207,
       "parts": 36
     },
     {
