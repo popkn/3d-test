@@ -220,7 +220,7 @@ N, F = (4.0, 1.6, True), (14.0, 1.6, True)      # 모서리에서 가까운 구�
 def hook(sheet, name, pt, up, group=None):
     """후크 S35: 머리 밑면 = pt, 머리 = up 쪽. 맞닿은 판 2장을 꿰어 도는 관절 (규칙 5.2)"""
     u = _vnorm(up)
-    d = add(sheet, 's-hook-35', name, tuple(pt[i] - u[i] * 2.1 for i in range(3)), _aabb((u[1], u[2], u[0]), u, (6.5, 8.0, 6.5)), YELLOW, 'cyl',
+    d = add(sheet, 's-hook-35', f'{name} (후크 S35)', tuple(pt[i] - u[i] * 2.1 for i in range(3)), _aabb((u[1], u[2], u[0]), u, (6.5, 8.0, 6.5)), YELLOW, 'cyl',
             '맞닿은 두 판의 구멍에 눌러 끼움 (돌아가는 관절)', axis=_axis_of(u), origin=tuple(pt), up=u, exp=tuple(v * 14 for v in u),
             h='맞닿은 두 판의 구멍에 딱 소리가 날 때까지 눌러 끼움')
     if group is not None: d['group'] = group
