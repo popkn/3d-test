@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T02:04:37.000Z",
+  "updated": "2026-12-22T02:33:12.000Z",
   "robots": [
     {
       "id": "bot",
@@ -36,6 +36,15 @@
       "version": "e5581a5104",
       "size": 238923,
       "parts": 33
+    },
+    {
+      "id": "turtle",
+      "name": "걷는 거북이 로봇",
+      "mods": 6,
+      "file": "turtle.js",
+      "version": "d45f0a5907",
+      "size": 214650,
+      "parts": 29
     },
     {
       "id": "train",
