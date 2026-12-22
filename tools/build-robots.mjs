@@ -44,6 +44,7 @@ const ROBOTS = {
   motorlab: async () => (await imp('src/motor1/build.js')).PART_IDS,
   combolab: async () => (await imp('src/combo/build.js')).PART_IDS,
   dualservo: async () => (await imp('src/servolab/assemble.js')).SERVOLAB_PART_IDS,
+  servomech: async () => (await imp('src/servolab/assemble.js')).STAND_PART_IDS,
   engine: async () => (await imp('src/engine/assembly.js')).ENGINE_PART_IDS,
 };
 
