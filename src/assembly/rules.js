@@ -1,5 +1,5 @@
 // 기본 조립 규칙 검사 (ASSEMBLY_RULES.md 0 · 1 · 2 · 3.1 · 3.2 · 4.2 · 10.7장)
-// 1) checkRobot(parts, name): 기본 차체 메인 프레임 2장(경고), 센서 기능 표시(경고), CPU 1개, 모터 수 · 연결 자리, 5×13 프레임 · 경첩 수, 배틀 무기 400rpm, 전륜 모터 구동
+// 1) checkRobot(parts, name): 기본 차체 메인 프레임 2장(경고), 센서 기능 표시(경고), CPU 1개, 모터 수(움직이는 모터 2개 이상) · 연결 자리, 5×13 프레임 · 경첩 수, 배틀 무기 400rpm, 전륜 모터 구동
 // 2) checkHoleAlignment(placements, partConnectors, tol): 규칙 4.2 — 부품별 조립 가능 구멍(mountHoles) 외 체결 금지
 // 3) checkDynamicCollisions(poses): 규칙 10.7 — 동작·이동 반경 전 구간 3D 충돌(관통) 0건 검증
 export const LIMITS = { cpu: 1, motorPerCpu: 6, controlPerCpu: 4, alwaysPerCpu: 2, perDriveBoard: 4, stock: { 'dc-motor-130-rs': 4, 'dc-motor-400-rs': 2, 'motor-drive-set': 1 } };
@@ -50,6 +50,8 @@ export function checkRobot(parts, name = '로봇') {
   }
   const always = motors.filter((m) => m.role === 'always' || m.role === 'weapon').length;
   const control = motors.length - always;
+  // 규칙 2.6: DC 모터는 세지 않다 — 로봇을 움직이는 모터는 2개 이상 (무기 · 늘 도는 가벼운 장치는 세지 않음)
+  if (control === 1) errors.push(`${name}: 로봇을 움직이는 DC 모터 1개 — 힘이 모자라므로 2개 이상 (규칙 2.6)`);
   // 계속 회전 자리 2개를 넘친 것은 조작 자리를 쓴다고 본다
   const alwaysOnCpu = Math.min(always, LIMITS.alwaysPerCpu);
   const controlNeed = control + (always - alwaysOnCpu);
