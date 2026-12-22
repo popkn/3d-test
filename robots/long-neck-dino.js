@@ -17,7 +17,7 @@ const TEST_RATE = 0.3;      // 조립 중 움직임 시험 단계의 재생 속�
 
 // 균형: 앞바퀴 축이 받침점. 무게중심이 축보다 뒤로 얼마나 있는지는 2단계에서 계산한 값 (TRACK.balance, mm)
 const AXLE = [TRACK.wheels.wheel_FR.pivot[2], TRACK.wheelR];       // [z, y]
-const CELL_G = 23;                                                 // AA 건전지 하나 (g). 배터리케이스에 8개
+const CELL_G = 23;                                                 // AA 건전지 하나 (g)
 const TAIL_G = 73;                                                 // 떼는 꼬리 (g)
 const MOUTH_Z = -240;                                              // 목이 수평일 때 먹이를 무는 자리
 const CHEST = [-126.9, 9.4];                                       // 앞으로 기울면 바닥에 닿는 가슴 배터리 밑 [z, y]
@@ -34,13 +34,14 @@ function margin(deg, tail) {
   const k = (cos(deg) - cos(NECK.maxDeg)) / (cos(NECK.minDeg) - cos(NECK.maxDeg));
   return at(NECK.maxDeg) + (at(NECK.minDeg) - at(NECK.maxDeg)) * k;
 }
-// 이 목 각도에서 뒷바퀴가 뜨기 시작하는 먹이 무게 (g). 0보다 작으면 먹이가 없어도 뜬다
-const feedLimit = (deg, tail) => (TRACK.massG + 8 * CELL_G - TAILS[tail].gram) * margin(deg, tail)
+// 이 목 각도에서 뒷바퀴가 뜨기 시작하는 먹이 무게 (g). TRACK.massG에는 건전지 8개가 들어 있다
+const feedLimit = (deg, tail) => (TRACK.massG - TAILS[tail].gram) * margin(deg, tail)
   / (AXLE[0] - MOUTH_Z - NECK.arm * (1 - cos(deg)));
 
+const limit = (tail) => Math.round(feedLimit(NECK.minDeg, tail));
 const note = (tail) => (tail === 'on'
-  ? `긴 꼬리가 긴 목과 균형을 맞춰요. 목을 숙이고 ${Math.round(feedLimit(NECK.minDeg, 'on'))} g보다 무거운 먹이를 물면 뒷바퀴가 떠요. (계산값)`
-  : '볼트 4개를 풀어 꼬리를 뗐어요. 이제 먹이가 없어도 목을 숙이면 뒷바퀴가 떠요. (계산값)');
+  ? `긴 꼬리가 긴 목과 균형을 맞춰요. 목을 숙이고 ${limit('on')} g보다 무거운 먹이를 물면 뒷바퀴가 떠요. (계산값)`
+  : `볼트 4개를 풀어 꼬리를 뗐어요. 이제 ${limit('off')} g만 넘어도 뒷바퀴가 떠요. (계산값) 꼬리가 있을 때는 ${limit('on')} g이에요.`);
 
 // 앞바퀴 축을 가운데로 앞으로 기울 때, 점 [z, y]가 바닥에 닿는 각 (rad)
 function touchAngle([z, y]) {
@@ -127,7 +128,7 @@ export async function makeAdapter(ctx) {
 
 // 기능 조작: 펼침 = 꼬리 · 먹이 물어 보기 · 먹이 · 꼬리 흔들기 · 바퀴 · 접힘 = 조절바
 function dinoFn(e) {
-  const start = { tail: 'on', fed: false, wag: false, roll: false, neck: NECK_HOME, feed: 2 };
+  const start = { tail: 'on', fed: false, wag: false, roll: false, neck: NECK_HOME, feed: 4 };
   const v = { ...start };
   const live = { neck: 0, feed: start.feed };
   let on = false, tilt = 0, dist = 0, speed = 0;        // tilt: 앞으로 기운 각 (rad)
@@ -165,7 +166,7 @@ function dinoFn(e) {
         { type: 'toggles', items: [{ id: 'fed', label: '먹이 물기' }, { id: 'wag', label: '꼬리 흔들기' }, { id: 'roll', label: '바퀴 굴리기' }] },
         { type: 'note', text: note(v.tail) },
         { type: 'bar', id: 'neck', label: '목 서보', col: 'ca', min: NECK.minDeg, max: NECK.maxDeg, step: 1, fmt: (x) => `${Math.round(x)}°` },
-        { type: 'bar', id: 'feed', label: '먹이 무게', col: 'cb', min: 1, max: 4, step: 1, fmt: (x) => `${Math.round(x) * CELL_G} g` },
+        { type: 'bar', id: 'feed', label: '먹이 무게', col: 'cb', min: 1, max: 7, step: 1, fmt: (x) => `${Math.round(x) * CELL_G} g` },
       ];
     },
     v,
