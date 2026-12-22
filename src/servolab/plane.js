@@ -101,6 +101,11 @@ export function compile(m) {
   });
   // 팔에 판을 덧대는 볼트는 휠가이드(반지름 15.3) 밖이어야 너트가 들어간다
   for (const v of servos) for (const f of bodies[v.body]?.fix || []) if (f.lo === 1 && Math.hypot(...f.p) < 18.6) errors.push(`${v.body} 볼트 ${f.p}: 휠가이드와 겹침`);
+  // 세운 틀(m.stand): 바닥판을 벽처럼 세우고(u가 위쪽) 뒤에서 L자 프레임 2개로 땅판에 고정한다. 그 자리에는 기둥 · 서보를 둘 수 없다
+  if (m.stand) for (const [what, p] of [...stacks.map((x) => ['기둥', x.p]), ...servos.flatMap((v) => v.ears.map((e) => [`${v.name} 귀`, e]))]) {
+    const u = p[0] - base[0], v = Math.abs(p[1] - base[1]);
+    if (u < -57.5 && v > 27.5 && v < 52.5) errors.push(`${what} ${p}: 세운 판의 L자 프레임 자리`);
+  }
   const movers = Object.keys(bodies).filter((n) => n !== 'ground' && !servos.some((v) => v.body === n));
   return { m, bodies, joints, stacks, servos, servo: servos[0], base, movers, errors };
 }
@@ -297,6 +302,7 @@ function solids(c) {
     S.push({ body: 'ground', kind: 'box', c: v.c, a: v.rot, hx: 30, hy: 10, y0: 31.6, y1: 39, name: `${v.name} 귀` });
   }
   S.push({ body: 'ground', kind: 'box', c: c.base, a: 0, hx: 79, hy: 59, y0: 5, y1: 6.6, name: '바닥판' });
+  if (c.m.stand) S.push({ body: 'ground', kind: 'box', c: [c.base[0] - 99, c.base[1]], a: 0, hx: 20, hy: 200, y0: 6.6, y1: 110, name: '땅' });
   for (const { p, hi } of c.stacks) {
     S.push({ body: 'ground', kind: 'cyl', p, r: 3.2, y0: 6.6, y1: 51.6, name: `기둥 ${p}` });
     S.push({ body: 'ground', kind: 'cyl', p, r: 3.3, y0: layerY(hi) + T, y1: layerY(hi) + T + 1.6, name: `기둥 볼트 머리 ${p}` });

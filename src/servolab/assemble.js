@@ -9,6 +9,7 @@ export const SERVOLAB_PART_IDS = [
   'support-spacer', 'servo-digital', 'wheel-guide-30-servo', 's-hook-35',
   'bolt-m3x6', 'bolt-m3x10', 'bolt-m26x10', 'nut-m3',
 ];
+export const STAND_PART_IDS = [...SERVOLAB_PART_IDS, 'l-frame-6x6'];   // 세운 틀(m.stand)이 있는 목록에 쓴다
 // 힘의 역할 색: 기본 4가지 + 힘을 나누는 막대(보라) · 둘째 서보(보라) · 두 힘이 만나는 막대(주황) · 움직이지 않는 판(회색)
 const ROLE = { ...BASE, share: { color: 0x8b46d9 }, drive2: { color: 0x8b46d9 }, sum: { color: 0xef6c1a }, fix: { color: 0x7d7a74 } };
 export const LOAD_COLOR = 0x8d6e54;   // 잡히는 물체
@@ -44,6 +45,7 @@ function buildRig(m, mods) {
   const two = !!m.servo2;
   const sol = two ? null : solveAll(c);
   const root = new THREE.Group();
+  const outer = m.stand ? new THREE.Group().add(root) : root;
   const groups = {};      // 몸 이름 → 움직이는 묶음
   const paint = [];       // [mesh, 원래 재질, 색 재질]
   const add = (parent, id, pos, { up = 1, ry = 0, length } = {}) => {
@@ -68,10 +70,32 @@ function buildRig(m, mods) {
     add(parent, 'nut-m3', [p[0], layerY(lo) - plate - 2.4, p[1]]);
   };
 
+  // 세운 틀: u → 위, 층 높이 → 앞, v → 오른쪽. 땅판(빅 메인)에 L자 프레임 2개로 세운다
+  function standUp(u0, v0) {
+    const floor = u0 - 79, q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, -1)));
+    // (up, f, v) = 땅판 윗면에서 위로 · 벽 뒷면에서 앞으로 · 옆으로
+    const put = (id, up, f, v, opt) => { const g = add(root, id, [floor + up, 5 + f, v0 + v], opt); g.quaternion.copy(opt?.up < 0 ? q.clone().multiply(new THREE.Quaternion(1, 0, 0, 0)) : q); return g; };
+    tint(put('frame-big-main', -1.6, 21, 0), 0xd3d0c9);
+    for (const f of [-54, 96]) for (const v of [-55, 55]) { tint(put('support-spacer', -6.6, f, v, { length: 5 }), 0xa9a69f); put('nut-m3', 0, f, v); }
+    for (const side of [-40, 40]) {
+      tint(put('l-frame-6x6', 0, 0, side), 0xa9a69f);
+      for (const d of [-5, 5]) {
+        put('bolt-m3x6', 1 - 6, -14, side + d);                              // 땅판 쪽
+        put('nut-m3', -1.6 - 2.4, -14, side + d);
+        add(root, 'bolt-m3x6', [floor + 14, 0.6, v0 + side + d]);            // 벽 쪽 (앞에서 끼운다)
+        add(root, 'nut-m3', [floor + 14, 1.6, v0 + side + d]);
+      }
+    }
+    outer.children[0].quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0)));
+    outer.children[0].position.set(-v0, 6.6 - floor, -26);
+    root.updateMatrix();
+  }
+
   // ── 바닥판 · 다리 · 기둥 · 서보 (움직이지 않음)
   const [bx, bz] = c.base;
   tint(add(root, 'frame-big-main', [bx, 5, bz]), 0xd3d0c9);
-  for (const [x, z] of [[-75, -55], [-75, 55], [75, -55], [75, 55]]) {
+  if (m.stand) standUp(bx, bz);
+  else for (const [x, z] of [[-75, -55], [-75, 55], [75, -55], [75, 55]]) {
     tint(add(root, 'support-spacer', [bx + x, 0, bz + z], { length: 5 }), 0xa9a69f);
     add(root, 'nut-m3', [bx + x, 6.6, bz + z]);
   }
@@ -254,6 +278,7 @@ function buildRig(m, mods) {
       box.expandByScalar(12);
     } else box.set(new THREE.Vector3(bx - 80, 0, bz - 60), new THREE.Vector3(bx + 80, 60, bz + 60)).expandByPoint(P3(tipAt(tips[0], two ? play[0].q : m.range[0])));
     const dir = new THREE.Vector3(...(why ? [-0.45, 1.5, 0] : [-0.9, 1.1, 0.35])).normalize();
+    if (m.stand) { box.applyMatrix4(root.matrix); dir.set(...(why ? [0.22, 0.2, 1.5] : [0.75, 0.45, 1.2])).normalize(); }
     const size = box.getSize(new THREE.Vector3()), r = size.length() / 2;
     const right = UP.clone().cross(dir).normalize(), up = dir.clone().cross(right);
     const ext = (a) => Math.abs(a.x) * size.x + Math.abs(a.y) * size.y + Math.abs(a.z) * size.z;
@@ -264,14 +289,14 @@ function buildRig(m, mods) {
   }
   setPrinciple(false);
   if (two) setAngles(m.rest); else setAngle(m.rest);
-  return { root, setAngle, setAngles, play, setPrinciple, frame, loads };
+  return { root: outer, setAngle, setAngles, play, setPrinciple, frame, loads };
 }
 
-export async function buildServoLab(loadPart, onProgress, list = MECHS) {
+export async function buildServoLab(loadPart, onProgress, list = MECHS, ids = SERVOLAB_PART_IDS) {
   const mods = {};
-  for (let i = 0; i < SERVOLAB_PART_IDS.length; i++) {
-    mods[SERVOLAB_PART_IDS[i]] = await loadPart(SERVOLAB_PART_IDS[i]);
-    onProgress?.((i + 1) / SERVOLAB_PART_IDS.length);
+  for (let i = 0; i < ids.length; i++) {
+    mods[ids[i]] = await loadPart(ids[i]);
+    onProgress?.((i + 1) / ids.length);
   }
   const root = new THREE.Group();
   const rigs = {};
