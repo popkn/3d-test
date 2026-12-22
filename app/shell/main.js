@@ -38,7 +38,7 @@ var I = {
 var FCOLORS = [["#e8432a", "빨강"], ["#f2a516", "노랑"], ["#1f8a50", "초록"], ["#2f6fdb", "파랑"], ["#7a4cc2", "보라"], ["#63615c", "회색"]];
 
 // ───────── 저장소 (이름 · 제작자 · 폴더) ─────────
-var ROBOT_DEFS = (await initRobots()).map((r) => ({ id: r.id, name: r.name, mods: r.mods, fnOnly: !!r.fnOnly }));
+var ROBOT_DEFS = (await initRobots()).map((r) => ({ id: r.id, name: r.name, level: r.level || 0, mods: r.mods, fnOnly: !!r.fnOnly }));
 var STORE_KEY = "roborobo-home-v2";
 var store = { names: {}, folders: [], inFolder: {}, active: "all", cat: "robot" };
 try {
@@ -145,6 +145,13 @@ $("#fbar").addEventListener("click", (ev) => {
   setActive(b.dataset.f);
 });
 
+// 카드의 이름 칸: 난이도 · 폴더 · 이름 · 제작자. 난이도는 학습 로봇에만 있다 (robots/index.json의 level)
+function namesHtml(r) {
+  const f = store.active === "all" && folderOf(r);
+  return `${r.level ? `<span class="chipf">난이도 ${Number(r.level)}</span>` : ""}${f ? `<span class="chipf"><i style="background:${f.color}"></i>${esc(f.name)}</span>` : ""}
+      <b class="rname">${esc(r.name)}</b>${r.maker ? `<span class="maker">${esc(r.maker)}</span>` : ""}`;
+}
+
 // ───────── 로봇 목록 (이름 선택 · 첫 화면 3D 로딩 없음) ─────────
 function renderCards() {
   const list = inView();
@@ -156,13 +163,11 @@ function renderCards() {
     empty.innerHTML = `<div class="eic">${I.box}</div><b>‘${esc(f?.name || "")}’ 폴더가 비어 있어요</b><p>로봇을 담으면 여기에서 바로 조립을 볼 수 있어요.</p><button type="button" class="primary pr" id="fillFolder">${I.plus}로봇 담기</button>`;
   }
   box2.innerHTML = list.map((r, i) => {
-    const f = folderOf(r);
     const num = numOf(r);
     return `<article class="card" data-id="${r.id}" style="animation-delay:${i * 35}ms">
   <button type="button" class="cmain pr" data-open="${r.id}" aria-label="${esc(r.name)} 열기">
     <span class="cimg"><img alt="" decoding="async" loading="lazy" data-thumb="${r.id}"><span class="cidx">${num}</span></span>
-    <span class="names">${f && store.active === "all" ? `<span class="chipf"><i style="background:${f.color}"></i>${esc(f.name)}</span>` : ""}
-      <b class="rname">${esc(r.name)}</b>${r.maker ? `<span class="maker">${esc(r.maker)}</span>` : ""}</span>
+    <span class="names">${namesHtml(r)}</span>
     <span class="cgo" aria-hidden="true">${I.play}</span>
   </button>
   <div class="mini"><button type="button" class="ibtn pr" data-edit="${r.id}" aria-label="${esc(r.name)} 정보 수정">${I.edit}</button>
@@ -243,9 +248,7 @@ function editRobotSheet(r) {
 function patchCard(r) {
   const card = document.querySelector(`.card[data-id="${r.id}"]`);
   if (!card) return renderCards();
-  const f = folderOf(r);
-  card.querySelector(".names").innerHTML = `${f && store.active === "all" ? `<span class="chipf"><i style="background:${f.color}"></i>${esc(f.name)}</span>` : ""}
-      <b class="rname">${esc(r.name)}</b>${r.maker ? `<span class="maker">${esc(r.maker)}</span>` : ""}`;
+  card.querySelector(".names").innerHTML = namesHtml(r);
   card.querySelector(".names").animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" });
 }
 

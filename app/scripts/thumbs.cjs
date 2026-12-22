@@ -13,6 +13,15 @@ const POSE = {
   penguin: { barMax: 'wings', wait: 3000, dir: [0.6, 0.3, -1.3] },
   crocodile: { wait: 1000, dir: [1.4, 0.45, -1.1] },
   excavator: { press: '들어 올리기', wait: 5000, dir: [1.1, 0.35, -1.1] },
+  'long-neck-dino': { barMax: 'neck', wait: 5000, dir: [1.4, 0.4, -0.75] },
+  'fire-truck': { press: '중간 35°', wait: 6000, dir: [1.1, 0.45, -1] },
+  'scissor-lift': { press: '발판 올리기', wait: 6000 },
+  crab: { press: '집게 벌리기', wait: 3000, dir: [0.45, 0.75, -1.2] },
+  drawbridge: { press: '다리 올리기', wait: 7000, dir: [0.4, 0.42, -1.2] },
+  peacock: { barMax: 'tail', wait: 6000, dir: [0.6, 0.35, -1.3] },
+  'gripper-carrier': { barMax: 'grip', wait: 6000, dir: [0.9, 0.6, -1.2] },
+  chameleon: { barMax: 'push', wait: 6000, dir: [0.8, 0.6, -1] },
+  'robot-hand': { barMax: 's2', wait: 5000, dir: [0.7, 0.4, -1.1] },
 };
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
 const server = http.createServer((q, s) => {
