@@ -1,11 +1,11 @@
-// 프레임 소5 [PCB]
+// 프레임 소7 48mm [PCB]
 export default {
   id: 'frame-s5-pcb',
-  name: '프레임 소5 [PCB]',
+  name: '프레임 소7 48mm [PCB]',
   category: 'frame',
   productNo: 128,
   url: 'https://roboroboshop.com/product/detail.html?product_no=128&cate_no=194',
-  size: { x: 48, y: 1.6, z: 8, estimated: true, note: '(구멍 수 - 1) × 10 + 8 규칙으로 계산 (소3 · 소7 · 소8 공식 규격과 같은 규칙)' },
+  size: { x: 48, y: 1.6, z: 8, estimated: true, note: '(구멍 수 - 1) × 10 + 8 규칙으로 계산 (소3 · 소7 68mm · 소7 78mm 공식 규격과 같은 규칙)' },
   specs: [
     ['크기', '48 × 8 × 1.6 mm'],
     ['구멍', '5개 (10mm 간격)'],

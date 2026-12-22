@@ -1,7 +1,7 @@
-// 프레임 소5 [플라스틱]
+// 프레임 소7 50mm [플라스틱]
 export default {
   id: 'frame-s5-plastic',
-  name: '프레임 소5 [플라스틱]',
+  name: '프레임 소7 50mm [플라스틱]',
   category: 'frame',
   productNo: 134,
   url: 'https://roboroboshop.com/product/detail.html?product_no=134&cate_no=194',

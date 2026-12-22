@@ -2,7 +2,7 @@
 # 기존 "썬더 웨지" (무한궤도 + 수평 원반 + 들어올림 웨지)와 완전히 다른 신설계:
 #   1. [규칙 2.5] 4륜 전원 DC 130rpm 직결 (M1~M4, Ø50 바퀴 4개, 헛바퀴 0) — 지상고 4.4 mm 초저중심 와이드 4WD!
 #   2. [규칙 2.4] 전방 중앙 쌍발 400rpm 수직 어퍼컷 초승달 낫 스피너 (DC 400×2 · EX-M1/EX-M2 · battle-t × 4, Ø104 mm)
-#   3. [규칙 10.6] 좌·우 대칭 4절링크 집게 크러셔 (서보 OUT1·OUT2 → 10 mm 크랭크 + 40 mm 소5 링크 + 20 mm 로커, 오차 0.000 mm, 토크 2.87×)
+#   3. [규칙 10.6] 좌·우 대칭 4절링크 집게 크러셔 (서보 OUT1·OUT2 → 10 mm 크랭크 + 40 mm 소7 48mm 링크 + 20 mm 로커, 오차 0.000 mm, 토크 2.87×)
 #   4. 상부 오버헤드 전갈 꼬리 해머 (서보 OUT3 · battle-g 별 해머 + 캡너트 스파이크 4발 · 수직 낫 상단 8 mm 여유로 동시 타격!)
 #   5. 5중 자동 물리 검증: 공중 고정 0 · 볼트/너트/캡너트 동축 100% · 실물 2-판 L자 AABB 충돌 0 · 3종 무기 동시 스윕 충돌 0 · 규칙 1~10.6 통과
 # 사용법: python3 tools/scorpion_blueprint.py → scorpion/BLUEPRINT.md · blueprint.html · sheets/00~08.svg · src/scorpion/assembly.js
@@ -24,9 +24,9 @@ NAMES = {
     'frame-mid-pcb': '프레임 중 [PCB]',
     'frame-option-pcb': '프레임 옵션 [PCB]',
     'frame-s12-pcb': '프레임 소12 [PCB]',
-    'frame-s8-pcb': '프레임 소8 [PCB]',
-    'frame-s7-pcb': '프레임 소7 [PCB]',
-    'frame-s5-pcb': '프레임 소5 [PCB]',
+    'frame-s8-pcb': '프레임 소7 78mm [PCB]',
+    'frame-s7-pcb': '프레임 소7 68mm [PCB]',
+    'frame-s5-pcb': '프레임 소7 48mm [PCB]',
     'frame-s3-pcb': '프레임 소3 [PCB]',
     'motor-frame-3x3': '모터프레임 [3×3]',
     'l-frame-2x2': '프레임 2×2 [L자]',
@@ -191,7 +191,7 @@ CLAW_SX, CLAW_SZ = 20.0, -40.0   # 우측 집게 서보 축 S = (+20, -40) (좌�
 CLAW_PX, CLAW_PZ = 55.0, -65.0   # 우측 집게 피벗 P = (+55, -65) (좌측 -55, -65)
 CLAW_RC = 10.0                   # 휠가이드 서보 크랭크 반지름 (10 mm)
 CLAW_RR = 20.0                   # 집게 로커 레버 길이 (피벗 뒤 2구멍 = 20 mm)
-CLAW_L  = 40.0                   # 소5 PCB 커플러 링크 핀 간격 (4구멍 = 40 mm)
+CLAW_L  = 40.0                   # 소7 48mm PCB 커플러 링크 핀 간격 (4구멍 = 40 mm)
 CLAW_Y_ARM = DECK_T - 12.4       # 60.2 mm (y ∈ [59.4, 61.0] — 피벗 브래킷 [61.0,62.6] 바로 아래 0.0 mm 밀착 · 후크 S35 완전 결합!)
 CLAW_Y_LNK = DECK_T - 10.8       # 61.8 mm (y ∈ [61.0, 62.6] — 크랭크·집게 팔 사이 0.0 mm 밀착!)
 CLAW_A_OPEN = 160.0              # 서보 열림 각도 (°) → 집게 +15.86° (양끝 160 mm 개방!)
@@ -330,7 +330,7 @@ for sx, mport, side in ((-1, 'EX-M1', '왼'), (1, 'EX-M2', '오른')):
     fasten_tapping(S2, (12.4 * sx, SPIN_Y, SPIN_Z), (-sx, 0, 0), f'{side} 수직 낫 허브 축 고정', group=grp)
 
     # 수직 낫 척추 막대 (frame-s7-pcb 68×8×1.6, x ∈ [±10.8, ±12.4], 구멍 ±10 휠가이드 · ±20,±30 초승달 낫!)
-    plate(S2, 'frame-s7-pcb', f'{side} 수직 낫 척추 막대 (소7 PCB)', (11.6 * sx, SPIN_Y, SPIN_Z), (1.6, 68, 8), BLACK,
+    plate(S2, 'frame-s7-pcb', f'{side} 수직 낫 척추 막대 (소7 68mm PCB)', (11.6 * sx, SPIN_Y, SPIN_Z), (1.6, 68, 8), BLACK,
           S7_U, [0], 1, 2, f'x [{10.8*sx:+.1f},{12.4*sx:+.1f}] · 구멍 ±10 허브 체결 · ±20,±30 초승달 낫 2장 체결',
           origin=(12.4 * sx, SPIN_Y, SPIN_Z), xdir=(0, 1, 0), up=(-sx, 0, 0), exp=(-18 * sx, 0, -34), group=grp,
           h='휠가이드 ±10 구멍에 볼트 M3×10 + 너트 2벌')
@@ -342,10 +342,10 @@ for sx, mport, side in ((-1, 'EX-M1', '왼'), (1, 'EX-M2', '오른')):
         cy_b = SPIN_Y + 21.2 * sdir
         cz_b = SPIN_Z - 17.4 * sdir * sx
         part(S2, 'battle-t', f'{side} 어퍼컷 초승달 낫 {btag} (배틀무기 T)', (10.0 * sx, SPIN_Y + 25.0 * sdir, SPIN_Z - 4.2 * sdir * sx), (1.6, 41.3, 59.0), RED, 'blade',
-             f'180° 대칭 쌍날 · 규칙 4.2 실구멍(-1.2/+8.8, 17.4) ↔ 소7 ±20,±30 0.0 mm 정합 체결',
+             f'180° 대칭 쌍날 · 규칙 4.2 실구멍(-1.2/+8.8, 17.4) ↔ 소7 68mm ±20,±30 0.0 mm 정합 체결',
              origin=(10.8 * sx, cy_b, cz_b), xdir=(0, sdir, 0), up=(-sx, 0, 0),
              exp=(-26 * sx, 22 * sdir, -34 * sdir), group=grp,
-             h='소7 PCB ±20 · ±30 구멍에 볼트 3×6 + 너트 2벌',
+             h='소7 68mm PCB ±20 · ±30 구멍에 볼트 3×6 + 너트 2벌',
              mech={'step': '③ 쌍발 초승달 낫', 'role': 'Ø104 mm 수직 어퍼컷 타격 날', 'cam': MECH_CAM_SPIN,
                    'explain': '180° 대칭 배치된 battle-t 초승달 낫 2장이 아래→위(어퍼컷)로 400rpm 회전하며, 좌/우 쌍발 간격 18.4 mm로 집게가 붙잡은 상대를 공중으로 퍼올립니다.'} if (sx > 0 and bi == 0) else None)
         for dy in (20 * sdir, 30 * sdir):
@@ -402,12 +402,12 @@ for sx, sport, side in ((-1, 'OUT1', '왼'), (1, 'OUT2', '오른')):
     lgrp = f'link_{"R" if sx > 0 else "L"}'
     Ax, Az, Bx, Bz = Ax0 * sx, Az0, Bx0 * sx, Bz0
     ang_l = math.atan2(Bz - Az, Bx - Ax) / DEG
-    part(S3, 'frame-s5-pcb', f'{side} 집게 푸시로드 링크 (소5 PCB, L=40)', ((Ax + Bx) / 2, CLAW_Y_LNK, (Az + Bz) / 2), (48, 1.6, 8), BLACK,
+    part(S3, 'frame-s5-pcb', f'{side} 집게 푸시로드 링크 (소7 48mm PCB, L=40)', ((Ax + Bx) / 2, CLAW_Y_LNK, (Az + Bz) / 2), (48, 1.6, 8), BLACK,
          note=f'4절링크 커플러 L=40.0 mm (오차 {ERR0:.3f} mm) · 크랭크 A ↔ 로커 B · y [{CLAW_Y_LNK-0.8:.1f}, {CLAW_Y_LNK+0.8:.1f}]',
          euler=(0, -ang_l, 0), exp=(16 * sx, 16, -22), group=lgrp,
          h='양끝 40 mm 구멍을 후크 S35로 크랭크·로커에 회전 연결',
          mech={'step': '④ 4절링크 푸시로드', 'role': '2.87× 토크 증폭 4절링크 전달부', 'cam': MECH_CAM_CLAW,
-               'explain': '서보 크랭크(R=10)가 88° 회전하면 40 mm 소5 커플러가 20 mm 로커를 밀어 집게를 +15.9°(열림) ↔ −14.8°(압착)로 움직이며 토크를 2.87배 증폭합니다.'} if sx > 0 else None)
+               'explain': '서보 크랭크(R=10)가 88° 회전하면 40 mm 소7 48mm 커플러가 20 mm 로커를 밀어 집게를 +15.9°(열림) ↔ −14.8°(압착)로 움직이며 토크를 2.87배 증폭합니다.'} if sx > 0 else None)
     part(S3, 's-hook-35', f'{side} 크랭크 핀 A (후크 S35)', (Ax, CLAW_Y_LNK + 1.2, Az), (6.5, 7.6, 6.5), YELLOW, 'cyl',
          '크랭크(R=10) ↔ 커플러 링크 밀착 회전 관절', axis=1,
          origin=(Ax, CLAW_Y_LNK + 3.2, Az), up=(0, 1, 0), exp=(12 * sx, 26, -22), group=lgrp, h='눌러 끼움 (회전 핀)')
@@ -420,7 +420,7 @@ for sx, sport, side in ((-1, 'OUT1', '왼'), (1, 'OUT2', '오른')):
     part(S3, 's-hook-35', f'{side} 집게 메인 피벗 핀 P (후크 S35)', (CLAW_PX * sx, CLAW_Y_ARM + 0.8, CLAW_PZ), (6.5, 7.6, 6.5), YELLOW, 'cyl',
          f'피벗 브래킷(59.4~61.0) ↔ 집게 팔(57.8~59.4) 0.0 mm 밀착 회전축 P=({CLAW_PX*sx:+.0f}, {CLAW_PZ:+.0f})', axis=1,
          origin=(CLAW_PX * sx, BRK_B + 1.6, CLAW_PZ), up=(0, 1, 0), exp=(26 * sx, 22, -28), group=jawgrp, h='눌러 끼움 (메인 회전축)')
-    plate(S3, 'frame-s8-pcb', f'{side} 집게 주 팔 (소8 PCB)', (CLAW_PX * sx, CLAW_Y_ARM, CLAW_PZ - 15.0), (8, 1.6, 78), BLACK,
+    plate(S3, 'frame-s8-pcb', f'{side} 집게 주 팔 (소7 78mm PCB)', (CLAW_PX * sx, CLAW_Y_ARM, CLAW_PZ - 15.0), (8, 1.6, 78), BLACK,
           [0], S8_U, 0, 2, f'y [{CLAW_Y_ARM-0.8:.1f}, {CLAW_Y_ARM+0.8:.1f}] · 브래킷 0.0 mm 밀착 · 후크 S35 완전 관통 · 볼트 충돌 0!',
           origin=(CLAW_PX * sx, CLAW_Y_ARM - 0.8, CLAW_PZ - 15.0), xdir=(0, 0, 1), up=(0, 1, 0), exp=(32 * sx, 6, -34), group=jawgrp,
           h='피벗 P에 후크 S35로 회전 결합')
@@ -870,7 +870,7 @@ POINTS = [
     ('기존 썬더 웨지와 100% 다른 전갈형 3단 콤보 배틀로봇', '① 4절링크 양집게로 상대를 포획·중앙 고정 → ② 쌍발 400rpm 수직 초승달 낫으로 아래→위 어퍼컷 → ③ 등 위 전갈 꼬리 별 해머가 55°→0° 내려찍는 3단 복합 공격!'),
     ('초저중심 4WD Ø50 전원 모터 구동 (규칙 2.5)', '4개 바퀴 모두 DC 130rpm(M1~M4)에 직결(헛바퀴 0), 지상고 4.4 mm·배터리 바닥 중앙 배치로 밀리지 않고 뒤집히지 않는 낮은 전투 자세.'),
     ('쌍발 400rpm 수직 어퍼컷 낫 (규칙 2.4)', '키트 400rpm 모터 2개(EX-M1·EX-M2, 확장 보드 A3)를 좌·우 대칭 배치해 180° 균형 battle-t 초승달 낫 4장을 구동(Ø104 mm, 2.18 m/s).'),
-    ('규칙 10.6 4절링크 양집게 크러셔 (오차 0.000 mm)', '서보(OUT1·OUT2) 10 mm 크랭크 → 40 mm 소5 커플러 → 20 mm 로커 4절링크로 토크를 2.87배 증폭, 160 mm 폭 개방↔최대 압착 전 구간에서 수직 낫과 12.1 mm 이상 여유.'),
+    ('규칙 10.6 4절링크 양집게 크러셔 (오차 0.000 mm)', '서보(OUT1·OUT2) 10 mm 크랭크 → 40 mm 소7 48mm 커플러 → 20 mm 로커 4절링크로 토크를 2.87배 증폭, 160 mm 폭 개방↔최대 압착 전 구간에서 수직 낫과 12.1 mm 이상 여유.'),
     ('5중 자동 검증 0오류', '공중 고정 0 · 볼트/너트/캡너트 동축 100% · 실물 2-판 L자 AABB 충돌 0 · 3종 무기 동시 스윕 충돌 0 · 규칙 1~10.6 전 항목 통과.'),
 ]
 
@@ -960,7 +960,7 @@ def make_mechanism_detail():
             sv.add(f'<circle cx="{mx(Bx):.1f}" cy="{mz(Bz):.1f}" r="3.5" fill="{YELLOW}" stroke="#1d2230"/>')
             if sx > 0:
                 sv.text(mx(tipx) + 12, mz(tipz), f'{lb} (x={tipx:.1f})', 9.0, col, 700)
-    sv.text(ox + 18, oy + 454, f'기구학 공식: 크랭크 R={CLAW_RC:.0f} mm · 커플러 L={CLAW_L:.0f} mm(소5) · 로커 r={CLAW_RR:.0f} mm(소8) → 서보 88° 회전 시 집게 30.6° 구동 · 토크 증폭 {CLAW_ADV:.2f}× · 전구간 오차 {max_link_err:.4f} mm', 9.2, '#1d2230', 700)
+    sv.text(ox + 18, oy + 454, f'기구학 공식: 크랭크 R={CLAW_RC:.0f} mm · 커플러 L={CLAW_L:.0f} mm(소7 48mm) · 로커 r={CLAW_RR:.0f} mm(소7 78mm) → 서보 88° 회전 시 집게 30.6° 구동 · 토크 증폭 {CLAW_ADV:.2f}× · 전구간 오차 {max_link_err:.4f} mm', 9.2, '#1d2230', 700)
 
     # ② 하단: 측면 Y-Z 확대도 (쌍발 수직 어퍼컷 낫 360° 스윕 + 오버헤드 전갈 꼬리 55°→0° 타격 궤적!)
     oy2 = 578

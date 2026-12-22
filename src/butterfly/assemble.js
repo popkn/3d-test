@@ -164,7 +164,7 @@ export async function buildButterfly(loadPart, onProgress, { merge = false } = {
   const guide = createGuideLines(items.length, 0xef4444, 0.55);
   root.add(guide.object);
 
-  // 실험: 오른쪽 미는 막대를 소7에서 소8로 바꾼다. 아래 후크는 그대로, 위 후크는 늘어난 만큼 옮긴다
+  // 실험: 오른쪽 미는 막대를 소7 68mm에서 소7 78mm로 바꾼다. 아래 후크는 그대로, 위 후크는 늘어난 만큼 옮긴다
   const EXP_WING = { ...WING, R: { ...WING.R, len: WING.expLenR } };
   const rodPlate = items.find((it) => it.a.group === 'rodR' && it.a.id === 'frame-s7-pcb');
   const rodTopHook = items.filter((it) => it.a.group === 'rodR' && it.a.id === 's-hook-35').sort((a, b) => b.a.o[1] - a.a.o[1])[0];

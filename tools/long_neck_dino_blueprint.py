@@ -34,7 +34,7 @@ NAMES = {
     'frame-option-plastic': '프레임 옵션 [플라스틱] 2×4',
     'frame-s3-pcb': '프레임 소3 [PCB]',
     'frame-s4-pcb': '프레임 소4 [PCB]',
-    'frame-s5-pcb': '프레임 소5 [PCB]',
+    'frame-s5-pcb': '프레임 소7 48mm [PCB]',
     'l-frame-120-2x2': '프레임 2×2 120도 [L자 · 탭]',
     'l-frame-2x1': '프레임 2x1 [L자]',
     'l-frame-2x2': '프레임 2×2 [L자]',
@@ -355,7 +355,7 @@ for sx, sd in SIDES:
             add_spacer(S3, (bx, MF_T, cz), UP, 10, '기둥 받침', nut_face=(bx, BOT, cz), exp=(0, 14, 0), note='수나사가 모터 받침 · 차체를 지나 아래 너트')
             fasten_bolt(S3, (bx, COL_B + 1, cz), UP, 1.0, f'기둥 {tag} 발 체결', nut=False)
         bracket(S3, 'l-frame-2x6', f'기둥 {sd} {tag} (L자 2×6)', (31 * sx, COL_B, cz), (sx, 0, 0), UP, exp=(8 * sx, 30, 0))
-        panel(S3, 'frame-s5-pcb', f'기둥 이음 {sd} {tag} (소5 PCB)', (32 * sx, OY + 15, cz), UP, (sx, 0, 0), exp=(20 * sx, 40, 0), note='기둥 맨 위 두 구멍에서 위로 이어 올림')
+        panel(S3, 'frame-s5-pcb', f'기둥 이음 {sd} {tag} (소7 48mm PCB)', (32 * sx, OY + 15, cz), UP, (sx, 0, 0), exp=(20 * sx, 40, 0), note='기둥 맨 위 두 구멍에서 위로 이어 올림')
         for y in (SY - 5, SY + 5):
             add_spacer(S3, (33.6 * sx, y, cz), (sx, 0, 0), 5, '어깨판 받침', nut_face=((32 if cz < -20 else 31) * sx, y, cz), exp=(28 * sx, 40, 0))
             fasten_bolt(S3, (40.2 * sx, y, cz), (sx, 0, 0), 1.6, '어깨판 체결', nut=False)
@@ -416,7 +416,7 @@ for dz in (-10.0, 10.0):
 fasten_tapping(S4, (XL, OY, OZ), RT, '목 서보 축 고정', group=A)
 panel(S4, 'frame-s3-pcb', '오른팔 덧판 (소3 PCB)', (XR + 1.6, OY, OZ), FR, RT, exp=(8, 0, -40), group=A, note='왼팔과 거리를 맞춤')
 fasten_bolt(S4, (XR, OY, OZ), LT, 3.2, '오른팔 축 볼트', nut=False, group=A)
-panel(S4, 'frame-s5-pcb', '목 안쪽 띠 (소5 PCB)', (XR, OY, OZ - 70), FR, LT, exp=(-6, 0, -50), group=A, note='목 가로 기둥과 오른팔 사이를 메움')
+panel(S4, 'frame-s5-pcb', '목 안쪽 띠 (소7 48mm PCB)', (XR, OY, OZ - 70), FR, LT, exp=(-6, 0, -50), group=A, note='목 가로 기둥과 오른팔 사이를 메움')
 for r in (50.0, 70.0, 90.0):
     add_spacer(S4, (XL, OY, OZ - r), RT, 20, '목 가로 기둥', nut_face=(GD, OY, OZ - r), exp=(0, 0, -50), group=A, note='두 팔을 이음')
     fasten_bolt(S4, (XR + 1.6, OY, OZ - r), RT, 3.8, '목 가로 기둥 체결', nut=False, group=A)

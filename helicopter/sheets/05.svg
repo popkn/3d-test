@@ -162,8 +162,8 @@
 <rect x="324.7" y="308.2" width="4.1" height="147.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>조종실 오른쪽 벽 (반판 PCB 6×8) (frame-half-pcb)</title></rect>
 <rect x="187.7" y="155.9" width="76.1" height="20.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 휠가이드 (Ø30) (wheel-guide-30-nylon)</title></rect>
 <rect x="216.4" y="143.2" width="18.8" height="29.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
-<polygon points="157.6,151.8 294.0,151.8 294.0,155.9 157.6,155.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 1 (소7 PCB) (frame-s7-pcb)</title></polygon>
-<polygon points="157.6,147.8 294.0,147.8 294.0,151.8 157.6,151.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 2 (소7 PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="157.6,151.8 294.0,151.8 294.0,155.9 157.6,155.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 1 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="157.6,147.8 294.0,147.8 294.0,151.8 157.6,151.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 2 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="128.9" y="517.5" width="16.0" height="19.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>차체 이음 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="129.6" y="529.5" width="14.7" height="6.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>차체 이음 판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="306.6" y="517.5" width="16.0" height="19.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>차체 이음 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -611,8 +611,8 @@
 <rect x="509.8" y="300.1" width="20.3" height="4.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엔진 덮개 받침 띠 (소4 PCB) (frame-s4-pcb)</title></rect>
 <rect x="367.7" y="155.9" width="76.1" height="20.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 휠가이드 (Ø30) (wheel-guide-30-nylon)</title></rect>
 <rect x="396.3" y="143.2" width="18.8" height="29.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
-<polygon points="337.5,151.8 473.9,151.8 473.9,155.9 337.5,155.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 1 (소7 PCB) (frame-s7-pcb)</title></polygon>
-<polygon points="337.5,147.8 473.9,147.8 473.9,151.8 337.5,151.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 2 (소7 PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="337.5,151.8 473.9,151.8 473.9,155.9 337.5,155.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 1 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="337.5,147.8 473.9,147.8 473.9,151.8 337.5,151.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 2 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="309.3" y="395.7" width="205.6" height="34.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 보드 (CPU보드 8M) (cpu-board-8m)</title></rect>
 <rect x="347.3" y="320.9" width="129.4" height="28.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 확장 보드 (모터 드라이브 확장 세트) (motor-drive-set)</title></rect>
 <rect x="359.5" y="215.3" width="16.2" height="88.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 모터 기둥 (서포트 35) (support-spacer)</title></rect>
@@ -1298,7 +1298,7 @@
 <polygon points="348.8,530.8 342.4,534.5 336.0,530.8 336.0,523.5 342.4,519.8 348.8,523.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>날개 1 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="133.4,315.5 127.1,319.2 120.7,315.5 120.7,308.1 127.1,304.5 133.4,308.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>날개 3 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="151.4,297.6 145.0,301.2 138.6,297.6 138.6,290.2 145.0,286.5 151.4,290.2" fill="none" stroke="#1d2230" stroke-width="0.65"><title>날개 3 체결 (M3 너트) (nut-m3)</title></polygon>
-<polygon points="157.6,338.7 171.9,324.4 294.0,446.4 279.6,460.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 1 (소7 PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="157.6,338.7 171.9,324.4 294.0,446.4 279.6,460.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 1 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <polygon points="94.8,491.3 198.8,387.2 231.1,419.5 127.1,523.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 팔 2 (중6 PCB) (frame-m6-pcb)</title></polygon>
 <polygon points="220.4,365.7 324.5,261.6 356.8,293.9 252.7,398.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 팔 4 (중6 PCB) (frame-m6-pcb)</title></polygon>
 <circle cx="261.7" cy="428.5" r="8.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>날개 팔 1 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -1316,7 +1316,7 @@
 <circle cx="306.5" cy="293.9" r="8.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>날개 4 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="324.5" cy="311.8" r="8.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>날개 4 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="342.4" cy="293.9" r="8.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>날개 4 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<polygon points="157.6,446.4 279.6,324.4 294.0,338.7 171.9,460.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 2 (소7 PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="157.6,446.4 279.6,324.4 294.0,338.7 171.9,460.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 2 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <polygon points="238.3,437.4 270.6,405.1 374.7,509.2 342.4,541.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 팔 1 (중6 PCB) (frame-m6-pcb)</title></polygon>
 <polygon points="76.8,275.9 109.1,243.6 213.2,347.7 180.9,380.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 팔 3 (중6 PCB) (frame-m6-pcb)</title></polygon>
 <polygon points="-50.6,633.0 125.3,457.2 161.2,493.1 -14.7,668.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 2 (배틀무기 G) (battle-g)</title></polygon>

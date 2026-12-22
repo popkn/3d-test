@@ -2,9 +2,9 @@
 <title>썬더 개틀링 6연장 v3 (4륜 전원 모터 · 무관통 실물 격발 메커니즘) 설계도면</title><style>body{margin:0;background:#e9edf3;font-family:"Noto Sans KR",sans-serif}nav{position:sticky;top:0;background:#1d2230;padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;z-index:1}nav a{color:#fff;text-decoration:none;font-size:13px;padding:4px 8px;border-radius:4px;background:#2f3a52}section{padding:16px}section svg{width:100%;height:auto;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}.pts{max-width:1100px;margin:16px auto;background:#fff;padding:18px 24px;box-shadow:0 1px 4px rgba(0,0,0,.15)}.pts h2{margin:0 0 10px;font-size:18px}.pts li{margin:6px 0;line-height:1.55;font-size:14px}.pts b{color:#c8202b}</style></head><body><nav>
 <a href="#s00">00 전체 조립도 (v3 · 4륜 전원 모터 · 무관통 개방형 격발 · 볼트/너트/캡너트 포함)</a>
 <a href="#s01">01 차체 · 4륜 전원 모터 구동 (앞 M1·M2 + 뒤 M3·M4 · 세로 배터리 · 헛바퀴 0)</a>
-<a href="#s02">02 포탑 받침 · 고각 서보 (서포트 40+15 · 경첩 · 서보 크랭크 · 소5 링크 · Big Main 포탑 판)</a>
+<a href="#s02">02 포탑 받침 · 고각 서보 (서포트 40+15 · 경첩 · 서보 크랭크 · 소7 48mm 링크 · Big Main 포탑 판)</a>
 <a href="#s03">03 6연장 개방형 배럴 · 걸쇠 (DC 400rpm · 뒤 2중 케이지 · L자 2×1 + 걸쇠 캡너트 · 총구 캡너트)</a>
-<a href="#s04">04 12시 격발 쐐기 아치 (x=±55, z=-35·-5 아치 기둥 4 · 5×13 판 · 36.9° 소7 쐐기)</a>
+<a href="#s04">04 12시 격발 쐐기 아치 (x=±55, z=-35·-5 아치 기둥 4 · 5×13 판 · 36.9° 소7 68mm 쐐기)</a>
 <a href="#s05">05 전자부 (CPU 8M · 모터 확장 보드 A3 · 블루투스 · LED · 부저 · 발사 버튼)</a>
 <a href="#s06">06 격발 메커니즘 확대 상세도 (규칙 10.6 · 거치 · 이송 · 12시 쐐기 이탈 · 5중 검증)</a>
 <a href="#s07">07 규칙 검사 (1~10장 · 2.5 · 10.6) · 배선</a>
@@ -443,7 +443,7 @@
 <rect x="208.4" y="322.0" width="12.0" height="45.0" rx="1.2" fill="#f4f3ee" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 크랭크 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
 <rect x="205.7" y="338.9" width="17.7" height="11.1" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 크랭크 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <line x1="205.7" y1="337.8" x2="205.7" y2="351.1" stroke="#1d2230" stroke-width="1.3"/>
-<rect x="206.0" y="295.7" width="2.4" height="72.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="206.0" y="295.7" width="2.4" height="72.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="203.3" y="354.6" width="11.4" height="9.8" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>링크 아래 핀 (후크 S35) (s-hook-35)</title></rect>
 <rect x="199.5" y="299.1" width="11.4" height="9.8" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>링크 위 핀 (후크 S35) (s-hook-35)</title></rect>
 <rect x="179.0" y="283.0" width="27.0" height="27.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 탭 (L자 2×2, 포탑 판 아래) (l-frame-2x2)</title></rect>
@@ -491,7 +491,7 @@
 <rect x="167.0" y="222.1" width="27.0" height="12.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>걸쇠 받침 7시 (L자 2×1) (l-frame-2x1)</title></rect>
 <rect x="221.0" y="222.1" width="27.0" height="12.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>걸쇠 받침 5시 (L자 2×1) (l-frame-2x1)</title></rect>
 <rect x="119.0" y="120.7" width="177.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>아치 판 (5×13 PCB) (frame-5x13-pcb)</title></rect>
-<rect x="170.6" y="130.6" width="88.8" height="2.4" rx="1.2" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>격발 쐐기 (소7 PCB, 36.9°) (frame-s7-pcb)</title></rect>
+<rect x="170.6" y="130.6" width="88.8" height="2.4" rx="1.2" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>격발 쐐기 (소7 68mm PCB, 36.9°) (frame-s7-pcb)</title></rect>
 <rect x="209.0" y="286.0" width="27.0" height="87.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 서보 기둥 앞 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="210.2" y="369.2" width="9.4" height="11.2" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 기둥 앞 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="209.3" y1="369.2" x2="220.6" y2="369.2" stroke="#1d2230" stroke-width="1.3"/>
@@ -905,7 +905,7 @@
 <rect x="674.7" y="284.5" width="8.7" height="3.6" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 탭 ↔ 포탑 판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="817.0" y="292.7" width="91.5" height="20.2" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>CPU 보드 8M (1대에 1개) (cpu-board-8m)</title></rect>
 <circle cx="679.0" cy="304.0" r="4.9" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>링크 위 핀 (후크 S35) (s-hook-35)</title></circle>
-<rect x="673.0" y="295.7" width="12.0" height="72.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="673.0" y="295.7" width="12.0" height="72.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="695.5" y="373.0" width="237.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>차체 바닥판 뒤 (빅 메인 PCB) (frame-big-main)</title></rect>
 <rect x="455.5" y="373.0" width="237.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>차체 바닥판 앞 (빅 메인 PCB) (frame-big-main)</title></rect>
 <rect x="529.3" y="344.8" width="119.4" height="28.2" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>배터리케이스 (AA 4개, 6V) (battery-case-4aa)</title></rect>
@@ -951,7 +951,7 @@
 <rect x="786.8" y="278.3" width="9.4" height="11.2" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>포탑 판 ↔ 경첩 위 날개 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="785.9" y1="278.3" x2="797.2" y2="278.3" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="787.2" y="284.5" width="8.7" height="3.6" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>포탑 판 ↔ 경첩 위 날개 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="628.6" y="130.6" width="70.8" height="2.4" rx="1.2" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>격발 쐐기 (소7 PCB, 36.9°) (frame-s7-pcb)</title></rect>
+<rect x="628.6" y="130.6" width="70.8" height="2.4" rx="1.2" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>격발 쐐기 (소7 68mm PCB, 36.9°) (frame-s7-pcb)</title></rect>
 <rect x="650.5" y="286.0" width="12.0" height="87.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 서보 기둥 앞 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="725.5" y="286.0" width="12.0" height="87.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 서보 기둥 뒤 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="758.5" y="177.1" width="49.5" height="30.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>배럴 모터 (DC 400rpm, EX-M1) (dc-motor-400-rs)</title></rect>
@@ -2229,7 +2229,7 @@
 <line x1="232.2" y1="780.6" x2="232.2" y2="791.9" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="239.6" y="781.9" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="171.5" y="987.2" width="72.0" height="15.8" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>발사 버튼 (접촉 센서, IN1) (sensor-touch)</title></rect>
-<rect x="206.0" y="727.7" width="2.4" height="12.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="206.0" y="727.7" width="2.4" height="12.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="209.0" y="705.2" width="27.0" height="12.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 서보 기둥 앞 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="209.0" y="780.2" width="27.0" height="12.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 서보 기둥 뒤 (L자 2×6) (l-frame-2x6)</title></rect>
 <circle cx="170.0" cy="876.2" r="4.7" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>CPU 보드 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -2723,7 +2723,7 @@
 <circle cx="125.0" cy="741.2" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
 <circle cx="290.0" cy="696.2" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
 <circle cx="290.0" cy="741.2" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
-<polygon points="170.6,744.5 252.2,683.3 259.4,692.9 177.8,754.1" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.8"><title>격발 쐐기 (소7 PCB, 36.9°) (frame-s7-pcb)</title></polygon>
+<polygon points="170.6,744.5 252.2,683.3 259.4,692.9 177.8,754.1" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.8"><title>격발 쐐기 (소7 68mm PCB, 36.9°) (frame-s7-pcb)</title></polygon>
 <circle cx="185.0" cy="741.2" r="4.7" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>격발 쐐기 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <path d="M 182.4 741.2 H 187.6 M 185.0 738.6 V 743.8" stroke="#1d2230" stroke-width="0.6"/>
 <circle cx="245.0" cy="696.2" r="4.7" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>격발 쐐기 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -2856,13 +2856,13 @@
 <text x="444.9" y="532.5" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">차체 · 4륜 전원 모터 구동 (앞 M1·M2 + 뒤 M3·M4 · 세로 배터리 · 헛바퀴 0)  · 부품 129개</text>
 <rect x="410.90400000000005" y="541.528" width="26" height="15" fill="#2fae67"/>
 <text x="423.9" y="552.5" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">02</text>
-<text x="444.9" y="552.5" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">포탑 받침 · 고각 서보 (서포트 40+15 · 경첩 · 서보 크랭크 · 소5 링크 · Big Main 포탑 판)  · 부품 48개</text>
+<text x="444.9" y="552.5" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">포탑 받침 · 고각 서보 (서포트 40+15 · 경첩 · 서보 크랭크 · 소7 48mm 링크 · Big Main 포탑 판)  · 부품 48개</text>
 <rect x="410.90400000000005" y="561.528" width="26" height="15" fill="#e8432a"/>
 <text x="423.9" y="572.5" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">03</text>
 <text x="444.9" y="572.5" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">6연장 개방형 배럴 · 걸쇠 (DC 400rpm · 뒤 2중 케이지 · L자 2×1 + 걸쇠 캡너트 · 총구 캡너트)  · 부품 87개</text>
 <rect x="410.90400000000005" y="581.528" width="26" height="15" fill="#9b51e0"/>
 <text x="423.9" y="592.5" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">04</text>
-<text x="444.9" y="592.5" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">12시 격발 쐐기 아치 (x=±55, z=-35·-5 아치 기둥 4 · 5×13 판 · 36.9° 소7 쐐기)  · 부품 28개</text>
+<text x="444.9" y="592.5" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">12시 격발 쐐기 아치 (x=±55, z=-35·-5 아치 기둥 4 · 5×13 판 · 36.9° 소7 68mm 쐐기)  · 부품 28개</text>
 <rect x="410.90400000000005" y="601.528" width="26" height="15" fill="#f08a24"/>
 <text x="423.9" y="612.5" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">05</text>
 <text x="444.9" y="612.5" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">전자부 (CPU 8M · 모터 확장 보드 A3 · 블루투스 · LED · 부저 · 발사 버튼)  · 부품 58개</text>
@@ -3016,7 +3016,7 @@
 <circle cx="251.7" cy="63.4" r="4.1" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배럴 뒤 5시 (서포트 25) (support-spacer)</title></circle>
 <rect x="233.5" y="147.9" width="10.2" height="38.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 크랭크 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
 <rect x="231.2" y="162.3" width="15.0" height="9.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 크랭크 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
-<rect x="231.4" y="125.7" width="2.0" height="60.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="231.4" y="125.7" width="2.0" height="60.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="229.2" y="175.5" width="9.6" height="8.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>링크 아래 핀 (후크 S35) (s-hook-35)</title></rect>
 <rect x="226.0" y="128.6" width="9.6" height="8.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>링크 위 핀 (후크 S35) (s-hook-35)</title></rect>
 <rect x="208.6" y="114.9" width="22.8" height="22.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 탭 (L자 2×2, 포탑 판 아래) (l-frame-2x2)</title></rect>
@@ -3412,7 +3412,7 @@
 <rect x="709.0" y="116.2" width="7.4" height="3.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 탭 ↔ 포탑 판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="829.5" y="123.2" width="77.4" height="17.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 보드 8M (1대에 1개) (cpu-board-8m)</title></rect>
 <circle cx="712.7" cy="132.7" r="4.1" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>링크 위 핀 (후크 S35) (s-hook-35)</title></circle>
-<rect x="707.6" y="125.7" width="10.2" height="60.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="707.6" y="125.7" width="10.2" height="60.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="809.2" y="119.3" width="22.8" height="2.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤 받침대 (중 PCB) (frame-mid-pcb)</title></rect>
 <rect x="799.6" y="114.9" width="29.2" height="4.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 경첩 (경첩 3×3) (hinge-3x3)</title></rect>
 <rect x="625.2" y="112.9" width="200.5" height="2.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>포탑 판 (빅 메인 PCB) (frame-big-main)</title></rect>
@@ -3853,7 +3853,7 @@
 <rect x="253.6" y="575.7" width="9.5" height="8.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="259.9" y="576.0" width="3.0" height="7.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="202.3" y="749.7" width="60.9" height="13.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>발사 버튼 (접촉 센서, IN1) (sensor-touch)</title></rect>
-<rect x="231.4" y="530.2" width="2.0" height="10.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="231.4" y="530.2" width="2.0" height="10.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="234.0" y="511.1" width="22.8" height="10.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 서보 기둥 앞 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="234.0" y="574.6" width="22.8" height="10.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 서보 기둥 뒤 (L자 2×6) (l-frame-2x6)</title></rect>
 <circle cx="201.0" cy="655.8" r="4.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>CPU 보드 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -3985,7 +3985,7 @@
 <circle cx="162.9" cy="541.6" r="4.1" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
 <circle cx="302.5" cy="503.5" r="4.1" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
 <circle cx="302.5" cy="541.6" r="4.1" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
-<polygon points="201.5,544.4 270.5,492.6 276.6,500.7 207.6,552.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.8"><title>격발 쐐기 (소7 PCB, 36.9°) (frame-s7-pcb)</title></polygon>
+<polygon points="201.5,544.4 270.5,492.6 276.6,500.7 207.6,552.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.8"><title>격발 쐐기 (소7 68mm PCB, 36.9°) (frame-s7-pcb)</title></polygon>
 <circle cx="213.7" cy="541.6" r="4.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>격발 쐐기 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="264.4" cy="503.5" r="4.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>격발 쐐기 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="213.7" cy="541.6" r="4.1" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>쐐기 내림 (서포트 5) (support-spacer)</title></circle>
@@ -5132,7 +5132,7 @@
 <section id="s02"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1103" width="1180" height="1103" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1152" height="1075" fill="none" stroke="#1d2230" stroke-width="1.2"/>
 <rect x="14" y="14" width="1152" height="46" fill="#1d2230"/>
 <text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">썬더 개틀링 6연장 v3 (4륜 전원 모터 · 무관통 실물 격발 메커니즘) · 도면 02</text>
-<text x="651.7" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포탑 받침 · 고각 서보 (서포트 40+15 · 경첩 · 서보 크랭크 · 소5 링크 · Big Main 포탑 판)</text>
+<text x="651.7" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포탑 받침 · 고각 서보 (서포트 40+15 · 경첩 · 서보 크랭크 · 소7 48mm 링크 · Big Main 포탑 판)</text>
 <text x="1152.0" y="76.0" font-size="10.5" fill="#5a6070" font-weight="400" text-anchor="end">단위 mm · 부품 48개 · 빨간 번호 = 부품표 · 회색 윤곽 = 주변 부품</text>
 <rect x="72" y="100" width="357" height="216" fill="url(#g)" stroke="#aab4c3" stroke-dasharray="4 3"/>
 <text x="72.0" y="92.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">정면도 (앞에서)</text>
@@ -5460,7 +5460,7 @@
 <rect x="252.0" y="195.8" width="19.8" height="74.3" rx="1.2" fill="#f4f3ee" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 크랭크 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
 <rect x="247.5" y="223.8" width="29.2" height="18.3" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 크랭크 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <line x1="247.5" y1="222.0" x2="247.5" y2="244.0" stroke="#1d2230" stroke-width="1.3"/>
-<rect x="248.0" y="152.5" width="4.0" height="118.8" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="248.0" y="152.5" width="4.0" height="118.8" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="243.6" y="249.7" width="18.8" height="16.1" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>링크 아래 핀 (후크 S35) (s-hook-35)</title></rect>
 <rect x="237.4" y="158.1" width="18.8" height="16.1" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>링크 위 핀 (후크 S35) (s-hook-35)</title></rect>
 <rect x="203.5" y="131.5" width="44.6" height="44.6" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 탭 (L자 2×2, 포탑 판 아래) (l-frame-2x2)</title></rect>
@@ -5853,7 +5853,7 @@
 <line x1="720.7" y1="123.8" x2="739.4" y2="123.8" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="722.9" y="134.0" width="14.4" height="5.9" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 탭 ↔ 포탑 판 체결 (M3 너트) (nut-m3)</title></rect>
 <circle cx="730.1" cy="166.1" r="8.0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>링크 위 핀 (후크 S35) (s-hook-35)</title></circle>
-<rect x="720.2" y="152.5" width="19.8" height="118.8" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="720.2" y="152.5" width="19.8" height="118.8" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="918.2" y="139.9" width="44.6" height="4.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 받침대 (중 PCB) (frame-mid-pcb)</title></rect>
 <rect x="899.6" y="131.5" width="56.9" height="8.4" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 경첩 (경첩 3×3) (hinge-3x3)</title></rect>
 <rect x="559.3" y="127.5" width="391.1" height="4.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>포탑 판 (빅 메인 PCB) (frame-big-main)</title></rect>
@@ -6224,7 +6224,7 @@
 <circle cx="114.3" cy="611.6" r="7.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
 <circle cx="386.7" cy="537.4" r="7.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
 <circle cx="386.7" cy="611.6" r="7.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
-<polygon points="189.6,617.1 324.3,516.1 336.2,531.9 201.5,632.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.8"><title>격발 쐐기 (소7 PCB, 36.9°) (frame-s7-pcb)</title></polygon>
+<polygon points="189.6,617.1 324.3,516.1 336.2,531.9 201.5,632.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.8"><title>격발 쐐기 (소7 68mm PCB, 36.9°) (frame-s7-pcb)</title></polygon>
 <circle cx="213.4" cy="611.6" r="7.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>격발 쐐기 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="312.4" cy="537.4" r="7.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>격발 쐐기 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="213.4" cy="611.6" r="7.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>쐐기 내림 (서포트 5) (support-spacer)</title></circle>
@@ -6276,7 +6276,7 @@
 <rect x="291.3" y="678.1" width="18.6" height="15.6" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="291.3" y1="676.5" x2="291.3" y2="695.2" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="303.5" y="678.7" width="5.9" height="14.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="248.0" y="589.3" width="4.0" height="19.8" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="248.0" y="589.3" width="4.0" height="19.8" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="253.0" y="552.2" width="44.6" height="19.8" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 서보 기둥 앞 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="253.0" y="676.0" width="44.6" height="19.8" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>고각 서보 기둥 뒤 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="237.4" y="591.2" width="18.8" height="16.1" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>링크 위 핀 (후크 S35) (s-hook-35)</title></rect>
@@ -6839,7 +6839,7 @@
 <text x="499.0" y="905.2" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">• 뒤 받침대 · 경첩: 서포트 40+15 두 줄(x=±35, z=75, 아래 너트 2) → 중 PCB(볼트 2) → 경첩 3×3 아래 날개(z=75,</text>
 <text x="511.0" y="918.2" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">볼트+너트 2벌).</text>
 <text x="499.0" y="935.2" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">• 고각 서보 · 크랭크 · 링크: L자 2×6 두 개(z=±25, x=5,15) → 서보 귀 4곳(2·3번 구멍, 축 y=38) → 크랭크 2.6×10 →</text>
-<text x="511.0" y="948.2" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">소5 링크(30 mm) + 후크 S35 핀 2개.</text>
+<text x="511.0" y="948.2" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">소7 48mm 링크(30 mm) + 후크 S35 핀 2개.</text>
 <text x="499.0" y="965.2" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">• 포탑 판 (Big Main) · 고각 탭: 포탑 판(y=79) 뒤(z=65)에 경첩 위 날개 볼트 2벌, 앞(z=-10)에 L자 2×2 탭(x=-15,-5)</text>
 <text x="511.0" y="978.2" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">볼트 2벌 체결.</text>
 <text x="499.0" y="995.2" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">• 이 도면의 볼트 · 너트: M3 너트 × 16, 볼트 3×6 × 16, 볼트 2.6×10 와셔붙이 × 1</text></svg></section>
@@ -7006,7 +7006,7 @@
 <rect x="88.0" y="532.2" width="15.0" height="6.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>발사 LED 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="200.2" y="440.5" width="20.6" height="77.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 크랭크 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
 <rect x="195.5" y="469.6" width="30.4" height="19.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 크랭크 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
-<rect x="196.1" y="395.3" width="4.1" height="123.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="196.1" y="395.3" width="4.1" height="123.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="191.4" y="496.5" width="19.6" height="16.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>링크 아래 핀 (후크 S35) (s-hook-35)</title></rect>
 <rect x="185.0" y="401.1" width="19.6" height="16.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>링크 위 핀 (후크 S35) (s-hook-35)</title></rect>
 <rect x="149.6" y="373.4" width="46.4" height="46.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 탭 (L자 2×2, 포탑 판 아래) (l-frame-2x2)</title></rect>
@@ -7020,7 +7020,7 @@
 <rect x="307.2" y="536.4" width="15.0" height="6.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 이음판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="54.2" y="493.3" width="56.7" height="34.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>발사 LED 빨강 (OUT2) (led-board-red-s)</title></rect>
 <rect x="46.5" y="94.4" width="304.2" height="4.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>아치 판 (5×13 PCB) (frame-5x13-pcb)</title></rect>
-<rect x="135.2" y="111.5" width="152.6" height="4.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>격발 쐐기 (소7 PCB, 36.9°) (frame-s7-pcb)</title></rect>
+<rect x="135.2" y="111.5" width="152.6" height="4.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>격발 쐐기 (소7 68mm PCB, 36.9°) (frame-s7-pcb)</title></rect>
 <rect x="201.2" y="378.6" width="46.4" height="149.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 서보 기둥 앞 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="203.4" y="521.7" width="16.2" height="19.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 기둥 앞 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="204.0" y="532.2" width="15.0" height="6.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 기둥 앞 바닥 체결 (M3 너트) (nut-m3)</title></rect>
@@ -7615,7 +7615,7 @@
 <rect x="629.8" y="376.0" width="15.0" height="6.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 탭 ↔ 포탑 판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="874.5" y="390.2" width="157.3" height="34.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 보드 8M (1대에 1개) (cpu-board-8m)</title></rect>
 <circle cx="637.3" cy="409.5" r="8.4" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>링크 위 핀 (후크 S35) (s-hook-35)</title></circle>
-<rect x="627.0" y="395.3" width="20.6" height="123.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="627.0" y="395.3" width="20.6" height="123.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="665.6" y="528.1" width="407.4" height="4.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>차체 바닥판 뒤 (빅 메인 PCB) (frame-big-main)</title></rect>
 <rect x="253.1" y="528.1" width="407.4" height="4.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>차체 바닥판 앞 (빅 메인 PCB) (frame-big-main)</title></rect>
 <rect x="380.0" y="479.6" width="205.2" height="48.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배터리케이스 (AA 4개, 6V) (battery-case-4aa)</title></rect>
@@ -7635,7 +7635,7 @@
 <rect x="720.0" y="532.2" width="15.0" height="6.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 기둥 뒤 바닥 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="822.5" y="365.4" width="16.2" height="19.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>포탑 판 ↔ 경첩 위 날개 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="823.2" y="376.0" width="15.0" height="6.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>포탑 판 ↔ 경첩 위 날개 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="550.7" y="111.5" width="121.7" height="4.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>격발 쐐기 (소7 PCB, 36.9°) (frame-s7-pcb)</title></rect>
+<rect x="550.7" y="111.5" width="121.7" height="4.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>격발 쐐기 (소7 68mm PCB, 36.9°) (frame-s7-pcb)</title></rect>
 <rect x="588.3" y="378.6" width="20.6" height="149.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 서보 기둥 앞 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="717.2" y="378.6" width="20.6" height="149.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 서보 기둥 뒤 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="384.2" y="519.1" width="16.2" height="19.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리케이스 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -8242,7 +8242,7 @@
 <rect x="253.8" y="657.0" width="6.2" height="15.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="241.2" y="785.2" width="19.3" height="16.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="253.8" y="785.9" width="6.2" height="15.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="196.1" y="692.8" width="4.1" height="20.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="196.1" y="692.8" width="4.1" height="20.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="201.2" y="654.1" width="46.4" height="20.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 서보 기둥 앞 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="201.2" y="783.1" width="46.4" height="20.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 서보 기둥 뒤 (L자 2×6) (l-frame-2x6)</title></rect>
 <circle cx="134.2" cy="948.1" r="8.1" fill="none" stroke="#1d2230" stroke-width="0.7"><title>CPU 보드 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -8287,7 +8287,7 @@
 <circle cx="56.8" cy="716.0" r="8.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
 <circle cx="340.4" cy="638.7" r="8.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
 <circle cx="340.4" cy="716.0" r="8.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
-<polygon points="135.2,721.7 275.5,616.5 287.8,633.0 147.6,738.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.8"><title>격발 쐐기 (소7 PCB, 36.9°) (frame-s7-pcb)</title></polygon>
+<polygon points="135.2,721.7 275.5,616.5 287.8,633.0 147.6,738.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.8"><title>격발 쐐기 (소7 68mm PCB, 36.9°) (frame-s7-pcb)</title></polygon>
 <circle cx="160.0" cy="716.0" r="8.1" fill="none" stroke="#1d2230" stroke-width="0.7"><title>격발 쐐기 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="263.1" cy="638.7" r="8.1" fill="none" stroke="#1d2230" stroke-width="0.7"><title>격발 쐐기 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="160.0" cy="716.0" r="8.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>쐐기 내림 (서포트 5) (support-spacer)</title></circle>
@@ -8831,7 +8831,7 @@
 <section id="s04"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1243 1136" width="1243" height="1136" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1215" height="1108" fill="none" stroke="#1d2230" stroke-width="1.2"/>
 <rect x="14" y="14" width="1215" height="46" fill="#1d2230"/>
 <text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">썬더 개틀링 6연장 v3 (4륜 전원 모터 · 무관통 실물 격발 메커니즘) · 도면 04</text>
-<text x="651.7" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">12시 격발 쐐기 아치 (x=±55, z=-35·-5 아치 기둥 4 · 5×13 판 · 36.9° 소7 쐐기)</text>
+<text x="651.7" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">12시 격발 쐐기 아치 (x=±55, z=-35·-5 아치 기둥 4 · 5×13 판 · 36.9° 소7 68mm 쐐기)</text>
 <text x="1214.8" y="76.0" font-size="10.5" fill="#5a6070" font-weight="400" text-anchor="end">단위 mm · 부품 28개 · 빨간 번호 = 부품표 · 회색 윤곽 = 주변 부품</text>
 <rect x="72" y="100" width="609" height="584" fill="url(#g)" stroke="#aab4c3" stroke-dasharray="4 3"/>
 <text x="72.0" y="92.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">정면도 (앞에서)</text>
@@ -9029,7 +9029,7 @@
 <circle cx="441.6" cy="450.7" r="13.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배럴 뒤 5시 (서포트 25) (support-spacer)</title></circle>
 <rect x="379.0" y="740.2" width="34.8" height="130.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 크랭크 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
 <rect x="371.2" y="789.3" width="51.3" height="32.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 크랭크 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
-<rect x="372.0" y="664.1" width="7.0" height="208.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="372.0" y="664.1" width="7.0" height="208.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="364.2" y="834.8" width="33.0" height="28.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>링크 아래 핀 (후크 S35) (s-hook-35)</title></rect>
 <rect x="353.3" y="673.9" width="33.0" height="28.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>링크 위 핀 (후크 S35) (s-hook-35)</title></rect>
 <rect x="293.8" y="627.2" width="78.2" height="78.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 탭 (L자 2×2, 포탑 판 아래) (l-frame-2x2)</title></rect>
@@ -9175,7 +9175,7 @@
 <rect x="297.5" y="166.4" width="27.4" height="32.6" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>격발 쐐기 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="294.7" y1="199.0" x2="327.6" y2="199.0" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="119.9" y="156.8" width="513.0" height="7.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>아치 판 (5×13 PCB) (frame-5x13-pcb)</title></rect>
-<rect x="269.4" y="185.5" width="257.4" height="7.0" rx="1.2" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>격발 쐐기 (소7 PCB, 36.9°) (frame-s7-pcb)</title></rect>
+<rect x="269.4" y="185.5" width="257.4" height="7.0" rx="1.2" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>격발 쐐기 (소7 68mm PCB, 36.9°) (frame-s7-pcb)</title></rect>
 <rect x="123.4" y="446.3" width="27.8" height="173.9" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>아치 기둥 1 (서포트 40) (support-spacer)</title></rect>
 <rect x="124.7" y="627.2" width="25.2" height="10.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>아치 기둥 바닥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="123.4" y="272.5" width="27.8" height="173.9" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>아치 기둥 2 (서포트 40) (support-spacer)</title></rect>
@@ -9327,7 +9327,7 @@
 <rect x="929.5" y="613.7" width="27.4" height="32.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 탭 ↔ 포탑 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="930.6" y="631.5" width="25.2" height="10.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 탭 ↔ 포탑 판 체결 (M3 너트) (nut-m3)</title></rect>
 <circle cx="943.2" cy="688.0" r="14.1" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>링크 위 핀 (후크 S35) (s-hook-35)</title></circle>
-<rect x="925.8" y="664.1" width="34.8" height="208.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="925.8" y="664.1" width="34.8" height="208.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="991.0" y="888.0" width="686.8" height="7.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>차체 바닥판 뒤 (빅 메인 PCB) (frame-big-main)</title></rect>
 <rect x="295.5" y="888.0" width="686.8" height="7.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>차체 바닥판 앞 (빅 메인 PCB) (frame-big-main)</title></rect>
 <rect x="509.4" y="806.3" width="346.0" height="81.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배터리케이스 (AA 4개, 6V) (battery-case-4aa)</title></rect>
@@ -9468,7 +9468,7 @@
 <rect x="951.2" y="166.4" width="27.4" height="32.6" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>격발 쐐기 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="948.5" y1="199.0" x2="981.4" y2="199.0" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="817.1" y="156.8" width="165.2" height="7.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>아치 판 (5×13 PCB) (frame-5x13-pcb)</title></rect>
-<rect x="797.1" y="185.5" width="205.2" height="7.0" rx="1.2" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>격발 쐐기 (소7 PCB, 36.9°) (frame-s7-pcb)</title></rect>
+<rect x="797.1" y="185.5" width="205.2" height="7.0" rx="1.2" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>격발 쐐기 (소7 68mm PCB, 36.9°) (frame-s7-pcb)</title></rect>
 <rect x="820.6" y="163.8" width="27.8" height="21.7" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>쐐기 내림 (서포트 5) (support-spacer)</title></rect>
 <rect x="821.9" y="146.4" width="25.2" height="10.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>쐐기 내림 아치 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="820.8" y="166.4" width="27.4" height="32.6" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>격발 쐐기 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -9613,7 +9613,7 @@
 <rect x="469.4" y="850.6" width="10.4" height="25.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="448.1" y="1066.9" width="32.6" height="27.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="469.4" y="1068.0" width="10.4" height="25.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="372.0" y="911.0" width="7.0" height="34.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="372.0" y="911.0" width="7.0" height="34.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="380.7" y="845.8" width="78.2" height="34.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 서보 기둥 앞 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="380.7" y="1063.2" width="78.2" height="34.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 서보 기둥 뒤 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="353.3" y="914.3" width="33.0" height="28.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>링크 위 핀 (후크 S35) (s-hook-35)</title></rect>
@@ -9744,7 +9744,7 @@
 <circle cx="137.3" cy="950.2" r="13.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
 <circle cx="615.5" cy="819.7" r="13.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
 <circle cx="615.5" cy="950.2" r="13.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
-<polygon points="269.4,959.7 505.9,782.4 526.8,810.2 290.3,987.5" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.8"><title>격발 쐐기 (소7 PCB, 36.9°) (frame-s7-pcb)</title></polygon>
+<polygon points="269.4,959.7 505.9,782.4 526.8,810.2 290.3,987.5" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.8"><title>격발 쐐기 (소7 68mm PCB, 36.9°) (frame-s7-pcb)</title></polygon>
 <circle cx="311.2" cy="950.2" r="13.7" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>격발 쐐기 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <path d="M 303.7 950.2 H 318.7 M 311.2 942.6 V 957.7" stroke="#1d2230" stroke-width="0.6"/>
 <circle cx="485.1" cy="819.7" r="13.7" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>격발 쐐기 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -9921,7 +9921,7 @@
 <text x="1204.8" y="937.5" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">2</text>
 <text x="750.8" y="968.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">조립 순서</text>
 <text x="750.8" y="985.0" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">• ★ [메커니즘 학습] 12시 36.9° 격발 쐐기 아치: 아치 기둥 40+40+25(x=±55,</text>
-<text x="762.8" y="998.0" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">z=-35/-5) → 5×13 판 → 내림 서포트 5 × 2 → 36.9° 소7 쐐기(y=179.0, 걸쇠</text>
+<text x="762.8" y="998.0" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">z=-35/-5) → 5×13 판 → 내림 서포트 5 × 2 → 36.9° 소7 68mm 쐐기(y=179.0, 걸쇠</text>
 <text x="762.8" y="1011.0" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">캡너트 177.8 위 1.2 mm 틈).</text>
 <text x="750.8" y="1028.0" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">• 이 도면의 볼트 · 너트: M3 너트 × 6, 볼트 3×6 × 6</text></svg></section>
 <section id="s05"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 869" width="1180" height="869" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1152" height="841" fill="none" stroke="#1d2230" stroke-width="1.2"/>
@@ -10075,7 +10075,7 @@
 <circle cx="183.5" cy="59.0" r="3.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배럴 뒤 5시 (서포트 25) (support-spacer)</title></circle>
 <rect x="165.8" y="141.1" width="9.9" height="36.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 크랭크 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
 <rect x="163.6" y="155.0" width="14.5" height="9.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 크랭크 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
-<rect x="163.8" y="119.5" width="2.0" height="59.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="163.8" y="119.5" width="2.0" height="59.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="161.6" y="167.8" width="9.4" height="8.0" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>링크 아래 핀 (후크 S35) (s-hook-35)</title></rect>
 <rect x="158.6" y="122.3" width="9.4" height="8.0" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>링크 위 핀 (후크 S35) (s-hook-35)</title></rect>
 <rect x="141.7" y="109.0" width="22.2" height="22.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 탭 (L자 2×2, 포탑 판 아래) (l-frame-2x2)</title></rect>
@@ -10430,7 +10430,7 @@
 <rect x="558.1" y="105.2" width="7.8" height="9.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 탭 ↔ 포탑 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="558.4" y="110.3" width="7.1" height="3.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 탭 ↔ 포탑 판 체결 (M3 너트) (nut-m3)</title></rect>
 <circle cx="562.0" cy="126.3" r="4.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>링크 위 핀 (후크 S35) (s-hook-35)</title></circle>
-<rect x="557.1" y="119.5" width="9.9" height="59.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="557.1" y="119.5" width="9.9" height="59.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="575.6" y="182.9" width="194.6" height="2.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>차체 바닥판 뒤 (빅 메인 PCB) (frame-big-main)</title></rect>
 <rect x="378.5" y="182.9" width="194.6" height="2.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>차체 바닥판 앞 (빅 메인 PCB) (frame-big-main)</title></rect>
 <rect x="439.1" y="159.8" width="98.0" height="23.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배터리케이스 (AA 4개, 6V) (battery-case-4aa)</title></rect>
@@ -10827,7 +10827,7 @@
 <rect x="191.4" y="478.8" width="3.0" height="7.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="185.4" y="540.1" width="9.2" height="7.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="191.4" y="540.4" width="3.0" height="7.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고각 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="163.8" y="495.9" width="2.0" height="9.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소5 PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
+<rect x="163.8" y="495.9" width="2.0" height="9.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 링크 (소7 48mm PCB, 핀 간격 30) (frame-s5-pcb)</title></rect>
 <rect x="166.3" y="477.5" width="22.2" height="9.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 서보 기둥 앞 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="166.3" y="539.0" width="22.2" height="9.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>고각 서보 기둥 뒤 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="158.6" y="496.8" width="9.4" height="8.0" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>링크 위 핀 (후크 S35) (s-hook-35)</title></rect>
@@ -10954,7 +10954,7 @@
 <circle cx="97.4" cy="507.0" r="3.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
 <circle cx="232.8" cy="470.1" r="3.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
 <circle cx="232.8" cy="507.0" r="3.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>아치 기둥 3 (서포트 25) (support-spacer)</title></circle>
-<polygon points="134.8,509.7 201.8,459.5 207.7,467.4 140.7,517.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.8"><title>격발 쐐기 (소7 PCB, 36.9°) (frame-s7-pcb)</title></polygon>
+<polygon points="134.8,509.7 201.8,459.5 207.7,467.4 140.7,517.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.8"><title>격발 쐐기 (소7 68mm PCB, 36.9°) (frame-s7-pcb)</title></polygon>
 <circle cx="146.6" cy="507.0" r="3.9" fill="none" stroke="#1d2230" stroke-width="0.7"><title>격발 쐐기 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="195.9" cy="470.1" r="3.9" fill="none" stroke="#1d2230" stroke-width="0.7"><title>격발 쐐기 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="146.6" cy="507.0" r="3.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>쐐기 내림 (서포트 5) (support-spacer)</title></circle>
@@ -11365,7 +11365,7 @@
 <text x="828.0" y="565.0" font-size="9.2" fill="#1d2230" font-weight="400" text-anchor="start">DC 400rpm × 1 (EX-M1) ← 모터 드라이브 확장 세트(A3)</text>
 <rect x="644" y="582" width="557" height="26" rx="4" fill="#ffffff"/>
 <text x="654.0" y="599.0" font-size="9.6" fill="#1d2230" font-weight="700" text-anchor="start">고각 서보 4절 링크</text>
-<text x="828.0" y="599.0" font-size="9.2" fill="#1d2230" font-weight="400" text-anchor="start">OUT1 서보(y=38) + 크랭크(10) + 소5 링크(30) → 0°~+9.2° (오차 &lt; 0.04 mm)</text>
+<text x="828.0" y="599.0" font-size="9.2" fill="#1d2230" font-weight="400" text-anchor="start">OUT1 서보(y=38) + 크랭크(10) + 소7 48mm 링크(30) → 0°~+9.2° (오차 &lt; 0.04 mm)</text>
 <rect x="644" y="616" width="557" height="26" rx="4" fill="#eef4ff"/>
 <text x="654.0" y="633.0" font-size="9.6" fill="#1d2230" font-weight="700" text-anchor="start">포탑 무게 · 서보 토크</text>
 <text x="828.0" y="633.0" font-size="9.2" fill="#1d2230" font-weight="400" text-anchor="start">포탑 333 g · 무게중심 팔 68 mm → 필요 토크 0.28 kg·cm (여유 14배)</text>
@@ -11403,7 +11403,7 @@
 <text x="340.0" y="931.0" font-size="9.4" fill="#1d2230" font-weight="400" text-anchor="start">확장 보드 x=[-57.5,-7.5], z=[7.5,57.5] · 구멍 (-55/-15, 15/55) 격자 일치</text>
 <text x="980.0" y="931.0" font-size="9.5" fill="#1f8a50" font-weight="700" text-anchor="start">✔ 충돌 0 · 오차 0.0 mm</text>
 <text x="55.0" y="955.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">고각 4절 링크 기구학 (0°~+9.2°)</text>
-<text x="340.0" y="955.0" font-size="9.4" fill="#1d2230" font-weight="400" text-anchor="start">서보 y=38.0 (L자 2·3번 구멍) · 소5 링크 30 mm · 경첩 날개 실연동</text>
+<text x="340.0" y="955.0" font-size="9.4" fill="#1d2230" font-weight="400" text-anchor="start">서보 y=38.0 (L자 2·3번 구멍) · 소7 48mm 링크 30 mm · 경첩 날개 실연동</text>
 <text x="980.0" y="955.0" font-size="9.5" fill="#1f8a50" font-weight="700" text-anchor="start">✔ 전 구간 오차 &lt; 0.04 mm</text>
 <text x="45.0" y="985.0" font-size="12.2" fill="#c8202b" font-weight="700" text-anchor="start">⑥ 학습 가이드 — 고무줄이 실제로 장전 · 격발되는 4단계 원리</text>
 <rect x="45" y="1001" width="1170" height="36" rx="4" fill="#f7f9fc" stroke="#d9e0ea"/>
@@ -11480,7 +11480,7 @@
 <rect x="58" y="521" width="56" height="16" rx="3" fill="#f2c21b"/>
 <text x="86.0" y="533.0" font-size="9.2" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
 <text x="160.0" y="533.0" font-size="10.2" fill="#1d2230" font-weight="700" text-anchor="start">고각 서보</text>
-<text x="520.0" y="533.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0° ~ +9.2° (소5 4절 링크 · 오차 0.0 mm)</text>
+<text x="520.0" y="533.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0° ~ +9.2° (소7 48mm 4절 링크 · 오차 0.0 mm)</text>
 <rect x="58" y="544" width="56" height="16" rx="3" fill="#f2c21b"/>
 <text x="86.0" y="556.0" font-size="9.2" fill="#1d2230" font-weight="700" text-anchor="middle">OUT2</text>
 <text x="160.0" y="556.0" font-size="10.2" fill="#1d2230" font-weight="700" text-anchor="start">발사 LED 빨강</text>

@@ -29,7 +29,7 @@ NAMES = {
     'frame-option-pcb': '프레임 옵션 [PCB] 2×4',
     'frame-option-plastic': '프레임 옵션 [플라스틱] 2×4',
     'frame-s12-pcb': '프레임 소12 [PCB]',
-    'frame-s8-pcb': '프레임 소8 [PCB]',
+    'frame-s8-pcb': '프레임 소7 78mm [PCB]',
     'frame-s4-pcb': '프레임 소4 [PCB]',
     'frame-s3-plastic': '프레임 소3 [플라스틱]',
     'l-frame-2x2': '프레임 2×2 [L자]',
@@ -412,7 +412,7 @@ for sx, sd in SIDES:
     for s in (110.0, 130.0, 150.0):
         tooth(sx, sd, s, 19.0, [N], [F])
         fasten_bolt(S4, Jp(20.6 * sx, s, -5), (sx, 0, 0), 3.2, f'앞니 띠 {sd} 체결', group=J)
-    panel(S4, 'frame-s8-pcb', f'앞니 띠 {sd} (소8 PCB)', Jp(19 * sx, 135, -5), FR, (-sx, 0, 0), exp=(10 * sx, 14, 0), group=J, note='이빨 3개를 안쪽에서 한 줄로 묶음')
+    panel(S4, 'frame-s8-pcb', f'앞니 띠 {sd} (소7 78mm PCB)', Jp(19 * sx, 135, -5), FR, (-sx, 0, 0), exp=(10 * sx, 14, 0), group=J, note='이빨 3개를 안쪽에서 한 줄로 묶음')
     # 눈
     for s in (20.0, 40.0): corner(S4, f'눈 받침 {sd}', Jp(29 * sx, s, PT1), (-sx, 0, 0), UP, [N, F], [], exp=(8 * sx, 56, 0), group=J)
     add(S4, 'wheel-guide-30-nylon', f'눈 {sd} (휠가이드 Ø30)', Jp(33 * sx, 30, PT1 + 14), (8, 30, 30), WHITE, 'disc', '바깥을 봄', axis=0,
@@ -544,10 +544,10 @@ def tilt_bolt(edge, h, s, lift, stack, label, nut):
     d = (C60 * h[0], -S60, C60 * h[2]); n = (S60 * h[0], C60, S60 * h[2])
     fasten_bolt(S7, tuple(edge[i] + d[i] * s + n[i] * lift for i in range(3)), n, stack, label, nut=nut)
 def eave(name, edge, h, along, ls):
-    """지붕 경사: 중프레임 + 소8 두 줄을 소3으로 이음. L자 자리에서 같이 조임"""
+    """지붕 경사: 중프레임 + 소7 78mm 두 줄을 소3으로 이음. L자 자리에서 같이 조임"""
     at = lambda a: tuple(edge[i] + along[i] * a for i in range(3))
     slope(S7, 'frame-mid-pcb', f'{name} 위 (중프레임 PCB)', edge, h, 9.0)
-    slope(S7, 'frame-s8-pcb', f'{name} 아래 (소8 PCB)', edge, h, 24.0)
+    slope(S7, 'frame-s8-pcb', f'{name} 아래 (소7 78mm PCB)', edge, h, 24.0)
     for a in ls:
         slope_corner(S7, at(a), h, 1.6, name)
         slope(S7, 'frame-s3-plastic', f'{name} 이음 (소3 플라스틱)', at(a), h, 14.0, lift=1.6, along=False)

@@ -35,8 +35,8 @@ NAMES = {
     'frame-mid-plastic': '프레임 중 [플라스틱] 4×9',
     'frame-s3-pcb': '프레임 소3 [PCB]',
     'frame-s4-pcb': '프레임 소4 [PCB]',
-    'frame-s5-pcb': '프레임 소5 [PCB]',
-    'frame-s7-pcb': '프레임 소7 [PCB]',
+    'frame-s5-pcb': '프레임 소7 48mm [PCB]',
+    'frame-s7-pcb': '프레임 소7 68mm [PCB]',
     'l-frame-120-2x2': '프레임 2×2 120도 [L자 · 탭]',
     'l-frame-2x2': '프레임 2×2 [L자]',
     'l-frame-2x6': '프레임 2×6 [L자]',
@@ -410,7 +410,7 @@ XB = ((XL - 1.6, -1.0, '왼'), (XR + 3.2, 1.0, '오른'))       # 띠 안쪽 면
 BC = (XB[0][0] + XB[1][0]) / 2
 def bk(x, d, w=0.0): return (x, OY - d, OZ - BR + w)        # d = 고리에서 아래로, w = 뒤로
 for x, sx, sd in XB:
-    panel(S4, 'frame-s7-pcb', f'바구니 줄 {sd} (소7 PCB)', bk(x, 30), DN, (sx, 0, 0), exp=(10 * sx, 120, -60), group=B)
+    panel(S4, 'frame-s7-pcb', f'바구니 줄 {sd} (소7 68mm PCB)', bk(x, 30), DN, (sx, 0, 0), exp=(10 * sx, 120, -60), group=B)
     hook(S4, f'바구니 고리 {sd} (후크 S35)', bk(x + 1.6 * sx, 0), (sx, 0, 0), B)
     corner(S4, f'바구니 줄 받침 {sd}', bk(x, 64), (-sx, 0, 0), UP, [N], [F], group=B, exp=(0, 110, -60))
 panel(S4, 'frame-m6-pcb', '바구니 바닥 (중6 PCB)', bk(BC, 65.6), RT, UP, exp=(0, 90, -60), group=B)
@@ -441,7 +441,7 @@ for sx, sd in SIDES:
         corner(S5, f'문 {sd} 받침', (59 * sx, FT, z), I, UP, [F], [N], exp=(16 * sx, 36, -10))
         corner(S5, f'지붕 받침 {sd}', (59 * sx, RB, z2), I, DN, [F], [N], exp=(16 * sx, 60, -10))
     for z in (-95.0, -25.0):
-        panel(S5, 'frame-s5-pcb', f'문 기둥 {sd} (소5 PCB)', (60.6 * sx, FT + 34, z), UP, O, exp=(54 * sx, 46, -10), note='문 아래와 창틀을 이음')
+        panel(S5, 'frame-s5-pcb', f'문 기둥 {sd} (소7 48mm PCB)', (60.6 * sx, FT + 34, z), UP, O, exp=(54 * sx, 46, -10), note='문 아래와 창틀을 이음')
         for y in (FT + 14, FT + 24, FT + 54): fasten_bolt(S5, (62.2 * sx, y, z), O, 3.2, f'문 기둥 {sd} 체결')
     # 앞바퀴 덮개
     pid = 'battle-i' if sx < 0 else 'battle-j'

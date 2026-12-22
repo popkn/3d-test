@@ -133,14 +133,14 @@
 <rect x="303.7" y="133.2" width="16.0" height="6.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>경첩 오른 날개 쪽 체결 (M3 너트) (nut-m3)</title></rect>
 <circle cx="269.6" cy="324.2" r="10.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></circle>
 <polygon points="229.8,318.7 306.4,307.9 309.4,329.8 232.9,340.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>돌리는 막대 띠 (소3 PCB) (frame-s3-pcb)</title></polygon>
-<polygon points="229.8,318.7 361.0,300.2 364.1,322.1 232.9,340.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>돌리는 막대 (소5 PCB) (frame-s5-pcb)</title></polygon>
+<polygon points="229.8,318.7 361.0,300.2 364.1,322.1 232.9,340.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>돌리는 막대 (소7 48mm PCB) (frame-s5-pcb)</title></polygon>
 <circle cx="324.3" cy="316.5" r="9.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 아래 관절 왼 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="227.9" cy="149.1" r="9.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 위 관절 왼 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="351.6" cy="312.7" r="9.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 아래 관절 오른 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="339.7" cy="147.5" r="9.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 위 관절 오른 (후크 S35) (s-hook-35)</title></circle>
 <rect x="162.0" y="429.7" width="215.3" height="4.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>차체 이음 판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
-<polygon points="212.9,145.0 232.0,134.0 339.4,320.6 320.2,331.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 왼 (소8 PCB) (frame-s8-pcb)</title></polygon>
-<polygon points="327.9,137.3 350.0,135.7 363.4,322.9 341.4,324.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 오른 (소7 PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="212.9,145.0 232.0,134.0 339.4,320.6 320.2,331.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 왼 (소7 78mm PCB) (frame-s8-pcb)</title></polygon>
+<polygon points="327.9,137.3 350.0,135.7 363.4,322.9 341.4,324.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 오른 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="244.8" y="129.4" width="49.7" height="4.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등줄기 (중16 PCB) (frame-m16-pcb)</title></rect>
 <rect x="189.5" y="128.8" width="49.7" height="5.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 뼈대 왼 (중16 PCB) (frame-m16-pcb)</title></rect>
 <rect x="300.3" y="127.2" width="49.8" height="6.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 뼈대 오른 (중16 PCB) (frame-m16-pcb)</title></rect>
@@ -152,7 +152,7 @@
 <rect x="220.2" y="445.4" width="16.0" height="6.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>블루투스 · 앞 배터리 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="302.3" y="421.1" width="17.4" height="31.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>블루투스 · 앞 배터리 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="303.0" y="445.4" width="16.0" height="6.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>블루투스 · 앞 배터리 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="-3.7" y="122.3" width="215.3" height="6.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 왼 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="-3.7" y="122.3" width="215.3" height="6.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 왼 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="191.8" y="120.4" width="17.4" height="20.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞날개 띠 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="192.5" y="133.3" width="16.0" height="6.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞날개 띠 왼 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="164.2" y="110.4" width="17.7" height="13.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 기둥 왼 (서포트 5) (support-spacer)</title></rect>
@@ -161,7 +161,7 @@
 <rect x="-1.3" y="108.6" width="17.7" height="13.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 기둥 왼 (서포트 5) (support-spacer)</title></rect>
 <rect x="-0.7" y="126.9" width="16.0" height="6.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞날개 기둥 왼 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="-1.2" y="100.1" width="17.4" height="20.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞날개 체결 왼 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="327.7" y="114.9" width="215.3" height="13.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 오른 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="327.7" y="114.9" width="215.3" height="13.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 오른 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="330.3" y="119.1" width="17.4" height="20.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞날개 띠 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="331.3" y="132.1" width="16.0" height="6.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞날개 띠 오른 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="357.2" y="108.3" width="17.7" height="13.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 기둥 오른 (서포트 5) (support-spacer)</title></rect>
@@ -202,7 +202,7 @@
 <rect x="247.8" y="136.6" width="16.0" height="6.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>등줄기 받침 앞 바닥 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="274.7" y="125.2" width="17.4" height="20.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>등줄기 받침 앞 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="275.4" y="136.6" width="16.0" height="6.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>등줄기 받침 앞 바닥 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="-3.7" y="122.3" width="215.3" height="6.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 왼 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="-3.7" y="122.3" width="215.3" height="6.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 왼 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="191.8" y="120.4" width="17.4" height="20.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞날개 띠 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="192.5" y="133.3" width="16.0" height="6.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞날개 띠 왼 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="164.2" y="110.4" width="17.7" height="13.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 기둥 왼 (서포트 5) (support-spacer)</title></rect>
@@ -211,7 +211,7 @@
 <rect x="-1.3" y="108.6" width="17.7" height="13.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 기둥 왼 (서포트 5) (support-spacer)</title></rect>
 <rect x="-0.7" y="126.9" width="16.0" height="6.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞날개 기둥 왼 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="-1.2" y="100.1" width="17.4" height="20.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞날개 체결 왼 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="327.7" y="114.9" width="215.3" height="13.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 오른 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="327.7" y="114.9" width="215.3" height="13.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 오른 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="330.3" y="119.1" width="17.4" height="20.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞날개 띠 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="331.3" y="132.1" width="16.0" height="6.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞날개 띠 오른 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="357.2" y="108.3" width="17.7" height="13.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 기둥 오른 (서포트 5) (support-spacer)</title></rect>
@@ -666,8 +666,8 @@
 <circle cx="934.5" cy="404.8" r="110.4" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 뒤 바퀴 M1 (버기 바퀴 Ø80) (wheel-80-buggy-set)</title></circle>
 <rect x="825.5" y="118.3" width="218.0" height="5.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒷날개 왼 (배틀무기 V) (battle-v)</title></rect>
 <rect x="573.9" y="103.8" width="224.4" height="7.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 왼 (배틀무기 S) (battle-s)</title></rect>
-<rect x="633.7" y="122.3" width="22.1" height="6.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 왼 (소8 PCB) (frame-s8-pcb)</title></rect>
-<rect x="716.5" y="122.3" width="22.1" height="6.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 왼 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="633.7" y="122.3" width="22.1" height="6.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 왼 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
+<rect x="716.5" y="122.3" width="22.1" height="6.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 왼 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <circle cx="561.9" cy="418.6" r="8.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>왼 앞 모터 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="561.9" cy="391.0" r="8.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>왼 앞 모터 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="699.9" cy="418.6" r="8.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>왼 앞 모터 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -799,7 +799,7 @@
 <rect x="766.2" y="314.0" width="32.6" height="20.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <rect x="550.9" y="129.4" width="436.1" height="4.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등줄기 (중16 PCB) (frame-m16-pcb)</title></rect>
 <rect x="542.0" y="133.8" width="4.4" height="160.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>얼굴 (반판 PCB 6×8) (frame-half-pcb)</title></rect>
-<polygon points="766.7,134.0 771.1,134.0 771.1,331.6 766.7,331.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 왼 (소8 PCB) (frame-s8-pcb)</title></polygon>
+<polygon points="766.7,134.0 771.1,134.0 771.1,331.6 766.7,331.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 왼 (소7 78mm PCB) (frame-s8-pcb)</title></polygon>
 <rect x="606.1" y="133.8" width="49.7" height="49.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등줄기 받침 앞 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="636.0" y="125.2" width="17.4" height="20.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>등줄기 받침 앞 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="636.7" y="136.6" width="16.0" height="6.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>등줄기 받침 앞 바닥 체결 (M3 너트) (nut-m3)</title></rect>
@@ -826,7 +826,7 @@
 <rect x="537.9" y="191.3" width="20.7" height="17.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>얼굴 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="537.9" y="246.5" width="20.7" height="17.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>더듬이 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="550.9" y="247.2" width="6.6" height="16.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>더듬이 오른 체결 (M3 너트) (nut-m3)</title></rect>
-<polygon points="771.1,300.2 775.5,300.2 775.5,340.5 771.1,340.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>돌리는 막대 (소5 PCB) (frame-s5-pcb)</title></polygon>
+<polygon points="771.1,300.2 775.5,300.2 775.5,340.5 771.1,340.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>돌리는 막대 (소7 48mm PCB) (frame-s5-pcb)</title></polygon>
 <rect x="767.0" y="311.7" width="31.7" height="17.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>돌리는 막대 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="786.6" y="312.4" width="6.6" height="16.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>돌리는 막대 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="813.1" y="296.6" width="91.1" height="55.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 서보 OUT1 (서보모터) (servo-digital)</title></rect>
@@ -865,7 +865,7 @@
 <rect x="802.3" y="139.3" width="16.0" height="6.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>손잡이 오른 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="761.5" y="138.6" width="22.1" height="17.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 위 관절 오른 (후크 S35) (s-hook-35)</title></rect>
 <rect x="771.7" y="136.1" width="49.7" height="50.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 손잡이 오른 (L자 2×2) (l-frame-2x2)</title></rect>
-<polygon points="766.7,135.7 771.1,135.7 771.1,324.5 766.7,324.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 오른 (소7 PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="766.7,135.7 771.1,135.7 771.1,324.5 766.7,324.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 오른 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="761.5" y="303.7" width="22.1" height="17.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 아래 관절 오른 (후크 S35) (s-hook-35)</title></rect>
 <rect x="636.0" y="99.8" width="17.4" height="20.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞날개 체결 오른 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="718.8" y="99.8" width="17.4" height="20.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞날개 체결 오른 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -923,8 +923,8 @@
 <circle cx="837.9" cy="391.0" r="8.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>오른 뒤 모터 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="975.9" cy="418.6" r="8.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>오른 뒤 모터 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="975.9" cy="391.0" r="8.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>오른 뒤 모터 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<rect x="633.7" y="114.9" width="22.1" height="13.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 오른 (소8 PCB) (frame-s8-pcb)</title></rect>
-<rect x="716.5" y="114.9" width="22.1" height="13.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 오른 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="633.7" y="114.9" width="22.1" height="13.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 오른 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
+<rect x="716.5" y="114.9" width="22.1" height="13.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 오른 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="573.9" y="95.7" width="224.4" height="14.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 오른 (배틀무기 S) (battle-s)</title></rect>
 <rect x="825.5" y="111.9" width="218.0" height="9.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒷날개 오른 (배틀무기 V) (battle-v)</title></rect>
 <circle cx="603.3" cy="404.8" r="110.4" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른 앞 바퀴 M2 (버기 바퀴 Ø80) (wheel-80-buggy-set)</title></circle>
@@ -1189,7 +1189,7 @@
 <rect x="228.2" y="773.6" width="82.8" height="22.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>돌리는 허브 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
 <polygon points="229.8,769.2 309.4,769.2 309.4,773.6 229.8,773.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>돌리는 막대 띠 (소3 PCB) (frame-s3-pcb)</title></polygon>
 <rect x="259.4" y="759.8" width="20.4" height="32.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
-<polygon points="229.8,764.8 364.1,764.8 364.1,769.2 229.8,769.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>돌리는 막대 (소5 PCB) (frame-s5-pcb)</title></polygon>
+<polygon points="229.8,764.8 364.1,764.8 364.1,769.2 229.8,769.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>돌리는 막대 (소7 48mm PCB) (frame-s5-pcb)</title></polygon>
 <rect x="288.3" y="760.6" width="17.4" height="31.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>돌리는 막대 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="289.0" y="780.2" width="16.0" height="6.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>돌리는 막대 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="315.3" y="755.1" width="17.9" height="22.1" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 아래 관절 왼 (후크 S35) (s-hook-35)</title></rect>
@@ -1219,8 +1219,8 @@
 <rect x="297.2" y="513.6" width="82.8" height="22.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>눈 오른 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
 <rect x="274.7" y="531.5" width="17.4" height="20.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>더듬이 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="275.4" y="544.5" width="16.0" height="6.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>더듬이 오른 체결 (M3 너트) (nut-m3)</title></rect>
-<polygon points="212.9,760.3 339.4,760.3 339.4,764.8 212.9,764.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 왼 (소8 PCB) (frame-s8-pcb)</title></polygon>
-<polygon points="327.9,760.3 363.4,760.3 363.4,764.8 327.9,764.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 오른 (소7 PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="212.9,760.3 339.4,760.3 339.4,764.8 212.9,764.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 왼 (소7 78mm PCB) (frame-s8-pcb)</title></polygon>
+<polygon points="327.9,760.3 363.4,760.3 363.4,764.8 327.9,764.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 막대 오른 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="191.9" y="524.1" width="17.4" height="31.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>눈 왼 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="192.6" y="540.1" width="16.0" height="6.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>눈 왼 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="329.9" y="524.1" width="17.4" height="31.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>눈 오른 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
@@ -1330,16 +1330,16 @@
 <rect x="134.3" y="930.9" width="77.3" height="22.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒷날개 띠 왼 (소3 PCB) (frame-s3-pcb)</title></rect>
 <circle cx="145.4" cy="914.4" r="8.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>뒷날개 왼 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="145.4" cy="941.9" r="8.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>뒷날개 왼 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<rect x="-3.7" y="627.3" width="215.3" height="22.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 왼 (소8 PCB) (frame-s8-pcb)</title></rect>
-<rect x="-3.7" y="710.1" width="215.3" height="22.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 왼 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="-3.7" y="627.3" width="215.3" height="22.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 왼 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
+<rect x="-3.7" y="710.1" width="215.3" height="22.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 왼 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="327.7" y="903.3" width="77.4" height="22.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒷날개 띠 오른 (소3 PCB) (frame-s3-pcb)</title></rect>
 <rect x="327.7" y="930.9" width="77.4" height="22.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒷날개 띠 오른 (소3 PCB) (frame-s3-pcb)</title></rect>
 <polygon points="539.0,642.4 532.1,646.4 525.2,642.4 525.2,634.4 532.1,630.3 539.0,634.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>앞날개 기둥 오른 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="539.0,725.2 532.1,729.2 525.2,725.2 525.2,717.1 532.1,713.1 539.0,717.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>앞날개 기둥 오른 고정 (M3 너트) (nut-m3)</title></polygon>
 <circle cx="394.0" cy="914.4" r="8.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>뒷날개 오른 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="394.0" cy="941.9" r="8.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>뒷날개 오른 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<rect x="327.7" y="627.3" width="215.3" height="22.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 오른 (소8 PCB) (frame-s8-pcb)</title></rect>
-<rect x="327.7" y="710.1" width="215.3" height="22.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 오른 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="327.7" y="627.3" width="215.3" height="22.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 오른 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
+<rect x="327.7" y="710.1" width="215.3" height="22.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞날개 띠 오른 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="30.0" y="819.1" width="127.0" height="218.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒷날개 왼 (배틀무기 V) (battle-v)</title></rect>
 <rect x="210.3" y="654.4" width="63.5" height="50.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 경첩 왼 (경첩 3×3) (hinge-3x3)</title></rect>
 <rect x="265.5" y="764.8" width="63.5" height="50.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 경첩 오른 (경첩 3×3) (hinge-3x3)</title></rect>

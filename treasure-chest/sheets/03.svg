@@ -277,13 +277,13 @@
 <rect x="443.8" y="285.0" width="14.2" height="34.3" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="263.4" y="283.6" width="44.4" height="37.3" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="263.4" y1="279.8" x2="263.4" y2="324.5" stroke="#1d2230" stroke-width="1.3"/>
-<polygon points="138.6,133.7 148.1,133.7 148.1,419.6 138.6,419.6" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뚜껑 막대 (소5 PCB) (frame-s5-pcb)</title></polygon>
+<polygon points="138.6,133.7 148.1,133.7 148.1,419.6 138.6,419.6" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뚜껑 막대 (소7 48mm PCB) (frame-s5-pcb)</title></polygon>
 <polygon points="119.7,236.6 129.2,236.6 129.2,443.0 119.7,443.0" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>받침 막대 (소4 PCB) (frame-s4-pcb)</title></polygon>
 <rect x="112.0" y="371.1" width="47.3" height="38.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뚜껑 막대 아래 관절 (후크 S35) (s-hook-35)</title></rect>
 <rect x="108.5" y="250.6" width="47.3" height="38.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>받침 막대 위 관절 (후크 S35) (s-hook-35)</title></rect>
 <rect x="219.0" y="272.6" width="195.1" height="118.3" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뚜껑 서보 OUT1 (서보모터) (servo-digital)</title></rect>
 <circle cx="176.5" cy="331.8" r="15.4" fill="#ffffff" stroke="#1d2230" stroke-width="0.6"/>
-<polygon points="129.2,262.6 138.6,262.6 138.6,440.0 129.2,440.0" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>돌리는 막대 (소7 PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="129.2,262.6 138.6,262.6 138.6,440.0 129.2,440.0" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>돌리는 막대 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="120.3" y="332.6" width="68.0" height="37.3" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>돌리는 막대 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <line x1="120.3" y1="328.9" x2="120.3" y2="373.6" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="162.3" y="334.1" width="14.2" height="34.3" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>돌리는 막대 체결 (M3 너트) (nut-m3)</title></rect>
@@ -686,7 +686,7 @@
 <circle cx="880.8" cy="269.8" r="9.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="989.7" cy="409.8" r="19.2" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>받침 막대 아래 관절 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="880.8" cy="269.8" r="19.2" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>받침 막대 위 관절 (후크 S35) (s-hook-35)</title></circle>
-<polygon points="624.7,307.2 640.3,262.6 1019.8,395.3 1004.2,440.0" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>돌리는 막대 (소7 PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="624.7,307.2 640.3,262.6 1019.8,395.3 1004.2,440.0" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>돌리는 막대 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <circle cx="654.8" cy="292.7" r="9.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="682.7" cy="302.5" r="9.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="710.6" cy="312.2" r="9.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
@@ -703,7 +703,7 @@
 <circle cx="710.6" cy="312.2" r="9.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="766.4" cy="331.8" r="9.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="822.2" cy="351.3" r="9.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
-<polygon points="904.6,406.6 982.7,133.7 1028.2,146.7 950.1,419.6" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뚜껑 막대 (소5 PCB) (frame-s5-pcb)</title></polygon>
+<polygon points="904.6,406.6 982.7,133.7 1028.2,146.7 950.1,419.6" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뚜껑 막대 (소7 48mm PCB) (frame-s5-pcb)</title></polygon>
 <circle cx="933.9" cy="390.3" r="9.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="950.1" cy="333.5" r="9.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="966.4" cy="276.6" r="9.5" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
@@ -1061,7 +1061,7 @@
 <rect x="443.8" y="920.5" width="14.2" height="34.3" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="263.4" y="919.0" width="44.4" height="37.3" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="263.4" y1="915.3" x2="263.4" y2="960.0" stroke="#1d2230" stroke-width="1.3"/>
-<polygon points="129.2,588.9 138.6,588.9 138.6,984.1 129.2,984.1" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>돌리는 막대 (소7 PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="129.2,588.9 138.6,588.9 138.6,984.1 129.2,984.1" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>돌리는 막대 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="120.3" y="767.9" width="68.0" height="37.3" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>돌리는 막대 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <line x1="120.3" y1="764.2" x2="120.3" y2="808.9" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="162.3" y="769.4" width="14.2" height="34.3" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>돌리는 막대 체결 (M3 너트) (nut-m3)</title></rect>
@@ -1083,7 +1083,7 @@
 <rect x="443.8" y="920.5" width="14.2" height="34.3" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="263.4" y="919.0" width="44.4" height="37.3" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="263.4" y1="915.3" x2="263.4" y2="960.0" stroke="#1d2230" stroke-width="1.3"/>
-<polygon points="138.6,868.9 148.1,868.9 148.1,992.4 138.6,992.4" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뚜껑 막대 (소5 PCB) (frame-s5-pcb)</title></polygon>
+<polygon points="138.6,868.9 148.1,868.9 148.1,992.4 138.6,992.4" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뚜껑 막대 (소7 48mm PCB) (frame-s5-pcb)</title></polygon>
 <rect x="108.5" y="825.8" width="47.3" height="38.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>받침 막대 위 관절 (후크 S35) (s-hook-35)</title></rect>
 <rect x="127.4" y="944.0" width="47.3" height="38.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뚜껑 막대 위 관절 (후크 S35) (s-hook-35)</title></rect>
 </svg>

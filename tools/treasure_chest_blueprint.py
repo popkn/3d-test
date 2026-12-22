@@ -29,8 +29,8 @@ NAMES = {
     'frame-mid-pcb': '프레임 중 [PCB] 2×8',
     'frame-s3-pcb': '프레임 소3 [PCB]',
     'frame-s4-pcb': '프레임 소4 [PCB]',
-    'frame-s5-pcb': '프레임 소5 [PCB]',
-    'frame-s7-pcb': '프레임 소7 [PCB]',
+    'frame-s5-pcb': '프레임 소7 48mm [PCB]',
+    'frame-s7-pcb': '프레임 소7 68mm [PCB]',
     'hinge-3x3': '경첩 3×3',
     'l-frame-120-2x2': '프레임 2×2 120도 [L자 · 탭]',
     'l-frame-2x2': '프레임 2×2 [L자]',
@@ -351,11 +351,11 @@ CG_ = 'crank'
 add(S3, 'wheel-guide-30-servo', '돌리는 허브 (휠가이드 서보)', (GD + 4, SY, SZ), (8, 30, 30), WHITE, 'disc', '서보 출력축에 끼움', axis=0,
     origin=(GD, SY, SZ), xdir=CD, up=RT, exp=(-46, 0, 0), group=CG_, h='서보 출력축에 끼움')
 panel(S3, 'frame-s3-pcb', '돌리는 막대 띠 (소3 PCB)', ck(0, GD), CD, LT, exp=(-54, 0, 0), group=CG_, note='허브와 막대 사이 1.6. 뚜껑 막대가 지나갈 틈')
-panel(S3, 'frame-s7-pcb', '돌리는 막대 (소7 PCB)', ck(10, GD - 1.6), CD, LT, exp=(-64, 0, 0), group=CG_, note='구멍 30 = 뚜껑, 구멍 40 = 받침')
+panel(S3, 'frame-s7-pcb', '돌리는 막대 (소7 68mm PCB)', ck(10, GD - 1.6), CD, LT, exp=(-64, 0, 0), group=CG_, note='구멍 30 = 뚜껑, 구멍 40 = 받침')
 CK_F = GD - 3.2              # 27.4 돌리는 막대 왼쪽 면 (오른쪽 면 = 29.0)
 for r in (-10.0, 10.0): fasten_bolt(S3, ck(r, CK_F), LT, 5.6, '돌리는 막대 체결', bolt_id='bolt-m3x10', group=CG_)
 fasten_tapping(S3, ck(0, CK_F), LT, '서보 축 고정', group=CG_)
-for k, nm, pid, x0, u, g, ex in (('lid', '뚜껑 막대 (소5 PCB)', 'frame-s5-pcb', CK_F + 1.6, RT, 'rodLid', (0, 40, 0)), ('tray', '받침 막대 (소4 PCB)', 'frame-s4-pcb', CK_F, LT, 'rodTray', (-78, 0, 0))):
+for k, nm, pid, x0, u, g, ex in (('lid', '뚜껑 막대 (소7 48mm PCB)', 'frame-s5-pcb', CK_F + 1.6, RT, 'rodLid', (0, 40, 0)), ('tray', '받침 막대 (소4 PCB)', 'frame-s4-pcb', CK_F, LT, 'rodTray', (-78, 0, 0))):
     q = LINK[k]; p, e = pin(k), at(k, q['d'], q['h'], 0.0 if k == 'lid' else TR0)
     a, b = (x0, p[1], p[0]), (x0, e[1], e[0])
     assert abs(math.dist(a, b) - q['len']) < 0.01, (k, math.dist(a, b))
@@ -491,7 +491,7 @@ WIRING = [
 
 CHANGES = [
     ('바닥 높이', '다리 25', '다리 30. 배터리를 서포트 5로 띄워, 벽과 CPU를 조이는 너트 자리를 남김'),
-    ('뚜껑 · 받침 링크', '돌리는 막대 구멍 20 · 30, 막대 50 · 30', '구멍 30 · 40 (소7), 뚜껑 막대 40 (소5) · 받침 막대 30 (소4). 모두 양 끝 구멍. 서보 0° ~ 40°'),
+    ('뚜껑 · 받침 링크', '돌리는 막대 구멍 20 · 30, 막대 50 · 30', '구멍 30 · 40 (소7 68mm), 뚜껑 막대 40 (소7 48mm) · 받침 막대 30 (소4). 모두 양 끝 구멍. 서보 0° ~ 40°'),
     ('뚜껑 경첩', '뒷벽에 바로', '소3 띠 2장씩으로 3.2 띄움. 띠가 없으면 뚜껑 안쪽 꺾쇠가 벽 윗끝에 닿음'),
     ('옆벽', 'x 77.4 (벽 사이에 끼움)', 'x 79 (앞벽 · 뒷벽 끝에 맞댐). L자가 바닥 구멍에 맞음'),
     ('뚜껑 옆', '뚫림', '소4 띠와 L자 2개씩으로 막음'),

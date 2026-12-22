@@ -58,7 +58,7 @@
 <rect x="252.5" y="56.1" width="4.0" height="96.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>꼬리 첫 마디 (ㅁ자 PCB 4×8) (frame-m-pcb)</title></rect>
 <circle cx="190.8" cy="-25.0" r="8.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>등 뒤 경사 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="317.3" cy="-25.0" r="8.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>등 뒤 경사 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<rect x="155.4" y="-34.6" width="197.2" height="19.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 뒤 경사 아래 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="155.4" y="-34.6" width="197.2" height="19.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 뒤 경사 아래 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="244.7" y="58.3" width="19.0" height="15.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>꼬리 비늘 1 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="256.6" y="58.9" width="6.1" height="14.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>꼬리 비늘 1 체결 (M3 너트) (nut-m3)</title></rect>
 <polygon points="197.2,-18.6 190.8,-14.9 184.5,-18.6 184.5,-25.9 190.8,-29.6 197.2,-25.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>등 뒤 경사 이음 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -198,9 +198,9 @@
 <rect x="246.7" y="37.7" width="14.7" height="6.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>꼬리 허브 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="155.4" y="-80.4" width="197.2" height="4.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>지붕 (메인 PCB 8×12) (frame-main-pcb)</title></rect>
 <rect x="129.2" y="-78.4" width="26.3" height="41.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 옆 경사 왼 위 (중프레임 PCB) (frame-mid-pcb)</title></rect>
-<rect x="116.5" y="-34.6" width="13.6" height="19.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 옆 경사 왼 아래 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="116.5" y="-34.6" width="13.6" height="19.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 옆 경사 왼 아래 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="352.7" y="-78.4" width="26.3" height="41.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 옆 경사 오른 위 (중프레임 PCB) (frame-mid-pcb)</title></rect>
-<rect x="377.9" y="-34.6" width="13.6" height="19.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 옆 경사 오른 아래 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="377.9" y="-34.6" width="13.6" height="19.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 옆 경사 오른 아래 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="231.3" y="-84.4" width="20.2" height="4.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 비늘 밑 띠 (소12 PCB) (frame-s12-pcb)</title></rect>
 <rect x="256.6" y="-84.4" width="20.2" height="4.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 비늘 밑 띠 (소12 PCB) (frame-s12-pcb)</title></rect>
 <rect x="-24.1" y="-34.9" width="101.1" height="4.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>어깨 비늘 왼 (옵션 플라스틱) (frame-option-plastic)</title></rect>
@@ -826,8 +826,8 @@
 <rect x="291.0" y="-1.4" width="19.0" height="15.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞니 띠 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="292.0" y="-0.7" width="6.1" height="14.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞니 띠 오른 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="206.0" y="-58.1" width="96.1" height="4.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>콧등 앞판 (ㅁ자 PCB 4×8) (frame-m-pcb)</title></rect>
-<rect x="206.0" y="-3.5" width="4.0" height="20.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞니 띠 왼 (소8 PCB) (frame-s8-pcb)</title></rect>
-<rect x="298.0" y="-3.5" width="4.0" height="20.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞니 띠 오른 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="206.0" y="-3.5" width="4.0" height="20.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞니 띠 왼 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
+<rect x="298.0" y="-3.5" width="4.0" height="20.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞니 띠 오른 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="180.7" y="83.4" width="45.5" height="45.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>아랫니 받침 왼 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="208.2" y="111.8" width="15.9" height="29.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>아랫니 받침 왼 바닥 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="208.8" y="120.4" width="14.7" height="6.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>아랫니 받침 왼 바닥 체결 (M3 너트) (nut-m3)</title></rect>
@@ -1125,7 +1125,7 @@
 <polygon points="964.1,109.9 957.7,113.5 951.4,109.9 951.4,102.5 957.7,98.9 964.1,102.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>왼 뒤 모터 귀 체결 (M3 너트) (nut-m3)</title></polygon>
 <circle cx="806.0" cy="-25.0" r="8.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>등 옆 경사 왼 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="983.0" cy="-25.0" r="8.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>등 옆 경사 왼 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<rect x="795.9" y="-34.6" width="197.2" height="19.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 옆 경사 왼 아래 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="795.9" y="-34.6" width="197.2" height="19.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 옆 경사 왼 아래 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="591.1" y="93.6" width="101.1" height="50.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 앞 구동 모터 M1 (DC 130rpm) (dc-motor-130-rs)</title></rect>
 <rect x="843.9" y="93.6" width="101.1" height="50.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 뒤 구동 모터 M1 (DC 130rpm) (dc-motor-130-rs)</title></rect>
 <polygon points="812.4,-18.6 806.0,-14.9 799.7,-18.6 799.7,-25.9 806.0,-29.6 812.4,-25.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>등 옆 경사 왼 이음 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -1373,7 +1373,7 @@
 <rect x="758.0" y="-38.4" width="45.5" height="4.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>지붕 앞 가로대 (중프레임 PCB) (frame-mid-pcb)</title></rect>
 <rect x="745.3" y="-80.4" width="298.3" height="4.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>지붕 (메인 PCB 8×12) (frame-main-pcb)</title></rect>
 <rect x="1043.7" y="-78.4" width="26.3" height="41.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 뒤 경사 위 (중프레임 PCB) (frame-mid-pcb)</title></rect>
-<rect x="1069.0" y="-34.6" width="13.6" height="19.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 뒤 경사 아래 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="1069.0" y="-34.6" width="13.6" height="19.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 뒤 경사 아래 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <circle cx="1071.5" cy="66.3" r="8.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>꼬리 비늘 1 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="1096.8" cy="66.3" r="8.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>꼬리 비늘 1 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="1122.1" cy="66.3" r="8.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>꼬리 비늘 1 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -1611,7 +1611,7 @@
 <polygon points="989.4,-18.6 983.0,-14.9 976.7,-18.6 976.7,-25.9 983.0,-29.6 989.4,-25.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>등 옆 경사 오른 이음 체결 (M3 너트) (nut-m3)</title></polygon>
 <rect x="591.1" y="93.6" width="101.1" height="50.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른 앞 구동 모터 M2 (DC 130rpm) (dc-motor-130-rs)</title></rect>
 <rect x="843.9" y="93.6" width="101.1" height="50.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른 뒤 구동 모터 M2 (DC 130rpm) (dc-motor-130-rs)</title></rect>
-<rect x="795.9" y="-34.6" width="197.2" height="19.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 옆 경사 오른 아래 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="795.9" y="-34.6" width="197.2" height="19.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 옆 경사 오른 아래 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <circle cx="806.0" cy="-25.0" r="8.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>등 옆 경사 오른 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="983.0" cy="-25.0" r="8.0" fill="none" stroke="#1d2230" stroke-width="0.7"><title>등 옆 경사 오른 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <polygon points="584.8,135.1 578.5,138.8 572.1,135.1 572.1,127.8 578.5,124.1 584.8,127.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>오른 앞 모터 귀 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -2336,9 +2336,9 @@
 <rect x="377.3" y="736.4" width="6.1" height="14.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>등 옆 경사 오른 이음 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="183.5" y="829.0" width="14.7" height="6.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>등 뒤 경사 이음 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="309.9" y="829.0" width="14.7" height="6.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>등 뒤 경사 이음 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="116.5" y="556.6" width="13.6" height="197.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 옆 경사 왼 아래 (소8 PCB) (frame-s8-pcb)</title></rect>
-<rect x="377.9" y="556.6" width="13.6" height="197.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 옆 경사 오른 아래 (소8 PCB) (frame-s8-pcb)</title></rect>
-<rect x="155.4" y="829.7" width="197.2" height="13.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 뒤 경사 아래 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="116.5" y="556.6" width="13.6" height="197.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 옆 경사 왼 아래 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
+<rect x="377.9" y="556.6" width="13.6" height="197.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 옆 경사 오른 아래 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
+<rect x="155.4" y="829.7" width="197.2" height="13.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등 뒤 경사 아래 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="113.5" y="558.7" width="19.0" height="15.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>등 옆 경사 왼 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="113.5" y="735.7" width="19.0" height="15.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>등 옆 경사 왼 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="375.6" y="558.7" width="19.0" height="15.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>등 옆 경사 오른 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>

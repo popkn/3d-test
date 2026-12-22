@@ -80,7 +80,7 @@ const ROBOTS = {
   },
   butterfly: {
     mod: '/src/butterfly/assemble.js', data: '/src/butterfly/assembly.js', fn: 'buildButterfly',
-    // 움직임: 날개 서보 0 ~ 28°, 실험 모드(오른쪽 막대 소8) 0 ~ 12° (2° 간격)
+    // 움직임: 날개 서보 0 ~ 28°, 실험 모드(오른쪽 막대 소7 78mm) 0 ~ 12° (2° 간격)
     poses: 'const P=[]; const W=D.TRACK.wing; for(const x of [false,true]) for(let a=W.minDeg; a<=(x?W.expMaxDeg:W.maxDeg); a+=2) P.push({label:`${x?"실험 모드 · ":""}날개 서보 ${a}°`, set:()=>{e.setExperiment(x); e.setWings(a);}}); return P;',
   },
   'treasure-chest': {

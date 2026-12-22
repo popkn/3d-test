@@ -11,7 +11,7 @@ SHEETS = os.path.join(OUT, 'sheets')
 BLACK, WHITE, RED, ORANGE, GRAY, METAL, YELLOW, CLEAR, BLUE, GREEN = '#2b2c30', '#f4f3ee', '#c8202b', '#f08a24', '#9a9ca0', '#c9ccd1', '#f2c21b', '#cfe6f5', '#2f7fe8', '#2fae67'
 
 NAMES = {
-    'frame-big-main': '프레임 Big Main PCB', 'frame-main-pcb': '프레임 Main PCB 8×12', 'frame-m16-pcb': '프레임 중16 [PCB]', 'frame-s8-pcb': '프레임 소8 [PCB]',
+    'frame-big-main': '프레임 Big Main PCB', 'frame-main-pcb': '프레임 Main PCB 8×12', 'frame-m16-pcb': '프레임 중16 [PCB]', 'frame-s8-pcb': '프레임 소7 78mm [PCB]',
     'dc-motor-130-rs': 'DC Motor 130rpm [RS]', 'dc-motor-400-rs': 'DC Motor 400rpm [RS]', 'servo-digital': 'Servo Motor[Digital]', 'motor-frame-3x3': '모터프레임 [3x3]',
     'wheel-80-buggy-set': '바퀴 Ø80 버기 세트 (휠 + 인너 + 타이어)', 'shaft-75': '축 75mm[Ø3]', 'axle-guide': '축가이드',
     'wheel-guide-40-yellow': '휠가이드[Ø40-YELLOW]', 'wheel-guide-30-servo': '휠가이드[Ø30/Servo]',

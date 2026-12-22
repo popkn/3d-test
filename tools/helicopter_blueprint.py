@@ -33,7 +33,7 @@ NAMES = {
     'frame-mid-pcb': '프레임 중 [PCB] 2×8',
     'frame-s3-pcb': '프레임 소3 [PCB]',
     'frame-s4-pcb': '프레임 소4 [PCB]',
-    'frame-s7-pcb': '프레임 소7 [PCB]',
+    'frame-s7-pcb': '프레임 소7 68mm [PCB]',
     'l-frame-120-2x2': '프레임 2×2 120도 [L자 · 탭]',
     'l-frame-2x2': '프레임 2×2 [L자]',
     'motor-drive-set': '모터 드라이브 확장 세트 (연결 보드 + A3)',
@@ -414,8 +414,8 @@ def nv(u): return tuple(-c for c in u)
 add(S6, 'wheel-guide-30-nylon', '날개 휠가이드 (Ø30)', (0, HUB - 4, 0), (30, 8, 30), BLACK, 'disc', '날개 모터 위 축', axis=1,
     origin=(0, HUB, 0), xdir=U1, up=DN, exp=(0, 20, 0), group=ROT, h='모터 축에 끼우고 가운데 볼트 2.6×10')
 fasten_tapping(S6, (0, HUB + 3.2, 0), UP, '날개 축 고정', group=ROT)
-panel(S6, 'frame-s7-pcb', '십자 1 (소7 PCB)', (0, HUB, 0), U1, UP, exp=(0, 34, 0), group=ROT)
-panel(S6, 'frame-s7-pcb', '십자 2 (소7 PCB)', (0, HUB + 1.6, 0), U2, UP, exp=(0, 52, 0), group=ROT, note='십자 1과 직각')
+panel(S6, 'frame-s7-pcb', '십자 1 (소7 68mm PCB)', (0, HUB, 0), U1, UP, exp=(0, 34, 0), group=ROT)
+panel(S6, 'frame-s7-pcb', '십자 2 (소7 68mm PCB)', (0, HUB + 1.6, 0), U2, UP, exp=(0, 52, 0), group=ROT, note='십자 1과 직각')
 for u, rc, y, name in ((U1, 45.0, HUB + 1.6, '1'), (nv(U1), 45.0, HUB + 1.6, '3'), (U2, 35.0, HUB, '2'), (nv(U2), 35.0, HUB, '4')):
     top = rc > 40
     panel(S6, 'frame-m6-pcb', f'날개 팔 {name} (중6 PCB)', R(u, rc, 0, y), u, UP, exp=(0, 60 if top else 40, 0), group=ROT)

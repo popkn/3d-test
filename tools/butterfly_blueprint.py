@@ -29,9 +29,9 @@ NAMES = {
     'frame-mid-pcb': '프레임 중 [PCB] 2×8',
     'frame-s12-pcb': '프레임 소12 [PCB]',
     'frame-s3-pcb': '프레임 소3 [PCB]',
-    'frame-s5-pcb': '프레임 소5 [PCB]',
-    'frame-s7-pcb': '프레임 소7 [PCB]',
-    'frame-s8-pcb': '프레임 소8 [PCB]',
+    'frame-s5-pcb': '프레임 소7 48mm [PCB]',
+    'frame-s7-pcb': '프레임 소7 68mm [PCB]',
+    'frame-s8-pcb': '프레임 소7 78mm [PCB]',
     'hinge-3x3': '경첩 3×3',
     'l-frame-120-2x2': '프레임 2×2 120도 [L자 · 탭]',
     'l-frame-2x2': '프레임 2×2 [L자]',
@@ -236,7 +236,7 @@ LUG_H = SH_B - 1.6 - 4      # −10.2 손잡이 구멍 h (띠 1.6 + L자 가까�
 LINK = {1: dict(r=30.0, d=15.0, len=60.0), -1: dict(r=20.0, d=5.0, len=70.0)}
 C0 = 8.0                    # 서보 0°일 때 돌리는 막대 각 (수평에서 위로). 날개가 거의 평평함
 SV_MIN, SV_MAX = 0.0, 28.0  # 서보: 0° = 폄, 28° = 접음
-EXP_LEN, EXP_MAX = 70.0, 12.0   # 실험: 오른쪽 미는 막대를 소8(70)로 바꾸면 서보는 12°까지
+EXP_LEN, EXP_MAX = 70.0, 12.0   # 실험: 오른쪽 미는 막대를 소7 78mm(70)로 바꾸면 서보는 12°까지
 def pin(side, a): return (SX + LINK[side]['r'] * math.cos((C0 + a) * DEG), SY + LINK[side]['r'] * math.sin((C0 + a) * DEG))
 def solve_wing(a, side):
     """서보 각 a → 날개 각 (°, + = 위로 열림)"""
@@ -408,14 +408,14 @@ def ck(r, z): return (SX + r * CD[0], SY + r * CD[1], z)
 add(S4, 'wheel-guide-30-servo', '돌리는 허브 (휠가이드 서보)', (SX, SY, GD + 4), (30, 30, 8), WHITE, 'disc', '서보 출력축에 끼움', axis=2,
     origin=(SX, SY, GD), xdir=CD, up=BK, exp=(0, 0, -54), group=CG_, h='서보 출력축에 끼움')
 panel(S4, 'frame-s3-pcb', '돌리는 막대 띠 (소3 PCB)', ck(0, GD), CD, FR, exp=(0, 0, -62), group=CG_, note='허브와 막대 사이 1.6')
-panel(S4, 'frame-s5-pcb', '돌리는 막대 (소5 PCB)', ck(10, GD - 1.6), CD, FR, exp=(0, 0, -72), group=CG_, note='구멍 20 = 왼쪽, 구멍 30 = 오른쪽 날개')
+panel(S4, 'frame-s5-pcb', '돌리는 막대 (소7 48mm PCB)', ck(10, GD - 1.6), CD, FR, exp=(0, 0, -72), group=CG_, note='구멍 20 = 왼쪽, 구멍 30 = 오른쪽 날개')
 for dx in (-10.0, 10.0): fasten_bolt(S4, ck(dx, CK_F), FR, 5.6, '돌리는 막대 체결', bolt_id='bolt-m3x10', group=CG_)
 fasten_tapping(S4, ck(0, CK_F), FR, '서보 축 고정', group=CG_)
 for sx, sd in SIDES:
     si = int(sx); k = LINK[si]; g = 'rodR' if si > 0 else 'rodL'
     a = (*pin(si, SV_MIN), CK_F - 1.6); e = sh(si, k['d'], LUG_H, CK_F - 1.6)
     assert abs(math.dist(a, e) - k['len']) < 1e-6
-    pid, nm = ('frame-s7-pcb', '소7') if k['len'] < 65 else ('frame-s8-pcb', '소8')
+    pid, nm = ('frame-s7-pcb', '소7 68mm') if k['len'] < 65 else ('frame-s8-pcb', '소7 78mm')
     panel(S4, pid, f'미는 막대 {sd} ({nm} PCB)', tuple((a[i] + e[i]) / 2 for i in range(3)), tuple(e[i] - a[i] for i in range(3)), BK, exp=(0, 0, -84), group=g, note=f'양 끝 구멍 사이 {k["len"]:.0f} mm', h='양 끝을 후크로 끼움')
     hook(S4, f'미는 막대 아래 관절 {sd} (후크 S35)', a, FR, g)
     hook(S4, f'미는 막대 위 관절 {sd} (후크 S35)', e, FR, g)
@@ -436,9 +436,9 @@ for sx, sd in SIDES:
         fasten_bolt(S5, (5 * sx, BB_T + 1, hz + dz), UP, 2.6, f'경첩 {sd} 등줄기 쪽 체결')
         fasten_bolt(S5, sh(si, 5, SH_B + 2.6, hz + dz), nrm, 2.6, f'경첩 {sd} 날개 쪽 체결', group=g)
     panel(S5, 'frame-m16-pcb', f'날개 뼈대 {sd} (중16 PCB)', sh(si, 10, SH_B, 0), BK, nrm, exp=(20 * sx, 70, 0), group=g, note='경첩에 달려 접히고 펴짐')
-    # 앞날개: 소8 띠 2장 + 서포트 5 × 4 + 배틀무기 S (좁은 쪽이 몸 쪽)
+    # 앞날개: 소7 78mm 띠 2장 + 서포트 5 × 4 + 배틀무기 S (좁은 쪽이 몸 쪽)
     for bz in (-45.0, -15.0):
-        panel(S5, 'frame-s8-pcb', f'앞날개 띠 {sd} (소8 PCB)', sh(si, 50, FB_T, bz), out, nrm, exp=(30 * sx, 84, 0), group=g)
+        panel(S5, 'frame-s8-pcb', f'앞날개 띠 {sd} (소7 78mm PCB)', sh(si, 50, FB_T, bz), out, nrm, exp=(30 * sx, 84, 0), group=g)
         fasten_bolt(S5, sh(si, 15, FB_T + 1.6, bz), nrm, 3.2, f'앞날개 띠 {sd} 체결', group=g)
         for d in (25.0, 85.0):
             add_spacer(S5, sh(si, d, FB_T + 1.6, bz), nrm, 5, f'앞날개 기둥 {sd}', nut_face=sh(si, d, FB_T, bz), exp=(34 * sx, 96, 0), group=g)
@@ -536,11 +536,11 @@ WIRING = [
 
 CHANGES = [
     ('몸통 · 날개 링크', '서보 −5° ~ +35°, 날개 −6° ~ +52°', '무당벌레 2단계에서 고친 몸통과 링크를 그대로 씀. 조립 자세 = 날개 편 자세. 서보 0° ~ 28°, 날개 +2° ~ +47° (더 내리면 벽에 닿음)'),
-    ('돌리는 막대', '소7을 10 mm 옆으로', '소5 (구멍 30까지). 왼쪽 끝이 짧아 바닥에 닿지 않음'),
-    ('앞날개', '날개 뼈대에 바로 볼트 2개', '소8 띠 2장 위에 서포트 5 × 4로 달아 볼트 4개. 접어도 등줄기와 떨어짐'),
+    ('돌리는 막대', '소7 68mm을 10 mm 옆으로', '소7 48mm (구멍 30까지). 왼쪽 끝이 짧아 바닥에 닿지 않음'),
+    ('앞날개', '날개 뼈대에 바로 볼트 2개', '소7 78mm 띠 2장 위에 서포트 5 × 4로 달아 볼트 4개. 접어도 등줄기와 떨어짐'),
     ('뒷날개', '날개 뼈대에 바로', '소3 띠 2장으로 20 mm 바깥에. 앞날개와 크기 · 자리가 어울림'),
     ('경첩 자리', '양쪽 모두 z −10', '오른쪽 z 10, 왼쪽 z −30. 같은 줄이면 안쪽 날개가 3 mm 겹침'),
-    ('실험', '오른쪽 막대 50 → 55, 서보 15°까지', '오른쪽 막대 소7(60) → 소8(70), 서보 12°까지. 오른쪽 날개만 약 35° 더 올라감'),
+    ('실험', '오른쪽 막대 50 → 55, 서보 15°까지', '오른쪽 막대 소7 68mm(60) → 소7 78mm(70), 서보 12°까지. 오른쪽 날개만 약 35° 더 올라감'),
 ]
 
 spacers = Counter(int(p['length']) for p in P if p['id'] == 'support-spacer')
@@ -612,8 +612,8 @@ def make_motion():
         sv.text(x + 10, y, f'서보 {a}°', 10.5); sv.text(x + 100, y, f'오른쪽 {solve_wing(a, 1):.0f}°', 10.5); sv.text(x + 200, y, f'왼쪽 {solve_wing(a, -1):.0f}°', 10.5); y += 20
     y += 14
     for head, lines in (
-        ('④ 놀이와 실험', ('한쪽 날개를 다르게 달면 모양이 어떻게 될까?', '오른쪽 미는 막대만 소7 → 소8로 바꿔 본다', f'서보 0°에서 오른쪽 {EXP_OPEN:.0f}°, 왼쪽 {REST[-1]:.0f}°. 짝이 맞지 않는다')),
-        ('⑤ 꼭 지킬 것', ('서보를 0°에 맞춘 다음 날개를 편 채로 돌리는 막대를 끼우기', '오른쪽 = 구멍 30과 소7, 왼쪽 = 구멍 20과 소8', f'서보에 걸리는 힘 {SERVO_LOAD:.2f} kg·cm (서보 4)', '실험할 때는 서보를 12°까지만')),
+        ('④ 놀이와 실험', ('한쪽 날개를 다르게 달면 모양이 어떻게 될까?', '오른쪽 미는 막대만 소7 68mm → 소7 78mm로 바꿔 본다', f'서보 0°에서 오른쪽 {EXP_OPEN:.0f}°, 왼쪽 {REST[-1]:.0f}°. 짝이 맞지 않는다')),
+        ('⑤ 꼭 지킬 것', ('서보를 0°에 맞춘 다음 날개를 편 채로 돌리는 막대를 끼우기', '오른쪽 = 구멍 30과 소7 68mm, 왼쪽 = 구멍 20과 소7 78mm', f'서보에 걸리는 힘 {SERVO_LOAD:.2f} kg·cm (서보 4)', '실험할 때는 서보를 12°까지만')),
         ('⑥ 무게중심', (f'(x {CG_X:+.0f}, y {CG_Y:.0f}, z {CG_Z:+.0f}) mm', f'앞 {TILT[0]:.0f}° · 뒤 {TILT[1]:.0f}° · 옆 {TILT[2]:.0f}°까지 기울어도 넘어지지 않음')),
     ):
         sv.text(x, y, head, 12, '#1d2230', 700); y += 24

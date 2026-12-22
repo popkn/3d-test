@@ -72,7 +72,7 @@
 <rect x="292.8" y="-347.7" width="33.1" height="206.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>짐칸 모서리 기둥 (서포트 40) (support-spacer)</title></rect>
 <rect x="-94.2" y="-237.0" width="403.5" height="93.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>짐칸 끝벽 (중 PCB) (frame-mid-pcb)</title></rect>
 <rect x="-94.2" y="-330.1" width="403.5" height="93.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>짐칸 끝벽 (중 PCB) (frame-mid-pcb)</title></rect>
-<rect x="86.9" y="139.6" width="41.4" height="8.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>연결봉 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="86.9" y="139.6" width="41.4" height="8.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>연결봉 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="-94.2" y="-99.4" width="403.5" height="93.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>객차 끝 아래 벽 (중 PCB) (frame-mid-pcb)</title></rect>
 <rect x="-94.2" y="-296.0" width="403.5" height="196.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>객차 끝 문창 (ㅁ자 PCB) (frame-m-pcb)</title></rect>
 <rect x="-156.2" y="162.3" width="51.7" height="41.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>출입문 발판 (L자 2×1) (l-frame-2x1)</title></rect>
@@ -223,7 +223,7 @@
 <circle cx="293.8" cy="121.0" r="16.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>완충기 머리 (캡너트) (cap-nut-m3)</title></circle>
 <rect x="-109.7" y="199.6" width="434.5" height="8.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배장기 (배틀무기 U, 톱날) (battle-u)</title></rect>
 <rect x="90.8" y="114.8" width="33.6" height="39.3" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>연결 핀 뒤 칸 (후크 S35) (s-hook-35)</title></rect>
-<rect x="86.9" y="139.6" width="41.4" height="8.3" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>연결봉 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="86.9" y="139.6" width="41.4" height="8.3" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>연결봉 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="90.8" y="114.8" width="33.6" height="39.3" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>연결 핀 앞 칸 (후크 S35) (s-hook-35)</title></rect>
 </svg>
 <polyline points="107.6,134.4 149.2,122.2 152.2,122.2" fill="none" stroke="#e8432a" stroke-width="0.7"/>
@@ -317,7 +317,7 @@
 <circle cx="345.8" cy="105.4" r="129.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤 바퀴 타이어 (Ø50) (tire-50)</title></circle>
 <circle cx="708.0" cy="105.4" r="124.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 바퀴 (휠 Ø50[V2], 헛돎) (wheel-50-v2)</title></circle>
 <circle cx="708.0" cy="105.4" r="129.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 바퀴 타이어 (Ø50) (tire-50)</title></circle>
-<rect x="273.4" y="139.6" width="403.5" height="8.3" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>연결봉 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="273.4" y="139.6" width="403.5" height="8.3" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>연결봉 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="303.2" y="114.8" width="33.6" height="39.3" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>연결 핀 앞 칸 (후크 S35) (s-hook-35)</title></rect>
 <rect x="613.6" y="114.8" width="33.6" height="39.3" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>연결 핀 뒤 칸 (후크 S35) (s-hook-35)</title></rect>
 </svg>
@@ -421,7 +421,7 @@
 <circle cx="107.6" cy="870.8" r="16.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>지붕 환기구 (캡너트) (cap-nut-m3)</title></circle>
 <circle cx="107.6" cy="974.3" r="16.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>지붕 환기구 (캡너트) (cap-nut-m3)</title></circle>
 <circle cx="107.6" cy="1077.7" r="16.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>지붕 환기구 (캡너트) (cap-nut-m3)</title></circle>
-<rect x="86.9" y="281.1" width="41.4" height="403.5" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>연결봉 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="86.9" y="281.1" width="41.4" height="403.5" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>연결봉 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <circle cx="107.6" cy="327.6" r="16.8" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>연결 핀 앞 칸 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="107.6" cy="638.0" r="16.8" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>연결 핀 뒤 칸 (후크 S35) (s-hook-35)</title></circle>
 </svg>
@@ -460,4 +460,4 @@
 <text x="775.3" y="310.3" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">s-hook-35</text>
 <text x="1142.0" y="310.3" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">2</text>
 <text x="213.2" y="340.8" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">조립 순서</text>
-<text x="213.2" y="357.8" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">• 연결봉 (2곳): 소8 PCB의 2번 구멍을 앞 칸 바닥판 뒤 (z +65), 9번 구멍을 뒤 칸 바닥판 앞 (z −75)에 후크 S35로 눌러 끼운다. 칸 사이 42 mm, 연결봉은 좌우로 돈다.</text></svg>
+<text x="213.2" y="357.8" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">• 연결봉 (2곳): 소7 78mm PCB의 2번 구멍을 앞 칸 바닥판 뒤 (z +65), 9번 구멍을 뒤 칸 바닥판 앞 (z −75)에 후크 S35로 눌러 끼운다. 칸 사이 42 mm, 연결봉은 좌우로 돈다.</text></svg>

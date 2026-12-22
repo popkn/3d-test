@@ -29,9 +29,9 @@ NAMES = {
     'frame-mid-pcb': '프레임 중 [PCB] 2×8',
     'frame-s12-pcb': '프레임 소12 [PCB]',
     'frame-s3-pcb': '프레임 소3 [PCB]',
-    'frame-s5-pcb': '프레임 소5 [PCB]',
-    'frame-s7-pcb': '프레임 소7 [PCB]',
-    'frame-s8-pcb': '프레임 소8 [PCB]',
+    'frame-s5-pcb': '프레임 소7 48mm [PCB]',
+    'frame-s7-pcb': '프레임 소7 68mm [PCB]',
+    'frame-s8-pcb': '프레임 소7 78mm [PCB]',
     'hinge-3x3': '경첩 3×3',
     'l-frame-120-2x2': '프레임 2×2 120도 [L자 · 탭]',
     'l-frame-2x2': '프레임 2×2 [L자]',
@@ -408,14 +408,14 @@ add(S4, 'servo-digital', '등딱지 서보 OUT1 (서보모터)', (10, SY, SV_Z -
 add(S4, 'wheel-guide-30-servo', '돌리는 허브 (휠가이드 서보)', (SX, SY, GD + 4), (30, 30, 8), WHITE, 'disc', '서보 출력축에 끼움', axis=2,
     origin=(SX, SY, GD), xdir=RT, up=BK, exp=(0, 0, -54), group=CG_, h='서보 출력축에 끼움')
 panel(S4, 'frame-s3-pcb', '돌리는 막대 띠 (소3 PCB)', (SX, SY, GD), RT, FR, exp=(0, 0, -62), group=CG_, note='허브와 막대 사이 1.6')
-panel(S4, 'frame-s5-pcb', '돌리는 막대 (소5 PCB)', (SX + 10, SY, GD - 1.6), RT, FR, exp=(0, 0, -72), group=CG_, note='구멍 20 = 왼쪽, 구멍 30 = 오른쪽 등딱지')
+panel(S4, 'frame-s5-pcb', '돌리는 막대 (소7 48mm PCB)', (SX + 10, SY, GD - 1.6), RT, FR, exp=(0, 0, -72), group=CG_, note='구멍 20 = 왼쪽, 구멍 30 = 오른쪽 등딱지')
 for dx in (-10.0, 10.0): fasten_bolt(S4, (SX + dx, SY, CK_F), FR, 5.6, '돌리는 막대 체결', bolt_id='bolt-m3x10', group=CG_)
 fasten_tapping(S4, (SX, SY, CK_F), FR, '서보 축 고정', group=CG_)
 for sx, sd in SIDES:
     si = int(sx); k = LINK[si]; g = 'rodR' if si > 0 else 'rodL'
     a = (*pin(si, SV_MIN), CK_F - 1.6); e = sh(si, k['d'], LUG_H, CK_F - 1.6)
     assert abs(math.dist(a, e) - k['len']) < 1e-6
-    pid, nm = ('frame-s7-pcb', '소7') if k['len'] < 65 else ('frame-s8-pcb', '소8')
+    pid, nm = ('frame-s7-pcb', '소7 68mm') if k['len'] < 65 else ('frame-s8-pcb', '소7 78mm')
     panel(S4, pid, f'미는 막대 {sd} ({nm} PCB)', tuple((a[i] + e[i]) / 2 for i in range(3)), tuple(e[i] - a[i] for i in range(3)), BK, exp=(0, 0, -84), group=g, note=f'양 끝 구멍 사이 {k["len"]:.0f} mm', h='양 끝을 후크로 끼움')
     hook(S4, f'미는 막대 아래 관절 {sd} (후크 S35)', a, FR, g)
     hook(S4, f'미는 막대 위 관절 {sd} (후크 S35)', e, FR, g)
@@ -527,7 +527,7 @@ WIRING = [
 
 CHANGES = [
     ('돌리는 막대 축', '(−10, 78.2) · 서보 −10° ~ +25°', '(0, 69.2) · 서보 0° ~ 30°. 부품 구멍이 정확히 맞는 자리로 다시 계산'),
-    ('미는 막대', '길이 50 · 55 (소7의 중간 구멍)', '길이 60 · 70 (소7 · 소8의 양 끝 구멍). 남는 끝이 등딱지에 부딪히지 않음'),
+    ('미는 막대', '길이 50 · 55 (소7 68mm의 중간 구멍)', '길이 60 · 70 (소7 68mm · 소7 78mm의 양 끝 구멍). 남는 끝이 등딱지에 부딪히지 않음'),
     ('손잡이', 'L자 먼 구멍 (15, −13) · (5, −13)', '소3 띠 1장을 끼우고 L자 가까운 구멍 (15, −10.2) · (5, −10.2)'),
     ('서보 자리', '세워서 뒷벽에 서포트 25', '뉘어서 뒷벽에 서포트 30. 귀 밑에 소3 띠 2장'),
     ('뒷벽', '반판 PCB + 중프레임 받침', '메인 PCB (서보 귀가 x −15 · 35라서 넓은 판). 받침 띠 소3으로 바닥 막대에 섬. 앞벽 · 뒷벽을 1.6 올려 서보와 볼트 머리를 떼어 놓음'),
@@ -605,7 +605,7 @@ def make_motion():
     y += 14
     for head, lines in (
         ('④ 놀이와 실험', ('등딱지 안에 작은 선물을 숨기고 옮길 수 있을까?', '지우개를 앞쪽 선물 칸에 넣고, 닫은 채 옮긴 다음 열어 본다', '경첩이 있으면 접히고 펴진다. 왼쪽과 오른쪽이 함께 움직인다')),
-        ('⑤ 꼭 지킬 것', ('서보를 0°에 맞춘 다음 돌리는 막대를 수평으로 끼우기', '오른쪽 = 구멍 30과 소7, 왼쪽 = 구멍 20과 소8', f'서보에 걸리는 힘 {SERVO_LOAD:.2f} kg·cm (서보 4)', '등딱지를 연 채로 달리지 않기')),
+        ('⑤ 꼭 지킬 것', ('서보를 0°에 맞춘 다음 돌리는 막대를 수평으로 끼우기', '오른쪽 = 구멍 30과 소7 68mm, 왼쪽 = 구멍 20과 소7 78mm', f'서보에 걸리는 힘 {SERVO_LOAD:.2f} kg·cm (서보 4)', '등딱지를 연 채로 달리지 않기')),
         ('⑥ 무게중심', (f'(x {CG_X:+.0f}, y {CG_Y:.0f}, z {CG_Z:+.0f}) mm', f'앞 {TILT[0]:.0f}° · 뒤 {TILT[1]:.0f}° · 옆 {TILT[2]:.0f}°까지 기울어도 넘어지지 않음')),
     ):
         sv.text(x, y, head, 12, '#1d2230', 700); y += 24

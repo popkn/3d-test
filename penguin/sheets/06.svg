@@ -44,8 +44,8 @@
 <rect x="466.2" y="438.3" width="8.7" height="21.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 경첩 오른 날개 쪽 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="490.6" y="501.4" width="27.1" height="22.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 날개 손잡이 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="494.8" y="504.8" width="8.7" height="21.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 날개 손잡이 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="33.8" y="516.0" width="241.9" height="106.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 미는 막대 왼 (소7 PCB) (frame-s7-pcb)</title></rect>
-<rect x="238.8" y="441.0" width="240.6" height="111.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 미는 막대 오른 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="33.8" y="516.0" width="241.9" height="106.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 미는 막대 왼 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
+<rect x="238.8" y="441.0" width="240.6" height="111.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 미는 막대 오른 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <rect x="22.6" y="381.8" width="21.7" height="83.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 경첩 왼 (경첩 3×3) (hinge-3x3)</title></rect>
 <rect x="-152.6" y="431.5" width="199.2" height="382.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 날개 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <rect x="470.5" y="381.8" width="21.7" height="83.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 경첩 오른 (경첩 3×3) (hinge-3x3)</title></rect>
@@ -54,7 +54,7 @@
 <circle cx="460.9" cy="534.1" r="11.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 막대 바깥 관절 오른 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="257.4" cy="604.0" r="11.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 막대 안쪽 관절 왼 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="257.4" cy="459.5" r="11.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 막대 안쪽 관절 오른 (후크 S35) (s-hook-35)</title></circle>
-<rect x="242.9" y="408.9" width="28.9" height="245.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 돌리는 막대 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="242.9" y="408.9" width="28.9" height="245.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 돌리는 막대 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <circle cx="257.4" cy="531.7" r="13.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>날개 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></circle>
 <circle cx="257.4" cy="495.6" r="11.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>날개 돌리는 막대 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <circle cx="257.4" cy="567.9" r="11.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>날개 돌리는 막대 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
@@ -629,7 +629,7 @@
 <rect x="708.5" y="393.9" width="27.1" height="22.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>지붕 앞 받침 왼 벽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="723.3" y="394.8" width="8.7" height="21.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>지붕 앞 받침 왼 벽 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="719.7" y="499.2" width="5.8" height="281.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배 이음 왼 (중프레임 PCB) (frame-mid-pcb)</title></rect>
-<rect x="906.1" y="516.0" width="5.8" height="106.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 미는 막대 왼 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="906.1" y="516.0" width="5.8" height="106.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 미는 막대 왼 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <rect x="708.5" y="574.6" width="27.1" height="22.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배 이음 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="725.4" y="575.5" width="8.7" height="21.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배 이음 왼 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="937.1" y="354.7" width="65.0" height="65.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>지붕 뒤 받침 왼 (L자 2×2) (l-frame-2x2)</title></rect>
@@ -658,7 +658,7 @@
 <rect x="719.7" y="354.7" width="5.8" height="281.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 서보 받침 판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
 <rect x="737.7" y="423.4" width="119.2" height="144.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 서보 OUT1 (서보모터) (servo-digital)</title></rect>
 <rect x="871.4" y="477.6" width="28.9" height="108.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 허브 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
-<rect x="900.3" y="408.9" width="5.8" height="245.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 돌리는 막대 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="900.3" y="408.9" width="5.8" height="245.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 돌리는 막대 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <rect x="869.9" y="484.2" width="41.5" height="22.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 돌리는 막대 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="882.9" y="485.1" width="8.7" height="21.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 돌리는 막대 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="869.9" y="556.5" width="41.5" height="22.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 돌리는 막대 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
@@ -696,7 +696,7 @@
 <rect x="684.6" y="357.8" width="27.1" height="22.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>흰 배 위 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="708.5" y="574.6" width="27.1" height="22.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배 이음 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="725.4" y="575.5" width="8.7" height="21.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배 이음 오른 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="906.1" y="441.0" width="5.8" height="111.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 미는 막대 오른 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="906.1" y="441.0" width="5.8" height="111.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 미는 막대 오른 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <rect x="719.7" y="499.2" width="5.8" height="281.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배 이음 오른 (중프레임 PCB) (frame-mid-pcb)</title></rect>
 <rect x="708.5" y="502.3" width="27.1" height="22.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배 이음 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="725.4" y="503.2" width="8.7" height="21.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배 이음 오른 체결 (M3 너트) (nut-m3)</title></rect>
@@ -1308,13 +1308,13 @@
 <rect x="300.0" y="623.5" width="23.1" height="18.1" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>흰 배 받침 위 (서포트 5) (support-spacer)</title></rect>
 <rect x="301.1" y="647.3" width="21.0" height="8.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>흰 배 받침 위 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="300.2" y="612.3" width="22.8" height="27.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>흰 배 위 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="33.8" y="833.7" width="241.9" height="5.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 미는 막대 왼 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="33.8" y="833.7" width="241.9" height="5.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 미는 막대 왼 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <rect x="246.0" y="797.6" width="22.8" height="41.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 돌리는 막대 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="246.9" y="810.6" width="21.0" height="8.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 돌리는 막대 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="40.4" y="821.1" width="23.5" height="28.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 막대 바깥 관절 왼 (후크 S35) (s-hook-35)</title></rect>
 <rect x="449.2" y="821.1" width="23.5" height="28.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 막대 바깥 관절 오른 (후크 S35) (s-hook-35)</title></rect>
 <rect x="203.2" y="799.0" width="108.4" height="28.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 허브 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
-<rect x="242.9" y="827.9" width="28.9" height="5.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 돌리는 막대 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="242.9" y="827.9" width="28.9" height="5.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 돌리는 막대 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <rect x="244.0" y="797.6" width="26.7" height="42.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <rect x="0.5" y="839.5" width="71.1" height="65.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 날개 손잡이 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="441.5" y="839.5" width="71.1" height="65.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른 날개 손잡이 (L자 2×2) (l-frame-2x2)</title></rect>
@@ -1340,7 +1340,7 @@
 <rect x="490.6" y="878.7" width="27.1" height="22.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 날개 손잡이 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="-4.4" y="842.5" width="27.1" height="22.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왼 날개 손잡이 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="-4.4" y="878.7" width="27.1" height="22.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왼 날개 손잡이 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="238.8" y="833.7" width="240.6" height="5.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 미는 막대 오른 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="238.8" y="833.7" width="240.6" height="5.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 미는 막대 오른 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <rect x="224.9" y="647.3" width="65.0" height="5.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 서보 받침 판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
 <rect x="221.3" y="665.4" width="72.2" height="119.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 서보 OUT1 (서보모터) (servo-digital)</title></rect>
 <rect x="246.0" y="797.6" width="22.8" height="41.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 돌리는 막대 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
