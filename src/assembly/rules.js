@@ -158,7 +158,7 @@ function outsideRealShape(b, s, connMap) {
   if (L_FRAME.test(s.id) && s.o) {   // 90° L자는 두 다리만 있고 그 사이는 비어 있다. 원점 = 모서리, 다리 두께 1 mm
     const { xd, up } = partBasis(s), half = (b.id === 'bolt-m3x10' ? 5 : 3) + 2;
     const at = (v) => v[0] * (b.c[0] - s.o[0]) + v[1] * (b.c[1] - s.o[1]) + v[2] * (b.c[2] - s.o[2]);
-    if (Math.abs(at(xd)) > half && Math.abs(at(up)) > half) return true;
+    if (Math.abs(at(xd)) > half - 1e-6 && Math.abs(at(up)) > half - 1e-6) return true;
   }
   if (WHEELS.has(s.id)) return Math.hypot(b.c[1] - s.c[1], b.c[2] - s.c[2]) > Math.max(s.z[1], s.z[2]) / 2 + 1;   // 바퀴는 둥글다 (축 X)
   const size = connMap?.[s.id]?.size;

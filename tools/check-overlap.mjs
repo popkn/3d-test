@@ -203,6 +203,11 @@ const ROBOTS = {
     // 움직임: 두 서보의 모든 짝 (약 6° 간격)
     poses: 'const P=[], n=10, {open:a, close:b}=D.TRACK.hand; for(let i=0;i<=n;i++) for(let j=0;j<=n;j++){ const x=a+(b-a)*i/n, y=a+(b-a)*j/n; P.push({label:`검지 ${x.toFixed(0)}°, 약지 ${y.toFixed(0)}°`, set:()=>e.setServos(x,y)}); } return P;',
   },
+  'playing-cat': {
+    mod: '/src/playing-cat/assemble.js', data: '/src/playing-cat/assembly.js', fn: 'buildPlayingCat',
+    // 움직임: 캠축 한 바퀴 (5° 간격, 꼬리 · 뒷발은 같은 각), 꼬리 · 뒷발을 90 · 180 · 270° 어긋나게 (15° 간격), 귀 끝 · 끝 × 고개, 센서 실험 2가지와 같은 각도 실험 (15° 간격)
+    poses: 'const P=[]; const add=(c,t,f,r=0,s=0,m=false)=>P.push({label:`캠 ${c}° · 꼬리 ${t}° · 뒷발 ${f}° · 귀 ${r}°${s?` · 센서 +${s}`:""}${m?" · 같은 각도":""}`, set:()=>{e.setSame(m);e.setSensor(s);e.setCam(c);e.setTail(t);e.setFoot(f);e.setEars(r);}}); for(let a=0;a<360;a+=5) add(a,a,a); for(const o of [90,180,270]) for(let a=0;a<360;a+=15) add(a,a+o,a-o); for(const r of [-20,-10,10,20]) for(let a=0;a<360;a+=30) add(a,0,0,r); for(let a=0;a<360;a+=15){ add(a,0,0,0,10); add(a,0,0,0,20); add(a,0,0,0,0,true); } return P;',
+  },
   carousel: {
     mod: '/src/carousel/assemble.js', data: '/src/carousel/assembly.js', fn: 'buildCarousel',
     // 움직임: 15° 간격으로 90° (네 말이 똑같아서 한 바퀴의 모든 자리를 지남) + 판을 평평하게 한 실험
