@@ -227,7 +227,7 @@ AR, AL = 60.0, -57.2        # 팔 안쪽 면 x (오른 · 왼)
 XC = 1.4                    # 손 가로대 가운데 x (두 팔 안쪽 면의 가운데)
 RX = 0.6                    # 낚싯대 왼쪽 면 x (두께 1.6)
 RC = 144.6                  # 낚싯대 가운데까지 거리
-TIP, MID = RC + 75, RC + 5  # 219.6 · 149.6 물고기 다는 두 구멍 (어깨에서 거리)
+TIP, MID = RC + 75, RC + 15 # 219.6 · 159.6 물고기 다는 두 구멍 (어깨에서 거리). 더 안쪽 구멍은 팔을 들 때 꼬리가 왼발에 닿음
 SV_MIN, SV_MAX = 0.0, 50.0  # 서보: 0° = 팔이 수평, + = 위로
 HZ, HY = ZR + 3.2 + 3, WT + 1       # 고개 경첩 축 (z 75.2, y 150.6)
 LINK = dict(r=30.0, len=35.0, z=-5.0 - HZ, y=144.4 - HY)     # 팔 구멍 30 ↔ 고개 손잡이 구멍 (경첩 축에서 z · y)
@@ -508,7 +508,7 @@ def servo_load(a, at=TIP, extra=0.0):
     """서보에 걸리는 힘 (kg·cm). 일 = 무게 × 올라간 높이로 셈. extra = 물고기에 더 넣은 짐 (g)"""
     e = sum(part_mass(p) * (rise(p, a + 0.5, at) - rise(p, a - 0.5, at)) for p in P if p.get('group'))
     return (e / DEG + extra * at * math.cos(a * DEG)) / 10000
-LOADS = {(n, at): servo_load(0.5, at, 23 * n) for n in (0, 2, 4) for at in (TIP, MID)}
+LOADS = {(n, at): servo_load(0.5, at, 23 * n) for n in (0, 1, 2) for at in (TIP, MID)}
 SERVO_LOAD = max(servo_load(a) for a in range(1, 50))
 HEAD_HI = head_deg(SV_MAX)
 TILT = [math.degrees(math.atan2(d, CG_Y)) for d in (75 + CG_Z, 75 - CG_Z, 55 - abs(CG_X))]     # 앞 · 뒤 · 옆 (선착장 다리)
@@ -563,7 +563,7 @@ RULES = [
     ('넘어짐', f'앞 {TILT[0]:.0f}° 뒤 {TILT[1]:.0f}° 옆 {TILT[2]:.0f}°까지 기울어도 버팀', min(TILT) >= 20),
     ('5.2 후크 S35', '3개. 모두 맞닿은 2장', bom['s-hook-35'] == 3),
     ('어깨 서보 힘', f'팔 {ARM_G:.0f} g · 물고기 {FISH_G:.0f} g · 고개 {HEAD_G:.0f} g을 드는 데 최대 {SERVO_LOAD:.2f} kg·cm (서보 4)', SERVO_LOAD < 2.4),
-    ('지레 실험', f'건전지 4개를 끝에 달면 {LOADS[4, TIP]:.1f}, 가운데 구멍은 {LOADS[4, MID]:.1f} kg·cm', LOADS[2, TIP] < 3.2),
+    ('지레 실험', f'건전지 2개를 넣고 끝에 달면 {LOADS[2, TIP]:.1f}, 안쪽 구멍은 {LOADS[2, MID]:.1f} kg·cm', LOADS[2, TIP] < 3.2),
     ('10.8 전선', '3D 전선 없음 (포트 배정표만)', True),
 ]
 
@@ -601,7 +601,7 @@ def make_motion():
         sv.add(f'<rect x="{X(e[0]-12):.1f}" y="{Y(e[1]+3):.1f}" width="{24*S:.1f}" height="{85*S:.1f}" rx="16" fill="{fc}" stroke="#c8202b" stroke-width="2"/>')
         for p in (arm_at(0), arm_at(LINK['r'], a), h(HZ + LINK['z'], HY + LINK['y']), (HZ, HY), arm_at(MID, a), e): dot(p)
     sv.add(f'<line x1="30" y1="{gy}" x2="640" y2="{gy}" stroke="#6b7280"/>')
-    for r_, y_, tag in ((MID, 24, f'가운데 {MID/10:.0f} cm'), (TIP, 48, f'끝 {TIP/10:.0f} cm')):
+    for r_, y_, tag in ((MID, 24, f'안쪽 {MID/10:.0f} cm'), (TIP, 48, f'끝 {TIP/10:.0f} cm')):
         yy = gy + y_; sv.add(f'<line x1="{X(OZ - r_):.1f}" y1="{yy}" x2="{X(OZ):.1f}" y2="{yy}" stroke="#2f6fd6" stroke-width="2"/>'); sv.text(X(OZ) + 8, yy + 4, tag, 10.5)
     dot((CG_Z, CG_Y), 6, '#c8202b')
     x, y = 720, 110
@@ -609,13 +609,13 @@ def make_motion():
     for a in range(0, 51, 10): sv.text(x + 10, y, f'서보 {a}°', 10.5); sv.text(x + 110, y, f'고개 {head_deg(a):.0f}°', 10.5); y += 20
     y += 14
     sv.text(x, y, '③ 지레 실험: 서보에 걸리는 힘 (kg·cm, 서보 4)', 12, '#1d2230', 700); y += 24
-    for q, s_ in zip((10, 190, 330), ('물고기에 넣은 건전지', f'가운데 구멍', '끝 구멍')): sv.text(x + q, y, s_, 10.5, '#6b7280')
+    for q, s_ in zip((10, 190, 330), ('물고기에 넣은 건전지', '안쪽 구멍', '끝 구멍')): sv.text(x + q, y, s_, 10.5, '#6b7280')
     y += 20
-    for n in (0, 2, 4):
+    for n in (0, 1, 2):
         sv.text(x + 10, y, f'{n}개 ({23 * n} g)', 10.5); sv.text(x + 190, y, f'{LOADS[n, MID]:.1f}', 10.5); sv.text(x + 330, y, f'{LOADS[n, TIP]:.1f}', 10.5, '#c8202b' if LOADS[n, TIP] > 3 else '#1d2230'); y += 20
     y += 14
     for head, lines in (
-        ('④ 놀이와 실험', ('같은 물고기를 끝과 가운데 중 어디에 달면 들기 쉬울까?', '고리(후크)를 빼서 물고기를 가운데 구멍으로 옮긴다', '물고기 틈에 AA 건전지를 하나씩 끼우며 견준다', '끝에 달 때 건전지는 2개까지만', '부품 무게로 셈한 값이라 실물에서 다시 확인한다')),
+        ('④ 놀이와 실험', ('같은 물고기를 끝과 안쪽 중 어디에 달면 들기 쉬울까?', '고리(후크)를 빼서 물고기를 안쪽 구멍으로 옮긴다', '물고기 틈에 AA 건전지를 하나씩 끼우며 견준다', '건전지는 2개까지 (앞쪽에 세워서 1개, 아래쪽에 눕혀서 1개)', '부품 무게로 셈한 값이라 실물에서 다시 확인한다')),
         ('⑤ 꼭 지킬 것', ('서보를 0°에 맞추고 팔을 수평으로 한 채 휠가이드 끼우기', '고개 막대(파랑)는 오른팔 바깥쪽에 단다')),
         ('⑥ 넘어짐 (빨간 점 = 무게중심)', (f'앞 {TILT[0]:.0f}° · 뒤 {TILT[1]:.0f}° · 옆 {TILT[2]:.0f}°까지 기울어도 넘어지지 않음',)),
     ):

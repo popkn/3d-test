@@ -150,7 +150,7 @@ export async function buildFishingBear(loadPart, onProgress, { merge = false } =
   const guide = createGuideLines(items.length, 0xef4444, 0.55);
   root.add(guide.object);
 
-  let explode = 0, boltsPref = true, guidesOn = true;
+  let explode = 0, boltsPref = true, guidesOn = true, experiment = false;
   let servoDeg = 0;
   const hidden = {};
   const qSpin = new THREE.Quaternion(), invQ = new THREE.Quaternion();
@@ -161,7 +161,7 @@ export async function buildFishingBear(loadPart, onProgress, { merge = false } =
   // 서보 각도 (°, 0 = 팔이 수평, + = 위로). 고개가 막대로 함께 들린다. TRACK.arm의 범위 안으로 자른다
   function setArm(deg) {
     servoDeg = Math.max(ARM.minDeg, Math.min(ARM.maxDeg, deg));
-    const s = solveBear(servoDeg, ARM, HEAD);
+    const s = solveBear(servoDeg, experiment ? { ...ARM, tip: ARM.mid } : ARM, HEAD);
     pivots.arm.rotation.x = servoDeg * DEG;
     pivots.fish.position.set(0, s.tip[1], s.tip[0]);
     pivots.head.rotation.x = s.head * DEG;
@@ -172,6 +172,9 @@ export async function buildFishingBear(loadPart, onProgress, { merge = false } =
     moved();
     return servoDeg;
   }
+
+  // 지레 실험: 물고기 고리를 낚싯대 끝 구멍(ARM.tip)에서 안쪽 구멍(ARM.mid)으로 옮긴 모습
+  function setExperiment(on) { experiment = !!on; setArm(servoDeg); }
 
   function applyPose() {
     const t = explode;
@@ -209,12 +212,12 @@ export async function buildFishingBear(loadPart, onProgress, { merge = false } =
   function showBolts(on) { boltsPref = !!on; applyPose(); }
   function setGuides(on) { guidesOn = !!on; applyPose(); }
   function setHidden(sheet, hide) { hidden[sheet] = !!hide; applyPose(); }
-  function reset() { explode = 0; setArm(0); applyPose(); }
+  function reset() { explode = 0; experiment = false; setArm(0); applyPose(); }
 
   reset();
   return {
     root, groups, order, pivots,
-    setArm, setExplode, showBolts, setGuides, setHidden, reset,
+    setArm, setExperiment, setExplode, showBolts, setGuides, setHidden, reset,
     getArm: () => servoDeg, getHead: () => solveBear(servoDeg, ARM, HEAD).head,
     count: ASSEMBLY.length,
   };

@@ -100,8 +100,8 @@ const ROBOTS = {
   },
   'fishing-bear': {
     mod: '/src/fishing-bear/assemble.js', data: '/src/fishing-bear/assembly.js', fn: 'buildFishingBear',
-    // 움직임: 서보 0 ~ 50° (2.5° 간격). 고개와 물고기가 함께 움직인다
-    poses: 'const P=[], A=D.TRACK.arm; for(let a=A.minDeg; a<=A.maxDeg; a+=2.5) P.push({label:`팔 ${a}°`, set:()=>e.setArm(a)}); return P;',
+    // 움직임: 서보 0 ~ 50° (2.5° 간격). 고개와 물고기가 함께 움직인다. 실험 = 물고기를 낚싯대 안쪽 구멍에 단 모습
+    poses: 'const P=[], A=D.TRACK.arm; for(const x of [false, true]) for(let a=A.minDeg; a<=A.maxDeg; a+=2.5) P.push({label:`${x?"안쪽 구멍 · ":""}팔 ${a}°`, set:()=>{ e.setExperiment(x); e.setArm(a); }}); return P;',
   },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
