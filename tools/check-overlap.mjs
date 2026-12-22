@@ -58,6 +58,11 @@ const ROBOTS = {
     // 움직임: 날개 한 바퀴 (5° 간격)
     poses: 'const P=[]; for(let a=0; a<360; a+=5) P.push({label:`날개 ${a}°`, set:()=>e.setRotor(a)}); return P;',
   },
+  helicopter: {
+    mod: '/src/helicopter/assemble.js', data: '/src/helicopter/assembly.js', fn: 'buildHelicopter',
+    // 움직임: 윗날개 한 바퀴 (5° 간격), 바퀴는 둥근 부품이라 그대로
+    poses: 'const P=[]; for(let a=0; a<360; a+=5) P.push({label:`날개 ${a}°`, set:()=>e.setRotor(a)}); return P;',
+  },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
     // 움직임: 팔 전 범위(5° 간격) × 버킷(그 팔 각의 최소 ~ 90°, 15° 간격 + 양 끝), 실험 모드 팔 전 범위 × 같은 버킷, 궤도 0 · 2.5 · 5 · 7.5 mm
