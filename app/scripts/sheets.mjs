@@ -16,7 +16,6 @@ const MAP = {
   bigbot: { dir: 'bigbot' },
   gatling: { dir: 'gatling' },
   scorpion: { dir: 'scorpion' },
-  motorlab: { dir: 'mechlab', pick: (f) => /^(00w|w\d\d)\.svg$/.test(f) },
   dualservo: { dir: 'dualservo' },
   engine: { dir: 'engine' },
 };
