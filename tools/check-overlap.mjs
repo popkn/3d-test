@@ -163,6 +163,11 @@ const ROBOTS = {
     // 움직임: 누름 서보 63 ~ 107° (2° 간격) × 기본 · 실험(받침을 10 올림, 판이 닿기 전까지)
     poses: 'const P=[], T=D.TRACK.press; for(const x of [false,true]) for(let a=T.upDeg; a<=(x?T.expDownDeg:T.downDeg); a+=2) P.push({label:`${x?"실험 · ":""}누름 ${a}°`, set:()=>{ e.setExperiment(x); e.setPress(a); }}); return P;',
   },
+  'steering-car': {
+    mod: '/src/steering-car/assemble.js', data: '/src/steering-car/assembly.js', fn: 'buildSteeringCar',
+    // 움직임: 조향 서보 93 ~ 157° (4° 간격) × 기본 · 실험(두 바퀴를 똑같이 꺾기)
+    poses: 'const P=[], T=D.TRACK.steer; for(const x of [false,true]) for(let a=T.left; a<=T.right; a+=4) P.push({label:`${x?"실험 · ":""}조향 ${a}°`, set:()=>{ e.setExperiment(x); e.setSteer(a); }}); return P;',
+  },
   carousel: {
     mod: '/src/carousel/assemble.js', data: '/src/carousel/assembly.js', fn: 'buildCarousel',
     // 움직임: 15° 간격으로 90° (네 말이 똑같아서 한 바퀴의 모든 자리를 지남) + 판을 평평하게 한 실험
