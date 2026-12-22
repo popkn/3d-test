@@ -38,6 +38,7 @@
 <rect x="454.1" y="516.9" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>물길 기둥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="454.0" y="355.1" width="14.7" height="80.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>물길 기둥 위 (서포트 35) (support-spacer)</title></rect>
 <rect x="454.7" y="342.2" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>물길 기둥 위 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="294.0" y="553.6" width="185.7" height="30.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 보드 (CPU보드 8M) (cpu-board-8m)</title></rect>
 <rect x="247.8" y="523.5" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 왼 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="248.4" y="534.3" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 왼 이음 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="224.9" y="523.5" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 왼 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -50,7 +51,6 @@
 <rect x="340.1" y="530.6" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>블루투스 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="408.3" y="519.9" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>블루투스 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="408.8" y="530.6" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>블루투스 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="294.0" y="553.6" width="185.7" height="30.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 보드 (CPU보드 8M) (cpu-board-8m)</title></rect>
 <rect x="245.9" y="527.0" width="270.5" height="3.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥 뒤 (메인 PCB 8×12) (frame-main-pcb)</title></rect>
 <rect x="108.3" y="527.0" width="132.9" height="3.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥 왼 뒤 옆판 (반판 PCB 6×8) (frame-half-pcb)</title></rect>
 <rect x="177.1" y="530.6" width="132.9" height="3.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥 왼 뒤 이음 판 (중6 PCB) (frame-m6-pcb)</title></rect>
@@ -120,6 +120,9 @@
 <polygon points="650.5,429.4 644.7,432.8 638.9,429.4 638.9,422.8 644.7,419.5 650.5,422.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>오른 땅 뒤벽 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="604.6,314.8 598.9,318.1 593.1,314.8 593.1,308.2 598.9,304.9 604.6,308.2" fill="none" stroke="#1d2230" stroke-width="0.65"><title>오른 찻길 뒤 받침 벽 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="650.5,314.8 644.7,318.1 638.9,314.8 638.9,308.2 644.7,304.9 650.5,308.2" fill="none" stroke="#1d2230" stroke-width="0.65"><title>오른 찻길 뒤 받침 벽 체결 (M3 너트) (nut-m3)</title></polygon>
+<rect x="293.5" y="530.6" width="14.7" height="22.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></rect>
+<rect x="294.2" y="521.5" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="293.7" y="543.5" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="339.5" y="516.9" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 기둥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="340.1" y="519.2" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 기둥 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="454.1" y="516.9" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 기둥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -151,9 +154,6 @@
 <rect x="638.1" y="281.7" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 찻길 뒤 받침 바닥 체결 (M3 너트) (nut-m3)</title></rect>
 <circle cx="232.1" cy="311.5" r="7.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>상판 왼 뒤 회전축 (서포트 10) (support-spacer)</title></circle>
 <circle cx="530.1" cy="311.5" r="7.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>상판 오른 뒤 회전축 (서포트 10) (support-spacer)</title></circle>
-<rect x="293.5" y="530.6" width="14.7" height="22.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></rect>
-<rect x="294.2" y="521.5" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="293.7" y="543.5" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="337.6" y="394.0" width="18.3" height="132.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>서보 기둥 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="452.2" y="394.0" width="18.3" height="132.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>서보 기둥 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="337.6" y="234.5" width="18.3" height="41.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>상판 왼 뒤 난간 (L자 2×2) (l-frame-2x2)</title></rect>
@@ -2885,12 +2885,12 @@
 <rect x="997.0" y="530.6" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="1019.3" y="519.9" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="1019.9" y="530.6" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 판 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="1053.6" y="530.6" width="14.7" height="22.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></rect>
-<rect x="1054.3" y="521.5" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="1053.7" y="543.5" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="1168.2" y="530.6" width="14.7" height="22.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></rect>
-<rect x="1168.9" y="521.5" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="1168.3" y="543.5" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="1065.1" y="530.6" width="14.7" height="22.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></rect>
+<rect x="1065.8" y="521.5" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="1065.2" y="543.5" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="1179.7" y="530.6" width="14.7" height="22.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></rect>
+<rect x="1180.4" y="521.5" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="1179.8" y="543.5" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="629.6" y="435.3" width="14.7" height="91.7" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>물길 기둥 아래 (서포트 40) (support-spacer)</title></rect>
 <rect x="629.7" y="516.9" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>물길 기둥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="629.6" y="355.1" width="14.7" height="80.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>물길 기둥 위 (서포트 35) (support-spacer)</title></rect>
@@ -3011,7 +3011,7 @@
 <circle cx="763.0" cy="330.8" r="7.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>돛대 받침 벽 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="740.0" cy="307.8" r="7.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>돛 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <circle cx="763.0" cy="307.8" r="7.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>돛 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
-<rect x="1042.6" y="553.6" width="139.8" height="30.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 보드 (CPU보드 8M) (cpu-board-8m)</title></rect>
+<rect x="1054.1" y="553.6" width="139.8" height="30.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 보드 (CPU보드 8M) (cpu-board-8m)</title></rect>
 <polygon points="745.8,334.1 740.0,337.4 734.3,334.1 734.3,327.4 740.0,324.1 745.8,327.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>돛대 받침 벽 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="768.7,334.1 763.0,337.4 757.2,334.1 757.2,327.4 763.0,324.1 768.7,327.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>돛대 받침 벽 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="745.8,311.2 740.0,314.5 734.3,311.2 734.3,304.5 740.0,301.2 745.8,304.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>돛 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -3096,9 +3096,9 @@
 <rect x="997.0" y="530.6" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="1019.3" y="519.9" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="1019.9" y="530.6" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 판 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="1168.2" y="530.6" width="14.7" height="22.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></rect>
-<rect x="1168.9" y="521.5" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="1168.3" y="543.5" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="1179.7" y="530.6" width="14.7" height="22.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></rect>
+<rect x="1180.4" y="521.5" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="1179.8" y="543.5" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="1040.3" y="394.0" width="41.3" height="132.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>서보 기둥 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="1042.3" y="516.9" width="14.4" height="17.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 기둥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="1042.8" y="519.2" width="13.3" height="5.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 기둥 체결 (M3 너트) (nut-m3)</title></rect>
@@ -5141,7 +5141,7 @@
 <rect x="72" y="650" width="618" height="470" fill="url(#g)" stroke="#aab4c3" stroke-dasharray="4 3"/>
 <text x="72.0" y="641.6" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">윗면도 (위에서 · 위 = 앞)</text>
 <svg x="72" y="650" width="618" height="470" viewBox="72 650 618 470" overflow="hidden">
-<rect x="294.0" y="912.0" width="185.7" height="139.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 보드 (CPU보드 8M) (cpu-board-8m)</title></rect>
+<rect x="294.0" y="923.5" width="185.7" height="139.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 보드 (CPU보드 8M) (cpu-board-8m)</title></rect>
 <rect x="245.9" y="724.5" width="132.9" height="182.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배터리 왼 (배터리케이스 AA 4개) (battery-case-4aa)</title></rect>
 <rect x="383.4" y="724.5" width="132.9" height="182.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배터리 오른 (배터리케이스 AA 4개) (battery-case-4aa)</title></rect>
 <circle cx="117.5" cy="712.6" r="7.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>발 (서포트 25) (support-spacer)</title></circle>
@@ -5154,9 +5154,9 @@
 <circle cx="530.1" cy="1056.4" r="7.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>발 (서포트 25) (support-spacer)</title></circle>
 <circle cx="530.1" cy="712.6" r="7.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>발 (서포트 25) (support-spacer)</title></circle>
 <circle cx="507.2" cy="643.8" r="7.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>발 (서포트 25) (support-spacer)</title></circle>
-<circle cx="300.9" cy="930.3" r="7.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<circle cx="300.9" cy="1044.9" r="7.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<circle cx="461.3" cy="1044.9" r="7.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="300.9" cy="941.8" r="7.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="300.9" cy="1056.4" r="7.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="461.3" cy="1056.4" r="7.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="346.7" cy="735.5" r="7.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>배터리 왼 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="346.7" cy="895.9" r="7.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>배터리 왼 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="278.0" cy="735.5" r="7.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>배터리 왼 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -5165,9 +5165,9 @@
 <circle cx="415.5" cy="895.9" r="7.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>배터리 오른 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="484.3" cy="735.5" r="7.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>배터리 오른 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="484.3" cy="895.9" r="7.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>배터리 오른 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<circle cx="300.9" cy="930.3" r="7.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></circle>
-<circle cx="300.9" cy="1044.9" r="7.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></circle>
-<circle cx="461.3" cy="1044.9" r="7.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></circle>
+<circle cx="300.9" cy="941.8" r="7.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></circle>
+<circle cx="300.9" cy="1056.4" r="7.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></circle>
+<circle cx="461.3" cy="1056.4" r="7.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></circle>
 <polygon points="283.7,807.6 278.0,810.9 272.2,807.6 272.2,800.9 278.0,797.6 283.7,800.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>바닥 왼 이음 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="260.8,784.7 255.0,788.0 249.3,784.7 249.3,778.0 255.0,774.7 260.8,778.0" fill="none" stroke="#1d2230" stroke-width="0.65"><title>바닥 왼 이음 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="237.9,784.7 232.1,788.0 226.4,784.7 226.4,778.0 232.1,774.7 237.9,778.0" fill="none" stroke="#1d2230" stroke-width="0.65"><title>바닥 왼 이음 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -5308,9 +5308,9 @@
 <polygon points="535.9,1059.7 530.1,1063.0 524.3,1059.7 524.3,1053.1 530.1,1049.8 535.9,1053.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>발 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="535.9,715.9 530.1,719.2 524.3,715.9 524.3,709.2 530.1,705.9 535.9,709.2" fill="none" stroke="#1d2230" stroke-width="0.65"><title>발 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="512.9,647.1 507.2,650.5 501.4,647.1 501.4,640.5 507.2,637.2 512.9,640.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>발 고정 (M3 너트) (nut-m3)</title></polygon>
-<polygon points="306.6,933.7 300.9,937.0 295.1,933.7 295.1,927.0 300.9,923.7 306.6,927.0" fill="none" stroke="#1d2230" stroke-width="0.65"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></polygon>
-<polygon points="306.6,1048.3 300.9,1051.6 295.1,1048.3 295.1,1041.6 300.9,1038.3 306.6,1041.6" fill="none" stroke="#1d2230" stroke-width="0.65"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></polygon>
-<polygon points="467.1,1048.3 461.3,1051.6 455.6,1048.3 455.6,1041.6 461.3,1038.3 467.1,1041.6" fill="none" stroke="#1d2230" stroke-width="0.65"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="306.6,945.1 300.9,948.4 295.1,945.1 295.1,938.5 300.9,935.1 306.6,938.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="306.6,1059.7 300.9,1063.0 295.1,1059.7 295.1,1053.1 300.9,1049.8 306.6,1053.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="467.1,1059.7 461.3,1063.0 455.6,1059.7 455.6,1053.1 461.3,1049.8 467.1,1053.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="352.5,922.2 346.7,925.5 341.0,922.2 341.0,915.5 346.7,912.2 352.5,915.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>서보 기둥 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="352.5,945.1 346.7,948.4 341.0,945.1 341.0,938.5 346.7,935.1 352.5,938.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>서보 기둥 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="467.1,922.2 461.3,925.5 455.6,922.2 455.6,915.5 461.3,912.2 467.1,915.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>서보 기둥 체결 (M3 너트) (nut-m3)</title></polygon>

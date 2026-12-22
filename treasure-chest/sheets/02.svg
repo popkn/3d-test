@@ -229,8 +229,8 @@
 <rect x="357.2" y="118.5" width="67.6" height="84.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 경첩 (경첩 3×3) (hinge-3x3)</title></rect>
 <polygon points="381.9,184.4 372.6,189.8 363.4,184.4 363.4,173.8 372.6,168.5 381.9,173.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>받침 경첩 앞벽 쪽 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="418.6,184.4 409.4,189.8 400.1,184.4 400.1,173.8 409.4,168.5 418.6,173.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>받침 경첩 앞벽 쪽 체결 (M3 너트) (nut-m3)</title></polygon>
-<polygon points="418.6,276.3 409.4,281.6 400.1,276.3 400.1,265.6 409.4,260.3 418.6,265.6" fill="none" stroke="#1d2230" stroke-width="0.65"><title>왕관 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
-<polygon points="455.3,276.3 446.1,281.6 436.9,276.3 436.9,265.6 446.1,260.3 455.3,265.6" fill="none" stroke="#1d2230" stroke-width="0.65"><title>왕관 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="418.6,257.9 409.4,263.2 400.1,257.9 400.1,247.3 409.4,241.9 418.6,247.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>왕관 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="455.3,257.9 446.1,263.2 436.9,257.9 436.9,247.3 446.1,241.9 455.3,247.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>왕관 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="198.2,239.5 189.0,244.9 179.8,239.5 179.8,228.9 189.0,223.6 198.2,228.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>자물쇠 왼 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="271.7,239.5 262.5,244.9 253.2,239.5 253.2,228.9 262.5,223.6 271.7,228.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>자물쇠 왼 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="602.2,239.5 593.0,244.9 583.8,239.5 583.8,228.9 593.0,223.6 602.2,228.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>자물쇠 오른 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -241,17 +241,17 @@
 <circle cx="262.5" cy="234.2" r="11.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>자물쇠 왼 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <circle cx="593.0" cy="234.2" r="11.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>자물쇠 오른 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <circle cx="666.5" cy="234.2" r="11.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>자물쇠 오른 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
-<circle cx="409.4" cy="270.9" r="11.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 기둥 (서포트 5) (support-spacer)</title></circle>
-<circle cx="446.1" cy="270.9" r="11.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 기둥 (서포트 5) (support-spacer)</title></circle>
+<circle cx="409.4" cy="252.6" r="11.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 기둥 (서포트 5) (support-spacer)</title></circle>
+<circle cx="446.1" cy="252.6" r="11.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 기둥 (서포트 5) (support-spacer)</title></circle>
 <circle cx="225.7" cy="234.2" r="73.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>자물쇠 왼 (노란 휠가이드 Ø40) (wheel-guide-40-yellow)</title></circle>
 <circle cx="629.7" cy="234.2" r="73.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>자물쇠 오른 (노란 휠가이드 Ø40) (wheel-guide-40-yellow)</title></circle>
-<circle cx="409.4" cy="270.9" r="11.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>왕관 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<circle cx="446.1" cy="270.9" r="11.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>왕관 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="409.4" cy="252.6" r="11.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>왕관 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="446.1" cy="252.6" r="11.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>왕관 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <rect x="287.6" y="329.3" width="23.1" height="27.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 판 앞 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="288.5" y="346.6" width="21.3" height="8.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 판 앞 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="544.7" y="329.3" width="23.1" height="27.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 판 앞 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="545.6" y="346.6" width="21.3" height="8.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 판 앞 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="301.0" y="129.5" width="253.4" height="168.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 무늬 (배틀무기 U) (battle-u)</title></rect>
+<rect x="301.0" y="111.2" width="253.4" height="168.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 무늬 (배틀무기 U) (battle-u)</title></rect>
 <rect x="284.5" y="334.8" width="286.5" height="5.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥 이음 판 앞 (중프레임 PCB) (frame-mid-pcb)</title></rect>
 <rect x="287.6" y="329.3" width="23.1" height="27.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 판 앞 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="288.5" y="346.6" width="21.3" height="8.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 판 앞 체결 (M3 너트) (nut-m3)</title></rect>
@@ -856,15 +856,15 @@
 <rect x="1048.6" y="72.1" width="21.3" height="8.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뚜껑 띠 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="1084.4" y="54.8" width="23.1" height="27.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뚜껑 띠 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="1085.3" y="72.1" width="21.3" height="8.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뚜껑 띠 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="894.3" y="259.2" width="18.4" height="23.5" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 기둥 (서포트 5) (support-spacer)</title></rect>
-<rect x="918.5" y="260.3" width="8.8" height="21.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왕관 기둥 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="882.9" y="259.4" width="27.5" height="23.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왕관 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="894.3" y="240.8" width="18.4" height="23.5" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 기둥 (서포트 5) (support-spacer)</title></rect>
+<rect x="918.5" y="241.9" width="8.8" height="21.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왕관 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="882.9" y="241.0" width="27.5" height="23.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왕관 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="845.1" y="334.8" width="66.1" height="5.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥 이음 판 앞 (중프레임 PCB) (frame-mid-pcb)</title></rect>
 <rect x="1212.3" y="334.8" width="66.1" height="5.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥 이음 판 뒤 (중프레임 PCB) (frame-mid-pcb)</title></rect>
 <polygon points="1184.1,72.1 1189.2,69.1 1222.2,126.4 1217.1,129.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뚜껑 뒤 비탈 (중16 PCB) (frame-m16-pcb)</title></polygon>
 <polygon points="932.9,126.4 966.0,69.1 971.1,72.1 938.0,129.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뚜껑 앞 비탈 (중16 PCB) (frame-m16-pcb)</title></polygon>
 <rect x="1040.9" y="60.3" width="73.5" height="5.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뚜껑 띠 (배틀무기 G) (battle-g)</title></rect>
-<rect x="888.4" y="129.5" width="5.9" height="168.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 무늬 (배틀무기 U) (battle-u)</title></rect>
+<rect x="888.4" y="111.2" width="5.9" height="168.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 무늬 (배틀무기 U) (battle-u)</title></rect>
 <rect x="994.9" y="346.6" width="23.5" height="18.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배터리 기둥 (서포트 5) (support-spacer)</title></rect>
 <rect x="996.0" y="331.9" width="21.3" height="8.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="995.1" y="352.1" width="23.1" height="27.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 오른 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -884,9 +884,9 @@
 <rect x="1048.6" y="72.1" width="21.3" height="8.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뚜껑 띠 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="1084.4" y="54.8" width="23.1" height="27.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뚜껑 띠 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="1085.3" y="72.1" width="21.3" height="8.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뚜껑 띠 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="894.3" y="259.2" width="18.4" height="23.5" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 기둥 (서포트 5) (support-spacer)</title></rect>
-<rect x="918.5" y="260.3" width="8.8" height="21.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왕관 기둥 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="882.9" y="259.4" width="27.5" height="23.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왕관 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="894.3" y="240.8" width="18.4" height="23.5" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 기둥 (서포트 5) (support-spacer)</title></rect>
+<rect x="918.5" y="241.9" width="8.8" height="21.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왕관 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="882.9" y="241.0" width="27.5" height="23.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왕관 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="1082.9" y="133.0" width="23.1" height="27.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 손잡이 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="1084.0" y="148.0" width="21.3" height="8.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 손잡이 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="1045.3" y="114.0" width="23.5" height="25.7" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>금화 기둥 (서포트 7) (support-spacer)</title></rect>
@@ -1384,12 +1384,6 @@
 <rect x="537.9" y="551.9" width="102.8" height="176.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>블루투스 (블루투스 모듈) (bt-module)</title></rect>
 <rect x="159.6" y="537.2" width="297.5" height="224.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 보드 (CPU보드 8M) (cpu-board-8m)</title></rect>
 <rect x="515.5" y="730.1" width="29.4" height="23.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 아래 관절 (후크 S35) (s-hook-35)</title></rect>
-<rect x="397.6" y="472.6" width="23.5" height="18.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 기둥 (서포트 5) (support-spacer)</title></rect>
-<rect x="398.7" y="496.8" width="21.3" height="8.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왕관 기둥 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="397.8" y="461.2" width="23.1" height="27.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왕관 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="434.3" y="472.6" width="23.5" height="18.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 기둥 (서포트 5) (support-spacer)</title></rect>
-<rect x="435.4" y="496.8" width="21.3" height="8.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왕관 기둥 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="434.5" y="461.2" width="23.1" height="27.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왕관 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="517.7" y="695.4" width="29.4" height="23.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뚜껑 막대 아래 관절 (후크 S35) (s-hook-35)</title></rect>
 <rect x="626.1" y="536.5" width="91.8" height="23.5" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>서보 기둥 (서포트 25) (support-spacer)</title></rect>
 <rect x="723.7" y="537.6" width="8.8" height="21.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 기둥 고정 (M3 너트) (nut-m3)</title></rect>
@@ -1397,6 +1391,12 @@
 <rect x="626.1" y="720.1" width="91.8" height="23.5" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>서보 기둥 (서포트 25) (support-spacer)</title></rect>
 <rect x="723.7" y="721.2" width="8.8" height="21.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="611.7" y="720.3" width="27.5" height="23.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="397.6" y="472.6" width="23.5" height="18.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 기둥 (서포트 5) (support-spacer)</title></rect>
+<rect x="398.7" y="496.8" width="21.3" height="8.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왕관 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="397.8" y="461.2" width="23.1" height="27.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왕관 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="434.3" y="472.6" width="23.5" height="18.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 기둥 (서포트 5) (support-spacer)</title></rect>
+<rect x="435.4" y="496.8" width="21.3" height="8.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왕관 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="434.5" y="461.2" width="23.1" height="27.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왕관 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <polygon points="528.4,515.3 534.2,515.3 534.2,760.7 528.4,760.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>돌리는 막대 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="522.9" y="626.4" width="42.2" height="23.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>돌리는 막대 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="548.9" y="627.4" width="8.8" height="21.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>돌리는 막대 체결 (M3 너트) (nut-m3)</title></rect>
@@ -1423,9 +1423,9 @@
 <rect x="626.1" y="720.1" width="91.8" height="23.5" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>서보 기둥 (서포트 25) (support-spacer)</title></rect>
 <rect x="723.7" y="721.2" width="8.8" height="21.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="611.7" y="720.3" width="27.5" height="23.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="301.0" y="466.7" width="253.4" height="5.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 무늬 (배틀무기 U) (battle-u)</title></rect>
 <polygon points="534.2,689.2 540.1,689.2 540.1,765.9 534.2,765.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뚜껑 막대 (소7 48mm PCB) (frame-s5-pcb)</title></polygon>
 <rect x="515.5" y="662.4" width="29.4" height="23.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>받침 막대 위 관절 (후크 S35) (s-hook-35)</title></rect>
+<rect x="301.0" y="466.7" width="253.4" height="5.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왕관 무늬 (배틀무기 U) (battle-u)</title></rect>
 <rect x="361.1" y="485.5" width="23.1" height="27.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 경첩 앞벽 쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="362.0" y="500.5" width="21.3" height="8.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 경첩 앞벽 쪽 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="397.8" y="485.5" width="23.1" height="27.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>받침 경첩 앞벽 쪽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>

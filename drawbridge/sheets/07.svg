@@ -72,6 +72,8 @@
 <rect x="565.9" y="8.3" width="25.9" height="30.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 뒤 탑 지붕 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="-91.8" y="670.3" width="23.9" height="9.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>발 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="443.4" y="670.3" width="23.9" height="9.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>발 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="31.7" y="670.3" width="23.9" height="9.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="319.9" y="670.3" width="23.9" height="9.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="-134.0" y="662.1" width="25.9" height="30.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왼 뒤 탑 밑 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="-133.0" y="666.2" width="23.9" height="9.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왼 뒤 탑 밑 바닥 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="483.6" y="662.1" width="25.9" height="30.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 뒤 탑 밑 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -85,8 +87,6 @@
 <rect x="-219.9" y="-7.4" width="32.9" height="111.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 뒤 탑 지붕 (120도 L자) (l-frame-120-2x2)</title></rect>
 <rect x="521.2" y="-7.4" width="32.9" height="111.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른 뒤 탑 지붕 (120도 L자) (l-frame-120-2x2)</title></rect>
 <rect x="562.4" y="-7.4" width="32.9" height="111.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른 뒤 탑 지붕 (120도 L자) (l-frame-120-2x2)</title></rect>
-<rect x="31.7" y="670.3" width="23.9" height="9.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="319.9" y="670.3" width="23.9" height="9.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="-137.5" y="606.1" width="32.9" height="74.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 뒤 탑 밑 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="-178.7" y="523.7" width="74.1" height="32.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 뒤 탑 모서리 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="-178.7" y="112.0" width="74.1" height="32.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 뒤 탑 모서리 (L자 2×2) (l-frame-2x2)</title></rect>
@@ -309,6 +309,7 @@
 <polygon points="506.9,587.3 496.5,593.3 486.2,587.3 486.2,575.4 496.5,569.4 506.9,575.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>오른 땅 뒤벽 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="506.9,505.0 496.5,510.9 486.2,505.0 486.2,493.0 496.5,487.1 506.9,493.0" fill="none" stroke="#1d2230" stroke-width="0.65"><title>오른 땅 뒤벽 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="589.2,299.1 578.9,305.1 568.6,299.1 568.6,287.2 578.9,281.2 589.2,287.2" fill="none" stroke="#1d2230" stroke-width="0.65"><title>오른 찻길 뒤 받침 벽 체결 (M3 너트) (nut-m3)</title></polygon>
+<rect x="31.7" y="670.3" width="23.9" height="9.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="113.0" y="662.1" width="25.9" height="30.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 기둥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="114.0" y="666.2" width="23.9" height="9.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 기둥 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="318.9" y="662.1" width="25.9" height="30.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 기둥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -332,7 +333,6 @@
 <rect x="567.0" y="239.6" width="23.9" height="9.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 찻길 뒤 받침 바닥 체결 (M3 너트) (nut-m3)</title></rect>
 <circle cx="-79.9" cy="293.1" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>상판 왼 뒤 회전축 (서포트 10) (support-spacer)</title></circle>
 <circle cx="455.4" cy="293.1" r="13.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>상판 오른 뒤 회전축 (서포트 10) (support-spacer)</title></circle>
-<rect x="31.7" y="670.3" width="23.9" height="9.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 받침 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="109.5" y="441.4" width="32.9" height="238.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>서보 기둥 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="315.4" y="441.4" width="32.9" height="238.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>서보 기둥 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="109.5" y="154.8" width="32.9" height="74.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>상판 왼 뒤 난간 (L자 2×2) (l-frame-2x2)</title></rect>
