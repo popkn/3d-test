@@ -24,7 +24,7 @@ NAMES = {
     'cpu-board-8m': 'CPU Board 8M [12V/S]',
     'dc-motor-130-dual': 'DC Motor 130rpm [양축]',
     'dc-motor-130-rs': 'DC Motor 130rpm [RS]',
-    'frame-5x13-pcb': '프레임 [PCB] 4×12',
+    'frame-5x13-pcb': '프레임 [PCB] 5×13',
     'frame-half-pcb': '프레임 반판 [PCB] 6×8',
     'frame-m6-pcb': '프레임 중6 [PCB]',
     'frame-main-pcb': '프레임 Main PCB 8×12',
@@ -367,7 +367,7 @@ for dx, dy in ((10, 0), (-10, 0), (0, 10), (0, -10)):
     fasten_bolt(S4, (dx, AY + dy, -16.3), BK, 2.7, '축 이음 체결', nut=False, group=ROT)
 F32 = (14.0, 3.2, True)
 for sx, sd in SIDES:
-    panel(S4, 'frame-5x13-pcb', f'지붕 방 {sd}쪽 벽 (4×12 PCB)', (40.6 * sx, RM_T + 19, 0), BK, (sx, 0, 0), exp=(40 * sx, 10, 0))
+    panel(S4, 'frame-5x13-pcb', f'지붕 방 {sd}쪽 벽 (5×13 PCB)', (40.6 * sx, RM_T + 19, 0), BK, (sx, 0, 0), exp=(40 * sx, 10, 0))
     for bz in (-25.0, 45.0):
         panel(S4, 'frame-s4-pcb', f'{sd}쪽 벽 받침 띠 (소4 PCB)', (39 * sx, RM_T + 19, bz), UP, (sx, 0, 0), exp=(26 * sx, 10, 0), note='모터 귀가 벽에 닿지 않게 1.6 띄움')
         for fy, u, nm in ((RM_T, UP, '아래'), (CEIL_B, DN, '위')): corner(S4, f'지붕 방 {sd}쪽 벽 받침 {nm}', (39 * sx, fy, bz), (-sx, 0, 0), u, [N], [F32], exp=(12 * sx, 10, 0))

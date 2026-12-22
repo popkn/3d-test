@@ -23,7 +23,7 @@ NAMES = {
     'frame-main-pcb': '프레임 Main PCB 8×12',
     'frame-main-plastic': '프레임 Main 플라스틱 8×12',
     'frame-half-pcb': '프레임 반판 [PCB] 6×8',
-    'frame-5x13-pcb': '프레임 [PCB] 4×12',
+    'frame-5x13-pcb': '프레임 [PCB] 5×13',
     'frame-mid-pcb': '프레임 중 [PCB] 2×8',
     'frame-mid-plastic': '프레임 중 [플라스틱] 4×9',
     'frame-m6-pcb': '프레임 중6 [PCB]',
@@ -464,7 +464,7 @@ FWD = FR
 for sx, sd, tg in SIDES:
     O = (sx, 0.0, 0.0)
     e1 = W(40.0 * sx, 0, T1_B)
-    skirt('frame-5x13-pcb', f'{sd} 옆 등껍질 (4×12 PCB)', e1, O, FWD, (-35.0, 35.0), 19.0, 5.0)
+    skirt('frame-5x13-pcb', f'{sd} 옆 등껍질 (5×13 PCB)', e1, O, FWD, (-35.0, 35.0), 19.0, 5.0)
     for c, spots in ((-40.0, ((-55.0, 14.0), (-35.0, 24.0))), (0.0, ((-15.0, 24.0), (15.0, 14.0))), (40.0, ((55.0, 14.0), (35.0, 24.0)))):
         scute(e1, O, FWD, c, spots, f'{sd} 옆')
     skirt('frame-m16-pcb', f'{sd} 처마 (중16 PCB)', W(59.0 * sx, 0, CH_B), O, FWD, (-45.0, 5.0, 35.0), 9.0, 4.0)
@@ -480,7 +480,7 @@ for sx, sd, tg in SIDES:
         for s in (4.0, 14.0, 24.0, 34.0): out_bolt(eS, FR, s, 3.2, 3.2, f'{sd} 앞 등껍질 이음 체결', not (bx == 25 and s < 20))
     dome('frame-mid-pcb', f'{sd} 윗 등껍질', W(29.0 * sx, T2_U, T2_B), O, FWD, (-15.0, 15.0), (-15.0, 15.0))
 e2 = W(0, -60, T1_B)
-skirt('frame-5x13-pcb', '뒤 등껍질 (4×12 PCB)', e2, BK, RT, (-15.0, 15.0), 19.0, 5.0)
+skirt('frame-5x13-pcb', '뒤 등껍질 (5×13 PCB)', e2, BK, RT, (-15.0, 15.0), 19.0, 5.0)
 for c, spots in ((-40.0, ((-55.0, 24.0), (-35.0, 14.0))), (0.0, ((-15.0, 24.0), (15.0, 24.0))), (40.0, ((55.0, 24.0), (35.0, 14.0)))):
     scute(e2, BK, RT, c, spots, '뒤')
 skirt('frame-mid-pcb', '앞 처마 (중프레임 PCB)', W(0, 79, CH_B), FR, RT, (-25.0, 25.0), 9.0, 4.0)

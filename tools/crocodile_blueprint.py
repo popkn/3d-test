@@ -20,7 +20,7 @@ NAMES = {
     'frame-main-pcb': '프레임 Main PCB 8×12',
     'frame-main-plastic': '프레임 Main 플라스틱 8×12',
     'frame-half-pcb': '프레임 반판 [PCB] 6×8',
-    'frame-5x13-pcb': '프레임 [PCB] 4×12',
+    'frame-5x13-pcb': '프레임 [PCB] 5×13',
     'frame-m-pcb': '프레임 ㅁ자 [PCB]',
     'frame-mid-pcb': '프레임 중 [PCB] 2×8',
     'frame-mid-plastic': '프레임 중 [플라스틱] 4×9',
@@ -435,7 +435,7 @@ for bx in (-25.0, -5.0, 5.0, 25.0):
     add_spacer(S5, (bx, LJ_B, -75), DN, 5, '아래턱 받침', nut_face=(bx, LJ_T, -75), exp=(0, 0, -14), note='아래에서 볼트로 달고 수나사가 아래턱 판을 지남 (아래에 배터리가 있어 너트 대신 볼트)')
 for cz, tag in ((-100.0, '뒤판'), (-180.0, '앞판')):
     panel(S5, 'frame-half-pcb', f'아래턱 {tag} (반판 PCB 6×8)', (0, LJ_B, cz), RT, UP, exp=(0, 0, -30 if tag == '뒤판' else -60))
-panel(S5, 'frame-5x13-pcb', '아래턱 밑 보강 (4×12 PCB)', (0, LJ_B - 1.6, -140), BK, UP, exp=(0, -20, -45), note='두 판을 아래에서 이음')
+panel(S5, 'frame-5x13-pcb', '아래턱 밑 보강 (5×13 PCB)', (0, LJ_B - 1.6, -140), BK, UP, exp=(0, -20, -45), note='두 판을 아래에서 이음')
 SENS_B = LJ_T + 5           # 41.0
 add(S5, 'sensor-touch', '접촉 센서 (접촉 센서 보드)', (4, SENS_B + 4.5, -145), (28, 9, 48), GREEN, note='버튼이 혀 밑 누름 기둥 바로 아래',
     origin=(4, SENS_B, -145.0), xdir=BK, up=UP, exp=(0, 14, -45), use='입안의 혀가 눌리면 턱을 닫는다', h='서포트 4개 위에 볼트 3×6')
@@ -459,7 +459,7 @@ for hx in (-10.0, 10.0):
     for bx in (hx - 5, hx + 5):
         fasten_bolt(S5, (bx, TP_B - 1, TG_Z + 5), DN, 2.6, '혀 경첩 받침 쪽 체결')
         fasten_bolt(S5, Tp(bx, TP_B - 1, TG_Z - 5), Td(DN), 2.6, '혀 경첩 혀 쪽 체결', group=G)
-panel(S5, 'frame-5x13-pcb', '혀 (4×12 PCB)', Tp(0, TP_B, -160), Td(BK), Td(UP), RED, exp=(0, 44, -60), group=G, note='어디를 눌러도 밑의 기둥이 버튼을 누름')
+panel(S5, 'frame-5x13-pcb', '혀 (5×13 PCB)', Tp(0, TP_B, -160), Td(BK), Td(UP), RED, exp=(0, 44, -60), group=G, note='어디를 눌러도 밑의 기둥이 버튼을 누름')
 add_spacer(S5, Tp(0, TP_B, -145), Td(DN), 10, '누름 기둥', nut_face=Tp(0, TP_B + 1.6, -145), exp=(0, 30, -60), group=G, note='끝이 버튼 위에 얹힘')
 for sx, sd in SIDES:
     O, I = (sx, 0.0, 0.0), (-sx, 0.0, 0.0)
