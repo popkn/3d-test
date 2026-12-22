@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T06:13:34.000Z",
+  "updated": "2026-12-22T06:15:24.000Z",
   "robots": [
     {
       "id": "bot",
@@ -212,13 +212,13 @@
     },
     {
       "id": "dualservo",
-      "name": "서보 2축 메커니즘",
-      "mods": 5,
+      "name": "서보 2개 메커니즘",
+      "mods": 3,
       "fnOnly": true,
       "file": "dualservo.js",
-      "version": "476e7a6995",
-      "size": 168594,
-      "parts": 23
+      "version": "4d5f43a885",
+      "size": 64641,
+      "parts": 18
     },
     {
       "id": "engine",
