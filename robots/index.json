@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T06:51:01.000Z",
+  "updated": "2026-12-22T07:06:49.000Z",
   "robots": [
     {
       "id": "bot",
@@ -141,8 +141,8 @@
       "name": "목 긴 공룡 로봇",
       "mods": 7,
       "file": "long-neck-dino.js",
-      "version": "b05b0d6cc5",
-      "size": 201756,
+      "version": "aa919379a3",
+      "size": 201802,
       "parts": 32
     },
     {
@@ -171,6 +171,15 @@
       "version": "70f3ad0010",
       "size": 176560,
       "parts": 35
+    },
+    {
+      "id": "mantis",
+      "name": "사마귀 로봇",
+      "mods": 7,
+      "file": "mantis.js",
+      "version": "bdf221c325",
+      "size": 219398,
+      "parts": 40
     },
     {
       "id": "train",
