@@ -44,10 +44,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ───────── 첫 화면 ───────── */
 #home { display: flex; flex-direction: column; gap: 14px; padding: calc(var(--sat) + 18px) calc(var(--sar) + 16px) calc(var(--sab) + 16px) calc(var(--sal) + 16px);
   background: var(--panel); }
-.h-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title acts" "bar bar"; align-items: center; gap: 12px; animation: fade .4s ease both; }
+.h-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title acts" "lev lev" "bar bar"; align-items: center; gap: 12px; animation: fade .4s ease both; }
 .h-title { grid-area: title; min-width: 0; padding: 0 2px; }
 .h-acts { grid-area: acts; display: flex; gap: 8px; }
 .fbar { grid-area: bar; }
+.fbar.levbar { grid-area: lev; }
+.fbar[hidden] { display: none; }
+.levbar .ftab { flex: 1 1 auto; justify-content: center; padding: 0 3px; font-size: 13px; letter-spacing: -0.03em; white-space: nowrap; }
 .eyebrow { font-size: 11px; color: var(--soft); letter-spacing: .08em; }
 .h-title h1 { font-size: 24px; letter-spacing: -0.01em; margin-top: 4px; display: flex; align-items: baseline; gap: 8px; }
 .h-title h1 small { font-size: 12px; font-weight: 700; color: var(--accent-t); }
@@ -439,7 +442,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .player:not(.folded), .player[data-mode="fn"].folded { padding-right: 54px; }
   .player[data-mode="fn"] .fgrid { padding-right: 0; }
   #home { padding: calc(var(--sat) + 12px) calc(var(--sar) + 18px) calc(var(--sab) + 14px) calc(var(--sal) + 18px); gap: 12px; }
-  .h-head { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "title bar acts"; gap: 14px; }
+  .h-head { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "title lev acts" "bar bar bar"; gap: 14px; }
   .h-title h1 { font-size: 18px; margin-top: 2px; }
   .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: start; gap: 10px; overflow-y: auto; overflow-x: hidden; }
   .card { padding: 6px; }
@@ -540,6 +543,40 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .single #home { display: none !important; }
 .single #back, .single .rule { display: none; }
 .single .ttlbar { left: calc(var(--sal) + 16px); }
+/* ───────── 선택창 ─────────
+   바탕을 로봇 화면의 3D 바탕(#efede9 = 완성 사진 바탕)과 같게 해서 로봇이 한 공간에 놓인 것처럼 보인다.
+   사진과 이름만 두고, 탭은 로봇 화면의 "기능 조작 · 조립도 · 조립 단계" 버튼과 같은 모양을 쓴다. */
+#home { background: #efede9; gap: 0; padding-top: calc(var(--sat) + 20px); padding-bottom: 0; font-family: "Noto Sans KR", system-ui, sans-serif; letter-spacing: -0.01em; }
+#home .h-head { flex: none; gap: 16px 12px; padding-bottom: 14px; }
+#home .h-title .eyebrow { display: none; }
+#home .h-title h1.cats { margin: 0; gap: 16px; flex-wrap: nowrap; }
+#home .cat, #home .cat[aria-selected="true"] { font-size: 21px; font-weight: 700; letter-spacing: -0.04em; min-height: 44px; align-items: center; }
+#home .cat { color: #8a867e; }
+#home .cat[aria-selected="true"] { color: var(--ink); }
+#home .cat small { display: none; }
+#home .h-acts .ibtn { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--ink); }
+#home .h-acts { gap: 0; margin-right: -10px; }
+#home .fbar { background-color: transparent; background-image: linear-gradient(180deg, rgba(255, 255, 255, .72), rgba(248, 246, 242, .6)); -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 0 0 1px rgba(0, 0, 0, .05), 0 10px 24px -14px rgba(40, 32, 24, .3); }
+#home .fbar .fpill { background-image: linear-gradient(180deg, #3a3a3e, #1d1d1f); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 4px 10px -4px rgba(0, 0, 0, .45); }
+#home .ftab { font-weight: 600; color: var(--soft); }
+#home .ftab[aria-selected="true"] { color: #fff; }
+#home .ftab .fcnt { background: none; padding: 0; color: inherit; font-weight: 500; }
+#home .cards { gap: 22px 14px; margin: 0 -16px; padding: 10px 16px calc(var(--sab) + 28px); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12px); mask-image: linear-gradient(180deg, transparent 0, #000 12px); }
+#home .clv { grid-column: 1 / -1; font-size: 17px; font-weight: 700; letter-spacing: -0.03em; padding: 14px 4px 0; margin-bottom: -10px; }
+#home .clv:first-child { padding-top: 2px; }
+#home .card { padding: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; animation: fade .3s ease both; }
+#home .cmain { display: block; padding: 0; border-radius: 18px; transition: transform .25s var(--ease); }
+#home .cmain:active { transform: scale(.97); }
+#home .cimg { border-radius: 0; background: none; box-shadow: none; }
+#home .cmain .names { display: flex; gap: 1px; padding: 8px 28px 0 4px; }
+#home .rname { font-size: 15px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.35; }
+#home .maker, #home .card .chipf { font-size: 12px; font-weight: 500; color: var(--soft); }
+#home .card .chipf { height: auto; padding: 0; margin: 0; background: none; box-shadow: none; }
+#home .cmore { position: absolute; right: -6px; bottom: -10px; width: 44px; height: 44px; border: 0; background: none; color: #8a867e; display: flex; align-items: center; justify-content: center; }
+#home .card { align-self: start; }
+.dlrow { width: 100%; height: 48px; border-radius: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
+@media (orientation: landscape) { #home .cat, #home .cat[aria-selected="true"] { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 
 </style>
@@ -565,6 +602,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2.2h8.5A1.5 1.5 0 0 1 21 9.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M12 11.5v5M9.5 14h5"/></svg>
         </button>
       </div>
+      <nav class="fbar levbar" id="levbar" role="tablist" aria-label="난이도"></nav>
       <nav class="fbar" id="fbar" role="tablist" aria-label="폴더"></nav>
     </header>
     <div class="cards" id="cards"></div>

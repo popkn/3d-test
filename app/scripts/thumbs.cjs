@@ -7,22 +7,25 @@ const http = require('node:http'), fs = require('node:fs'), path = require('node
 const root = path.resolve(__dirname, '..'), www = path.join(root, 'www'), out = path.join(root, 'robots/thumbs');
 const only = process.argv.slice(2);
 // 완성 상태 그대로는 무슨 로봇인지 잘 안 보이는 로봇: 기능 조작에서 버튼을 눌러 자세를 잡고 찍는다
-// press = 누를 버튼 (없으면 기능 조작의 첫 자세 그대로), barMax = 끝까지 올릴 조절바, wait = 움직임이 끝날 때까지(ms), dir = 카메라 방향 (로봇 앞 = -z)
+// press = 누를 버튼 (없으면 기능 조작의 첫 자세 그대로), barMax = 끝까지 올릴 조절바, wait = 움직임이 끝날 때까지(ms)
 const POSE = {
-  elephant: { press: '코 말기', wait: 8000, dir: [1.3, 0.4, -1.2] },
-  penguin: { barMax: 'wings', wait: 3000, dir: [0.6, 0.3, -1.3] },
-  crocodile: { wait: 1000, dir: [1.4, 0.45, -1.1] },
-  excavator: { press: '들어 올리기', wait: 5000, dir: [1.1, 0.35, -1.1] },
-  'long-neck-dino': { barMax: 'neck', wait: 5000, dir: [1.4, 0.4, -0.75] },
-  'fire-truck': { press: '중간 35°', wait: 6000, dir: [1.1, 0.45, -1] },
+  elephant: { press: '코 말기', wait: 8000 },
+  penguin: { barMax: 'wings', wait: 3000 },
+  crocodile: { wait: 1000 },
+  excavator: { press: '들어 올리기', wait: 5000 },
+  'long-neck-dino': { barMax: 'neck', wait: 5000 },
+  'fire-truck': { press: '중간 35°', wait: 6000 },
   'scissor-lift': { press: '발판 올리기', wait: 6000 },
-  crab: { press: '집게 벌리기', wait: 3000, dir: [0.45, 0.75, -1.2] },
-  drawbridge: { press: '다리 올리기', wait: 7000, dir: [0.4, 0.42, -1.2] },
-  peacock: { barMax: 'tail', wait: 6000, dir: [0.6, 0.35, -1.3] },
-  'gripper-carrier': { barMax: 'grip', wait: 6000, dir: [0.9, 0.6, -1.2] },
-  chameleon: { barMax: 'push', wait: 6000, dir: [0.8, 0.6, -1] },
-  'robot-hand': { barMax: 's2', wait: 5000, dir: [0.7, 0.4, -1.1] },
+  crab: { press: '집게 벌리기', wait: 3000 },
+  drawbridge: { press: '다리 올리기', wait: 7000 },
+  peacock: { barMax: 'tail', wait: 6000 },
+  'gripper-carrier': { barMax: 'grip', wait: 6000 },
+  chameleon: { barMax: 'push', wait: 6000 },
+  'robot-hand': { barMax: 's2', wait: 5000 },
 };
+// 카메라 방향: 완성 로봇은 모두 앞쪽(-z)이 사진에서 대각선 왼쪽을 보게 찍는다 (SU 요청 2026-12-22). 높이는 로봇마다 정해 둔 값을 그대로 쓴다.
+// 메커니즘(fnOnly)과 처음부터 왼쪽을 보는 기차는 원래 방향 그대로 찍는다.
+const FACE_LEFT = [-0.8, -1], KEEP_DIR = ['train'];
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
 const server = http.createServer((q, s) => {
   let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
@@ -38,7 +41,8 @@ const server = http.createServer((q, s) => {
   await p.goto(url);
   await p.waitForSelector('.card');
   // 첫 화면은 갈래(완성 로봇 · 메커니즘 연구)마다 카드가 따로 나오므로 목록은 index.json에서 읽는다
-  const all = JSON.parse(fs.readFileSync(path.join(www, 'robots/index.json'), 'utf8')).robots.map((r) => r.id);
+  const list = JSON.parse(fs.readFileSync(path.join(www, 'robots/index.json'), 'utf8')).robots, all = list.map((r) => r.id);
+  const faceLeft = (id) => !KEEP_DIR.includes(id) && !list.find((r) => r.id === id).fnOnly;
   const ids = all.filter((id) => !only.length || only.includes(id));
   for (const id of ids) {
     await p.goto(url + '#' + id);
@@ -65,18 +69,18 @@ const server = http.createServer((q, s) => {
     }
     await p.addStyleTag({ content: '.hud,.ttlbar,.trc,.topsw,.now,.drop,.toast,.tip,.loading,.sheets{display:none!important}' });
     // 로봇이 화면 밖으로 나가지 않게 카메라를 뒤로 뺀 뒤, 로봇 둘레만 잘라 4:3으로 맞춘다
-    await p.evaluate((dir) => {
+    await p.evaluate((face) => {
       const v = window.__getView(), t = v.controls.target;
-      if (dir) {
-        const k = v.camera.position.distanceTo(t) / Math.hypot(...dir);
-        v.camera.position.set(t.x + dir[0] * k, t.y + dir[1] * k, t.z + dir[2] * k);
+      if (face) {
+        const d = v.camera.position.clone().sub(t), k = Math.hypot(d.x, d.z) / Math.hypot(...face);
+        v.camera.position.set(t.x + face[0] * k, v.camera.position.y, t.z + face[1] * k);
       }
       v.camera.position.sub(t).multiplyScalar(1.7).add(t);
       v.camera.far *= 2; v.camera.updateProjectionMatrix();
       v.controls.maxDistance *= 3; v.controls.update();
       v.renderer.shadowMap.needsUpdate = true;
       v.renderer.render(v.scene, v.camera);
-    }, pose?.dir);
+    }, faceLeft(id) ? FACE_LEFT : null);
     await p.waitForTimeout(1200);
     const png = (await p.screenshot({ type: 'png' })).toString('base64');
     const jpg = await p.evaluate(async (src) => {
