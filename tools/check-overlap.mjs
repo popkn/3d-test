@@ -108,6 +108,11 @@ const ROBOTS = {
     // 움직임: 세우기 0 ~ 70° × 돌리기 ±50° (10° 간격, 바퀴도 함께 돌림)
     poses: 'const P=[], T=D.TRACK; for(let u=T.ladder.minDeg; u<=T.ladder.maxDeg; u+=10) for(let a=T.turn.minDeg; a<=T.turn.maxDeg; a+=10) P.push({label:`세우기 ${u}° 돌리기 ${a}°`, set:()=>{ e.setLadder(u); e.setTurn(a); e.setWheels(a, -a); }}); return P;',
   },
+  'scissor-lift': {
+    mod: '/src/scissor-lift/assemble.js', data: '/src/scissor-lift/assembly.js', fn: 'buildScissorLift',
+    // 움직임: 올리기 서보 12 ~ 55° (약 5° 간격, 바퀴도 함께 돌림)
+    poses: 'const P=[], T=D.TRACK.lift, n=9; for(let i=0; i<=n; i++){ const a=T.minDeg+(T.maxDeg-T.minDeg)*i/n; P.push({label:`서보 ${Math.round(a)}°`, set:()=>{ e.setLift(a); e.setWheels(i*9, -i*9); }}); } return P;',
+  },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
     // 움직임: 팔 전 범위(5° 간격) × 버킷(그 팔 각의 최소 ~ 90°, 15° 간격 + 양 끝), 실험 모드 팔 전 범위 × 같은 버킷, 궤도 0 · 2.5 · 5 · 7.5 mm
@@ -223,6 +228,18 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
     }
     return min;
   }
+  // 원통이 낀 쌍: 원통의 그림자 폭을 정확히 재서 24각기둥 근사가 남긴 가짜 겹침을 없앤다 (굴러가는 원판이 판에 맞닿은 경우 등)
+  const reach = (O, L) => {
+    if (O.round === undefined) return [0, 1, 2].reduce((t, i) => t + O.h[i] * Math.abs(O.ax[i].dot(L)), 0);
+    const k = O.round, c = Math.min(1, Math.abs(O.ax[k].dot(L)));
+    return O.h[k] * c + Math.max(O.h[(k + 1) % 3], O.h[(k + 2) % 3]) * Math.sqrt(1 - c * c);
+  };
+  function roundDepth(A, B) {
+    const d = new THREE.Vector3().subVectors(B.c, A.c);
+    let min = Infinity;
+    for (const L of [...A.ax, ...B.ax]) min = Math.min(min, reach(A, L) + reach(B, L) - Math.abs(d.dot(L)));
+    return Math.max(0, min);
+  }
   function check(label) {
     e.root.updateMatrixWorld(true);
     const box = new THREE.Box3();
@@ -242,6 +259,7 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
         // 축 둘레로 15°씩 돌린 상자를 더 만들어 모든 상자와 겹칠 때만 겹침으로 본다 (24각기둥 근사)
         if (round >= 0) {
           const k = round;
+          ob.round = k;
           const a1 = ob.ax[(k + 1) % 3], a2 = ob.ax[(k + 2) % 3];
           ob.alts = [15, 30, 45, 60, 75].map((deg) => {
             const c = Math.cos(deg * Math.PI / 180), n = Math.sin(deg * Math.PI / 180);
@@ -264,6 +282,7 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
         for (const oa of a.obbs) for (const ob of b.obbs) {
           let d = depthOf(oa, ob);
           for (const qa of [oa, ...(oa.alts || [])]) for (const qb of [ob, ...(ob.alts || [])]) if (d > 0) d = Math.min(d, depthOf(qa, qb));
+          if (d > 0 && (oa.round !== undefined || ob.round !== undefined)) d = Math.min(d, roundDepth(oa, ob));
           if (d > depth) { depth = d; why = `${oa.name || '?'}[${oa.h.map((x) => (2 * x).toFixed(1)).join('×')}] / ${ob.name || '?'}[${ob.h.map((x) => (2 * x).toFixed(1)).join('×')}]`; }
         }
         if (depth > tol) hits.push({ label, a: a.name, b: b.name, depth: Math.round(depth * 10) / 10, why });
