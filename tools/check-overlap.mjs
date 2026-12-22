@@ -88,6 +88,11 @@ const ROBOTS = {
     // 움직임: 뚜껑 서보 0 ~ 40° (2.5° 간격), 실험 모드(왼쪽 경첩 뗌)도 같은 범위
     poses: 'const P=[]; for(const x of [false,true]) for(let a=D.TRACK.chest.minDeg; a<=D.TRACK.chest.maxDeg; a+=2.5) P.push({label:`${x?"실험 모드 · ":""}뚜껑 서보 ${a}°`, set:()=>{e.setExperiment(x); e.setLid(a);}}); return P;',
   },
+  forklift: {
+    mod: '/src/forklift/assemble.js', data: '/src/forklift/assembly.js', fn: 'buildForklift',
+    // 움직임: 포크 서보 −42 ~ +40° (2.5° 간격). 바퀴는 팔과 함께 돌림
+    poses: 'const P=[], f=D.TRACK.fork; for(let a=f.minDeg; a<=f.maxDeg; a+=2.5) P.push({label:`포크 서보 ${a}°`, set:()=>{ e.setFork(a); e.setWheels(a, -a); }}); return P;',
+  },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
     // 움직임: 팔 전 범위(5° 간격) × 버킷(그 팔 각의 최소 ~ 90°, 15° 간격 + 양 끝), 실험 모드 팔 전 범위 × 같은 버킷, 궤도 0 · 2.5 · 5 · 7.5 mm
