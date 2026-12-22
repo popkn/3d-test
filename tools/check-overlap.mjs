@@ -48,6 +48,11 @@ const ROBOTS = {
     // 움직임: 턱 0 ~ 40°(2° 간격, 꼬리 0° · 혀 쉼), 꼬리 −20 ~ 20°(2° 간격, 턱 0°), 혀 눌림 0 ~ 1(5단계) × 턱 0 · 40°, 턱 · 꼬리 · 혀 끝끼리
     poses: 'const P=[]; const J={minDeg:0, maxDeg:40, ...D.TRACK.jaw}, T={minDeg:-20, maxDeg:20, ...D.TRACK.tail}; const add=(j,t,g)=>P.push({label:`턱 ${j}° · 꼬리 ${t}° · 혀 눌림 ${g}`, set:()=>{e.setJaw(j); e.setTail(t); e.setTongue(g);}}); for(let j=J.minDeg; j<=J.maxDeg; j+=2) add(j,0,0); for(let t=T.minDeg; t<=T.maxDeg; t+=2) add(0,t,0); for(let k=0; k<=5; k++) for(const j of [J.minDeg,J.maxDeg]) add(j,0,k/5); for(const j of [J.minDeg,J.maxDeg]) for(const t of [T.minDeg,T.maxDeg]) for(const g of [0,1]) add(j,t,g); return P;',
   },
+  penguin: {
+    mod: '/src/penguin/assemble.js', data: '/src/penguin/assembly.js', fn: 'buildPenguin',
+    // 움직임: 날개 서보 전 범위 (2° 간격)
+    poses: 'const P=[]; const W=D.TRACK.wing; for(let a=W.minDeg; a<=W.maxDeg; a+=2) P.push({label:`날개 서보 ${a}°`, set:()=>e.setWings(a)}); P.push({label:`날개 서보 ${W.maxDeg}°`, set:()=>e.setWings(W.maxDeg)}); return P;',
+  },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
     // 움직임: 팔 전 범위(5° 간격) × 버킷(그 팔 각의 최소 ~ 90°, 15° 간격 + 양 끝), 실험 모드 팔 전 범위 × 같은 버킷, 궤도 0 · 2.5 · 5 · 7.5 mm
