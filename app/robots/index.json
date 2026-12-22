@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T04:31:20.874Z",
+  "updated": "2026-12-22T04:34:01.000Z",
   "robots": [
     {
       "id": "bot",
@@ -72,6 +72,15 @@
       "version": "a9868e21df",
       "size": 161573,
       "parts": 27
+    },
+    {
+      "id": "helicopter",
+      "name": "헬리콥터 로봇",
+      "mods": 6,
+      "file": "helicopter.js",
+      "version": "e39bb8daa3",
+      "size": 149217,
+      "parts": 29
     },
     {
       "id": "train",
