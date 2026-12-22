@@ -168,6 +168,11 @@ const ROBOTS = {
     // 움직임: 조향 서보 93 ~ 157° (4° 간격) × 기본 · 실험(두 바퀴를 똑같이 꺾기)
     poses: 'const P=[], T=D.TRACK.steer; for(const x of [false,true]) for(let a=T.left; a<=T.right; a+=4) P.push({label:`${x?"실험 · ":""}조향 ${a}°`, set:()=>{ e.setExperiment(x); e.setSteer(a); }}); return P;',
   },
+  'wave-boat': {
+    mod: '/src/wave-boat/assemble.js', data: '/src/wave-boat/assembly.js', fn: 'buildWaveBoat',
+    // 움직임: 두 크랭크의 박자 차이 0 · 90 · 180 · 270° × 한 바퀴 (15° 간격)
+    poses: 'const P=[]; for(const d of [0,90,180,270]) for(let a=0; a<360; a+=15) P.push({label:`크랭크 ${a}° · 박자 차이 ${d}°`, set:()=>e.setCranks(a, a+d)}); return P;',
+  },
   carousel: {
     mod: '/src/carousel/assemble.js', data: '/src/carousel/assembly.js', fn: 'buildCarousel',
     // 움직임: 15° 간격으로 90° (네 말이 똑같아서 한 바퀴의 모든 자리를 지남) + 판을 평평하게 한 실험
