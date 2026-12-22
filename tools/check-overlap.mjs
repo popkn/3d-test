@@ -33,6 +33,11 @@ const ROBOTS = {
     // 움직임: 망치 끝 멈춤(stopDeg) ~ 젖히기(backDeg), 1° 간격
     poses: 'const P=[]; const T=D.TRACK; for(let d=T.stopDeg; d<=T.backDeg; d+=1) P.push({label:`망치 ${d}°`, set:()=>e.setHammer(d)}); return P;',
   },
+  elephant: {
+    mod: '/src/elephant/assemble.js', data: '/src/elephant/assembly.js', fn: 'buildElephant',
+    // 움직임: 코 전 범위(2° 간격) × 귀 양 끝, 귀 전 범위(3° 간격) × 코 아래 · 가운데 · 위, 실험 모드 코 전 범위(2° 간격) × 귀 최대
+    poses: 'const P=[]; const C={minDeg:-70, maxDeg:0, expMinDeg:-60, ...D.TRACK.trunk}, E={minDeg:-15, maxDeg:45, ...D.TRACK.ear}; const add=(t,a,x)=>P.push({label:`${x?"실험 모드 · ":""}코 ${t}° · 귀 ${a}°`, set:()=>{e.setExperiment(x); e.setTrunk(t); e.setEars(a);}}); for(let t=C.minDeg; t<=C.maxDeg; t+=2) for(const a of [E.minDeg,E.maxDeg]) add(t,a,false); for(let a=E.minDeg; a<=E.maxDeg; a+=3) for(const t of [C.minDeg,(C.minDeg+C.maxDeg)/2,C.maxDeg]) add(t,a,false); for(let t=C.expMinDeg; t<=C.maxDeg; t+=2) add(t,E.maxDeg,true); return P;',
+  },
 };
 const cfg = ROBOTS[robot];
 if (!cfg) { console.error(`모르는 로봇: ${robot} (가능: ${Object.keys(ROBOTS).join(', ')})`); process.exit(2); }
