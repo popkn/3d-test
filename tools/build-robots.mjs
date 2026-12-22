@@ -38,6 +38,7 @@ const ROBOTS = {
   'drum-panda': async () => (await imp('src/drum-panda/assembly.js')).default.map((a) => a.id),
   caterpillar: async () => (await imp('src/caterpillar/assembly.js')).default.map((a) => a.id),
   crab: async () => (await imp('src/crab/assembly.js')).default.map((a) => a.id),
+  carousel: async () => (await imp('src/carousel/assembly.js')).default.map((a) => a.id),
   train: async () => {
     const { A } = (await imp('src/train/tree.js')).buildTrainTree();
     return [...A.parts.map((p) => p.pid), ...A.fastens.flatMap((f) => [f.item, f.nut]).filter(Boolean)];
