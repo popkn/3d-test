@@ -461,7 +461,7 @@ for sx, sd in SIDES:
     p, q, L = (*(lo if sx > 0 else hi), ZH), m.at(LV, ZH), ROD_R if sx > 0 else ROD_L
     u = tuple((q[n] - p[n]) / L for n in range(3)); assert abs(math.dist(p, q) - L) < 1e-6
     pid = 'frame-s5-pcb' if sx > 0 else 'frame-s8-pcb'
-    panel(S5, pid, f'미는 막대 {sd} (소7 68mm {"48" if sx > 0 else "78"}mm PCB)', pl(p, (u, L / 2)), u, BK, exp=e(20, 60, -34), group=f'rod{k}', note=f'구멍 사이 {L:.0f}')
+    panel(S5, pid, f'미는 막대 {sd} (소7 {"48" if sx > 0 else "78"}mm PCB)', pl(p, (u, L / 2)), u, BK, exp=e(20, 60, -34), group=f'rod{k}', note=f'구멍 사이 {L:.0f}')
     hook(S5, f'미는 막대 안쪽 고리 {sd} (후크 S35)', (p[0], p[1], HF), FR, 'horn')
     hook(S5, f'미는 막대 바깥 고리 {sd} (후크 S35)', q, FR, m.g)
     for g, nm, a, b, L, pid, off, x0 in (('MO', '바깥', m.at(30, ZL - 1.6), o.at(20, ZL - 1.6), 25.0, 'frame-s7-pcb', 10.0, 40), ('MI', '안쪽', m.at(10, ZL - 1.6), i.at(20, ZL - 1.6), 20.0, 'frame-s3-pcb', 10.0, 14)):
