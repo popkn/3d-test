@@ -44,6 +44,11 @@ const ROBOTS = {
     poses: 'const P=[]; const A={minDeg:-25, maxDeg:45, expMinDeg:-10, ...D.TRACK.arm}, M=D.TRACK.bucket?.maxRel??90; const rels=(t)=>{const L=[]; for(let r=e.minRel(t); r<M; r+=15) L.push(r); L.push(M); return L;}; const add=(t,r,x)=>P.push({label:`${x?"실험 모드 · ":""}팔 ${t}° · 버킷 ${r}°`, set:()=>{e.setExperiment(x); e.setArm(t); e.setBucket(r); e.setTracks(0,0);}}); for(let t=A.minDeg; t<=A.maxDeg; t+=5) for(const r of rels(t)) add(t,r,false); for(let t=A.expMinDeg; t<=A.maxDeg; t+=5) for(const r of rels(t)) add(t,r,true); for(const d of [0,2.5,5,7.5]) P.push({label:`궤도 ${d} mm`, set:()=>{e.setExperiment(false); e.setArm(0); e.setBucket(0); e.setTracks(d,d);}}); return P;',
   },
 };
+// 모터 1개 메커니즘: motor-A1 ~ motor-B3, 크랭크 한 바퀴(5° 간격)
+for (const c of ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3']) ROBOTS[`motor-${c}`] = {
+  mod: '/src/motor1/build.js', data: '/src/motor1/mechs.js', fn: 'buildCheck', arg: c,
+  poses: 'const P=[]; for(let d=0;d<360;d+=5) P.push({label:`크랭크 ${d}°`, set:()=>e.setAngle(d)}); return P;',
+};
 const cfg = ROBOTS[robot];
 if (!cfg) { console.error(`모르는 로봇: ${robot} (가능: ${Object.keys(ROBOTS).join(', ')})`); process.exit(2); }
 
@@ -78,7 +83,7 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
   const D = await import(cfg.data);
   const M = await import(cfg.mod);
   const loadPart = (id) => import(`/src/catalog/parts/${id}/model.js`);
-  const e = await M[cfg.fn](loadPart);
+  const e = await M[cfg.fn](loadPart, cfg.arg);
   const FAST = new Set(['bolt-m3x6', 'bolt-m3x10', 'bolt-m26x10', 'nut-m3', 'cap-nut-m3', 's-nut-blue']);
   const allowed = new Set((D.TRACK?.allowedPairs || []).flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
   // 부품 = order에 든 홀더 하나 (궤도 고리는 마디 전체를 한 부품으로)
