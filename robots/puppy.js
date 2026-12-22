@@ -1,4 +1,3 @@
-import * as THREE from 'three';
 import { buildPuppy, EXPLODE } from '../src/puppy/assemble.js';
 import { SHEETS, TRACK } from '../src/puppy/assembly.js';
 import { detailAdapter, ease, partBounds, V3 } from './lib.js';
@@ -6,7 +5,6 @@ import { loadPart } from 'virtual:parts';
 
 export const meta = { id: 'puppy', name: '강아지 로봇', mods: 6 };
 
-const DEG = Math.PI / 180;
 const ROLL_SPEED = 0.4 * 130 / 60 * Math.PI * 2 * TRACK.wheelR;   // 바퀴 굴리기: DC 모터 130 rpm의 40% (mm/s)
 const TAIL_SPEED = 120;     // 조절바로 움직일 때 (°/s)
 const TEST_RATE = 0.3;      // 조립 중 움직임 시험 단계의 재생 속도 (단계/초)
@@ -14,8 +12,8 @@ const TAIL = TRACK.tail;
 
 // 꼬리 실험: 흔드는 크기(±°)와 빠르기(1초에 몇 번). 서보가 따라올 수 있는 속도(약 350°/s) 안쪽
 const MOODS = {
-  calm: { label: '얌전하게', deg: 15, tempo: 0.6, color: 0xf2b01e },
-  happy: { label: '신나게', deg: TAIL.maxDeg, tempo: 1.5, color: 0x2f7de1 },
+  calm: { label: '얌전하게', deg: 15, tempo: 0.6 },
+  happy: { label: '신나게', deg: TAIL.maxDeg, tempo: 1.5 },
 };
 // 꼬리 잡기: 왼쪽 · 오른쪽 바퀴를 반대로 굴려 제자리에서 돈다
 const CHASE = { time: 5, turns: 2 };
@@ -88,37 +86,8 @@ export async function makeAdapter(ctx) {
   return ad;
 }
 
-// ── 부채꼴: 꼬리가 지나간 자리. 해 본 것은 남아서 서로 비교된다 ──
-function createFans(e) {
-  const fans = {};
-  let size = null;
-  function make(id) {
-    if (!size) {                                        // 꼬리 길이와 뒷면 (실제 모양에서 잰다)
-      const now = e.getTail();
-      e.setTail(0);
-      const b = partBounds(e.pivots.tail);
-      e.setTail(now);
-      size = { r: b.max.y - TAIL.pivot[1], z: b.max.z };
-    }
-    const m = MOODS[id], big = id === 'happy';
-    const fan = fans[id] = new THREE.Mesh(
-      new THREE.RingGeometry(size.r * 0.3, size.r + (big ? 14 : 4), 32, 1, (90 - m.deg) * DEG, 2 * m.deg * DEG),
-      new THREE.MeshBasicMaterial({ color: m.color, transparent: true, opacity: big ? 0.4 : 0.65, side: THREE.DoubleSide, depthWrite: false }),
-    );
-    fan.position.set(TAIL.pivot[0], TAIL.pivot[1], size.z + (big ? 3.5 : 2));
-    fan.renderOrder = big ? 0 : 1;
-    fan.userData.noBounds = true;
-    e.root.add(fan);
-  }
-  return {
-    show(id) { if (!fans[id]) make(id); fans[id].visible = true; },
-    hide() { for (const f of Object.values(fans)) f.visible = false; },
-  };
-}
-
 // 기능 조작: 펼침 = 흔드는 모습 고르기 · 꼬리 잡기 · 흔들기 · 바퀴 · 접힘 = 조절바
 function puppyFn(e) {
-  const fans = createFans(e);
   const start = { mood: 'calm', wag: false, roll: false, tail: 0, tempo: MOODS.calm.tempo };
   const v = { ...start };
   const live = { tail: 0, tempo: start.tempo };
@@ -126,10 +95,7 @@ function puppyFn(e) {
   let chase = -1, dist = 0, speed = 0;
 
   const wagging = () => v.wag || chase >= 0;
-  function wag() {
-    if (amp === 0) beat = 0;
-    fans.show(v.mood);
-  }
+  function wag() { if (amp === 0) beat = 0; }
 
   return {
     title: '',
@@ -202,7 +168,6 @@ function puppyFn(e) {
       amp = beat = dist = speed = 0;
       chase = -1;
       on = false;
-      fans.hide();
       e.reset();
       e.root.rotation.y = 0;
     },

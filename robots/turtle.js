@@ -1,4 +1,3 @@
-import * as THREE from 'three';
 import { buildTurtle, EXPLODE, HEAD, WALK } from '../src/turtle/assemble.js';
 import { SHEETS } from '../src/turtle/assembly.js';
 import { setHighlight } from '../src/assembly/render.js';
@@ -17,9 +16,9 @@ const TEST_RATE = 0.3;          // 조립 중 움직임 시험 단계의 재생 
 
 // 다리 박자 실험: 오른쪽 크랭크 핀을 휠가이드의 다른 구멍으로 옮긴다 (delta = 오른쪽 − 왼쪽 크랭크 각)
 const BEATS = [
-  { id: '180', label: '번갈아', color: 0x2f7de1, why: '왼쪽과 오른쪽 다리가 번갈아 밀어서 계속 앞으로 가요.' },
-  { id: '90', label: '조금 어긋나게', color: 0xf2b01e, why: '발을 바꿔 딛는 때가 고르지 않아서 조금 덜 가요.' },
-  { id: '0', label: '똑같이', color: 0xe5484d, why: '양쪽 다리가 똑같이 움직여서, 앞으로 갔다가 다시 뒤로 밀려요.' },
+  { id: '180', label: '번갈아', why: '왼쪽과 오른쪽 다리가 번갈아 밀어서 계속 앞으로 가요.' },
+  { id: '90', label: '조금 어긋나게', why: '발을 바꿔 딛는 때가 고르지 않아서 조금 덜 가요.' },
+  { id: '0', label: '똑같이', why: '양쪽 다리가 똑같이 움직여서, 앞으로 갔다가 다시 뒤로 밀려요.' },
 ];
 
 // target 쪽으로 speed(°/s) 안에서 움직이고, 가까워지면 부드럽게 멈춘다
@@ -80,8 +79,8 @@ export async function makeAdapter(ctx) {
     e.setHead(deg);
     ad.full.union(partBounds(e.root));
   }
-  // 한 바퀴 앞으로 간 자리와 오른쪽 거리 막대도 보이게 하고, 아래쪽 조작 패널에 막대가 가리지 않게 구도를 올린다
-  ad.full.expandByPoint(new V3(MAT.x1, -110, ad.full.min.z - 80));
+  // 한 바퀴 앞으로 간 자리도 보이게 하고, 아래쪽 조작 패널에 발이 가리지 않게 구도를 올린다
+  ad.full.expandByPoint(new V3(0, -110, ad.full.min.z - 80));
   e.reset();
   const { rate, getManual } = ad;
   Object.defineProperty(ad, 'rate', { get: () => (testing ? TEST_RATE : rate) });
@@ -90,102 +89,14 @@ export async function makeAdapter(ctx) {
   return ad;
 }
 
-// ── 바닥 매트: 10 mm 눈금이 있는 줄자 바닥. 걷는 동안 뒤로 흐르고, 실험 때는 간 거리를 색 막대로 남긴다 ──
-const MAT = { x0: -100, x1: 158, z0: -290, z1: 190, tile: 100, y: 0.4 };
-const LANE = { x: 104, gap: 20, width: 14, text: [46, 17] };
-
-function createMat(root) {
-  const group = new THREE.Group();
-  group.userData.noBounds = true;
-  group.visible = false;
-  root.add(group);
-  const wide = MAT.x1 - MAT.x0, long = MAT.z1 - MAT.z0;
-
-  const canvas = (w, h, draw) => {
-    const c = document.createElement('canvas');
-    c.width = w; c.height = h;
-    draw(c.getContext('2d'), w, h);
-    const t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 4;
-    return t;
-  };
-  // 100 mm 한 칸: 가로 = 매트 폭, 세로 = 앞뒤 방향
-  const tex = canvas(1024, 512, (g, w, h) => {
-    g.fillStyle = '#dce8d6'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#cfdfc8'; g.fillRect(0, 0, w, h / 2);
-    g.fillStyle = '#7d9476';
-    const mm = w / wide;
-    for (let i = 0; i < 10; i++) {
-      const len = i === 0 ? wide : i === 5 ? 26 : 12;              // 100 mm마다 긴 줄, 10 mm마다 짧은 눈금
-      g.fillRect(w - len * mm, i * h / 10, len * mm, i === 0 ? 8 : 4);
-      if (i) g.fillRect(0, i * h / 10, len * mm, 4);
-    }
-  });
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(1, long / MAT.tile);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(wide, long), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 }));
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.set((MAT.x0 + MAT.x1) / 2, MAT.y, (MAT.z0 + MAT.z1) / 2);
-  floor.receiveShadow = true;
-  group.add(floor);
-
-  // 출발선 + 박자마다 막대와 숫자. 앞(−Z)으로 자란다
-  const race = new THREE.Group();
-  race.visible = false;
-  group.add(race);
-  const flat = (w, l, material) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, l), material);
-    m.rotation.x = -Math.PI / 2;
-    m.position.y = MAT.y + 0.5;
-    race.add(m);
-    return m;
-  };
-  const line = flat(LANE.gap * BEATS.length + 4, 3, new THREE.MeshBasicMaterial({ color: 0x1d1d1f }));
-  line.position.x = LANE.x + LANE.gap;
-  const lanes = {};
-  BEATS.forEach((b, i) => {
-    const bar = flat(LANE.width, 1, new THREE.MeshBasicMaterial({ color: b.color }));
-    bar.position.x = LANE.x + LANE.gap * i;
-    lanes[b.id] = { bar, label: null, x: bar.position.x };
-  });
-  let startZ = 0;
-  function label(lane, mm) {
-    const map = canvas(276, 102, (g, w, h) => {
-      g.font = '800 84px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillStyle = '#1d1d1f'; g.fillText(`${mm} mm`, w / 2, h / 2 + 4, w);
-    });
-    lane.label = flat(...LANE.text, new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false }));
-    lane.label.rotation.z = Math.PI / 2;                           // 오른쪽 옆에서 바로 읽히게
-  }
-  return {
-    show(on) { group.visible = on; },
-    scroll(mm) { tex.offset.y = (mm / MAT.tile) % 1; },
-    setStart(z) { startZ = z; line.position.z = z; },
-    setRace(on) { race.visible = on; },
-    setBar(id, mm, done) {
-      const l = lanes[id], len = Math.max(0.01, mm);
-      l.bar.visible = mm > 0.5;
-      l.bar.scale.y = len;
-      l.bar.position.z = startZ - len / 2;
-      if (done && !l.label) label(l, Math.round(mm));
-      if (l.label) {
-        l.label.visible = !!done;
-        l.label.position.set(l.x, MAT.y + 0.6, startZ - len - LANE.text[0] / 2 - 3);
-      }
-    },
-  };
-}
-
 // 기능 조작: 펼침 = 박자 고르기 · 걷기 버튼 · 접힘 = 조절바
-// 박자 실험: 박자를 고르면 거북이를 들어 핀을 옮기고, 출발선에서 크랭크를 한 바퀴 돌려 간 거리를 막대로 남긴다
+// 박자 실험: 박자를 고르면 거북이를 들어 핀을 옮기고, 출발선에서 크랭크를 한 바퀴 돌려 간 거리는 설명 글자로 보여 준다
 function turtleFn(e) {
-  let mat = null;
   const v = { beat: '180', walk: false, speed: 40, head: HEAD.rest };
   const live = { head: HEAD.rest };
   let on = false;
   let walk = 0;               // 크랭크 각 (−360 ~ 0, 줄어드는 쪽이 앞)
-  let ahead = 0, scroll = 0;  // 화면에서 앞으로 나간 거리 · 매트가 뒤로 흐른 거리 (mm)
+  let ahead = 0;              // 화면에서 앞으로 나간 거리 (mm)
   let lift = 0, speed = 0;
   let jobs = [], nods = [];
 
@@ -195,7 +106,6 @@ function turtleFn(e) {
     e.setWalk(walk);
     e.body.position.z -= ahead;
     e.body.position.y += lift;
-    mat.scroll(scroll);
   }
   // 크랭크를 deg°만큼 앞으로 돌리고 그동안 간 거리(mm)를 돌려준다
   function turn(deg) {
@@ -207,15 +117,7 @@ function turtleFn(e) {
   }
   function start() {
     on = true;
-    if (!mat) {
-      mat = createMat(e.root);
-      e.setGround(true);
-      e.root.updateMatrixWorld(true);
-      mat.setStart(partBounds(e.pivots.F_R).min.z);                // 오른쪽 앞발 끝
-      for (const b of BEATS) mat.setBar(b.id, 0, false);
-    }
     e.setGround(true);
-    mat.show(true);
     pose();
   }
 
@@ -223,7 +125,7 @@ function turtleFn(e) {
   const home = () => (dt) => {
     if (walk === 0) return true;
     const rest = 360 + walk, next = approach(rest, 0, HOME_SPEED, dt);
-    scroll += turn(rest - next);
+    turn(rest - next);
     if (next === 0) walk = 0;
     return next === 0;
   };
@@ -237,14 +139,12 @@ function turtleFn(e) {
   const glow = (x) => () => { setHighlight(e.pivots.crank_R, x); return true; };
   const movePin = (to) => () => { e.setPhase(to); return true; };
   const measure = () => {
-    let done = 0, id = null;
+    let done = 0;
     return timed(MEASURE_TIME, (k) => {
-      if (!id) { id = beat(); mat.setRace(true); }
       const deg = 360 * ease(k);
       ahead += turn(deg - done);
       done = deg;
       if (k === 1) walk = 0;
-      mat.setBar(id, ahead, k === 1);
     });
   };
   function experiment() {
@@ -270,7 +170,7 @@ function turtleFn(e) {
     get items() {
       return [
         { type: 'seg', id: 'beat', label: '왼쪽과 오른쪽 다리의 박자', wide: true, options: BEATS.map((b) => [b.id, b.label]) },
-        { type: 'actions', items: [{ id: 'measure', label: '한 바퀴 재기', hot: true }, { id: 'nod', label: '고개 끄덕이기' }] },
+        { type: 'actions', items: [{ id: 'measure', label: '한 바퀴 걷기', hot: true }, { id: 'nod', label: '고개 끄덕이기' }] },
         { type: 'toggles', items: [{ id: 'walk', label: '계속 걷기' }] },
         { type: 'note', text: note() },
         { type: 'bar', id: 'speed', label: '속도', col: 'ca', min: 10, max: 100, step: 5, fmt: (x) => `${Math.round(x)}%` },
@@ -315,12 +215,9 @@ function turtleFn(e) {
         const want = v.walk ? MOTOR * v.speed / 100 : 0;
         if (speed !== want) speed += Math.sign(want - speed) * Math.min(Math.abs(want - speed), MOTOR / START_TIME * 0.5 * dt);
         if (speed > 0) {
-          mat.setRace(false);
-          scroll += turn(speed * dt);
-          // 실험으로 앞에 나가 있었으면 화면이 따라가듯 가운데로 돌아온다 (발은 매트에서 미끄러지지 않음)
-          const back = ahead < 0.05 ? ahead : ahead * Math.min(1, 3 * dt);
-          ahead -= back;
-          scroll += back;
+          turn(speed * dt);
+          // 실험으로 앞에 나가 있었으면 화면이 따라가듯 가운데로 돌아온다
+          ahead = ahead < 0.05 ? 0 : ahead * (1 - Math.min(1, 3 * dt));
           moved = true;
         }
       }
@@ -340,14 +237,9 @@ function turtleFn(e) {
       Object.assign(v, { beat: '180', walk: false, speed: 40, head: HEAD.rest });
       live.head = HEAD.rest;
       jobs = []; nods = [];
-      walk = ahead = scroll = lift = speed = 0;
+      walk = ahead = lift = speed = 0;
       on = false;
       setHighlight(e.pivots.crank_R, false);
-      if (mat) {
-        for (const b of BEATS) mat.setBar(b.id, 0, false);
-        mat.setRace(false);
-        mat.show(false);
-      }
       e.reset();
       e.root.rotation.y = 0;
     },

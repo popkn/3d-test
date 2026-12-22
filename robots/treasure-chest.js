@@ -1,6 +1,6 @@
-import * as THREE from 'three';
 import { buildTreasureChest, EXPLODE } from '../src/treasure-chest/assemble.js';
 import { SHEETS, TRACK } from '../src/treasure-chest/assembly.js';
+import { setHighlight } from '../src/assembly/render.js';
 import { detailAdapter, partBounds, V3 } from './lib.js';
 import { loadPart } from 'virtual:parts';
 
@@ -75,59 +75,11 @@ export async function makeAdapter(ctx) {
   return ad;
 }
 
-// ── 경첩 보기: 뚜껑과 보물 받침이 접히는 축 (빨간 줄 · 파란 줄). 처음 켤 때 만든다 ──
-function createAxes(e) {
-  let g = null;
-  function make() {
-    g = new THREE.Group();
-    for (const [{ axis: [z, y] }, x, len, color] of [[CHEST.lid, 0, 180, 0xe0314b], [CHEST.tray, -10, 60, 0x2f7de1]]) {
-      const bar = new THREE.Mesh(
-        new THREE.CylinderGeometry(1.8, 1.8, len, 16),
-        new THREE.MeshBasicMaterial({ color, depthTest: false, transparent: true }),
-      );
-      bar.rotation.z = Math.PI / 2;
-      bar.position.set(x, y, z);
-      bar.renderOrder = 2;
-      g.add(bar);
-    }
-    g.traverse((o) => { o.userData.noBounds = true; });
-    e.root.add(g);
-  }
-  return (on) => {
-    if (on && !g) make();
-    if (g) g.visible = !!on;
-  };
-}
-
-// ── 반짝이: 보물 위로 떠오르는 금빛 조각 (보물 자랑하기 때만) ──
-const SPARKS = 12;
-function createSparks(e) {
-  let g = null;
-  function make() {
-    g = new THREE.Group();
-    const geo = new THREE.OctahedronGeometry(6), mat = new THREE.MeshBasicMaterial({ color: 0xffc83d });
-    for (let i = 0; i < SPARKS; i++) g.add(new THREE.Mesh(geo, mat));
-    g.traverse((o) => { o.userData.noBounds = true; });
-    e.root.add(g);
-  }
-  return {
-    show(k) {                                           // k: 0~1 (자랑하는 동안)
-      if (!g) make();
-      g.visible = true;
-      g.children.forEach((m, i) => {
-        const p = (k * 2 + i / SPARKS) % 1, turn = i * 2.4;
-        m.position.set(-15 + 48 * Math.cos(turn), 122 + 62 * p, -20 + 20 * Math.sin(turn));
-        m.rotation.y = turn + k * 12;
-        m.scale.set(0.7, 1.3, 0.7).multiplyScalar(Math.max(0.001, Math.sin(Math.PI * p) * Math.min(1, k * 6, (1 - k) * 6)));
-      });
-    },
-    hide() { if (g) g.visible = false; },
-  };
-}
-
 // 기능 조작: 펼침 = 경첩 수 실험 · 보물 자랑하기 · 뚜껑 · 속 보기 · 경첩 보기 · 접힘 = 조절바
 function chestFn(e) {
-  const showAxes = createAxes(e), sparks = createSparks(e);
+  // 경첩 보기: 뚜껑과 보물 받침이 접히는 부품(경첩)을 파랗게 밝힌다
+  const hinges = Object.values(e.order).flat().filter((h) => h.userData.id === 'hinge-3x3');
+  const showAxes = (on) => hinges.forEach((h) => setHighlight(h, on));
   const start = { hinge: 'two', open: false, inside: false, axes: false, lid: CHEST.minDeg, speed: 30 };
   const v = { ...start };
   const live = { lid: start.lid, speed: start.speed };
@@ -135,7 +87,7 @@ function chestFn(e) {
   let show = -1;                                        // 보물 자랑하기: -1 = 안 함, 0 = 여는 중, 0보다 크면 기다린 시간
 
   const inside = (x) => { for (const no of ['02', '06']) e.setHidden(no, x); };   // 상자 벽 · 앞 꾸미기를 숨긴다
-  function stopShow() { show = -1; sparks.hide(); }
+  function stopShow() { show = -1; }
   function move(open) { v.open = open; v.lid = open ? CHEST.maxDeg : CHEST.minDeg; }
 
   return {
@@ -176,8 +128,7 @@ function chestFn(e) {
       }
       if (show >= 0 && live.lid === CHEST.maxDeg) {
         show += dt;
-        if (show < SHOW_TIME) sparks.show(show / SHOW_TIME);
-        else { stopShow(); move(false); }
+        if (show >= SHOW_TIME) { stopShow(); move(false); }
         moved = true;
       }
       return moved;

@@ -1,4 +1,3 @@
-import * as THREE from 'three';
 import { buildForklift, EXPLODE } from '../src/forklift/assemble.js';
 import { SHEETS, TRACK } from '../src/forklift/assembly.js';
 import { solveFork } from '../src/forklift/linkage.js';
@@ -24,9 +23,10 @@ const NOSE = [-80, 9];              // 앞으로 기울면 바닥에 닿는 차�
 
 const AA_COUNT = Math.round(TIP.aaG / 24);                          // AA 건전지 하나 24 g
 const WEIGHTS = {
-  empty: { label: '빈 상자', note: '앞바퀴가 시소의 받침점이에요. 뒤 상자가 비었을 때 무거운 짐을 들면 어떻게 될까요?' },
-  full: { label: `건전지 ${AA_COUNT}개`, note: `뒤 상자에 건전지 ${AA_COUNT}개를 넣었어요. 같은 짐을 다시 들어 보고 뒷바퀴를 살펴보세요.` },
+  empty: { label: '빈 상자', aa: false },
+  full: { label: `건전지 ${AA_COUNT}개`, aa: true },
 };
+const note = (id) => `앞바퀴가 시소의 받침점이에요. ${WEIGHTS[id].aa ? `건전지 ${AA_COUNT}개를 넣으면` : '뒤 상자가 비면'} 짐이 ${Math.round(loadLimit(0, WEIGHTS[id].aa))} g보다 무거울 때 뒷바퀴가 떠요. (계산값)`;
 
 // 이 팔 각도에서 뒷바퀴가 뜨기 시작하는 짐 (g, 포크 끝에 실었을 때)
 const loadLimit = (deg, aa) => (BODY_MOMENT + (aa ? AA_MOMENT : 0)) / (LOAD_ARM - FORK.arm * (1 - Math.cos(deg * DEG)));
@@ -116,75 +116,15 @@ export async function makeAdapter(ctx) {
   return ad;
 }
 
-// ── 짐 상자 · 건전지 · 받침점 표시. 처음 쓸 때 만든다 ──
-function createProps(e) {
-  const mat = (color, o) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...o });
-  const helper = (o, parent) => { o.traverse((m) => { m.userData.noBounds = true; }); parent.add(o); return o; };
-  let load = null, cells = null, mark = null;
-
-  function makeLoad() {
-    const { pin } = solveFork(0, FORK);
-    load = new THREE.Group();
-    const box = new THREE.Mesh(new THREE.BoxGeometry(60, 1, 34), mat(0x2f7de1));
-    const band = new THREE.Mesh(new THREE.BoxGeometry(60.8, 1, 7), mat(0xffffff));
-    load.add(box, band);
-    // 포크 묶음의 원점은 아래 관절. 포크 윗면의 볼트 머리 위에 놓는다
-    load.position.set(0, -37.5, AXLE[0] - LOAD_ARM - pin[0]);
-    helper(load, e.pivots.fork);
-  }
-  function makeCells() {
-    cells = new THREE.Group();
-    const body = new THREE.CylinderGeometry(7.1, 7.1, 36, 20), top = new THREE.CylinderGeometry(7.1, 7.1, 12.5, 20), cap = new THREE.CylinderGeometry(2.7, 2.7, 2, 12);
-    const black = mat(0x2b2f36), gold = mat(0xd99a2b, { metalness: 0.3 }), steel = mat(0xc9ced6, { metalness: 0.5 });
-    // 상자 모서리의 L자와 바닥 볼트를 피해 2줄로 세운다
-    const cols = AA_COUNT / 2;
-    for (let i = 0; i < cols; i++) for (const z of [-7.5, 7.5]) {
-      const c = new THREE.Group();
-      const a = new THREE.Mesh(body, black), b = new THREE.Mesh(top, gold), n = new THREE.Mesh(cap, steel);
-      a.position.y = 18; b.position.y = 42.25; n.position.y = 49.5;
-      c.add(a, b, n);
-      c.position.set((i - (cols - 1) / 2) * 14.4, 64.5, TIP.aaCenter[2] + z);
-      cells.add(c);
-    }
-    helper(cells, e.root);
-  }
-  function makeMark() {             // 앞바퀴 양옆의 세모: 시소의 받침점
-    mark = new THREE.Group();
-    const shape = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(-24, -AXLE[1]), new THREE.Vector2(24, -AXLE[1])]);
-    const geo = new THREE.ExtrudeGeometry(shape, { depth: 6, bevelEnabled: false }), red = mat(0xe0314b);
-    for (const x of [106, -112]) {
-      const m = new THREE.Mesh(geo, red);
-      m.rotation.y = Math.PI / 2;
-      m.position.x = x;
-      mark.add(m);
-    }
-    mark.position.set(0, AXLE[1], AXLE[0]);
-    helper(mark, e.root);
-  }
-  return {
-    load(on, g) {
-      if (on && !load) makeLoad();
-      if (!load) return;
-      load.visible = !!on;
-      const h = 14 + g * 0.1;       // 무거울수록 높은 상자
-      load.children.forEach((m, i) => { m.scale.y = h + i * 0.8; m.position.y = h / 2; });
-    },
-    cells(on) { if (on && !cells) makeCells(); if (cells) cells.visible = !!on; },
-    mark(on) { if (on && !mark) makeMark(); if (mark) mark.visible = !!on; },
-    level(tilt) { if (mark) mark.rotation.x = tilt; },   // 몸이 기울어도 세모는 바닥에 선다
-  };
-}
-
-// 기능 조작: 펼침 = 뒤 상자 · 짐 들어 보기 · 짐 · 포크 · 바퀴 · 받침점 · 접힘 = 조절바
+// 기능 조작: 펼침 = 뒤 상자 · 짐 들어 보기 · 짐 · 포크 · 바퀴 · 접힘 = 조절바
 function forkliftFn(e) {
-  const props = createProps(e);
-  const start = { weight: 'empty', loaded: false, up: false, roll: false, mark: false, fork: 0, load: 300 };
+  const start = { weight: 'empty', loaded: false, up: false, roll: false, fork: 0, load: 300 };
   const v = { ...start };
   const live = { fork: 0, load: start.load };
   let on = false, tilt = 0, dist = 0, speed = 0;        // tilt: 앞으로 기운 각 (rad)
   let step = -1, t = 0;                                 // 짐 들어 보기: 몇 번째 동작 · 지난 시간
 
-  function setLoad(x) { v.loaded = x; props.load(x, v.load); }
+  function setLoad(x) { v.loaded = x; }
   function moveFork(deg) { v.fork = deg; v.up = deg > 0; }
   const goFork = (deg) => () => { moveFork(deg); return live.fork === deg; };
   const STEPS = [
@@ -204,7 +144,6 @@ function forkliftFn(e) {
     const c = Math.cos(a), s = Math.sin(a), [z, y] = AXLE;
     e.root.rotation.x = -a;
     e.root.position.set(0, y - (y * c + z * s), z - (z * c - y * s) - TRACK.wheelR * a);
-    props.level(a);
   }
 
   return {
@@ -213,17 +152,16 @@ function forkliftFn(e) {
       return [
         { type: 'seg', id: 'weight', label: '뒤쪽 무게추 상자', wide: true, options: Object.entries(WEIGHTS).map(([id, x]) => [id, x.label]) },
         { type: 'actions', items: [{ id: 'try', label: '짐 들어 보기', hot: true }] },
-        { type: 'toggles', items: [{ id: 'loaded', label: '짐' }, { id: 'up', label: '포크' }, { id: 'roll', label: '바퀴' }, { id: 'mark', label: '받침점' }] },
-        { type: 'note', text: WEIGHTS[v.weight].note },
+        { type: 'toggles', items: [{ id: 'loaded', label: '짐 싣기' }, { id: 'up', label: '포크 올리기' }, { id: 'roll', label: '바퀴 굴리기' }] },
+        { type: 'note', text: note(v.weight) },
         { type: 'bar', id: 'fork', label: '포크 서보', col: 'ca', min: FORK.minDeg, max: FORK.maxDeg, step: 1, fmt: (x) => `${Math.round(x)}°` },
         { type: 'bar', id: 'load', label: '짐 무게', col: 'cb', min: 100, max: 500, step: 10, fmt: (x) => `${Math.round(x)} g` },
       ];
     },
     v,
     set(id, x) {
-      if (id === 'mark') { v.mark = !!x; props.mark(v.mark); props.level(tilt); return; }
-      if (id === 'weight') { v.weight = x; props.cells(x === 'full'); return 'rebuild'; }   // 짐을 든 채로 바꿔 볼 수 있다
-      if (id === 'load') { v.load = live.load = x; props.load(v.loaded, x); return; }
+      if (id === 'weight') { v.weight = x; return 'rebuild'; }   // 짐을 든 채로 바꿔 볼 수 있다
+      if (id === 'load') { v.load = live.load = x; return; }
       if (id === 'try') { if (step < 0) { step = 0; t = 0; v.roll = false; setLoad(false); } return; }
       if (id === 'roll') { v.roll = !!x; if (v.roll) stopTry(); return; }
       stopTry();                                        // 직접 조작하면 짐 들어 보기를 멈춘다
@@ -273,9 +211,6 @@ function forkliftFn(e) {
       dist = speed = 0;
       on = false;
       setTilt(0);
-      props.load(false, v.load);
-      props.cells(false);
-      props.mark(false);
       e.reset();
     },
   };

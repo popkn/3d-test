@@ -1,4 +1,3 @@
-import * as THREE from 'three';
 import { buildFishingBear, EXPLODE } from '../src/fishing-bear/assemble.js';
 import { SHEETS, TRACK } from '../src/fishing-bear/assembly.js';
 import { detailAdapter, ease, partBounds, V3 } from './lib.js';
@@ -17,12 +16,15 @@ const SERVO_MAX = 4;                                               // 서보가 
 const FISH_G = 27.7, CELL_G = 23;                                  // 물고기, AA 건전지 하나 (g)
 const BODY = { flat: 0.843, up: 0.441 };                           // 팔과 고개를 드는 힘: 수평일 때, 끝까지 들었을 때 (도면 생성기의 계산값)
 
+const CELLS = 2;                                                   // 물고기 틈에 들어가는 건전지 수
 const SPOTS = {
-  tip: { label: '낚싯대 끝', at: ARM.tip, note: '물고기가 어깨에서 멀어요. 옆에 선 힘 막대의 주황색이 물고기를 드는 힘이에요.' },
-  mid: { label: '안쪽 구멍', at: ARM.mid, note: '같은 물고기를 어깨 가까이로 옮겼어요. 힘 막대의 주황색이 어떻게 바뀌었나요?' },
+  tip: { label: '낚싯대 끝', at: ARM.tip },
+  mid: { label: '안쪽 구멍', at: ARM.mid },
 };
 const bodyForce = (deg) => BODY.flat + (BODY.up - BODY.flat) * deg / ARM.maxDeg;
 const fishForce = (deg, spot, cells) => (FISH_G + cells * CELL_G) * SPOTS[spot].at * Math.cos(deg * DEG) / 10000;
+
+const note = (spot, cells) => `물고기가 어깨에서 ${Math.round(SPOTS[spot].at / 10)} cm 떨어져 있어요. 물고기만 드는 힘은 서보 힘의 ${Math.round(fishForce(0, spot, cells) / SERVO_MAX * 100)}%예요. (계산값) ${spot === 'tip' ? '안쪽' : '끝'}에 달면 어떨까요?`;
 
 // target 쪽으로 speed(1초에) 안에서 움직이고, 가까워지면 부드럽게 멈춘다
 function approach(now, target, speed, dt) {
@@ -38,7 +40,7 @@ export async function makeAdapter(ctx) {
   const last = (k) => e.order[k][e.order[k].length - 1];
   let testing = null;
   const ad = detailAdapter(e.root, keys.map((k) => ({ no: k, name: SHEETS[k], holders: e.order[k] })), {
-    frameOpts: { dir: [0.95, 0.4, -1], fit: 1.56, minDist: 20 },
+    frameOpts: { dir: [0.95, 0.4, -1], fit: 1.42, minDist: 20 },
     count: e.count,
     granular: true,
     hasBolts: true,
@@ -70,7 +72,6 @@ export async function makeAdapter(ctx) {
   // 첫 구도에 낚싯대를 든 모습까지 들어오게 하고, 아래쪽 조작 패널에 발이 가리지 않게 구도를 올린다
   e.setArm(ARM.maxDeg);
   ad.full.union(partBounds(e.root));
-  ad.full.expandByPoint(new V3(...GAUGE_AT));
   ad.full.expandByPoint(new V3(0, -90, 0));
   e.reset();
   const { rate, getManual } = ad;
@@ -80,100 +81,20 @@ export async function makeAdapter(ctx) {
   return ad;
 }
 
-// ── 건전지 · 지레 표시 · 힘 막대. 처음 쓸 때 만든다 ──
-const GAUGE_AT = [95, 0, 115];   // 곰의 뒤 옆. 첫 구도에서 곰을 가리지 않는 자리
-const GAUGE_H = 180;        // 힘 막대의 높이 = 서보가 낼 수 있는 힘 (mm)
-// 틈에서 기둥 · 꼬리 볼트 · 도는 낚싯대를 피하는 자리 두 곳: 물고기 고리에서 [y, z, 눕힌 각]
-const CELL_AT = [[-28, -14, 0], [-71, 0, 90]];
-
-function createProps(e) {
-  const mat = (color, o) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...o });
-  const helper = (o, parent) => { o.traverse((m) => { m.userData.noBounds = true; }); parent.add(o); return o; };
-  const box = (w, h, d, m, x = 0, y = 0, z = 0) => {
-    const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
-    b.position.set(x, y, z);
-    return b;
-  };
-  let cells = null, lever = null, gauge = null, base = null, fill = null;
-
-  function makeCells() {            // 물고기 두 장 사이의 틈에 끼운 건전지
-    const black = mat(0x2b2f36), gold = mat(0xd99a2b, { metalness: 0.3 }), steel = mat(0xc9ced6, { metalness: 0.5 });
-    cells = CELL_AT.map(([y, z, turn]) => {
-      const c = new THREE.Group();
-      const a = new THREE.Mesh(new THREE.CylinderGeometry(7.1, 7.1, 36, 20), black);
-      const b = new THREE.Mesh(new THREE.CylinderGeometry(7.1, 7.1, 12.5, 20), gold);
-      const n = new THREE.Mesh(new THREE.CylinderGeometry(2.7, 2.7, 2, 12), steel);
-      a.position.y = -7.25; b.position.y = 17; n.position.y = 24.25;
-      c.add(a, b, n);
-      c.rotation.x = turn * DEG;
-      c.position.set(-5.3, y, z);
-      return helper(c, e.pivots.fish);
-    });
-  }
-  function makeLever() {            // 받침점(어깨)에서 물고기까지의 거리를 팔 옆에 나란히 보여 준다
-    lever = new THREE.Group();
-    const blue = mat(0x2f7de1), red = mat(0xe0314b);
-    const pin = new THREE.Mesh(new THREE.SphereGeometry(8, 24, 16), red);
-    pin.position.x = 76;
-    lever.add(pin, box(4, 5, 1, blue, 76), box(70, 4, 4, blue, 41));
-    helper(lever, e.pivots.arm);
-  }
-  function makeGauge() {            // 곰 옆에 세운 힘 막대. 회색 = 팔과 고개, 주황 = 물고기, 꼭대기의 빨간 줄 = 서보가 낼 수 있는 힘
-    gauge = new THREE.Group();
-    base = box(17, 1, 17, mat(0x7b8494));
-    fill = box(17, 1, 17, mat(0xf2901e));
-    gauge.add(box(24, 3, 24, mat(0x6b7280), 0, 1.5));
-    for (const x of [-11, 11]) for (const z of [-11, 11]) gauge.add(box(2, GAUGE_H, 2, mat(0x9aa3b0), x, 3 + GAUGE_H / 2, z));
-    for (const s of [-11, 11]) gauge.add(box(26, 4, 4, mat(0xe0314b), 0, 3 + GAUGE_H, s), box(4, 4, 26, mat(0xe0314b), s, 3 + GAUGE_H));
-    gauge.add(base, fill);
-    gauge.position.set(...GAUGE_AT);
-    helper(gauge, e.root);
-  }
-  return {
-    cells(n) {
-      if (n && !cells) makeCells();
-      if (cells) cells.forEach((c, i) => { c.visible = i < n; });
-    },
-    lever(on, at) {
-      if (on && !lever) makeLever();
-      if (!lever) return;
-      lever.visible = !!on;
-      lever.children[1].scale.z = at;
-      lever.children[1].position.z = -at / 2;
-      lever.children[2].position.z = -at;
-    },
-    gauge(on, body, fish) {
-      if (on && !gauge) makeGauge();
-      if (!gauge) return;
-      gauge.visible = !!on;
-      const h0 = GAUGE_H * body / SERVO_MAX, h1 = GAUGE_H * fish / SERVO_MAX;
-      base.scale.y = h0;
-      base.position.y = 3 + h0 / 2;
-      fill.scale.y = h1;
-      fill.position.y = 3 + h0 + h1 / 2;
-    },
-  };
-}
-
-// 기능 조작: 펼침 = 물고기 자리 · 물고기 낚기 · 낚싯대 · 지레 · 힘 막대 · 접힘 = 조절바
+// 기능 조작: 펼침 = 물고기 자리 · 물고기 낚기 · 낚싯대 · 무거운 물고기 · 접힘 = 조절바
 function bearFn(e) {
-  const props = createProps(e);
-  const start = { spot: 'tip', up: false, lever: false, gauge: true, arm: 0, cells: 0 };
+  const start = { spot: 'tip', up: false, heavy: false, arm: 0, force: 0 };
   const v = { ...start };
-  const live = { arm: 0, cells: 0 };
+  const live = { arm: 0, force: 0 };
   let on = false, step = -1, t = 0;                     // 물고기 낚기: 몇 번째 동작 · 지난 시간
 
   function moveArm(deg) { v.arm = deg; v.up = deg > 0; }
   const goArm = (deg) => () => { moveArm(deg); return live.arm === deg; };
   const STEPS = [goArm(0), () => t > 0.4, goArm(ARM.maxDeg), () => t > 1.5, goArm(0)];
   function stopTry() { step = -1; t = 0; }
-  const parts = () => [bodyForce(live.arm), fishForce(live.arm, v.spot, v.cells)];
-  const load = () => parts()[0] + parts()[1];
-  const show = () => {
-    props.cells(v.cells);
-    props.lever(v.lever, SPOTS[v.spot].at);
-    props.gauge(v.gauge, ...parts());
-  };
+  const cells = () => (v.heavy ? CELLS : 0);
+  const load = () => bodyForce(live.arm) + fishForce(live.arm, v.spot, cells());
+  live.force = v.force = start.force = load();
 
   return {
     title: '',
@@ -181,17 +102,17 @@ function bearFn(e) {
       return [
         { type: 'seg', id: 'spot', label: '물고기를 다는 자리', wide: true, options: Object.entries(SPOTS).map(([id, x]) => [id, x.label]) },
         { type: 'actions', items: [{ id: 'try', label: '물고기 낚기', hot: true }] },
-        { type: 'toggles', items: [{ id: 'up', label: '낚싯대 들기' }, { id: 'lever', label: '지레 보기' }, { id: 'gauge', label: '힘 막대' }] },
-        { type: 'note', text: SPOTS[v.spot].note },
+        { type: 'toggles', items: [{ id: 'up', label: '낚싯대 들기' }, { id: 'heavy', label: '건전지 2개 넣기' }] },
+        { type: 'note', text: note(v.spot, cells()) },
         { type: 'bar', id: 'arm', label: '어깨 서보', col: 'ca', min: ARM.minDeg, max: ARM.maxDeg, step: 1, fmt: (x) => `${Math.round(x)}°` },
-        { type: 'bar', id: 'cells', label: '넣은 건전지', col: 'cb', min: 0, max: CELL_AT.length, step: 1, fmt: (x) => `${Math.round(x)}개` },
+        { type: 'bar', id: 'force', label: '서보가 드는 힘', col: 'cb', min: 0, max: SERVO_MAX, step: 0.1, fmt: (x) => `${Math.round(x / SERVO_MAX * 100)}%` },
       ];
     },
     v,
     set(id, x) {
-      if (id === 'spot') { v.spot = x; e.setExperiment(x === 'mid'); show(); return 'rebuild'; }   // 든 채로 옮겨 볼 수 있다
-      if (id === 'cells') { v.cells = live.cells = Math.round(x); show(); return; }
-      if (id === 'lever' || id === 'gauge') { v[id] = !!x; show(); return; }
+      if (id === 'spot') { v.spot = x; e.setExperiment(x === 'mid'); return 'rebuild'; }   // 든 채로 옮겨 볼 수 있다
+      if (id === 'heavy') { v.heavy = !!x; return 'rebuild'; }
+      if (id === 'force') return;                       // 읽기만 하는 값
       if (id === 'try') { if (step < 0) { step = 0; t = 0; } return; }
       stopTry();                                        // 직접 조작하면 물고기 낚기를 멈춘다
       if (id === 'up') moveArm(x ? ARM.maxDeg : 0);
@@ -199,7 +120,7 @@ function bearFn(e) {
     },
     update(dt) {
       let moved = false;
-      if (!on) { on = true; show(); moved = true; }
+      if (!on) { on = true; moved = true; }
       if (step >= 0) {
         t += dt;
         if (STEPS[step]()) { step++; t = 0; }
@@ -209,9 +130,9 @@ function bearFn(e) {
       if (live.arm !== v.arm) {
         const speed = v.arm > live.arm ? UP_SPEED * (1 - load() / SERVO_MAX) : DOWN_SPEED;
         live.arm = e.setArm(approach(live.arm, v.arm, speed, dt));
-        props.gauge(v.gauge, ...parts());
         moved = true;
       }
+      live.force = v.force = load();
       return moved;
     },
     live,
@@ -223,11 +144,8 @@ function bearFn(e) {
     exit() {
       stopTry();
       Object.assign(v, start);
-      Object.assign(live, { arm: 0, cells: 0 });
+      Object.assign(live, { arm: 0, force: start.force });
       on = false;
-      props.cells(0);
-      props.lever(false, ARM.tip);
-      props.gauge(false, 0, 0);
       e.reset();
     },
   };
