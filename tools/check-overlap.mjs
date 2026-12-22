@@ -183,6 +183,11 @@ const ROBOTS = {
     // 움직임: 두 혀 서보 16 ~ 46° (5° 간격, 차이 20° 안쪽) × X자 2칸 · 3칸(실험)
     poses: 'const P=[], T=D.TRACK.tongue; for(const x of [false,true]) for(let l=T.in; l<=T.out; l+=5) for(let r=T.in; r<=T.out; r+=5) if(Math.abs(l-r)<=T.aim) P.push({label:`${x?"실험 · ":""}혀 ${l}° ${r}°`, set:()=>{ e.setExperiment(x); e.setTongue(l,r); }}); return P;',
   },
+  'sorting-conveyor': {
+    mod: '/src/sorting-conveyor/assemble.js', data: '/src/sorting-conveyor/assembly.js', fn: 'buildSortingConveyor',
+    // 움직임: 두 상자가 두 길을 끝까지 (10 mm 간격, 다른 상자는 제 통에) + 흰 상자를 멈춘 채 돌림판 ±26.6° (약 2.7° 간격)
+    poses: 'const P=[], T=D.TRACK.sort; for(const [k,o,q] of [["B","W",-1],["W","B",1],["W","B",-1]]) for(let s=T.start; s<=(o==="B"&&q<0?T.sensor-T.box[0]/2:T.end); s+=10) P.push({label:`${k==="W"?"흰":"검은"} 상자 ${s}, 겨눔 ${q*26.6}°`, set:()=>{ e.setAim(q*T.aim); e.setBox(k,s,q*T.aim); e.setBox(o,T.end,o==="W"?T.aim:-T.aim,T.binDrop); }}); for(let i=-10;i<=10;i++) P.push({label:`돌림판 ${(i*T.aim/10).toFixed(1)}°`, set:()=>{ e.setAim(i*T.aim/10); e.setBox("W",T.sensor-T.box[0]/2,i*T.aim/10); e.setBox("B",T.end,-T.aim,T.binDrop); }}); return P;',
+  },
   carousel: {
     mod: '/src/carousel/assemble.js', data: '/src/carousel/assembly.js', fn: 'buildCarousel',
     // 움직임: 15° 간격으로 90° (네 말이 똑같아서 한 바퀴의 모든 자리를 지남) + 판을 평평하게 한 실험
