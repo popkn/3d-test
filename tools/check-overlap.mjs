@@ -223,6 +223,11 @@ const ROBOTS = {
     // 움직임: 병 손 (25단계, 뚜껑 손은 벌림), 뚜껑 손 (25단계, 병 손은 잡음. 오므린 바퀴 모터 1이 벌린 턱의 자리를 쓰므로 병 손이 먼저 잡음), 바퀴와 뚜껑 (두 손으로 잡고 10단계), 올리고 미는 축 한 바퀴 (두 손을 벌리고 3° 간격), 캠을 90° 뒤로 단 실험 (반 바퀴)
     poses: 'const P=[]; const T=D.TRACK; const at=(r,k)=>r[0]+(r[1]-r[0])*k/24; const add=(l,o={})=>P.push({label:l, set:()=>{const v={hand:T.hand[0],jaw:T.jaw[0],spin:0,cam:0,same:false,...o}; e.setSame(v.same); e.setHand(v.hand); e.setJaw(v.jaw); e.setSpin(v.spin); e.setCam(v.cam);}}); for(let b=0;b<25;b++) add(`병 손 ${b}/24`,{jaw:at(T.jaw,b)}); for(let a=0;a<25;a++) add(`뚜껑 손 ${a}/24`,{hand:at(T.hand,a),jaw:T.jaw[1]}); for(let k=0;k<=10;k++) add(`돌리기 ${k}/10`,{hand:T.hand[1],jaw:T.jaw[1],spin:e.off*k/10}); for(let c=0;c<=360;c+=3) add(`올리고 밀기 ${c}°`,{cam:c,spin:e.off}); for(let c=0;c<=180;c+=6) add(`실험 ${c}°`,{cam:c,spin:e.off,same:true}); return P;',
   },
+  'transformer-robot': {
+    mod: '/src/transformer-robot/assemble.js', data: '/src/transformer-robot/assembly.js', fn: 'buildTransformerRobot',
+    // 움직임: 몸 세우기 3° 간격 (팔 내림), 팔 들기 5° 간격 (다 일어선 자세), 머리를 고정한 실험
+    poses: 'const P=[]; const T=D.TRACK; const add=(l,b,a,x)=>P.push({label:l, set:()=>{e.setFixed(!!x); e.setBody(b); e.setArm(a);}}); for(let b=0;b<=90;b+=3) add(`몸 ${b}°`,b,T.arm[0]); for(const b of [90]) for(let a=T.arm[0];a<=T.arm[1];a+=5) add(`몸 ${b}° 팔 ${a}°`,b,a); for(let b=0;b<=90;b+=15) add(`실험 ${b}°`,b,T.arm[0],true); return P;',
+  },
   carousel: {
     mod: '/src/carousel/assemble.js', data: '/src/carousel/assembly.js', fn: 'buildCarousel',
     // 움직임: 15° 간격으로 90° (네 말이 똑같아서 한 바퀴의 모든 자리를 지남) + 판을 평평하게 한 실험
