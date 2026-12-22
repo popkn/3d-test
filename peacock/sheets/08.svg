@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 960" width="1300" height="960" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1272" height="932" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1272" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">공작새 로봇 · 도면 08</text>
+<text x="222.2" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">깃을 고르게 펴는 링크 · 구멍 자리 실험</text>
+<text x="1272.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">꼬리 서보 0° (접음) ~ 49° (폄)</text>
+<text x="40.0" y="96.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">① 뒤에서 본 꼬리. 주황 = 서보 팔, 파랑 = 미는 막대, 초록 = 중간–바깥, 보라 = 중간–안쪽</text>
+<line x1="200.0" y1="317.5" x2="200.0" y2="145.0" stroke="#5b6474" stroke-width="8" stroke-linecap="round"/>
+<line x1="237.5" y1="317.5" x2="243.7" y2="152.6" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="267.5" y1="310.0" x2="269.5" y2="145.0" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="297.5" y1="317.5" x2="300.5" y2="152.5" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="268.0" y1="265.0" x2="298.0" y2="287.5" stroke="#2fae67" stroke-width="6" stroke-linecap="round"/>
+<line x1="267.7" y1="295.0" x2="238.6" y2="287.5" stroke="#9b51e0" stroke-width="6" stroke-linecap="round"/>
+<line x1="212.4" y1="287.4" x2="268.0" y2="265.0" stroke="#2f6fd6" stroke-width="6" stroke-linecap="round"/>
+<line x1="162.5" y1="317.5" x2="156.2" y2="152.6" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="132.5" y1="310.0" x2="130.3" y2="145.0" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="102.5" y1="317.5" x2="99.2" y2="152.5" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="131.9" y1="265.0" x2="101.9" y2="287.5" stroke="#2fae67" stroke-width="6" stroke-linecap="round"/>
+<line x1="132.3" y1="295.0" x2="161.4" y2="287.5" stroke="#9b51e0" stroke-width="6" stroke-linecap="round"/>
+<line x1="218.1" y1="205.1" x2="131.9" y2="265.0" stroke="#2f6fd6" stroke-width="6" stroke-linecap="round"/>
+<line x1="212.4" y1="287.4" x2="218.1" y2="205.1" stroke="#d9542b" stroke-width="8" stroke-linecap="round"/>
+<circle cx="215.0" cy="250.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="237.5" cy="317.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="267.5" cy="310.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="297.5" cy="317.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="268.0" cy="265.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="298.0" cy="287.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="267.7" cy="295.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="238.6" cy="287.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="212.4" cy="287.4" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="268.0" cy="265.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="162.5" cy="317.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="132.5" cy="310.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="102.5" cy="317.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="131.9" cy="265.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="101.9" cy="287.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="132.3" cy="295.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="161.4" cy="287.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="218.1" cy="205.1" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="131.9" cy="265.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<text x="200.0" y="344.0" font-size="11.5" fill="#1d2230" font-weight="700" text-anchor="middle">접음</text>
+<line x1="560.0" y1="317.5" x2="560.0" y2="145.0" stroke="#5b6474" stroke-width="8" stroke-linecap="round"/>
+<line x1="597.5" y1="317.5" x2="668.5" y2="168.6" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="627.5" y1="310.0" x2="751.8" y2="201.5" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="657.5" y1="317.5" x2="815.0" y2="268.4" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="661.4" y1="280.4" x2="686.1" y2="308.6" stroke="#2fae67" stroke-width="6" stroke-linecap="round"/>
+<line x1="638.8" y1="300.1" x2="610.4" y2="290.4" stroke="#9b51e0" stroke-width="6" stroke-linecap="round"/>
+<line x1="601.5" y1="276.5" x2="661.4" y2="280.4" stroke="#2f6fd6" stroke-width="6" stroke-linecap="round"/>
+<line x1="522.5" y1="317.5" x2="451.5" y2="168.6" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="492.5" y1="310.0" x2="368.2" y2="201.5" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="462.5" y1="317.5" x2="305.0" y2="268.4" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="458.6" y1="280.4" x2="433.9" y2="308.6" stroke="#2fae67" stroke-width="6" stroke-linecap="round"/>
+<line x1="481.2" y1="300.1" x2="509.6" y2="290.4" stroke="#9b51e0" stroke-width="6" stroke-linecap="round"/>
+<line x1="543.2" y1="218.2" x2="458.6" y2="280.4" stroke="#2f6fd6" stroke-width="6" stroke-linecap="round"/>
+<line x1="601.5" y1="276.5" x2="543.2" y2="218.2" stroke="#d9542b" stroke-width="8" stroke-linecap="round"/>
+<circle cx="575.0" cy="250.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="597.5" cy="317.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="627.5" cy="310.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="657.5" cy="317.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="661.4" cy="280.4" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="686.1" cy="308.6" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="638.8" cy="300.1" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="610.4" cy="290.4" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="601.5" cy="276.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="661.4" cy="280.4" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="522.5" cy="317.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="492.5" cy="310.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="462.5" cy="317.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="458.6" cy="280.4" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="433.9" cy="308.6" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="481.2" cy="300.1" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="509.6" cy="290.4" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="543.2" cy="218.2" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="458.6" cy="280.4" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<text x="560.0" y="344.0" font-size="11.5" fill="#1d2230" font-weight="700" text-anchor="middle">폄 (기본)</text>
+<line x1="560.0" y1="617.5" x2="560.0" y2="445.0" stroke="#5b6474" stroke-width="8" stroke-linecap="round"/>
+<line x1="597.5" y1="617.5" x2="687.3" y2="479.1" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="627.5" y1="610.0" x2="751.8" y2="501.5" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="657.5" y1="617.5" x2="815.0" y2="568.4" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="661.4" y1="580.4" x2="686.1" y2="608.6" stroke="#2fae67" stroke-width="6" stroke-linecap="round"/>
+<line x1="650.1" y1="590.3" x2="622.0" y2="579.8" stroke="#9b51e0" stroke-width="6" stroke-linecap="round"/>
+<line x1="601.5" y1="576.5" x2="661.4" y2="580.4" stroke="#2f6fd6" stroke-width="6" stroke-linecap="round"/>
+<line x1="522.5" y1="617.5" x2="432.7" y2="479.1" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="492.5" y1="610.0" x2="368.2" y2="501.5" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="462.5" y1="617.5" x2="305.0" y2="568.4" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="458.6" y1="580.4" x2="433.9" y2="608.6" stroke="#2fae67" stroke-width="6" stroke-linecap="round"/>
+<line x1="469.9" y1="590.3" x2="498.0" y2="579.8" stroke="#9b51e0" stroke-width="6" stroke-linecap="round"/>
+<line x1="543.2" y1="518.2" x2="458.6" y2="580.4" stroke="#2f6fd6" stroke-width="6" stroke-linecap="round"/>
+<line x1="601.5" y1="576.5" x2="543.2" y2="518.2" stroke="#d9542b" stroke-width="8" stroke-linecap="round"/>
+<circle cx="575.0" cy="550.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="597.5" cy="617.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="627.5" cy="610.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="657.5" cy="617.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="661.4" cy="580.4" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="686.1" cy="608.6" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="650.1" cy="590.3" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="622.0" cy="579.8" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="601.5" cy="576.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="661.4" cy="580.4" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="522.5" cy="617.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="492.5" cy="610.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="462.5" cy="617.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="458.6" cy="580.4" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="433.9" cy="608.6" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="469.9" cy="590.3" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="498.0" cy="579.8" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="543.2" cy="518.2" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="458.6" cy="580.4" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<text x="560.0" y="644.0" font-size="11.5" fill="#1d2230" font-weight="700" text-anchor="middle">폄 (실험: 안쪽 깃만 더 벌어짐)</text>
+<line x1="200.0" y1="617.5" x2="200.0" y2="445.0" stroke="#5b6474" stroke-width="8" stroke-linecap="round"/>
+<line x1="237.5" y1="617.5" x2="277.9" y2="457.5" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="267.5" y1="610.0" x2="336.4" y2="460.1" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="297.5" y1="617.5" x2="394.1" y2="483.7" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="286.3" y1="569.1" x2="315.1" y2="593.2" stroke="#2fae67" stroke-width="6" stroke-linecap="round"/>
+<line x1="273.8" y1="596.4" x2="244.8" y2="588.4" stroke="#9b51e0" stroke-width="6" stroke-linecap="round"/>
+<line x1="228.4" y1="585.0" x2="286.3" y2="569.1" stroke="#2f6fd6" stroke-width="6" stroke-linecap="round"/>
+<line x1="162.5" y1="617.5" x2="121.8" y2="457.6" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="132.5" y1="610.0" x2="63.0" y2="460.3" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="102.5" y1="617.5" x2="5.2" y2="484.2" stroke="#1d2230" stroke-width="8" stroke-linecap="round"/>
+<line x1="113.6" y1="569.2" x2="84.8" y2="593.3" stroke="#2fae67" stroke-width="6" stroke-linecap="round"/>
+<line x1="126.2" y1="596.4" x2="155.1" y2="588.4" stroke="#9b51e0" stroke-width="6" stroke-linecap="round"/>
+<line x1="198.9" y1="508.0" x2="113.6" y2="569.2" stroke="#2f6fd6" stroke-width="6" stroke-linecap="round"/>
+<line x1="228.4" y1="585.0" x2="198.9" y2="508.0" stroke="#d9542b" stroke-width="8" stroke-linecap="round"/>
+<circle cx="215.0" cy="550.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="237.5" cy="617.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="267.5" cy="610.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="297.5" cy="617.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="286.3" cy="569.1" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="315.1" cy="593.2" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="273.8" cy="596.4" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="244.8" cy="588.4" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="228.4" cy="585.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="286.3" cy="569.1" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="162.5" cy="617.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="132.5" cy="610.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="102.5" cy="617.5" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="113.6" cy="569.2" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="84.8" cy="593.3" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="126.2" cy="596.4" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="155.1" cy="588.4" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="198.9" cy="508.0" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<circle cx="113.6" cy="569.2" r="3.2" fill="#ffffff" stroke="#1d2230" stroke-width="1.4"/>
+<text x="200.0" y="644.0" font-size="11.5" fill="#1d2230" font-weight="700" text-anchor="middle">펴는 중</text>
+<text x="40.0" y="700.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">② 서보 각도에 따라 벌어진 각 (오른쪽 / 왼쪽)</text>
+<text x="40.0" y="724.0" font-size="10.5" fill="#6b7280" font-weight="400" text-anchor="start">서보</text>
+<text x="110.0" y="724.0" font-size="10.5" fill="#6b7280" font-weight="400" text-anchor="start">안쪽</text>
+<text x="240.0" y="724.0" font-size="10.5" fill="#6b7280" font-weight="400" text-anchor="start">중간</text>
+<text x="370.0" y="724.0" font-size="10.5" fill="#6b7280" font-weight="400" text-anchor="start">바깥</text>
+<text x="500.0" y="724.0" font-size="10.5" fill="#6b7280" font-weight="400" text-anchor="start">안쪽 (실험)</text>
+<text x="40.0" y="744.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">0°</text>
+<text x="110.0" y="744.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">2.2° / 2.2°</text>
+<text x="240.0" y="744.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">0.7° / 0.8°</text>
+<text x="370.0" y="744.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">1.0° / 1.1°</text>
+<text x="500.0" y="744.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">1.7° / 1.7°</text>
+<text x="40.0" y="764.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">10°</text>
+<text x="110.0" y="764.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">6.5° / 7.0°</text>
+<text x="240.0" y="764.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">9.4° / 10.3°</text>
+<text x="370.0" y="764.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">13.8° / 15.1°</text>
+<text x="500.0" y="764.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">7.5° / 8.1°</text>
+<text x="40.0" y="784.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">20°</text>
+<text x="110.0" y="784.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">11.5° / 11.8°</text>
+<text x="240.0" y="784.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">19.4° / 20.0°</text>
+<text x="370.0" y="784.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">28.1° / 29.0°</text>
+<text x="500.0" y="784.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">14.1° / 14.6°</text>
+<text x="40.0" y="804.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">30°</text>
+<text x="110.0" y="804.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">16.8° / 16.7°</text>
+<text x="240.0" y="804.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">30.1° / 29.8°</text>
+<text x="370.0" y="804.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">43.8° / 43.4°</text>
+<text x="500.0" y="804.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">21.2° / 21.0°</text>
+<text x="40.0" y="824.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">40°</text>
+<text x="110.0" y="824.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">21.9° / 21.4°</text>
+<text x="240.0" y="824.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">40.8° / 39.8°</text>
+<text x="370.0" y="824.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">59.8° / 58.3°</text>
+<text x="500.0" y="824.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">28.0° / 27.4°</text>
+<text x="40.0" y="844.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">49°</text>
+<text x="110.0" y="844.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">25.5° / 25.5°</text>
+<text x="240.0" y="844.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">48.9° / 48.9°</text>
+<text x="370.0" y="844.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">72.7° / 72.7°</text>
+<text x="500.0" y="844.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">33.0° / 33.0°</text>
+<text x="850.0" y="110.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">③ 왜 깃마다 다르게 돌까</text>
+<text x="860.0" y="133.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">막대로 이은 두 깃은 구멍이 축에서 먼 쪽이 덜 돈다</text>
+<text x="860.0" y="153.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">중간 10과 안쪽 20을 이으면 안쪽은 약 절반만 돈다</text>
+<text x="860.0" y="173.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">중간 30과 바깥 20을 이으면 바깥은 약 1.5배 돈다</text>
+<text x="850.0" y="207.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">④ 실험: 어느 구멍에 이어야 고르게 펴질까?</text>
+<text x="860.0" y="230.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">안쪽 막대를 깃대 뒤로 옮기고 한 칸 위 구멍(20과 30)에 잇는다</text>
+<text x="860.0" y="250.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">기본: 깃 사이 25 · 23 · 24° (고르다)</text>
+<text x="860.0" y="270.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">실험: 깃 사이 33 · 16 · 24° (고르지 않다)</text>
+<text x="860.0" y="290.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">부품은 그대로 쓴다</text>
+<text x="850.0" y="324.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">⑤ 꼭 지킬 것</text>
+<text x="860.0" y="347.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">서보를 0°에 맞추고 깃을 모두 접은 채 허브를 끼운다</text>
+<text x="860.0" y="367.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">서보는 49°까지만 돌린다. 더 돌리면 막대가 받침에 걸린다</text>
+<text x="860.0" y="387.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">후크는 깃이 가볍게 돌 만큼만 끼운다</text>
+<text x="860.0" y="407.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">달릴 때는 꼬리를 접는다</text>
+<text x="850.0" y="441.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">⑥ 힘과 넘어짐</text>
+<text x="860.0" y="464.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">움직이는 깃 6장 152 g. 서보에 드는 힘 1.2 kg·cm</text>
+<text x="860.0" y="484.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">앞 34° · 뒤 34° · 옆 44°까지 기울어도 넘어지지 않음</text>
+<text x="860.0" y="504.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">무게로 셈한 값이라 실물에서 다시 확인한다</text></svg>
