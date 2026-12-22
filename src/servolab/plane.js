@@ -90,13 +90,19 @@ export function compile(m) {
     const n = [...stacks.map((x) => x.p), ...bodies.ground.fix.map((f) => f.p)].filter((p) => s.holes.some((h) => near(h, p))).length;
     if (n < 2) errors.push(`고정 판(층 ${s.L}): 볼트 ${n}개 (2개 이상이어야 함)`);
   }
-  const srot = (m.servo?.rot || 0) * R, hub = m.servo?.at || [0, 0];
-  const c = rot(srot, [10, 0]);
-  const servo = { hub, rot: srot, c: [hub[0] + c[0], hub[1] + c[1]] };
-  servo.ears = [[-25, -5], [-25, 5], [25, -5], [25, 5]].map((p) => { const r = rot(srot, p); return [servo.c[0] + r[0], servo.c[1] + r[1]]; });
-  for (const e of servo.ears) if (!baseHole([e[0] - base[0], e[1] - base[1]])) errors.push(`서보 귀 ${e.map((v) => v.toFixed(1))}: 바닥판에 구멍이 없음`);
-  const movers = Object.keys(bodies).filter((n) => n !== 'ground' && n !== 'crank');
-  return { m, bodies, joints, stacks, servo, base, movers, errors };
+  // 서보: 첫째는 crank, 둘째(m.servo2)는 crank2 몸을 돌린다. 둘 다 바닥판에 선다
+  const servos = [['crank', m.servo || {}], ...(m.servo2 ? [['crank2', m.servo2]] : [])].map(([body, v], i) => {
+    const srot = (v.rot || 0) * R, hub = v.at || [0, 0], k = rot(srot, [10, 0]);
+    const s = { body, hub, rot: srot, c: [hub[0] + k[0], hub[1] + k[1]], name: i ? '서보2' : '서보' };
+    s.ears = [[-25, -5], [-25, 5], [25, -5], [25, 5]].map((p) => { const r = rot(srot, p); return [s.c[0] + r[0], s.c[1] + r[1]]; });
+    for (const e of s.ears) if (!baseHole([e[0] - base[0], e[1] - base[1]])) errors.push(`${s.name} 귀 ${e.map((x) => x.toFixed(1))}: 바닥판에 구멍이 없음`);
+    if (!bodies[body]) errors.push(`${body} 몸이 없음`);
+    return s;
+  });
+  // 팔에 판을 덧대는 볼트는 휠가이드(반지름 15.3) 밖이어야 너트가 들어간다
+  for (const v of servos) for (const f of bodies[v.body]?.fix || []) if (f.lo === 1 && Math.hypot(...f.p) < 18.6) errors.push(`${v.body} 볼트 ${f.p}: 휠가이드와 겹침`);
+  const movers = Object.keys(bodies).filter((n) => n !== 'ground' && !servos.some((v) => v.body === n));
+  return { m, bodies, joints, stacks, servos, servo: servos[0], base, movers, errors };
 }
 
 const BX = [0, 5, 15, 25, 35, 40, 45, 55, 65, 75], BZ = [0, 5, 15, 25, 35, 45, 55];
@@ -107,12 +113,13 @@ export function baseHole([x, z]) {
 }
 
 // ── 위치 풀기: 관절마다 두 구멍이 같은 자리에 오도록 모든 몸의 위치 · 각도를 함께 구한다 (감쇠 뉴턴법)
-function solveAt(c, deg, q0) {
-  const { m, joints, movers, servo } = c;
-  const q = { ...Object.fromEntries(movers.map((n) => [n, [...q0[n]]])), ground: [0, 0, 0], crank: [servo.hub[0], servo.hub[1], deg * R] };
+export function solveAt(c, deg, q0, deg2 = 0) {
+  const { m, joints, movers, servos } = c;
+  const q = { ...Object.fromEntries(movers.map((n) => [n, [...q0[n]]])), ground: [0, 0, 0] };
+  servos.forEach((v, i) => { q[v.body] = [v.hub[0], v.hub[1], (i ? deg2 : deg) * R]; });
   const idx = Object.fromEntries(movers.map((n, i) => [n, i * 3]));
   const N = movers.length * 3;
-  const extra = m.extra ? m.extra(deg) : [];   // 덧붙는 조건 { f:(각도들) => 값 } : 물체에 닿은 손가락처럼 자유도가 남을 때
+  const extra = m.extra ? m.extra(deg, deg2) : [];   // 덧붙는 조건 { f:(각도들) => 값 } : 물체에 닿은 손가락처럼 자유도가 남을 때
   let err = Infinity;
   for (let it = 0; it < 60; it++) {
     const H = Array.from({ length: N }, () => new Float64Array(N + 1));
@@ -189,6 +196,79 @@ export function poseAt(c, sol, deg) {
   return Object.fromEntries(Object.keys(a).map((n) => [n, a[n].map((v, i) => v + (b[n][i] - v) * t)]));
 }
 
+// ── 서보 2개: 두 각도가 만드는 칸마다 이웃 칸에서 이어 푼다 (m.init = { deg, deg2, 몸: ... })
+//   m.allow(d1, d2)가 false인 칸은 제어로 막는 자리라 건너뛴다 (예: 두 손가락이 서로 부딪히는 조합)
+export function solveGrid(c, step = 3) {
+  const { m, movers } = c;
+  const axis = ([lo, hi]) => { const a = []; for (let d = lo; d < hi; d += step) a.push(d); return [...a, hi]; };
+  const A = axis(m.range), B = axis(m.range2), ok = m.allow || (() => true);
+  const start = startPose(c);
+  const near0 = (list, v) => list.reduce((b, x, i) => (Math.abs(x - v) < Math.abs(list[b] - v) ? i : b), 0);
+  const i0 = near0(A, m.init.deg), j0 = near0(B, m.init.deg2);
+  const table = new Map(), seen = new Set([`${i0},${j0}`]);
+  let maxErr = start.err, jump = 0;
+  const queue = [[i0, j0, walk(c, start.q, [m.init.deg, m.init.deg2], [A[i0], B[j0]])]];
+  while (queue.length) {
+    const [i, j, s] = queue.shift();
+    table.set(`${A[i]}°,${B[j]}°`, { ...s, d: [A[i], B[j]] });
+    maxErr = Math.max(maxErr, s.err);
+    if (s.err > 1e-4) continue;
+    for (const [x, y] of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]]) {
+      const k = `${x},${y}`;
+      if (x < 0 || y < 0 || x >= A.length || y >= B.length || seen.has(k) || !ok(A[x], B[y])) continue;
+      seen.add(k);
+      const t = walk(c, s.q, [A[i], B[j]], [A[x], B[y]]);
+      for (const n of movers) jump = Math.max(jump, Math.abs(t.q[n][2] - s.q[n][2]) / R / step);
+      queue.push([x, y, t]);
+    }
+  }
+  // 어느 길로 와도 같은 모양이어야 한다 (다르면 도중에 뒤집히는 자리가 있다)
+  let flip = 0;
+  for (const [i, a] of A.entries()) for (const [j, b] of B.entries()) for (const [x, y] of [[i + 1, j], [i, j + 1]]) {
+    const s = table.get(`${a}°,${b}°`), t = table.get(`${A[x]}°,${B[y]}°`);
+    if (s && t) for (const n of movers) flip = Math.max(flip, Math.abs(s.q[n][2] - t.q[n][2]) / R / step);
+  }
+  return { table, maxErr, jump: Math.max(jump, flip), cells: A.length * B.length };
+}
+export function startPose(c) {
+  const { m, movers } = c;
+  return solveAt(c, m.init.deg, Object.fromEntries(movers.map((n) => { const g = m.init[n] || [0, 0, 0]; return [n, [g[0], g[1], g[2] * R]]; })), m.init.deg2);
+}
+// 지금 모양(q)에서 두 서보를 조금씩(한 번에 2° 이하) 옮겨 가며 푼다
+export function walk(c, q, from, to) {
+  const n = Math.max(1, Math.ceil(Math.max(Math.abs(to[0] - from[0]), Math.abs(to[1] - from[1])) / 2));
+  let s = { q, err: 0 };
+  for (let i = 1; i <= n; i++) s = solveAt(c, from[0] + ((to[0] - from[0]) * i) / n, s.q, from[1] + ((to[1] - from[1]) * i) / n);
+  return s;
+}
+
+// 두 서보가 함께 움직이는 길. m.play = 두 각도의 꼭짓점들(순서대로 돌아 제자리로), m.draw = 끝점이 지나갈 자리들(각도는 거꾸로 푼다)
+export function playPath(c, m, q0) {
+  const out = [];
+  let q = q0, d = [...m.rest];
+  const go = (to) => { const s = walk(c, q, d, to); q = s.q; d = to; return s; };
+  if (m.draw) {
+    const t = m.tips[0], tip = (s) => toWorld(s[t.body], t.p);
+    for (const p of m.draw) {
+      for (let it = 0; it < 30; it++) {
+        const a = tip(q), e = [p[0] - a[0], p[1] - a[1]];
+        if (Math.hypot(...e) < 1e-3) break;
+        const u = tip(solveAt(c, d[0] + 0.1, q, d[1]).q).map((x, i) => (x - a[i]) / 0.1), v = tip(solveAt(c, d[0], q, d[1] + 0.1).q).map((x, i) => (x - a[i]) / 0.1);
+        const D = u[0] * v[1] - v[0] * u[1], s = [(e[0] * v[1] - v[0] * e[1]) / D, (u[0] * e[1] - e[0] * u[1]) / D];
+        const k = Math.min(1, 6 / Math.max(...s.map(Math.abs)));
+        go(d.map((x, i) => x + s[i] * k));
+      }
+      out.push({ d: [...d], q });
+    }
+    return out;
+  }
+  for (let i = 0; i < m.play.length; i++) {
+    const a = m.play[i], b = m.play[(i + 1) % m.play.length], n = Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) / 1.5);
+    for (let k = 0; k < n; k++) { const e = 0.5 - 0.5 * Math.cos((Math.PI * k) / n); go(a.map((x, j) => x + (b[j] - x) * e)); out.push({ d: [...d], q }); }
+  }
+  return out;
+}
+
 // ── 충돌 검사 (판 = 직사각형 기둥, 후크 · 볼트 · 너트 · 기둥 = 원기둥)
 function solids(c) {
   const S = [];
@@ -196,7 +276,7 @@ function solids(c) {
     for (const s of b.sheets) S.push({ body: b.name, kind: 'sheet', s, y0: layerY(s.L), y1: layerY(s.L) + T, name: `${b.name} 판(층 ${s.L})` });
     if (b.name === 'ground') continue;
     for (const f of b.fix) {
-      const extra = b.name === 'crank' && f.lo === 1 ? 2.7 : 0;
+      const extra = /^crank/.test(b.name) && f.lo === 1 ? 2.7 : 0;
       S.push({ body: b.name, kind: 'cyl', p: f.p, r: 3.3, y0: layerY(f.hi) + T, y1: layerY(f.hi) + T + 1.6, name: `${b.name} 볼트 머리` });
       const n = f.hi - f.lo + 1, len = n * T + extra + 2.4 <= 6 ? 6 : 10;
       S.push({ body: b.name, kind: 'cyl', p: f.p, r: 3.3, y0: layerY(f.lo) - extra - 2.4, y1: layerY(f.lo) - extra, name: `${b.name} 너트` });
@@ -204,15 +284,18 @@ function solids(c) {
     }
   }
   // 서보 · 휠가이드 · 가운데 볼트 · 팔 고정 볼트
-  S.push({ body: 'crank', kind: 'cyl', p: [0, 0], r: 15.3, y0: 50.2, y1: 53.2, name: '휠가이드' });
-  S.push({ body: 'crank', kind: 'cyl', p: [0, 0], r: 4, y0: 54.8, y1: 57, name: '가운데 볼트 머리' });
-  for (const p of armBolts(c)) {
-    S.push({ body: 'crank', kind: 'cyl', p, r: 3.3, y0: 54.8, y1: 56.4, name: '팔 고정 볼트 머리' });
-    S.push({ body: 'crank', kind: 'cyl', p, r: 4.6, y0: 48, y1: 50.6, name: '팔 고정 너트' });
-    S.push({ body: 'crank', kind: 'cyl', p, r: 1.5, y0: 44.8, y1: 48, name: '팔 고정 볼트 끝' });
+  for (const v of c.servos) {
+    const body = v.body;
+    S.push({ body, kind: 'cyl', p: [0, 0], r: 15.3, y0: 50.2, y1: 53.2, name: '휠가이드' });
+    S.push({ body, kind: 'cyl', p: [0, 0], r: 4, y0: 54.8, y1: 57, name: '가운데 볼트 머리' });
+    for (const p of armBolts(c, body)) {
+      S.push({ body, kind: 'cyl', p, r: 3.3, y0: 54.8, y1: 56.4, name: '팔 고정 볼트 머리' });
+      S.push({ body, kind: 'cyl', p, r: 4.6, y0: 48, y1: 50.6, name: '팔 고정 너트' });
+      S.push({ body, kind: 'cyl', p, r: 1.5, y0: 44.8, y1: 48, name: '팔 고정 볼트 끝' });
+    }
+    S.push({ body: 'ground', kind: 'box', c: v.c, a: v.rot, hx: 20, hy: 10, y0: 10, y1: 43, name: `${v.name} 몸통` });
+    S.push({ body: 'ground', kind: 'box', c: v.c, a: v.rot, hx: 30, hy: 10, y0: 31.6, y1: 39, name: `${v.name} 귀` });
   }
-  S.push({ body: 'ground', kind: 'box', c: c.servo.c, a: c.servo.rot, hx: 20, hy: 10, y0: 10, y1: 43, name: '서보 몸통' });
-  S.push({ body: 'ground', kind: 'box', c: c.servo.c, a: c.servo.rot, hx: 30, hy: 10, y0: 31.6, y1: 39, name: '서보 귀' });
   S.push({ body: 'ground', kind: 'box', c: c.base, a: 0, hx: 79, hy: 59, y0: 5, y1: 6.6, name: '바닥판' });
   for (const { p, hi } of c.stacks) {
     S.push({ body: 'ground', kind: 'cyl', p, r: 3.2, y0: 6.6, y1: 51.6, name: `기둥 ${p}` });
@@ -232,8 +315,8 @@ function solids(c) {
   });
   return S;
 }
-export function armBolts(c) {   // 서보 팔(층 1)을 휠가이드 십자 구멍에 묶는 볼트 자리
-  const arm = c.bodies.crank.sheets.filter((s) => s.L === 1);
+export function armBolts(c, body = 'crank') {   // 서보 팔(층 1)을 휠가이드 십자 구멍에 묶는 볼트 자리
+  const arm = c.bodies[body].sheets.filter((s) => s.L === 1);
   return [[10, 0], [-10, 0], [0, 10], [0, -10]].filter((p) => arm.some((s) => s.holes.some((h) => near(h, p))));
 }
 // 두 도형이 겹친 깊이 (양수 = 겹침, 음수 = 사이 거리(근삿값))
@@ -272,7 +355,7 @@ export function checkAll(c, sol, { gap = 0.4, step = 1 } = {}) {
     pairs.push([a, b]);
   }
   for (const [deg, { q }] of sol.table) {
-    if ((deg - c.m.range[0]) % step) continue;
+    if (!c.m.servo2 && (deg - c.m.range[0]) % step) continue;
     const place = new Map();
     const at = (o) => {
       if (!place.has(o)) {
@@ -286,7 +369,7 @@ export function checkAll(c, sol, { gap = 0.4, step = 1 } = {}) {
       if (d <= 0) continue;
       const key = `${a.name}|${b.name}`, h = hits.get(key);
       if (!h) hits.set(key, { a: a.name, b: b.name, depth: d - gap, deg, from: deg, to: deg });
-      else { h.from = Math.min(h.from, deg); h.to = Math.max(h.to, deg); if (d - gap > h.depth) { h.depth = d - gap; h.deg = deg; } }
+      else { if (deg < h.from) h.from = deg; if (deg > h.to) h.to = deg; if (d - gap > h.depth) { h.depth = d - gap; h.deg = deg; } }
     }
   }
   return [...hits.values()].sort((x, y) => y.depth - x.depth);
@@ -295,7 +378,7 @@ export function checkAll(c, sol, { gap = 0.4, step = 1 } = {}) {
 // 같은 몸 안에서 겹치는 곳: 판끼리 같은 층에서 겹침 · 볼트 머리나 너트가 자기 판에 걸림 · 기둥이 서보나 아래층 판에 걸림
 export function checkSelf(c) {
   const S = solids(c), out = [], O = [0, 0, 0];
-  const q = { crank: O, ground: O };
+  const q = { ground: O };
   const at = (o) => (o.kind === 'cyl' ? { c: o.p, r: o.r } : boxOf(o, q[o.body] || O));
   for (let i = 0; i < S.length; i++) for (let k = i + 1; k < S.length; k++) {
     const a = S[i], b = S[k];
@@ -303,16 +386,22 @@ export function checkSelf(c) {
     if (Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) <= 0.05) continue;
     const names = `${a.name}|${b.name}`;
     if (a.kind === 'cyl' && b.kind === 'cyl' && near(a.p, b.p)) continue;                    // 같은 축
-    if (/서보 몸통\|서보 귀|기둥.*\|바닥판|바닥판\|기둥|휠가이드|팔 고정 볼트 끝/.test(names)) continue;
+    if (/서보 몸통\|서보 귀|서보2 몸통\|서보2 귀|기둥.*\|바닥판|바닥판\|기둥|휠가이드|팔 고정 볼트 끝/.test(names)) continue;
     const thru = [a, b].find((o) => o.kind === 'cyl' && o.r < 2), plate = [a, b].find((o) => o.kind === 'sheet');
     if (thru && plate && plate.s.holes.some((h) => near(h, thru.p))) continue;               // 구멍을 지나는 나사
     const d = depth2(at(a), at(b));
     if (d > 0.05) out.push({ a: a.name, b: b.name, depth: d });
   }
-  for (const e of c.servo.ears) for (const { p } of c.stacks) {
-    const d = 6.4 - Math.hypot(e[0] - p[0], e[1] - p[1]);
-    if (d > 0.05) out.push({ a: '서보 기둥', b: `기둥 ${p}`, depth: d });
+  for (const v of c.servos) for (const e of v.ears) {
+    for (const { p } of c.stacks) {
+      const d = 6.4 - Math.hypot(e[0] - p[0], e[1] - p[1]);
+      if (d > 0.05) out.push({ a: `${v.name} 기둥`, b: `기둥 ${p}`, depth: d });
+    }
+    for (const w of c.servos) if (w !== v) for (const f of w.ears) {
+      const d = 6.4 - Math.hypot(e[0] - f[0], e[1] - f[1]);
+      if (d > 0.05) out.push({ a: `${v.name} 기둥`, b: `${w.name} 기둥`, depth: d });
+    }
+    for (const s of c.bodies.ground.sheets) if (layerY(s.L) < 40.5) out.push({ a: `${v.name} 기둥`, b: `ground 판(층 ${s.L})`, depth: 1 });
   }
-  for (const e of c.servo.ears) for (const s of c.bodies.ground.sheets) if (layerY(s.L) < 40.5) out.push({ a: '서보 기둥', b: `ground 판(층 ${s.L})`, depth: 1 });
   return out;
 }
