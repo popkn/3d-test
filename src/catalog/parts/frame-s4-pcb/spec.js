@@ -5,7 +5,7 @@ export default {
   category: 'frame',
   productNo: 127,
   url: 'https://roboroboshop.com/product/detail.html?product_no=127&cate_no=194',
-  size: { x: 38, y: 1.6, z: 8, estimated: true, note: '(구멍 수 - 1) × 10 + 8 규칙으로 계산 (소3 · 소7 · 소8 공식 규격과 같은 규칙)' },
+  size: { x: 38, y: 1.6, z: 8, estimated: true, note: '(구멍 수 - 1) × 10 + 8 규칙으로 계산 (소3 · 소7 68mm · 소7 78mm 공식 규격과 같은 규칙)' },
   specs: [
     ['크기', '38 × 8 × 1.6 mm'],
     ['구멍', '4개 (10mm 간격)'],

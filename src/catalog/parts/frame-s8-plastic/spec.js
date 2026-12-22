@@ -1,7 +1,7 @@
-// 프레임 소8 [플라스틱]
+// 프레임 소7 80mm [플라스틱]
 export default {
   id: 'frame-s8-plastic',
-  name: '프레임 소8 [플라스틱]',
+  name: '프레임 소7 80mm [플라스틱]',
   category: 'frame',
   productNo: 135,
   url: 'https://roboroboshop.com/product/detail.html?product_no=135&cate_no=194',

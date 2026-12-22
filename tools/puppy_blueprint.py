@@ -29,7 +29,7 @@ NAMES = {
     'frame-main-pcb': '프레임 Main PCB 8×12',
     'frame-main-plastic': '프레임 Main 플라스틱 8×12',
     'frame-mid-pcb': '프레임 중 [PCB] 2×8',
-    'frame-s7-pcb': '프레임 소7 [PCB]',
+    'frame-s7-pcb': '프레임 소7 68mm [PCB]',
     'l-frame-120-2x2': '프레임 2×2 120도 [L자 · 탭]',
     'l-frame-2x2': '프레임 2×2 [L자]',
     'motor-frame-3x3': '모터프레임 [3×3]',
@@ -372,7 +372,7 @@ add(S4, 'servo-digital', '꼬리 서보 OUT1 (서보모터)', (10, TY, SV_Z + 16
     exp=(0, 0, 60), h='귀 구멍 4곳을 서포트 25 위에 볼트 3×6')
 add(S4, 'wheel-guide-30-servo', '꼬리 허브 (휠가이드 서보)', (0, TY, TG - 4), (30, 30, 8), WHITE, 'disc', '서보 출력축에 끼움', axis=2,
     origin=(0, TY, TG), xdir=UP, up=FR, exp=(0, 0, 74), group=TAIL, h='서보 출력축에 끼움')
-panel(S4, 'frame-s7-pcb', '꼬리 뿌리 (소7 PCB)', (0, TY, TG), UP, BK, exp=(0, 0, 86), group=TAIL)
+panel(S4, 'frame-s7-pcb', '꼬리 뿌리 (소7 68mm PCB)', (0, TY, TG), UP, BK, exp=(0, 0, 86), group=TAIL)
 panel(S4, 'frame-m6-pcb', '꼬리 (중6 PCB)', (0, TY + 45, TG + 1.6), UP, BK, exp=(0, 0, 98), group=TAIL)
 for dy in (-10.0, 10.0): fasten_bolt(S4, (0, TY + dy, TG + 1.6), BK, 4.0, '꼬리 허브 체결', bolt_id='bolt-m3x10', group=TAIL)
 fasten_tapping(S4, (0, TY, TG + 1.6), BK, '꼬리 서보 축 고정', group=TAIL)

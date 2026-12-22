@@ -25,7 +25,7 @@ NAMES = {
     'frame-m6-pcb': '프레임 중6 [PCB]',
     'frame-option-pcb': '프레임 옵션 [PCB] 2×4',
     'frame-option-plastic': '프레임 옵션 [플라스틱] 2×4',
-    'frame-s7-pcb': '프레임 소7 [PCB]',
+    'frame-s7-pcb': '프레임 소7 68mm [PCB]',
     'l-frame-2x2': '프레임 2×2 [L자]',
     'l-frame-2x6': '프레임 2×6 [L자]',
     'hinge-3x3': '경첩 3×3',
@@ -389,7 +389,7 @@ add(S4, 'servo-digital', '날개 서보 OUT1 (서보모터)', W(0, EAR_SY + 16.5
 CG_ = 'crank'
 add(S4, 'wheel-guide-30-servo', '날개 허브 (휠가이드 서보)', W(0, CRANK_Y - 4, -40.0), (30, 30, 8), WHITE, 'disc', '평평한 면이 뒤', axis=2,
     origin=W(0, CRANK_Y, -40.0), xdir=D((0, 0, 1)), up=FR, exp=(0, 0, 74), group=CG_, h='서보 출력축에 끼움')
-panel(S4, 'frame-s7-pcb', '날개 돌리는 막대 (소7 PCB)', W(0, CRANK_Y, -40.0), D((0, 0, 1)), BK, RED, exp=(0, 0, 86), group=CG_, note='위 구멍 = 오른 날개, 아래 구멍 = 왼 날개',
+panel(S4, 'frame-s7-pcb', '날개 돌리는 막대 (소7 68mm PCB)', W(0, CRANK_Y, -40.0), D((0, 0, 1)), BK, RED, exp=(0, 0, 86), group=CG_, note='위 구멍 = 오른 날개, 아래 구멍 = 왼 날개',
       h='휠가이드 ±10 구멍에 볼트 3×10 + 너트, 가운데로 서보 축에 볼트 2.6×10')
 for dz in (-10.0, 10.0): fasten_bolt(S4, W(0, CRANK_Y + 1.6, -40.0 + dz), BK, 4.0, '날개 돌리는 막대 체결', bolt_id='bolt-m3x10', group=CG_)
 fasten_tapping(S4, W(0, CRANK_Y + 1.6, -40.0), BK, '날개 서보 축 고정', group=CG_)
@@ -418,7 +418,7 @@ for sx, sd in SIDES:
     for y in (CRANK_Y + 7.2, CRANK_Y + 17.2): fasten_bolt(S4, ear_pt(sx, 59.0, y, -45.0), out, 2.6, f'{sd} 날개 손잡이 체결', group=EG)
     a = W(0.0, CRANK_Y + 1.6, -40.0 - 20.0 * sx); e = ear_pt(sx, 43.4, CRANK_Y + 1.6, -45.0)
     assert abs(math.dist(a, e) - 60) < 1e-3
-    panel(S4, 'frame-s7-pcb', f'날개 미는 막대 {sd} (소7 PCB)', tuple((a[i] + e[i]) / 2 for i in range(3)), tuple(e[i] - a[i] for i in range(3)), BK, exp=(0, 0, 100), group=BG,
+    panel(S4, 'frame-s7-pcb', f'날개 미는 막대 {sd} (소7 68mm PCB)', tuple((a[i] + e[i]) / 2 for i in range(3)), tuple(e[i] - a[i] for i in range(3)), BK, exp=(0, 0, 100), group=BG,
           note='돌리는 막대 ↔ 날개 손잡이 · 구멍 ±30 = 60 mm', h='양 끝을 후크로 끼움')
     hook(S4, f'날개 막대 안쪽 관절 {sd} (후크 S35)', (a[0], a[1], a[2] + 1.6), BK, BG)
     hook(S4, f'날개 막대 바깥 관절 {sd} (후크 S35)', (e[0], e[1], e[2] + 2.6), BK, BG)

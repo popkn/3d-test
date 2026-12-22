@@ -32,8 +32,8 @@ NAMES = {
     'frame-s12-pcb': '프레임 소12 [PCB]',
     'frame-s3-pcb': '프레임 소3 [PCB]',
     'frame-s4-pcb': '프레임 소4 [PCB]',
-    'frame-s7-pcb': '프레임 소7 [PCB]',
-    'frame-s8-pcb': '프레임 소8 [PCB]',
+    'frame-s7-pcb': '프레임 소7 68mm [PCB]',
+    'frame-s8-pcb': '프레임 소7 78mm [PCB]',
     'hinge-3x3': '경첩 3×3',
     'l-frame-120-2x2': '프레임 2×2 120도 [L자 · 탭]',
     'l-frame-2x2': '프레임 2×2 [L자]',
@@ -436,11 +436,11 @@ for sx, sd in SIDES:
 panel(S5, 'frame-half-pcb', '정수리 (반판 PCB 6×8)', (0, HT, 30), RT, UP, exp=(0, 140, 0), group=G)
 # 고개 손잡이와 막대
 LZ, LY = HZ + LINK['z'], HY + LINK['y']     # -5 · 144.4 손잡이 구멍
-panel(S5, 'frame-s8-pcb', '고개 손잡이 띠 (소8 PCB)', (30, HF - 3.2, LZ), RT, UP, exp=(0, 70, 0), group=G, note='오른쪽 팔 위까지 뻗음')
+panel(S5, 'frame-s8-pcb', '고개 손잡이 띠 (소7 78mm PCB)', (30, HF - 3.2, LZ), RT, UP, exp=(0, 70, 0), group=G, note='오른쪽 팔 위까지 뻗음')
 for x in (25.0, 35.0): fasten_bolt(S5, (x, HF - 3.2, LZ), DN, 3.2, '고개 손잡이 띠 체결', group=G)
 corner(S5, '고개 손잡이', (AR + 0.6, HF - 3.2, LZ), RT, DN, [(4.0, 1.6, True)], [], exp=(10, 60, 0), group=G)
 q0 = arm_at(LINK['r']); q1 = head_at(LINK['z'], LINK['y'], head_deg(0)); RD = (0.0, (q1[1] - q0[1]) / LINK['len'], (q1[0] - q0[0]) / LINK['len'])
-panel(S5, 'frame-s7-pcb', '고개 막대 (소7 PCB)', (AR + 1.6, q0[1] + RD[1] * 10, q0[0] + RD[2] * 10), RD, RT, exp=(30, 0, 0), group=RO, note='구멍 −10과 25 사이 35')
+panel(S5, 'frame-s7-pcb', '고개 막대 (소7 68mm PCB)', (AR + 1.6, q0[1] + RD[1] * 10, q0[0] + RD[2] * 10), RD, RT, exp=(30, 0, 0), group=RO, note='구멍 −10과 25 사이 35')
 hook(S5, '고개 막대 아래 관절 (후크 S35)', (AR + 3.2, q0[1], q0[0]), RT, RO)
 hook(S5, '고개 막대 위 관절 (후크 S35)', (AR + 3.2, q1[1], q1[0]), RT, RO)
 

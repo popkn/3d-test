@@ -9,7 +9,7 @@ export function build() {
   bolts.forEach((b) => root.add(b));
   return {
     object3d: root,
-    labels: [{ name: '소7 [PCB]', sub: 'FR-4 (Epoxy) 1.6T', object: frame, anchor: [68 / 2 - 4, 1.6, 0], off: [60, -60] }],
+    labels: [{ name: '소7 68mm [PCB]', sub: 'FR-4 (Epoxy) 1.6T', object: frame, anchor: [68 / 2 - 4, 1.6, 0], off: [60, -60] }],
     frameWith: bolts,
     handles: { bolts, info: { holes: '11개 (10mm + 5mm 사이 구멍)', use: '프레임 · 보드 연결 막대' } },
   };

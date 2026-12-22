@@ -30,7 +30,7 @@ NAMES = {
     'frame-main-pcb': '프레임 Main PCB 8×12',
     'frame-mid-pcb': '프레임 중 [PCB] 2×8',
     'frame-s4-pcb': '프레임 소4 [PCB]',
-    'frame-s5-pcb': '프레임 소5 [PCB]',
+    'frame-s5-pcb': '프레임 소7 48mm [PCB]',
     'hinge-3x3': '경첩 3×3',
     'l-frame-120-2x2': '프레임 2×2 120도 [L자 · 탭]',
     'l-frame-2x2': '프레임 2×2 [L자]',
@@ -393,13 +393,13 @@ def ck(r, x): return (x, SY + r * s_, SZ + r * c_)
 CD = (0.0, s_, c_)
 add(S4, 'wheel-guide-30-servo', '돌리는 허브 (휠가이드 서보)', (GD + 4, SY, SZ), (8, 30, 30), WHITE, 'disc', '서보 출력축에 끼움', axis=0,
     origin=(GD, SY, SZ), xdir=CD, up=RT, exp=(-46, 0, 0), group=CG_, h='서보 출력축에 끼움')
-panel(S4, 'frame-s5-pcb', '돌리는 막대 (소5 PCB)', ck(10, GD), CD, LT, exp=(-58, 0, 0), group=CG_, note='구멍 30에 미는 막대')
+panel(S4, 'frame-s5-pcb', '돌리는 막대 (소7 48mm PCB)', ck(10, GD), CD, LT, exp=(-58, 0, 0), group=CG_, note='구멍 30에 미는 막대')
 CK_F = GD - 1.6              # -16.0 돌리는 막대 바깥 면
 for r in (-10.0, 10.0): fasten_bolt(S4, ck(r, CK_F), LT, 4.0, '돌리는 막대 체결', bolt_id='bolt-m3x10', group=CG_)
 fasten_tapping(S4, ck(0, CK_F), LT, '서보 축 고정', group=CG_)
 a, e = (CK_F, PIN[1], PIN[0]), (CK_F, TIP[1], TIP[0])
 assert abs(math.dist(a, e) - ROD) < 0.01, math.dist(a, e)
-panel(S4, 'frame-s5-pcb', '미는 막대 (소5 PCB)', tuple((a[i] + e[i]) / 2 for i in range(3)), tuple(e[i] - a[i] for i in range(3)), LT, exp=(-74, 0, 0), group=RG, note='돌리는 막대와 같은 부품', h='양 끝을 후크로 끼움')
+panel(S4, 'frame-s5-pcb', '미는 막대 (소7 48mm PCB)', tuple((a[i] + e[i]) / 2 for i in range(3)), tuple(e[i] - a[i] for i in range(3)), LT, exp=(-74, 0, 0), group=RG, note='돌리는 막대와 같은 부품', h='양 끝을 후크로 끼움')
 hook(S4, '미는 막대 아래 관절 (후크 S35)', (CK_F - 1.6, a[1], a[2]), LT, RG)
 LEG = -19.0                  # 손잡이 다리 바깥 면 x (미는 막대 바깥쪽)
 hook(S4, '미는 막대 위 관절 (후크 S35)', (LEG, e[1], e[2]), LT, RG)

@@ -193,9 +193,9 @@ export async function buildEngine(loadPart, onProgress) {
     push('03', pinCap);
 
     // MOD 04: 커넥팅로드(L1) + 고정 회전축 G 로커 펌프 암(L2) + S후크(2장 밀착) + L자 6×6 3D 크라운 + 체결볼트/돔
-    const rod = push('04', makePart(mods, 'frame-s7-pcb', `실린더 ${tag} 커넥팅로드 (소7 · L1)`,
+    const rod = push('04', makePart(mods, 'frame-s7-pcb', `실린더 ${tag} 커넥팅로드 (소7 68mm · L1)`,
       [0, 0, 0], [1, 0, 0], [0, 0, -1], null, { ax: [0, 0, -1] }).g);
-    const rocker = push('04', makePart(mods, 'frame-s7-pcb', `실린더 ${tag} 고정 회전축 로커 펌프 (소7 · L2)`,
+    const rocker = push('04', makePart(mods, 'frame-s7-pcb', `실린더 ${tag} 고정 회전축 로커 펌프 (소7 68mm · L2)`,
       [0, 0, 0], [1, 0, 0], [0, 0, -1], null, { ax: [0, 0, -1] }).g);
     const hook = push('04', makePart(mods, 's-hook-35', `실린더 ${tag} 손목핀 H (후크 S35 · 2장 밀착)`,
       [0, 0, 0], [1, 0, 0], [0, 0, -1], null, { fastener: true, ax: [0, 0, -1] }).g);
@@ -237,10 +237,10 @@ export async function buildEngine(loadPart, onProgress) {
       // 1) 노란 Ø40 크랭크 회전
       dc.pv.rotation.z = st.crankRad;
 
-      // 2) 커넥팅로드 (소7, L=60, CRANK L1: hole -30 @ P, +30 @ H)
+      // 2) 커넥팅로드 (소7 68mm, L=60, CRANK L1: hole -30 @ P, +30 @ H)
       placeBarV(dc.rod, st.P, st.H, 1, -30, zCrk1);
 
-      // 3) 고정 회전축 로커 펌프 암 (소7, L=50, CRANK L2: hole -25 @ G, +25 @ H)
+      // 3) 고정 회전축 로커 펌프 암 (소7 68mm, L=50, CRANK L2: hole -25 @ G, +25 @ H)
       placeBarV(dc.rocker, st.G, st.H, 2, -25, zCrk1);
 
       // 4) S후크 손목핀 H (머리 전면 zCrk2 - 1.6, 로드+로커 3.20mm 2장 밀착)

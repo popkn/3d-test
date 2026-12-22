@@ -161,7 +161,7 @@ def add_h_pedestal(parts, px, pz, side_x=1, riser=True, riser_len=3, tier=0, sid
     parts.append(part('frame-m6-pcb', f'{name} 판 (중6 PCB)', (cx, base_y, pz), xdir=(1, 0, 0), up=(0, 1, 0)))
 
 def add_h_rail(parts, rx, rz, axis='x', slider_lay=2, side_end=1, tier=0, name='직선 채널 레일'):
-    """실물 PCB 채널 레일(소5 가이드 · tier=0/1/2 서포트 적층 지원)."""
+    """실물 PCB 채널 레일(소7 48mm 가이드 · tier=0/1/2 서포트 적층 지원)."""
     base_y = 51.6 + tier * TIER_STEP
     if axis == 'x':
         p1 = rx + 10 * side_end
@@ -362,7 +362,7 @@ SERVO_GUIDE_SPECS = [
     {'code': 'M02', 'robot': 'servo', 'guide': 'servo', 'guidePart': 'motor-guide', 'motorPart': 'servo-digital',
      'tier': 1, 'short': 'M02 경첩', 'name': '경첩 승강 4절 링크 (썬더 웨지 ±90°)',
      'pinMode': '서보가이드 Hole B (R=10 · ±90° 이내)', 'hooks': 2, 'rig': 'V_WEDGE', 'range': [0, 180], 'rest': 0,
-     'summary': '수평 서보 + 서보가이드 Hole B(±84.7° 안전) → 소8 푸시로드(L=70) → 경첩 판 16° 승강',
+     'summary': '수평 서보 + 서보가이드 Hole B(±84.7° 안전) → 소7 78mm 푸시로드(L=70) → 경첩 판 16° 승강',
      'kin': {'type': 'wedge4', 'PZ': -50, 'PY': 19.6, 'SZ': 0, 'SY': 87.2, 'tabU': 15, 'tabV': 23.6, 'R': 10, 'L': 70, 'restDeg': 0.0, 'maxLift': 16.0, 'linkX': 59.0, 'checkGuide90': True}},
     {'code': 'M03', 'robot': 'servo', 'guide': 'servo', 'guidePart': 'motor-guide', 'motorPart': 'servo-digital',
      'tier': 1, 'short': 'M03 평행', 'name': '평행사변형 수평 유지 (Hole A 가이드라인 고정)',

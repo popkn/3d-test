@@ -798,7 +798,7 @@ function buildSingleRig(spec, mods) {
   const zPos = rig === 'H' ? [0, 0, 1] : [0, 1, 0];
 
   if (stMode === 'motor-guide-opp') {
-    // M04/M05/M06/M08: Hole A 가이드라인 고정 소5(-10..+30, C1=-10) → 서포트 L=10(+20,+30) → 2층 소3(+10..+30, C2=+10)
+    // M04/M05/M06/M08: Hole A 가이드라인 고정 소7 48mm(-10..+30, C1=-10) → 서포트 L=10(+20,+30) → 2층 소3(+10..+30, C2=+10)
     crankPivot.add(
       makePart(mods, 'motor-guide', cpPt(rig, 5.0, -2.8), xPos, outUp).g,
       makePart(mods, 'frame-s5-pcb', cpPt(rig, 10.0, 0.0), xPos, outUp).g,

@@ -32,8 +32,8 @@ NAMES = {
     'frame-mid-pcb': '프레임 중 [PCB] 2×8',
     'frame-s12-pcb': '프레임 소12 [PCB]',
     'frame-s4-pcb': '프레임 소4 [PCB]',
-    'frame-s7-pcb': '프레임 소7 [PCB]',
-    'frame-s8-pcb': '프레임 소8 [PCB]',
+    'frame-s7-pcb': '프레임 소7 68mm [PCB]',
+    'frame-s8-pcb': '프레임 소7 78mm [PCB]',
     'l-frame-120-2x2': '프레임 2×2 120도 [L자 · 탭]',
     'l-frame-2x2': '프레임 2×2 [L자]',
     'motor-frame-3x3': '모터프레임 [3×3]',
@@ -225,7 +225,7 @@ AY = MB + 10.6              # 206.4 날개 축
 CEIL_B = RM_T + 38.0        # 223.8 천장 아랫면
 CEIL_T = CEIL_B + 1.6
 CAP_B = CEIL_T + 31.6       # 257.0 용마루 판 아랫면
-EDGE = CAP_B - 1.6          # 경사가 꺾이는 높이 (용마루 밑에 소8 띠 1.6)
+EDGE = CAP_B - 1.6          # 경사가 꺾이는 높이 (용마루 밑에 소7 78mm 띠 1.6)
 WALL = 29.0                 # 벽 안쪽 면
 HUB = -79.0                 # 날개 휠가이드 앞면 z
 ANG = 45.0                  # 조립 자세에서 날개 각도
@@ -379,7 +379,7 @@ S5 = '05'
 panel(S5, 'frame-main-plastic', '천장 (메인 플라스틱 8×12)', (0, CEIL_B, 0), BK, UP, exp=(0, 10, 0))
 panel(S5, 'battle-i', '용마루 (배틀무기 I)', (0, CAP_B, 5), BK, UP, WHITE, exp=(0, 60, 0))
 for bx in (-10.0, 0.0, 10.0):
-    panel(S5, 'frame-s8-pcb', '용마루 받침 띠 (소8 PCB)', (bx, EDGE, 0), BK, UP, exp=(0, 44, 0), note='용마루와 경사 판이 닿지 않게 1.6 띄움')
+    panel(S5, 'frame-s8-pcb', '용마루 받침 띠 (소7 78mm PCB)', (bx, EDGE, 0), BK, UP, exp=(0, 44, 0), note='용마루와 경사 판이 닿지 않게 1.6 띄움')
 for bz in (-35.0, 35.0):
     add_spacer(S5, (0, CEIL_T, bz), UP, 30, '지붕 기둥', nut_face=(0, CEIL_B, bz), exp=(0, 26, 0))
     fasten_bolt(S5, (0, CAP_B + 1.6, bz), UP, 3.2, '지붕 기둥 체결', nut=False)
@@ -404,8 +404,8 @@ def nv(u): return tuple(-c for c in u)
 add(S6, 'wheel-guide-30-nylon', '날개 휠가이드 (Ø30)', (0, AY, HUB + 4), (30, 30, 8), BLACK, 'disc', '앞 모터 앞축', axis=2,
     origin=(0, AY, HUB), xdir=U1, up=BK, exp=(0, 0, -20), group=ROT, h='모터 축에 끼우고 가운데 볼트 2.6×10')
 fasten_tapping(S6, (0, AY, HUB - 3.2), FR, '날개 축 고정', group=ROT)
-panel(S6, 'frame-s7-pcb', '십자 1 (소7 PCB)', (0, AY, HUB), U1, FR, exp=(0, 0, -34), group=ROT)
-panel(S6, 'frame-s7-pcb', '십자 2 (소7 PCB)', (0, AY, HUB - 1.6), U2, FR, exp=(0, 0, -52), group=ROT, note='십자 1과 직각')
+panel(S6, 'frame-s7-pcb', '십자 1 (소7 68mm PCB)', (0, AY, HUB), U1, FR, exp=(0, 0, -34), group=ROT)
+panel(S6, 'frame-s7-pcb', '십자 2 (소7 68mm PCB)', (0, AY, HUB - 1.6), U2, FR, exp=(0, 0, -52), group=ROT, note='십자 1과 직각')
 for u, rc, z, name in ((U1, 45.0, HUB - 1.6, '1'), (nv(U1), 45.0, HUB - 1.6, '3'), (U2, 35.0, HUB, '2'), (nv(U2), 35.0, HUB, '4')):
     front = rc > 40
     panel(S6, 'frame-m6-pcb', f'날개 팔 {name} (중6 PCB)', R(u, rc, 0, z), u, FR, exp=(0, 0, -60 if front else -40), group=ROT)
@@ -469,9 +469,9 @@ CHANGES = [
     ('축 높이', 'y 205.8', 'y 206.4 (다른 로봇의 모터 받침과 같은 높이)'),
     ('지붕 방 벽', 'x ±40', 'x ±40.6. 모터 귀가 x 40까지 나와서 벽과 L자 사이에 소4 PCB 띠를 끼움'),
     ('날개 팔', '네 개 모두 십자의 구멍 20 · 30', '한 쌍은 휠가이드 바로 앞에 붙고 (구멍 10 · 20 · 30), 다른 한 쌍은 십자 1 앞에 붙음. 틈 없이 겹침'),
-    ('지붕', '경사 아래쪽도 120° L자', '경사는 용마루에 매달고, 용마루를 서포트 30 두 개로 세움 (경사와 천장 구멍이 3 mm 어긋남). 120° L자 4개, 소8 받침 띠 3줄'),
+    ('지붕', '경사 아래쪽도 120° L자', '경사는 용마루에 매달고, 용마루를 서포트 30 두 개로 세움 (경사와 천장 구멍이 3 mm 어긋남). 120° L자 4개, 소7 78mm 받침 띠 3줄'),
     ('문', '옵션 플라스틱 (검정)', '투명 PC 프레임 유리창 (검은 벽에서 보이게)'),
-    ('옆 난간', '소5 PCB', '소4 PCB (발코니 구멍 ±15에 맞음)'),
+    ('옆 난간', '소7 48mm PCB', '소4 PCB (발코니 구멍 ±15에 맞음)'),
 ]
 
 spacers = Counter(int(p['length']) for p in P if p['id'] == 'support-spacer')

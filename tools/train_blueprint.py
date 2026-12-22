@@ -12,7 +12,7 @@ BLACK, WHITE, RED, ORANGE, GRAY, METAL, YELLOW, CLEAR, BLUE, GREEN = '#2b2c30', 
 NAMES = {
     'frame-big-main': '프레임 Big Main PCB', 'frame-main-pcb': '프레임 Main PCB 8×12', 'frame-main-plastic': '프레임 Main 플라스틱', 'frame-half-pcb': '프레임 Half PCB 6×8',
     'frame-m-pcb': '프레임 ㅁ자 [PCB]', 'frame-mid-pcb': '프레임 중 [PCB]', 'frame-m6-pcb': '프레임 중6 [PCB]', 'frame-m16-pcb': '프레임 중16 [PCB]',
-    'frame-s8-pcb': '프레임 소8 [PCB]', 'frame-option-pcb': '프레임 옵션 [PCB]', 'dc-motor-130-rs': 'DC Motor 130rpm [RS]', 'motor-frame-3x3': '모터프레임 [3x3]',
+    'frame-s8-pcb': '프레임 소7 78mm [PCB]', 'frame-option-pcb': '프레임 옵션 [PCB]', 'dc-motor-130-rs': 'DC Motor 130rpm [RS]', 'motor-frame-3x3': '모터프레임 [3x3]',
     'wheel-50-v2': '휠 - Ø50[V2]', 'tire-50': '타이어 - Ø50[V2]', 'shaft-75': '축 75mm[Ø3]', 'axle-guide': '축가이드', 'support-spacer': '서포트',
     'battery-case-4aa': 'AA 배터리케이스 1×4', 'cpu-board-8m': 'CPU Board 8M[12V/S]', 'bt-module': '무선 통신보드 (블루투스 모듈)', 'sensor-touch': '접촉 센서 보드',
     'sensor-ir-tr': '적외선 센서 보드[TR]', 'rgb-led-bright': 'RGB LED 보드[고휘도]', 'buzzer-board-s': 'Buzzer 보드[S]', 'led-board-red-s': 'LED 보드[빨강/S]',
@@ -177,14 +177,14 @@ for i in range(6):
 for sx in (-1, 1):
     add(S4, 'l-frame-2x6', '뒤 난간 기둥 (L자 2×6)', (36 * sx, DY + 92, cz + 82), (8, 58, 10), METAL, note='짐칸 끝벽 뒤')
     add(S4, 'cap-nut-m3', '난간 기둥 머리 (캡너트)', (36 * sx, DY + 124, cz + 82), (6.4, 6, 6.4), GRAY, 'cyl', '', axis=1)
-plate(S4, 'frame-s8-pcb', '뒤 난간 (소8 PCB)', (0, DY + 116, cz + 84), (78, 8, 1.6), BLACK, list(range(0, 80, 10)), [0], 0, 1, '난간 가로대')
+plate(S4, 'frame-s8-pcb', '뒤 난간 (소7 78mm PCB)', (0, DY + 116, cz + 84), (78, 8, 1.6), BLACK, list(range(0, 80, 10)), [0], 0, 1, '난간 가로대')
 
 # ── 05 연결기 (칸 사이 2곳)
 S5 = '05'
 for k, (za, zb) in enumerate(((-200, 0), (0, 200))):
     pa, pb = za + 65, zb - 75
     nm = '앞칸-중간칸' if k == 0 else '중간칸-마지막칸'
-    add(S5, 'frame-s8-pcb', '연결봉 (소8 PCB)', (0, 17.6, (pa - 10 + pb + 10) / 2), (8, 1.6, 78), BLACK, note=f'{nm} · 구멍 2번 = 앞 칸 핀, 9번 = 뒤 칸 핀')
+    add(S5, 'frame-s8-pcb', '연결봉 (소7 78mm PCB)', (0, 17.6, (pa - 10 + pb + 10) / 2), (8, 1.6, 78), BLACK, note=f'{nm} · 구멍 2번 = 앞 칸 핀, 9번 = 뒤 칸 핀')
     add(S5, 's-hook-35', '연결 핀 앞 칸 (후크 S35)', (0, 19.4, pa), (6.5, 7.6, 6.5), YELLOW, 'cyl', f'{nm} · 바닥판 구멍과 연결봉을 돌게 이음', axis=1)
     add(S5, 's-hook-35', '연결 핀 뒤 칸 (후크 S35)', (0, 19.4, pb), (6.5, 7.6, 6.5), YELLOW, 'cyl', nm, axis=1)
 
@@ -211,8 +211,8 @@ STEPS = [
     ('03', '객차 3단 벽', '양옆: 중16 PCB (아래) · ㅁ자 PCB 2장 (창) · 중16 PCB (위). 끝: 중 PCB · ㅁ자 PCB · 중 PCB. 모서리 L자 2×2, 창 안쪽 투명 PC, 아래 벽 바깥에 배틀무기 G 별무늬 띠 4장.', {'bolt-m3x6': 64, 'nut-m3': 64}),
     ('03', '채광창 지붕', '빅 메인 PCB 지붕 위 가운데에 서포트 10 네 개 + 5×13 PCB (채광창). 옆에 투명 PC, 위에 캡너트 환기구 6개.', {'nut-m3': 4, 'bolt-m3x6': 10}),
     ('04', '짐칸', '서포트 25 위에 메인 플라스틱 바닥. 중16 · 중 PCB를 2단으로 둘러 짐칸, 바깥에 L자 2×6 갈빗대 8개, 모서리에 서포트 40 + 캡너트.', {'bolt-m3x6': 52, 'nut-m3': 52}),
-    ('04', '뒤 장식', '뒤 끝벽에 배틀무기 S (방패 문장), 서포트 15 위에 노란 휠가이드 Ø40 (핸드 브레이크 휠), 캐터필러 마디 6개 사다리, L자 2×6 난간 + 소8 PCB + 기둥 머리 캡너트.', {'bolt-m3x6': 14, 'nut-m3': 14, 'bolt-m26x10': 1}),
-    ('05', '연결봉 (2곳)', '소8 PCB의 2번 구멍을 앞 칸 바닥판 뒤 (z +65), 9번 구멍을 뒤 칸 바닥판 앞 (z −75)에 후크 S35로 눌러 끼운다. 칸 사이 42 mm, 연결봉은 좌우로 돈다.', {}),
+    ('04', '뒤 장식', '뒤 끝벽에 배틀무기 S (방패 문장), 서포트 15 위에 노란 휠가이드 Ø40 (핸드 브레이크 휠), 캐터필러 마디 6개 사다리, L자 2×6 난간 + 소7 78mm PCB + 기둥 머리 캡너트.', {'bolt-m3x6': 14, 'nut-m3': 14, 'bolt-m26x10': 1}),
+    ('05', '연결봉 (2곳)', '소7 78mm PCB의 2번 구멍을 앞 칸 바닥판 뒤 (z +65), 9번 구멍을 뒤 칸 바닥판 앞 (z −75)에 후크 S35로 눌러 끼운다. 칸 사이 42 mm, 연결봉은 좌우로 돈다.', {}),
     ('07', '배선 (칸마다)', '칸마다 배터리 → CPU, 블루투스 → CPU UART, 구동 모터 2개 → CPU 모터 커넥터 M1 · M2. 칸 사이에는 전선이 없다.', {}),
 ]
 
@@ -345,7 +345,7 @@ def make_md(all_items):
     a('')
     a('| 내용 | 이 설계에 적용 |')
     a('|---|---|')
-    a('| 칸 사이 연결은 연결봉 · 너클 · 볼-히치 방식이 흔하다 | 소8 PCB 연결봉 + 후크 S35 회전 핀 (양 끝이 돈다) |')
+    a('| 칸 사이 연결은 연결봉 · 너클 · 볼-히치 방식이 흔하다 | 소7 78mm PCB 연결봉 + 후크 S35 회전 핀 (양 끝이 돈다) |')
     a('| 연결봉이 길수록 꺾이는 범위가 커지지만 칸 사이가 멀어진다 | 핀 간격 60 mm, 칸 사이 42 mm로 절충 |')
     a('| 칸마다 힘을 받으면 각 연결부는 자기 칸 무게만 끌면 된다 | 칸마다 모터 2개 → 같은 방향일 때 연결봉이 거의 힘을 안 받음, 엇갈리면 연결봉이 당겨 · 밀려 이상한 움직임이 생긴다 |')
     a('')

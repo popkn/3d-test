@@ -6,7 +6,7 @@
 <rect x="72" y="100" width="458" height="494" fill="url(#g)" stroke="#aab4c3" stroke-dasharray="4 3"/>
 <text x="72.0" y="92.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">정면도 (앞에서)</text>
 <svg x="72" y="100" width="458" height="494" viewBox="72 100 458 494" overflow="hidden">
-<rect x="289.0" y="456.6" width="24.5" height="208.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>꼬리 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="289.0" y="456.6" width="24.5" height="208.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>꼬리 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <circle cx="301.2" cy="468.9" r="9.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>꼬리 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <polygon points="308.9,473.3 301.2,477.8 293.5,473.3 293.5,464.4 301.2,460.0 308.9,464.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>꼬리 체결 (M3 너트) (nut-m3)</title></polygon>
 <rect x="273.0" y="444.3" width="56.5" height="18.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>꼬리 경첩 (경첩 3×3) (hinge-3x3)</title></rect>
@@ -387,7 +387,7 @@
 <rect x="306.8" y="354.7" width="19.6" height="15.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 서보 기둥 끝 (서포트 5) (support-spacer)</title></rect>
 <rect x="276.2" y="342.8" width="19.3" height="23.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>귀 서보 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="306.9" y="342.8" width="19.3" height="23.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>귀 서보 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="111.3" y="273.1" width="205.5" height="4.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 미는 막대 왼 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="111.3" y="273.1" width="205.5" height="4.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 미는 막대 왼 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <rect x="291.6" y="273.4" width="19.3" height="35.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>귀 돌리는 막대 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="292.3" y="290.3" width="17.8" height="7.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>귀 돌리는 막대 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="-73.7" y="750.6" width="46.0" height="19.6" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 앞 다리 겉판 받침 (서포트 15) (support-spacer)</title></rect>
@@ -424,7 +424,7 @@
 <rect x="212.2" y="745.6" width="178.0" height="57.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 배터리 (배터리케이스 AA 4개) (battery-case-4aa)</title></rect>
 <rect x="117.1" y="436.3" width="368.2" height="4.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>등판 앞 (메인 플라스틱 8×12) (frame-main-plastic)</title></rect>
 <rect x="255.2" y="282.9" width="92.1" height="24.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 허브 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
-<rect x="289.0" y="278.0" width="24.5" height="4.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 돌리는 막대 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="289.0" y="278.0" width="24.5" height="4.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 돌리는 막대 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <rect x="289.9" y="272.5" width="22.7" height="36.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>귀 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <rect x="480.2" y="156.5" width="82.9" height="239.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른쪽 귀 (반판 PCB 6×8) (frame-half-pcb)</title></rect>
 <rect x="83.0" y="217.9" width="60.4" height="55.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼쪽 귀 손잡이 (L자 2×2) (l-frame-2x2)</title></rect>
@@ -476,7 +476,7 @@
 <rect x="523.0" y="159.1" width="23.0" height="19.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른쪽 귀 겉판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="55.4" y="343.2" width="23.0" height="19.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왼쪽 귀 겉판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="55.4" y="159.1" width="23.0" height="19.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왼쪽 귀 겉판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="285.5" y="273.1" width="204.4" height="4.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 미는 막대 오른 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="285.5" y="273.1" width="204.4" height="4.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 미는 막대 오른 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <rect x="95.6" y="677.5" width="101.3" height="61.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 앞 구동 모터 M1 (DC 130rpm) (dc-motor-130-rs)</title></rect>
 <rect x="405.6" y="677.5" width="101.3" height="61.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른 앞 구동 모터 M2 (DC 130rpm) (dc-motor-130-rs)</title></rect>
 <rect x="-27.7" y="441.3" width="4.9" height="362.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 앞 다리 (5×13 PCB) (frame-5x13-pcb)</title></rect>
@@ -704,7 +704,7 @@
 <circle cx="286.5" cy="342.3" r="9.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>코 마디 1 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="317.2" cy="342.3" r="9.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>코 마디 1 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <rect x="274.2" y="445.4" width="55.2" height="30.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>코 마디 2 레버 (L자 2×2) (l-frame-2x2)</title></rect>
-<rect x="269.3" y="266.9" width="4.9" height="209.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>코 막대 1 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="269.3" y="266.9" width="4.9" height="209.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>코 막대 1 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <rect x="271.2" y="648.8" width="61.4" height="122.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>코끝 뒤 판 (옵션 플라스틱) (frame-option-plastic)</title></rect>
 <polygon points="294.2,345.1 286.5,349.5 278.8,345.1 278.8,336.2 286.5,331.7 294.2,336.2" fill="none" stroke="#1d2230" stroke-width="0.65"><title>코 마디 1 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="324.9,345.1 317.2,349.5 309.5,345.1 309.5,336.2 317.2,331.7 324.9,336.2" fill="none" stroke="#1d2230" stroke-width="0.65"><title>코 마디 1 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -733,7 +733,7 @@
 <circle cx="317.2" cy="430.8" r="9.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>코 경첩 1 위 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <polygon points="294.2,640.0 286.5,644.4 278.8,640.0 278.8,631.1 286.5,626.6 294.2,631.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>코 마디 3 레버 받침 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="324.9,640.0 317.2,644.4 309.5,640.0 309.5,631.1 317.2,626.6 324.9,631.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>코 마디 3 레버 받침 체결 (M3 너트) (nut-m3)</title></polygon>
-<rect x="334.4" y="446.0" width="4.9" height="145.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>코 막대 2 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="334.4" y="446.0" width="4.9" height="145.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>코 막대 2 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <polygon points="294.2,609.6 286.5,614.1 278.8,609.6 278.8,600.7 286.5,596.3 294.2,600.7" fill="none" stroke="#1d2230" stroke-width="0.65"><title>코 마디 3 레버 받침 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="324.9,609.6 317.2,614.1 309.5,609.6 309.5,600.7 317.2,596.3 324.9,600.7" fill="none" stroke="#1d2230" stroke-width="0.65"><title>코 마디 3 레버 받침 체결 (M3 너트) (nut-m3)</title></polygon>
 <circle cx="286.5" cy="636.2" r="9.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>코 마디 3 레버 받침 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -1455,7 +1455,7 @@
 <polygon points="872.5,270.2 864.8,274.6 857.1,270.2 857.1,261.3 864.8,256.8 872.5,261.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>왼쪽 기둥 묶음 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="1025.9,300.9 1018.2,305.3 1010.5,300.9 1010.5,292.0 1018.2,287.5 1025.9,292.0" fill="none" stroke="#1d2230" stroke-width="0.65"><title>왼쪽 기둥 묶음 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="1025.9,270.2 1018.2,274.6 1010.5,270.2 1010.5,261.3 1018.2,256.8 1025.9,261.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>왼쪽 기둥 묶음 체결 (M3 너트) (nut-m3)</title></polygon>
-<rect x="1142.9" y="273.1" width="90.3" height="4.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 미는 막대 왼 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="1142.9" y="273.1" width="90.3" height="4.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 미는 막대 왼 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <rect x="1021.3" y="614.9" width="55.2" height="55.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>가슴 아래판 받침 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="1023.9" y="605.4" width="19.3" height="23.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>가슴 아래판 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="1024.6" y="618.0" width="17.8" height="7.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>가슴 아래판 받침 체결 (M3 너트) (nut-m3)</title></rect>
@@ -1486,7 +1486,7 @@
 <circle cx="956.8" cy="265.7" r="9.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>코 고정판 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <rect x="867.8" y="253.5" width="178.0" height="55.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>코 고정판 (중6 PCB) (frame-m6-pcb)</title></rect>
 <circle cx="880.1" cy="281.1" r="10.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>막대 1 위 관절 (후크 S35) (s-hook-35)</title></circle>
-<rect x="866.0" y="266.9" width="59.0" height="209.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>코 막대 1 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="866.0" y="266.9" width="59.0" height="209.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>코 막대 1 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <circle cx="910.9" cy="462.6" r="10.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>막대 1 아래 관절 (후크 S35) (s-hook-35)</title></circle>
 <rect x="1039.1" y="370.1" width="19.6" height="61.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 서보 기둥 (서포트 20) (support-spacer)</title></rect>
 <rect x="1040.0" y="441.3" width="17.8" height="7.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>귀 서보 기둥 고정 (M3 너트) (nut-m3)</title></rect>
@@ -1535,7 +1535,7 @@
 <rect x="1005.9" y="431.4" width="239.3" height="4.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 서보 받침 판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
 <rect x="1064.2" y="319.7" width="122.7" height="101.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 서보 OUT2 (서보모터) (servo-digital)</title></rect>
 <rect x="1110.2" y="282.9" width="92.1" height="24.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 허브 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
-<rect x="1051.9" y="278.0" width="208.7" height="4.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 돌리는 막대 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="1051.9" y="278.0" width="208.7" height="4.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 돌리는 막대 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <rect x="1115.9" y="273.4" width="19.3" height="35.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>귀 돌리는 막대 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="1116.7" y="290.3" width="17.8" height="7.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>귀 돌리는 막대 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="1177.3" y="273.4" width="19.3" height="35.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>귀 돌리는 막대 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
@@ -1600,7 +1600,7 @@
 <rect x="886.4" y="551.3" width="71.4" height="123.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>코 마디 3 레버 (옵션 PCB) (frame-option-pcb)</title></rect>
 <circle cx="808.5" cy="472.4" r="10.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>막대 2 위 관절 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="930.7" cy="565.2" r="10.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>막대 2 아래 관절 (후크 S35) (s-hook-35)</title></circle>
-<rect x="779.1" y="446.0" width="181.1" height="145.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>코 막대 2 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="779.1" y="446.0" width="181.1" height="145.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>코 막대 2 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <circle cx="910.8" cy="281.1" r="11.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>코 팔 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></circle>
 <circle cx="921.3" cy="252.2" r="9.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>코 팔 허브 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <circle cx="900.3" cy="309.9" r="9.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>코 팔 허브 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
@@ -1631,7 +1631,7 @@
 <rect x="1055.3" y="618.0" width="17.8" height="7.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>가슴 아래판 받침 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="1011.7" y="648.2" width="23.0" height="19.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>가슴 아래판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="1024.3" y="649.0" width="7.4" height="17.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>가슴 아래판 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="1079.2" y="273.1" width="94.8" height="4.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 미는 막대 오른 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="1079.2" y="273.1" width="94.8" height="4.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 미는 막대 오른 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <circle cx="864.8" cy="296.4" r="9.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>코 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="864.8" cy="265.7" r="9.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>코 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="1018.2" cy="296.4" r="9.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>코 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -2382,7 +2382,7 @@
 <circle cx="408.6" cy="1094.2" r="9.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>몸통 기둥 위 (서포트 40) (support-spacer)</title></circle>
 <circle cx="193.8" cy="1247.6" r="9.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>몸통 기둥 위 (서포트 40) (support-spacer)</title></circle>
 <circle cx="408.6" cy="1247.6" r="9.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>몸통 기둥 위 (서포트 40) (support-spacer)</title></circle>
-<rect x="334.4" y="824.4" width="4.9" height="181.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>코 막대 2 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="334.4" y="824.4" width="4.9" height="181.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>코 막대 2 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <rect x="-7.5" y="1145.8" width="122.7" height="19.6" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 앞 다리 기둥 (서포트 40) (support-spacer)</title></rect>
 <rect x="120.2" y="1146.7" width="7.4" height="17.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>왼 앞 다리 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="-22.8" y="1145.8" width="15.3" height="19.6" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼 앞 다리 기둥 끝 (서포트 5) (support-spacer)</title></rect>
@@ -2578,7 +2578,7 @@
 <rect x="478.6" y="1122.3" width="7.4" height="17.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>귀 경첩 오른 귀 쪽 체결 (M3 너트) (nut-m3)</title></rect>
 <circle cx="255.2" cy="1339.7" r="9.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>등 경사 앞 꺾쇠 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="347.3" cy="1339.7" r="9.7" fill="none" stroke="#1d2230" stroke-width="0.7"><title>등 경사 앞 꺾쇠 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<rect x="269.3" y="911.3" width="4.9" height="59.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>코 막대 1 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="269.3" y="911.3" width="4.9" height="59.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>코 막대 1 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <rect x="276.8" y="922.8" width="19.3" height="23.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>코 마디 1 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="307.5" y="922.8" width="19.3" height="23.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>코 마디 1 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="270.5" y="1109.5" width="61.4" height="122.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 서보 OUT2 (서보모터) (servo-digital)</title></rect>
@@ -2664,7 +2664,7 @@
 <rect x="334.4" y="910.1" width="24.5" height="92.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>코 허브 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
 <rect x="323.9" y="944.8" width="36.2" height="22.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>코 팔 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <rect x="258.6" y="915.5" width="24.5" height="19.9" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>막대 1 위 관절 (후크 S35) (s-hook-35)</title></rect>
-<rect x="289.0" y="1097.3" width="24.5" height="208.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 돌리는 막대 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="289.0" y="1097.3" width="24.5" height="208.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 돌리는 막대 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <circle cx="301.2" cy="1263.0" r="10.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 막대 안쪽 관절 왼 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="301.2" cy="1140.2" r="10.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 막대 안쪽 관절 오른 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="126.9" cy="1203.8" r="10.0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 막대 바깥 관절 왼 (후크 S35) (s-hook-35)</title></circle>
@@ -2673,8 +2673,8 @@
 <rect x="36.8" y="1116.5" width="85.4" height="160.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼쪽 귀 (반판 PCB 6×8) (frame-half-pcb)</title></rect>
 <rect x="482.3" y="1074.3" width="18.4" height="70.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 경첩 오른 (경첩 3×3) (hinge-3x3)</title></rect>
 <rect x="480.2" y="1116.4" width="82.9" height="161.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른쪽 귀 (반판 PCB 6×8) (frame-half-pcb)</title></rect>
-<rect x="111.3" y="1188.3" width="205.5" height="90.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 미는 막대 왼 (소7 PCB) (frame-s7-pcb)</title></rect>
-<rect x="285.5" y="1124.5" width="204.4" height="94.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 미는 막대 오른 (소7 PCB) (frame-s7-pcb)</title></rect>
+<rect x="111.3" y="1188.3" width="205.5" height="90.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 미는 막대 왼 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
+<rect x="285.5" y="1124.5" width="204.4" height="94.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>귀 미는 막대 오른 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <rect x="-17.0" y="1100.0" width="117.9" height="224.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>왼쪽 귀 겉판 (배틀무기 S) (battle-s)</title></rect>
 <rect x="501.6" y="1100.2" width="114.5" height="226.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>오른쪽 귀 겉판 (배틀무기 S) (battle-s)</title></rect>
 <rect x="391.8" y="900.4" width="23.0" height="19.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>코 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>

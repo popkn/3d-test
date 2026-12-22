@@ -98,7 +98,7 @@
 <text x="828.0" y="565.0" font-size="9.2" fill="#1d2230" font-weight="400" text-anchor="start">DC 400rpm × 1 (EX-M1) ← 모터 드라이브 확장 세트(A3)</text>
 <rect x="644" y="582" width="557" height="26" rx="4" fill="#ffffff"/>
 <text x="654.0" y="599.0" font-size="9.6" fill="#1d2230" font-weight="700" text-anchor="start">고각 서보 4절 링크</text>
-<text x="828.0" y="599.0" font-size="9.2" fill="#1d2230" font-weight="400" text-anchor="start">OUT1 서보(y=38) + 크랭크(10) + 소5 링크(30) → 0°~+9.2° (오차 &lt; 0.04 mm)</text>
+<text x="828.0" y="599.0" font-size="9.2" fill="#1d2230" font-weight="400" text-anchor="start">OUT1 서보(y=38) + 크랭크(10) + 소7 48mm 링크(30) → 0°~+9.2° (오차 &lt; 0.04 mm)</text>
 <rect x="644" y="616" width="557" height="26" rx="4" fill="#eef4ff"/>
 <text x="654.0" y="633.0" font-size="9.6" fill="#1d2230" font-weight="700" text-anchor="start">포탑 무게 · 서보 토크</text>
 <text x="828.0" y="633.0" font-size="9.2" fill="#1d2230" font-weight="400" text-anchor="start">포탑 333 g · 무게중심 팔 68 mm → 필요 토크 0.28 kg·cm (여유 14배)</text>
@@ -136,7 +136,7 @@
 <text x="340.0" y="931.0" font-size="9.4" fill="#1d2230" font-weight="400" text-anchor="start">확장 보드 x=[-57.5,-7.5], z=[7.5,57.5] · 구멍 (-55/-15, 15/55) 격자 일치</text>
 <text x="980.0" y="931.0" font-size="9.5" fill="#1f8a50" font-weight="700" text-anchor="start">✔ 충돌 0 · 오차 0.0 mm</text>
 <text x="55.0" y="955.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">고각 4절 링크 기구학 (0°~+9.2°)</text>
-<text x="340.0" y="955.0" font-size="9.4" fill="#1d2230" font-weight="400" text-anchor="start">서보 y=38.0 (L자 2·3번 구멍) · 소5 링크 30 mm · 경첩 날개 실연동</text>
+<text x="340.0" y="955.0" font-size="9.4" fill="#1d2230" font-weight="400" text-anchor="start">서보 y=38.0 (L자 2·3번 구멍) · 소7 48mm 링크 30 mm · 경첩 날개 실연동</text>
 <text x="980.0" y="955.0" font-size="9.5" fill="#1f8a50" font-weight="700" text-anchor="start">✔ 전 구간 오차 &lt; 0.04 mm</text>
 <text x="45.0" y="985.0" font-size="12.2" fill="#c8202b" font-weight="700" text-anchor="start">⑥ 학습 가이드 — 고무줄이 실제로 장전 · 격발되는 4단계 원리</text>
 <rect x="45" y="1001" width="1170" height="36" rx="4" fill="#f7f9fc" stroke="#d9e0ea"/>

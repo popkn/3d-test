@@ -9,7 +9,7 @@ export function build() {
   bolts.forEach((b) => root.add(b));
   return {
     object3d: root,
-    labels: [{ name: '소8 [플라스틱]', sub: 'Plastic 1.6T', object: frame, anchor: [80 / 2 - 4, 1.6, 0], off: [60, -60] }],
+    labels: [{ name: '소7 80mm [플라스틱]', sub: 'Plastic 1.6T', object: frame, anchor: [80 / 2 - 4, 1.6, 0], off: [60, -60] }],
     frameWith: bolts,
     handles: { bolts, info: { holes: '9개 (10mm + 가운데 5mm 사이 구멍)', use: '프레임 · 보드 연결' } },
   };

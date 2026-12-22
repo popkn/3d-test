@@ -27,7 +27,7 @@ NAMES = {
     'frame-mid-plastic': '프레임 중 [플라스틱] 4×9',
     'frame-m6-pcb': '프레임 중6 [PCB]',
     'frame-m16-pcb': '프레임 중16 [PCB]',
-    'frame-s8-pcb': '프레임 소8 [PCB]',
+    'frame-s8-pcb': '프레임 소7 78mm [PCB]',
     'frame-option-plastic': '프레임 옵션 [플라스틱] 2×4',
     'frame-option-pcb': '프레임 옵션 [PCB] 2×4',
     'l-frame-2x2': '프레임 2×2 [L자]',
@@ -538,7 +538,7 @@ for sx, sd in SIDES:
         corner(S6, f'엔진실 {sd} 옆벽 위 받침', (fx, ENG_T, bz), inn, DN, [N, F], [N], exp=(0, 50, 0))
     panel(S6, 'frame-m-pcb', f'엔진실 {sd} 옆벽 (ㅁ자 PCB)', (fx, EY, 50.0), (0, 0, 1), o, exp=(30 * sx, 0, 0), note='통풍구 틀')
     for dy in (-5.0, 5.0):
-        panel(S6, 'frame-s8-pcb', f'엔진실 {sd} 통풍구 살 (소8 PCB)', (fx + 1.6 * sx, EY + dy, 50.0), (0, 0, 1), o, exp=(44 * sx, 0, 0), note='CPU 열이 빠지는 틈')
+        panel(S6, 'frame-s8-pcb', f'엔진실 {sd} 통풍구 살 (소7 78mm PCB)', (fx + 1.6 * sx, EY + dy, 50.0), (0, 0, 1), o, exp=(44 * sx, 0, 0), note='CPU 열이 빠지는 틈')
     # 앞 · 뒤 모서리: 옆벽 · 살 · 앞벽(뒷벽)을 한 번에
     for z, dz, dy, tag in ((ENG_F, -1.0, 5.0, '앞'), (ENG_K, 1.0, -5.0, '뒤')):
         corner(S6, f'엔진실 {sd} {tag} 모서리', (fx, EY + dy, z), (0, 0, -dz), inn, [], [F], exp=(0, 20, 10 * dz))
@@ -590,7 +590,7 @@ for bz in (-65.0, -15.0):
 for bz in (-55.0, -15.0):
     corner(S7, '서보 덮개 위 받침', (HS_X, HS_T, bz), (-1, 0, 0), DN, [N, F], [N], exp=(20, 60, 0))
 panel(S7, 'frame-m-pcb', '서보 덮개 옆 (ㅁ자 PCB)', (HS_X, FEN_T + 19, HS_Z), (0, 0, 1), (1, 0, 0), exp=(50, 40, 0), note='팔 서보를 옆에서 감쌈')
-panel(S7, 'frame-s8-pcb', '서보 덮개 통풍구 살 (소8 PCB)', (HS_X + 1.6, FEN_T + 24, HS_Z), (0, 0, 1), (1, 0, 0), exp=(64, 40, 0), note='서보 열이 빠지는 틈')
+panel(S7, 'frame-s8-pcb', '서보 덮개 통풍구 살 (소7 78mm PCB)', (HS_X + 1.6, FEN_T + 24, HS_Z), (0, 0, 1), (1, 0, 0), exp=(64, 40, 0), note='서보 열이 빠지는 틈')
 for bz in (-75.0, -5.0):
     fasten_bolt(S7, (HS_X + 3.2, FEN_T + 24, bz), (1, 0, 0), 3.2, '서보 덮개 통풍구 살 체결')
 panel(S7, 'frame-mid-pcb', '서보 덮개 지붕 (중프레임 PCB)', (HS_X - 9, HS_T, HS_Z), (0, 0, 1), UP, exp=(20, 80, 0), note='팔이 지나는 자리(x 35 안쪽)는 비움')

@@ -155,9 +155,9 @@
 <rect x="203.5" y="-27.3" width="7.3" height="173.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>지붕 방 왼쪽 벽 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <rect x="581.2" y="-27.3" width="7.3" height="173.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>지붕 방 오른쪽 벽 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <rect x="213.5" y="-34.6" width="364.9" height="7.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>천장 (메인 플라스틱 8×12) (frame-main-plastic)</title></rect>
-<rect x="332.1" y="-178.8" width="36.5" height="7.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소8 PCB) (frame-s8-pcb)</title></rect>
-<rect x="377.8" y="-178.8" width="36.5" height="7.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소8 PCB) (frame-s8-pcb)</title></rect>
-<rect x="423.4" y="-178.8" width="36.5" height="7.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="332.1" y="-178.8" width="36.5" height="7.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
+<rect x="377.8" y="-178.8" width="36.5" height="7.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
+<rect x="423.4" y="-178.8" width="36.5" height="7.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="222.0" y="858.0" width="28.7" height="34.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="223.1" y="879.5" width="26.5" height="10.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="541.3" y="858.0" width="28.7" height="34.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -341,7 +341,7 @@
 <polygon points="262.3,236.1 250.9,242.7 239.4,236.1 239.4,222.8 250.9,216.2 262.3,222.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>날개 3 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="165.6,268.3 154.1,274.9 142.6,268.3 142.6,255.1 154.1,248.5 165.6,255.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>날개 3 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="197.8,300.6 186.3,307.2 174.9,300.6 174.9,287.3 186.3,280.7 197.8,287.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>날개 3 체결 (M3 너트) (nut-m3)</title></polygon>
-<polygon points="273.4,148.8 492.8,-70.5 518.6,-44.7 299.2,174.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 1 (소7 PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="273.4,148.8 492.8,-70.5 518.6,-44.7 299.2,174.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 1 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <polygon points="160.5,-125.3 218.6,-183.4 405.7,3.7 347.6,61.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 팔 2 (중6 PCB) (frame-m6-pcb)</title></polygon>
 <polygon points="386.3,100.4 444.4,42.4 631.5,229.4 573.4,287.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 팔 4 (중6 PCB) (frame-m6-pcb)</title></polygon>
 <circle cx="460.5" cy="-12.5" r="14.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>날개 팔 1 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -360,7 +360,7 @@
 <circle cx="541.1" cy="164.9" r="14.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>날개 4 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="573.4" cy="261.7" r="14.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>날개 4 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="605.7" cy="229.4" r="14.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>날개 4 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<polygon points="273.4,-44.7 299.2,-70.5 518.6,148.8 492.8,174.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 2 (소7 PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="273.4,-44.7 299.2,-70.5 518.6,148.8 492.8,174.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 2 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <polygon points="418.6,-28.6 605.7,-215.7 663.7,-157.6 476.6,29.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 팔 1 (중6 PCB) (frame-m6-pcb)</title></polygon>
 <polygon points="128.3,261.7 315.4,74.6 373.4,132.7 186.3,319.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 팔 3 (중6 PCB) (frame-m6-pcb)</title></polygon>
 <polygon points="-71.7,-286.6 25.1,-383.4 315.4,-93.1 218.6,3.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 2 (배틀무기 I) (battle-i)</title></polygon>
@@ -944,7 +944,7 @@
 <rect x="920.5" y="37.5" width="22.8" height="29.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>축 이음 기둥 (서포트 5) (support-spacer)</title></rect>
 <rect x="897.3" y="38.8" width="10.9" height="26.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>축 이음 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="928.3" y="37.7" width="34.2" height="28.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>축 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="852.1" y="-178.8" width="355.8" height="7.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="852.1" y="-178.8" width="355.8" height="7.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="947.2" y="-192.9" width="28.7" height="52.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>지붕 왼쪽 꺾쇠 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="1129.7" y="-192.9" width="28.7" height="52.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>지붕 왼쪽 꺾쇠 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="943.3" y="-171.5" width="36.5" height="71.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>지붕 왼쪽 꺾쇠 (120도 L자) (l-frame-120-2x2)</title></rect>
@@ -973,7 +973,7 @@
 <rect x="928.3" y="83.3" width="34.2" height="28.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>축 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="756.3" y="-34.6" width="547.4" height="7.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>천장 (메인 플라스틱 8×12) (frame-main-plastic)</title></rect>
 <rect x="847.5" y="-186.1" width="410.5" height="7.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 (배틀무기 I) (battle-i)</title></rect>
-<rect x="852.1" y="-178.8" width="355.8" height="7.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="852.1" y="-178.8" width="355.8" height="7.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="855.8" y="-171.5" width="29.2" height="136.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>지붕 기둥 (서포트 30) (support-spacer)</title></rect>
 <rect x="857.1" y="-27.3" width="26.5" height="10.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>지붕 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="856.0" y="-192.9" width="28.7" height="52.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>지붕 기둥 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
@@ -986,8 +986,8 @@
 <rect x="1084.1" y="-192.9" width="28.7" height="52.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>지붕 오른쪽 꺾쇠 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="669.6" y="-16.4" width="36.5" height="136.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 휠가이드 (Ø30) (wheel-guide-30-nylon)</title></rect>
 <rect x="646.8" y="35.2" width="53.8" height="33.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
-<polygon points="662.4,-70.5 669.6,-70.5 669.6,174.6 662.4,174.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 1 (소7 PCB) (frame-s7-pcb)</title></polygon>
-<polygon points="655.1,-70.5 662.4,-70.5 662.4,174.6 655.1,174.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 2 (소7 PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="662.4,-70.5 669.6,-70.5 669.6,174.6 662.4,174.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 1 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="655.1,-70.5 662.4,-70.5 662.4,174.6 655.1,174.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 2 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="1215.2" y="543.8" width="61.6" height="278.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 보드 (CPU보드 8M) (cpu-board-8m)</title></rect>
 <rect x="648.2" y="69.9" width="52.5" height="28.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 팔 4 휠가이드 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="682.0" y="71.1" width="10.9" height="26.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 팔 4 휠가이드 체결 (M3 너트) (nut-m3)</title></rect>
@@ -1000,7 +1000,7 @@
 <rect x="920.5" y="37.5" width="22.8" height="29.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>축 이음 기둥 (서포트 5) (support-spacer)</title></rect>
 <rect x="897.3" y="38.8" width="10.9" height="26.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>축 이음 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="928.3" y="37.7" width="34.2" height="28.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>축 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="852.1" y="-178.8" width="355.8" height="7.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="852.1" y="-178.8" width="355.8" height="7.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="992.8" y="-192.9" width="28.7" height="52.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>지붕 오른쪽 꺾쇠 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="1084.1" y="-192.9" width="28.7" height="52.5" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>지붕 오른쪽 꺾쇠 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="648.2" y="102.2" width="34.2" height="28.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 팔 4 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -1827,8 +1827,8 @@
 <rect x="336.0" y="756.8" width="28.7" height="34.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>축 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="327.6" y="498.2" width="136.8" height="36.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>날개 휠가이드 (Ø30) (wheel-guide-30-nylon)</title></rect>
 <rect x="379.1" y="475.4" width="33.8" height="53.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
-<polygon points="273.4,490.9 518.6,490.9 518.6,498.2 273.4,498.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 1 (소7 PCB) (frame-s7-pcb)</title></polygon>
-<polygon points="273.4,483.6 518.6,483.6 518.6,490.9 273.4,490.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 2 (소7 PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="273.4,490.9 518.6,490.9 518.6,498.2 273.4,498.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 1 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="273.4,483.6 518.6,483.6 518.6,490.9 273.4,490.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>십자 2 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="309.3" y="589.4" width="36.5" height="127.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="537.4" y="589.4" width="36.5" height="127.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="309.3" y="863.1" width="36.5" height="127.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
@@ -1921,9 +1921,9 @@
 <circle cx="396.0" cy="835.7" r="14.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>지붕 오른쪽 꺾쇠 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <circle cx="441.6" cy="926.9" r="14.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>지붕 오른쪽 꺾쇠 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <circle cx="396.0" cy="926.9" r="14.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>지붕 오른쪽 꺾쇠 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
-<rect x="332.1" y="680.6" width="36.5" height="355.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소8 PCB) (frame-s8-pcb)</title></rect>
-<rect x="377.8" y="680.6" width="36.5" height="355.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소8 PCB) (frame-s8-pcb)</title></rect>
-<rect x="423.4" y="680.6" width="36.5" height="355.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소8 PCB) (frame-s8-pcb)</title></rect>
+<rect x="332.1" y="680.6" width="36.5" height="355.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
+<rect x="377.8" y="680.6" width="36.5" height="355.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
+<rect x="423.4" y="680.6" width="36.5" height="355.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 받침 띠 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="327.6" y="676.1" width="136.8" height="410.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>용마루 (배틀무기 I) (battle-i)</title></rect>
 <rect x="591.3" y="469.4" width="28.7" height="34.2" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 1 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="592.4" y="490.9" width="26.5" height="10.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>날개 1 체결 (M3 너트) (nut-m3)</title></rect>

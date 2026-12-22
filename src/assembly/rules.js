@@ -18,6 +18,9 @@ const NO_SUCH_SIZE = '4×12';
 const FASTENER_IDS = new Set(['bolt-m3x6', 'bolt-m3x10', 'bolt-m26x10', 'nut-m3', 'cap-nut-m3', 's-nut-blue']);
 const BOLT_HOLE_TYPES = new Set(['M3', 'H4.2', 'TAP', 'TAP_M3', 'HEXNUT', 'M3_NUT', 'M26']);
 
+// 규칙 3.5: 소5 · 소7 · 소8은 모두 소7이라 부르고 길이(mm)로 구별한다
+const S7_LENGTH = { 'frame-s5-pcb': 48, 'frame-s7-pcb': 68, 'frame-s8-pcb': 78, 'frame-s5-plastic': 50, 'frame-s8-plastic': 80 };
+
 // 사용자가 갖고 있지 않은 부품 (규칙 3.3.2). 목록에는 있어도 로봇에 쓰지 않는다
 export const NOT_OWNED = new Set(['bt-wireless-board2']);
 
@@ -35,6 +38,10 @@ export function checkRobot(parts, name = '로봇', catalogIds = null) {
       const size = `${a}×${b}`, real = FRAME_SIZE[p.pid];
       if (size === NO_SUCH_SIZE || (real && size !== real)) wrongSize.add(`${p.pid} "${p.name}"${real ? ` → ${real}` : ''}`);
     }
+  }
+  for (const p of parts) {
+    const m = String(p.name || '').match(/(?<![가-힣])소 ?([578])(?!\d)(?: (\d+)mm)?/), len = S7_LENGTH[p.pid];
+    if (m && (m[1] !== '7' || (len && Number(m[2]) !== len))) errors.push(`${name}: "${p.name}" → 소7 ${len || 'OO'}mm로 적기 (규칙 3.5)`);
   }
   for (const w of wrongSize) errors.push(`${name}: 실제와 다른 규격 이름 ${w} (규칙 3.3.3)`);
   const n = (pid) => parts.filter((p) => p.pid === pid).length;

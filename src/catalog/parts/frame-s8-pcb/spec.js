@@ -1,7 +1,7 @@
-// 프레임 소8 [PCB]
+// 프레임 소7 78mm [PCB]
 export default {
   id: 'frame-s8-pcb',
-  name: '프레임 소8 [PCB]',
+  name: '프레임 소7 78mm [PCB]',
   category: 'frame',
   productNo: 129,
   url: 'https://roboroboshop.com/product/detail.html?product_no=129&cate_no=194',
