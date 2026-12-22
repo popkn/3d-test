@@ -193,6 +193,11 @@ const ROBOTS = {
     // 움직임: 상자 1 · 2 · 3을 차례로 1 · 2 · 3층에 쌓는 길 전체 (5 mm 간격) + 빈 포크로 네모 구역 전체 (10 mm 간격, 받침대 비움)
     poses: 'const P=[], T=D.TRACK.arm, B=D.TRACK.box, F=T.f, top=T.h[1], z=(f)=>T.axis[1]-f-B.ahead, far=(n)=>e.setBox(n,B.floor+400*n,z(F[1])); const line=(a,b)=>{ const k=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/5); return Array.from({length:k+1},(_,i)=>[a[0]+(b[0]-a[0])*i/k,a[1]+(b[1]-a[1])*i/k]); }; for(const n of [1,2,3]){ const c=T.carry[n-1], put=(m,s)=>{ for(const k of [1,2,3]) if(k!==n){ if(k<n) e.setBox(k,B.floor+(k-1)*B.layer,z(F[1])); else far(k); } if(s===0) e.setBox(n,B.floor,z(F[0])); if(s===1) e.carryBox(n); if(s===2) e.setBox(n,B.floor+(n-1)*B.layer,z(F[1])); }; for(const [s,a,b] of [[0,[T.h[0],F[0]],[T.carry[0],F[0]]],[1,[T.carry[0],F[0]],[top,F[0]]],[1,[top,F[0]],[top,F[1]]],[1,[top,F[1]],[c,F[1]]],[2,[c,F[1]],[c-T.drop,F[1]]],[2,[c-T.drop,F[1]],[c-T.drop,F[0]]]]) for(const [h,f] of line(a,b)) P.push({label:`${n}번 상자 단계 ${s}, 핀 (${h.toFixed(0)}, ${f.toFixed(0)})`, set:()=>{ e.setPin(h,f); put(n,s); }}); } for(let h=T.h[0];h<top+1;h+=10) for(let f=F[0];f<=F[1];f+=10) P.push({label:`빈 포크 (${h.toFixed(0)}, ${f})`, set:()=>{ e.setPin(Math.min(h,top),f); [1,2,3].forEach(far); }}); return P;',
   },
+  'three-finger-gripper': {
+    mod: '/src/three-finger-gripper/assemble.js', data: '/src/three-finger-gripper/assembly.js', fn: 'buildThreeFingerGripper',
+    // 움직임: 물건을 잡는 길(엄지 → 옆 손가락, 2° 간격) + 물건 없이 엄지 0 ~ 50° × 옆 손가락 (엄지가 40°를 넘으면 벌린 채) + 고정 막대를 단 길
+    poses: 'const P=[], G=D.TRACK.grip, H=D.TRACK.thumb, add=(o,x,t,g)=>P.push({label:`${x?"고정 · ":""}${o?"물건 · ":""}엄지 ${t}°, 옆 ${g}°`, set:()=>{ e.setExperiment(x); e.setObject(o); if(!o) e.pivots.obj.position.y=600; else e.pivots.obj.position.y=D.TRACK.object.at[1]; e.setThumb(t); e.setGrip(g); }}); for(const x of [false,true]){ for(let t=0;t<=H.hold;t+=4) add(true,x,t,G.open); for(let g=G.open;g<=44;g+=2) add(true,x,H.hold,g); for(let g=G.open;g<=(x?G.lockMax:G.max);g+=(x?2:3)) for(const t of (x?[0,30]:[0,10,20,30])) add(false,x,t,g); for(let t=40;t<=H.max;t+=5) add(false,x,t,G.open); } return P;',
+  },
   carousel: {
     mod: '/src/carousel/assemble.js', data: '/src/carousel/assembly.js', fn: 'buildCarousel',
     // 움직임: 15° 간격으로 90° (네 말이 똑같아서 한 바퀴의 모든 자리를 지남) + 판을 평평하게 한 실험
