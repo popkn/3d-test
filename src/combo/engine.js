@@ -396,7 +396,7 @@ export function check(m, { gap = 0.3, stepServo = 3, stepMotor = 6, draft = fals
 // 바퀴에 물린 물체가 미끄러지지 않고 구르는지: 닿은 점에서 바퀴 겉면과 물체의 빠르기(닿는 선 방향)를 견준다
 function rolling(c, sv, info) {
   const { m } = c, dt = 0.004, worst = new Map(), O = m.object, touching = new Set();
-  const box = O.shape === 'box', r0 = O.cap ? O.cap.r : O.r;
+  const box = O.shape === 'box' && !O.cap, r0 = O.cap ? O.cap.r : O.r;
   for (let i = 0; i < 480; i++) {
     const t = m.demo.T * i / 480, f = m.demo.at(t, api(c, sv)), g = m.demo.at(t + dt, api(c, sv));
     if (!f.obj || !g.obj) continue;

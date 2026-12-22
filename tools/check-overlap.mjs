@@ -218,6 +218,11 @@ const ROBOTS = {
     // 움직임: 크랭크축 한 바퀴 (3° 간격), 상자가 온 뒤 승강대 (3° 간격), 문 (3° 간격, 승강대 아래 · 위), 상자가 나가는 길 (20단계), 두 번째 · 세 번째 상자 (10° 간격), 같은 각도 실험 (10° 간격, 상자가 걸리는 구간이라 상자는 뺌)
     poses: 'const P=[]; const T=D.TRACK; const add=(l,o={})=>P.push({label:l, set:()=>{const v={cam:0,sold:0,up:T.lift[0],roll:0,go:0,door:T.door[0],same:false,...o}; e.setSame(v.same); e.setSold(v.sold); e.setCam(v.cam); e.setLift(v.up); e.setRoll(v.roll); e.setDoor(v.door); e.setGo(v.go);}}); for(let c=0;c<360;c+=3) add(`크랭크축 ${c}°`,{cam:c}); for(let u=T.lift[0];u<=T.lift[1];u+=3) add(`승강대 ${u}°`,{cam:200,up:u}); add("승강대 위",{cam:200,up:T.lift[1]}); for(let d=T.door[0];d<=T.door[1];d+=3) for(const u of T.lift) add(`문 ${d}° · 승강대 ${u}°`,{cam:200,up:u,door:d}); for(let k=0;k<=20;k++) add(`나가기 ${k}/20`,{cam:200,up:T.lift[1],door:T.door[1],go:k/20,roll:k*18}); for(const s of [1,2]) for(let c=0;c<360;c+=10) add(`상자 ${s+1} · 크랭크축 ${c}°`,{cam:c,sold:s}); return P;',
   },
+  'bottle-opener': {
+    mod: '/src/bottle-opener/assemble.js', data: '/src/bottle-opener/assembly.js', fn: 'buildBottleOpener',
+    // 움직임: 병 손 (25단계, 뚜껑 손은 벌림), 뚜껑 손 (25단계, 병 손은 잡음. 오므린 바퀴 모터 1이 벌린 턱의 자리를 쓰므로 병 손이 먼저 잡음), 바퀴와 뚜껑 (두 손으로 잡고 10단계), 올리고 미는 축 한 바퀴 (두 손을 벌리고 3° 간격), 캠을 90° 뒤로 단 실험 (반 바퀴)
+    poses: 'const P=[]; const T=D.TRACK; const at=(r,k)=>r[0]+(r[1]-r[0])*k/24; const add=(l,o={})=>P.push({label:l, set:()=>{const v={hand:T.hand[0],jaw:T.jaw[0],spin:0,cam:0,same:false,...o}; e.setSame(v.same); e.setHand(v.hand); e.setJaw(v.jaw); e.setSpin(v.spin); e.setCam(v.cam);}}); for(let b=0;b<25;b++) add(`병 손 ${b}/24`,{jaw:at(T.jaw,b)}); for(let a=0;a<25;a++) add(`뚜껑 손 ${a}/24`,{hand:at(T.hand,a),jaw:T.jaw[1]}); for(let k=0;k<=10;k++) add(`돌리기 ${k}/10`,{hand:T.hand[1],jaw:T.jaw[1],spin:e.off*k/10}); for(let c=0;c<=360;c+=3) add(`올리고 밀기 ${c}°`,{cam:c,spin:e.off}); for(let c=0;c<=180;c+=6) add(`실험 ${c}°`,{cam:c,spin:e.off,same:true}); return P;',
+  },
   carousel: {
     mod: '/src/carousel/assemble.js', data: '/src/carousel/assembly.js', fn: 'buildCarousel',
     // 움직임: 15° 간격으로 90° (네 말이 똑같아서 한 바퀴의 모든 자리를 지남) + 판을 평평하게 한 실험
