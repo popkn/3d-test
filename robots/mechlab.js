@@ -3,7 +3,7 @@ import { buildServoLab, SERVOLAB_PART_IDS } from '../src/servolab/assemble.js';
 import { MECHS, GROUPS } from '../src/servolab/mechs.js';
 import { loadPart } from 'virtual:parts';
 
-export const meta = { id: 'mechlab', name: '서보 메커니즘', mods: GROUPS.length, fnOnly: true };
+export const meta = { id: 'mechlab', name: '손 서보 메커니즘', mods: GROUPS.length, fnOnly: true };
 
 const DOT = { drive: '🔴', carry: '🟡', out: '🔵', guide: '🟢', share: '🟣', fix: '⚪' };
 
@@ -42,8 +42,8 @@ export async function makeAdapter(ctx) {
     pose() {},
     setExplode() {},
     setHidden() {},
-    stepName: () => `서보 1개로 움직이는 메커니즘 ${MECHS.length}종`,
-    stepShort: () => '서보 메커니즘',
+    stepName: () => `손 동작 메커니즘 (서보 1개) ${MECHS.length}종`,
+    stepShort: () => '손 서보 메커니즘',
     modOfStep: () => 0,
     focus: () => f0.box.getCenter(new THREE.Vector3()),
   };
