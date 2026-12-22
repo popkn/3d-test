@@ -7,6 +7,7 @@ import { loadPart } from 'virtual:parts';
 export const meta = { id: 'drawbridge', name: '도개교', mods: 7 };
 
 const B = TRACK.bridge, BOAT = TRACK.boat;
+const STEP = 0.005;         // 움직임을 나누는 시간 (초)
 const RISE_TIME = 1.5;      // 다리가 다 올라가는 시간 (초)
 const EDGE = -31;           // 상판의 앞 가장자리 z (mm). 다리가 덜 올라갔는데 뱃머리가 여기 오면 돛이 걸린다
 const FROM = -215;          // 배가 들어오기 시작하는 자리와 나가서 서는 자리 (배 가운데 z, mm)
@@ -149,6 +150,23 @@ function drawbridgeFn(e) {
     jobs.push(hold(0.3), sail, down);
   }
 
+  // 짧은 시간 dt만큼 남은 동작과 다리를 움직인다. 움직였으면 true
+  function tick(dt) {
+    let moved = false;
+    if (jobs.length) {
+      const done = jobs[0](dt);
+      if (done) jobs.shift();
+      moved = true;
+    }
+    const want = raise ? 1 : 0;
+    if (bridge !== want) {
+      const step = dt / RISE_TIME;
+      bridge = Math.abs(want - bridge) <= step ? want : bridge + Math.sign(want - bridge) * step;
+      moved = true;
+    }
+    return moved;
+  }
+
   return {
     title: '',
     get items() {
@@ -158,7 +176,7 @@ function drawbridgeFn(e) {
         { type: 'toggles', items: [{ id: 'up', label: '다리 올리기' }, { id: 'link', label: '링크 보기' }] },
         { type: 'note', text: SENSORS[v.sensor].note },
         { type: 'bar', id: 'speed', label: '배', col: 'ca', min: 2, max: 10, step: 0.5, fmt: (x) => `1초 ${x} cm` },
-        { type: 'bar', id: 'spare', label: '남는 시간', col: 'cb', min: -1.5, max: 5, step: 0.1, fmt: (x) => (x < 0 ? `${(-x).toFixed(1)}초 늦음` : `${x.toFixed(1)}초`) },
+        { type: 'bar', id: 'spare', label: '남는 시간', col: 'cb', min: -1.5, max: 5, step: 0.1, fmt: (x) => (x < 0 && x > -0.05 ? '조금 늦음' : x < 0 ? `${(-x).toFixed(1)}초 늦음` : `${x.toFixed(1)}초`) },
       ];
     },
     v,
@@ -186,17 +204,9 @@ function drawbridgeFn(e) {
     update(dt) {
       let moved = false;
       if (!on) { on = true; moved = true; }
-      if (jobs.length) {
-        const done = jobs[0](dt);
-        if (done) jobs.shift();
-        moved = true;
-      }
-      const want = raise ? 1 : 0;
-      if (bridge !== want) {
-        const step = dt / RISE_TIME;
-        bridge = Math.abs(want - bridge) <= step ? want : bridge + Math.sign(want - bridge) * step;
-        moved = true;
-      }
+      // 배와 다리의 시간 차이가 0.1초쯤이라, 화면이 느린 폰에서도 결과가 같게 잘게 나눠 움직인다
+      const n = Math.max(1, Math.ceil(dt / STEP)), d = dt / n;
+      for (let i = 0; i < n; i++) if (tick(d)) moved = true;
       if (moved) pose();
       return moved;
     },
