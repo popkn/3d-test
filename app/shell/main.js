@@ -40,7 +40,7 @@ var FCOLORS = [["#e8432a", "빨강"], ["#f2a516", "노랑"], ["#1f8a50", "초록
 // ───────── 저장소 (이름 · 제작자 · 폴더) ─────────
 var ROBOT_DEFS = (await initRobots()).map((r) => ({ id: r.id, name: r.name, level: r.level || 0, mods: r.mods, fnOnly: !!r.fnOnly }));
 var STORE_KEY = "roborobo-home-v2";
-var store = { names: {}, folders: [], inFolder: {}, active: "all", cat: "robot" };
+var store = { names: {}, folders: [], inFolder: {}, active: "all", cat: "robot", level: "1" };
 try {
   const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
   if (raw) store = { ...store, ...raw };
@@ -64,9 +64,14 @@ var folderOf = (r) => store.folders.find((f) => f.id === store.inFolder[r.id]) |
 // 갈래: 완성 로봇(사용하는 로봇) · 메커니즘 연구(기능만 있는 메커니즘 실험판)
 var catOf = (r) => r.fnOnly ? "mech" : "robot";
 var inCat = () => robots.filter((r) => catOf(r) === store.cat);
-var inView = () => store.active === "all" ? inCat() : inCat().filter((r) => store.inFolder[r.id] === store.active);
+// 난이도 탭 (완성 로봇만): 로봇이 있는 난이도만 나온다. 난이도가 없는 로봇(level 0)은 "기타"
+var levelTabs = () => ["all", ...[...new Set(inCat().map((r) => String(r.level)))].sort((a, b) => (+a || 99) - (+b || 99))];
+var levelName = (l) => l === "all" ? "전체" : l === "0" ? "기타" : `난이도 ${l}`;
+var useLevels = () => store.cat === "robot" && levelTabs().length > 2;
+var inView = () => store.active === "all" ? inCat().filter((r) => !useLevels() || store.level === "all" || String(r.level) === store.level) : inCat().filter((r) => store.inFolder[r.id] === store.active);
 var numOf = (r) => String(inCat().indexOf(r) + 1).padStart(2, "0");
 if (store.cat !== "mech") store.cat = "robot";
+if (store.cat === "robot" && !levelTabs().includes(store.level)) store.level = "all";
 if (store.active !== "all" && !store.folders.some((f) => f.id === store.active)) store.active = "all";
 
 var htT = 0;
@@ -78,9 +83,35 @@ function htoast(t) {
   htT = setTimeout(() => el.classList.remove("show"), 1600);
 }
 
+// ───────── 난이도 탭 ─────────
+function renderLevels() {
+  const bar = $("#levbar");
+  bar.hidden = !useLevels();
+  if (bar.hidden) return;
+  // 폴더를 보는 동안은 난이도와 상관없이 폴더 안의 로봇이 다 나온다
+  const on = store.active === "all" ? store.level : "all";
+  bar.innerHTML = '<i class="fpill"></i>' + levelTabs().map((l) => `<button type="button" class="ftab pr" role="tab" data-l="${l}" aria-selected="${l === on}"><span class="fname">${levelName(l)}</span></button>`).join("");
+  movePill(false, bar);
+}
+$("#levbar").addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-l]");
+  if (!b || (b.dataset.l === store.level && store.active === "all")) return;
+  buzz();
+  store.level = b.dataset.l;
+  store.active = "all";
+  persist();
+  $("#levbar").querySelectorAll(".ftab").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+  movePill(true, $("#levbar"));
+  renderFolders(false);
+  renderCards();
+  $("#cards").scrollTop = 0;
+});
+
 // ───────── 폴더 탭 ─────────
-function renderFolders() {
+function renderFolders(levels = true) {
+  if (levels) renderLevels();
   const bar = $("#fbar");
+  bar.hidden = !store.folders.length;   // 폴더가 없으면 "전체" 하나뿐이라 숨긴다
   const tabs = [{ id: "all", name: "전체", n: inCat().length }].concat(store.folders.map((f) => ({ ...f, n: inCat().filter((r) => store.inFolder[r.id] === f.id).length })));
   const tabHTML = (t) => `<button type="button" class="ftab pr" role="tab" data-f="${t.id}" aria-selected="${t.id === store.active}">${t.color ? `<i class="fdot" style="background:${t.color}"></i>` : ""}<span class="fname">${esc(t.name)}</span><span class="fcnt">${t.n}</span></button>`;
   bar.innerHTML = '<i class="fpill"></i>' + tabs.map(tabHTML).join("");
@@ -109,8 +140,8 @@ function renderFolders() {
   }
   $("#folderMenu").hidden = store.active === "all";
 }
-function movePill(anim = true) {
-  const bar = $("#fbar"), pill = bar.querySelector(".fpill"), on = bar.querySelector('.ftab[aria-selected="true"]');
+function movePill(anim = true, bar = $("#fbar")) {
+  const pill = bar.querySelector(".fpill"), on = bar.querySelector('.ftab[aria-selected="true"]');
   if (!pill || !on) return;
   if (!anim) pill.style.transition = "none";
   pill.style.width = `${on.offsetWidth}px`;
@@ -125,6 +156,7 @@ function setActive(id) {
   if (!$("#fbar").querySelector(`[data-f="${id}"]`)) renderFolders();
   else movePill();
   $("#folderMenu").hidden = id === "all";
+  renderLevels();
   renderCards();
 }
 $("#cats").addEventListener("click", (ev) => {
@@ -148,7 +180,7 @@ $("#fbar").addEventListener("click", (ev) => {
 // 카드의 이름 칸: 난이도 · 폴더 · 이름 · 제작자. 난이도는 학습 로봇에만 있다 (robots/index.json의 level)
 function namesHtml(r) {
   const f = store.active === "all" && folderOf(r);
-  return `${r.level ? `<span class="chipf">난이도 ${Number(r.level)}</span>` : ""}${f ? `<span class="chipf"><i style="background:${f.color}"></i>${esc(f.name)}</span>` : ""}
+  return `${r.level && store.active !== "all" ? `<span class="chipf">난이도 ${Number(r.level)}</span>` : ""}${f ? `<span class="chipf"><i style="background:${f.color}"></i>${esc(f.name)}</span>` : ""}
       <b class="rname">${esc(r.name)}</b>${r.maker ? `<span class="maker">${esc(r.maker)}</span>` : ""}`;
 }
 
@@ -162,18 +194,18 @@ function renderCards() {
     const f = store.folders.find((x) => x.id === store.active);
     empty.innerHTML = `<div class="eic">${I.box}</div><b>‘${esc(f?.name || "")}’ 폴더가 비어 있어요</b><p>로봇을 담으면 여기에서 바로 조립을 볼 수 있어요.</p><button type="button" class="primary pr" id="fillFolder">${I.plus}로봇 담기</button>`;
   }
-  box2.innerHTML = list.map((r, i) => {
-    const num = numOf(r);
-    return `<article class="card" data-id="${r.id}" style="animation-delay:${i * 35}ms">
-  <button type="button" class="cmain pr" data-open="${r.id}" aria-label="${esc(r.name)} 열기">
-    <span class="cimg"><img alt="" decoding="async" loading="lazy" data-thumb="${r.id}"><span class="cidx">${num}</span></span>
+  const card = (r) => `<article class="card" data-id="${r.id}">
+  <button type="button" class="cmain" data-open="${r.id}" aria-label="${esc(r.name)} 열기">
+    <span class="cimg"><img alt="" decoding="async" loading="lazy" data-thumb="${r.id}"></span>
     <span class="names">${namesHtml(r)}</span>
-    <span class="cgo" aria-hidden="true">${I.play}</span>
   </button>
-  <div class="mini"><button type="button" class="ibtn pr" data-edit="${r.id}" aria-label="${esc(r.name)} 정보 수정">${I.edit}</button>
-    <button type="button" class="ibtn pr dl" data-dl="${r.id}" aria-label="${esc(r.name)} 조립 보기 HTML 내려받기">${I.download}</button></div>
+  <button type="button" class="cmore pr" data-edit="${r.id}" aria-label="${esc(r.name)} 이름 · 폴더 · 내려받기"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
 </article>`;
-  }).join("");
+  // "전체"에서는 난이도별로 묶어서 보여 준다
+  const grouped = store.active === "all" && useLevels() && store.level === "all";
+  box2.innerHTML = grouped
+    ? levelTabs().slice(1).map((l) => `<h2 class="clv">${levelName(l)}</h2>` + list.filter((r) => String(r.level) === l).map(card).join("")).join("")
+    : list.map(card).join("");
   box2.querySelectorAll("img[data-thumb]").forEach(loadThumb);
 }
 // 완성 사진: 앱 안 기본본 → GitHub main. 둘 다 없으면 사진 칸을 비워 둔다
@@ -185,11 +217,8 @@ function loadThumb(img) {
   img.src = urls[0];
 }
 document.getElementById("home").addEventListener("click", (ev) => {
-  const o = ev.target.closest("[data-open]"), mv = ev.target.closest("[data-move]"), ed = ev.target.closest("[data-edit]"), dl = ev.target.closest("[data-dl]");
-  if (dl) {
-    buzz();
-    downloadRobot(robots.find((r) => r.id === dl.dataset.dl), dl);
-  } else if (o) {
+  const o = ev.target.closest("[data-open]"), mv = ev.target.closest("[data-move]"), ed = ev.target.closest("[data-edit]");
+  if (o) {
     buzz();
     openedFromHome = true;
     location.hash = o.dataset.open;
@@ -212,6 +241,7 @@ function editRobotSheet(r) {
     ${field("name", "로봇 이름", r.name, 30, "예: 하늘 독수리")}
     ${field("maker", "제작자", r.maker, 20, "만든 사람 이름")}
     <div class="field">폴더<div class="fchips" role="radiogroup" aria-label="폴더">${chip("", "없음")}${store.folders.map((f) => chip(f.id, esc(f.name), f.color)).join("")}<button type="button" class="fchip add" data-newf>+ 새 폴더</button></div></div>
+    <button type="button" class="ghost pr dlrow" data-dlsheet>${I.download}조립 보기 파일로 내려받기</button>
     <div class="two"><button type="button" class="ghost pr" data-close>취소</button><button type="submit" class="solid pr" data-need="name">저장</button></div>`, (fd) => {
     const before = store.inFolder[r.id] || "";
     r.name = String(fd.get("name")).trim() || r.name;
@@ -233,6 +263,10 @@ function editRobotSheet(r) {
       buzz();
       folder = c.dataset.f;
       sh.querySelectorAll(".fchip:not(.add)").forEach((x) => x.setAttribute("aria-checked", String(x === c)));
+    } else if (ev.target.closest("[data-dlsheet]")) {
+      buzz();
+      closeSheet();
+      downloadRobot(r);
     } else if (ev.target.closest("[data-newf]")) {
       buzz();
       closeSheet();
