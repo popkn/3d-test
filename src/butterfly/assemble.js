@@ -164,6 +164,14 @@ export async function buildButterfly(loadPart, onProgress, { merge = false } = {
   const guide = createGuideLines(items.length, 0xef4444, 0.55);
   root.add(guide.object);
 
+  // 실험: 오른쪽 미는 막대를 소7에서 소8로 바꾼다. 아래 후크는 그대로, 위 후크는 늘어난 만큼 옮긴다
+  const EXP_WING = { ...WING, R: { ...WING.R, len: WING.expLenR } };
+  const rodPlate = items.find((it) => it.a.group === 'rodR' && it.a.id === 'frame-s7-pcb');
+  const rodTopHook = items.filter((it) => it.a.group === 'rodR' && it.a.id === 's-hook-35').sort((a, b) => b.a.o[1] - a.a.o[1])[0];
+  const rodGrow = new THREE.Vector3(...rodPlate.a.xdir).multiplyScalar(WING.expLenR - WING.R.len);
+  const shortRod = rodPlate.h.children[0];
+  let longRod = null, experiment = false;
+
   let explode = 0, boltsPref = true, guidesOn = true;
   let wingDeg = WING.minDeg, wheelDist = [0, 0];
   const hidden = {};
@@ -174,8 +182,8 @@ export async function buildButterfly(loadPart, onProgress, { merge = false } = {
 
   // 날개 서보 각도 (°, 0 = 폄, 28 = 접음). TRACK.wing의 범위 안으로 자른다
   function setWings(deg) {
-    wingDeg = Math.max(WING.minDeg, Math.min(WING.maxDeg, deg));
-    const s = solveWing(wingDeg, WING);
+    wingDeg = Math.max(WING.minDeg, Math.min(experiment ? WING.expMaxDeg : WING.maxDeg, deg));
+    const s = solveWing(wingDeg, experiment ? EXP_WING : WING);
     const a = (wingDeg - WING.minDeg) * DEG;
     pivots.crank.rotation.z = a;
     for (const [k, sx] of [['R', 1], ['L', -1]]) {
@@ -188,6 +196,22 @@ export async function buildButterfly(loadPart, onProgress, { merge = false } = {
     if (wingServo?.hub?.userData?.spin) wingServo.hub.userData.spin.rotation.y = -a;
     moved();
     return wingDeg;
+  }
+
+  // 실험 켜기 · 끄기. 켜면 오른쪽 날개만 더 올라가고, 서보는 TRACK.wing.expMaxDeg까지만 돈다
+  function setExperiment(on) {
+    if (!!on === experiment) return;
+    experiment = !!on;
+    if (experiment && !longRod) {
+      longRod = mods['frame-s8-pcb'].build().object3d;
+      hideDemo(longRod);
+      longRod.position.x += rodGrow.length() / 2;
+    }
+    rodPlate.h.remove(experiment ? shortRod : longRod);
+    rodPlate.h.add(experiment ? longRod : shortRod);
+    rodTopHook.p0.addScaledVector(rodGrow, experiment ? 1 : -1);
+    setWings(wingDeg);
+    applyPose();
   }
 
   // 바퀴: dl · dr = 왼쪽 · 오른쪽이 굴러간 거리(mm, + = 앞 −Z로)
@@ -235,13 +259,13 @@ export async function buildButterfly(loadPart, onProgress, { merge = false } = {
   function showBolts(on) { boltsPref = !!on; applyPose(); }
   function setGuides(on) { guidesOn = !!on; applyPose(); }
   function setHidden(sheet, hide) { hidden[sheet] = !!hide; applyPose(); }
-  function reset() { explode = 0; setWings(WING.minDeg); setWheels(0, 0); applyPose(); }
+  function reset() { explode = 0; setExperiment(false); setWings(WING.minDeg); setWheels(0, 0); applyPose(); }
 
   reset();
   return {
     root, groups, order, pivots,
-    setWings, setWheels, setExplode, showBolts, setGuides, setHidden, reset,
-    getWings: () => wingDeg, getWingOpen: () => { const s = solveWing(wingDeg, WING); return { R: s.R.open, L: s.L.open }; },
+    setWings, setExperiment, setWheels, setExplode, showBolts, setGuides, setHidden, reset,
+    getWings: () => wingDeg, getWingOpen: () => { const s = solveWing(wingDeg, experiment ? EXP_WING : WING); return { R: s.R.open, L: s.L.open }; },
     getWheels: () => [...wheelDist],
     count: ASSEMBLY.length,
   };
