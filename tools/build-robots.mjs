@@ -24,6 +24,7 @@ const ROBOTS = {
   penguin: async () => (await imp('src/penguin/assembly.js')).default.map((a) => a.id),
   windmill: async () => (await imp('src/windmill/assembly.js')).default.map((a) => a.id),
   helicopter: async () => (await imp('src/helicopter/assembly.js')).default.map((a) => a.id),
+  puppy: async () => (await imp('src/puppy/assembly.js')).default.map((a) => a.id),
   train: async () => {
     const { A } = (await imp('src/train/tree.js')).buildTrainTree();
     return [...A.parts.map((p) => p.pid), ...A.fastens.flatMap((f) => [f.item, f.nut]).filter(Boolean)];
