@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T07:15:55.000Z",
+  "updated": "2026-12-22T07:17:55.000Z",
   "robots": [
     {
       "id": "bot",
@@ -180,6 +180,15 @@
       "version": "bdf221c325",
       "size": 219398,
       "parts": 40
+    },
+    {
+      "id": "caterpillar",
+      "name": "애벌레 로봇",
+      "mods": 8,
+      "file": "caterpillar.js",
+      "version": "45cdb2ba04",
+      "size": 201381,
+      "parts": 30
     },
     {
       "id": "train",
