@@ -1,39 +1,33 @@
 import * as THREE from 'three';
-import { buildMechLab, SERVO_PART_IDS } from '../src/mechlab/assemble.js';
-import { GUIDES, TIERS_BY_GUIDE, MECH_BY_CODE } from '../src/mechlab/catalog.js';
-import { principleText } from '../src/mechlab/principle.js';
-import { partBounds } from './lib.js';
+import { buildServoLab, SERVOLAB_PART_IDS } from '../src/servolab/assemble.js';
+import { MECHS, GROUPS } from '../src/servolab/mechs.js';
 import { loadPart } from 'virtual:parts';
 
-export const meta = { id: 'mechlab', name: '서보 메커니즘', mods: 5, fnOnly: true };
+export const meta = { id: 'mechlab', name: '서보 메커니즘', mods: GROUPS.length, fnOnly: true };
+
+const DOT = { drive: '🔴', carry: '🟡', out: '🔵', guide: '🟢', share: '🟣', fix: '⚪' };
 
 export async function makeAdapter(ctx) {
-  const lab = await buildMechLab(loadPart, ctx.onProgress, {
-    filter: (sp) => sp.robot === 'servo',
-    partIds: SERVO_PART_IDS,
-    initialCode: 'M01',
-  });
-  lab.setPrinciple(true);
+  const lab = await buildServoLab(loadPart, ctx.onProgress);
+  const first = MECHS[0];
+  lab.select(first.code);
   lab.root.updateMatrixWorld(true);
-  const full = partBounds(lab.rigs.M01.root);
-
-  const state = {
-    guide: 'servo',
-    tier: '1',
-    code: 'M01',
-    deg: MECH_BY_CODE.M01.rest,
-    auto: true,
-    slow: false,
-    why: true,   // 원리 보기 (색 · 번호 · 화살표)
+  const f0 = lab.frame();
+  const state = { group: first.group, code: first.code, turn: 0, auto: true, slow: false, why: true };
+  let m = first, phase = 0;
+  const reframe = () => { if (ctx?.view) { const f = lab.frame(); ctx.view.frame(f.box, f.opts); } };
+  // 서보 각도는 0°에서 시작하는 값으로 보여 준다 (rev: 각도가 줄어드는 쪽이 앞으로 가는 메커니즘)
+  const toDeg = (turn) => (m.rev ? m.range[1] - turn : m.range[0] + turn);
+  const apply = (turn, dir) => { state.turn = turn; lab.setAngle(toDeg(turn), m.rev ? -dir : dir); };
+  const pick = (code) => {
+    m = lab.select(code);
+    state.code = code;
+    state.group = m.group;
+    phase = 0;
+    apply(0, 1);
+    reframe();
   };
-
-  const frameFor = (code) => {
-    const sp = MECH_BY_CODE[code];
-    if (state.why) return lab.rigs[code].principle.frame();   // 원리 보기: 움직이는 부분을 크게
-    const box = partBounds(lab.rigs[code].root);
-    const dir = sp.rig === 'H' ? [0.15, 1.35, 0.95] : sp.rig === 'V_WEDGE' ? [1.05, 0.55, -0.7] : [0.35, 0.35, -1.25];
-    return { box, opts: { dir, fit: 1.25, minDist: 20 } };
-  };
+  apply(0, 1);
 
   const ad = {
     root: lab.root,
@@ -41,122 +35,59 @@ export async function makeAdapter(ctx) {
     rate: 1,
     hasBolts: false,
     fnOnly: true,
-    frameOpts: frameFor('M01').opts,
-    full: frameFor('M01').box,
-    count: lab.count,
-    mods: TIERS_BY_GUIDE.servo.map((t) => ({ no: `★${t.tier}`, name: t.title, short: t.label })),
+    frameOpts: f0.opts,
+    full: f0.box,
+    count: MECHS.length,
+    mods: GROUPS.map((g, i) => ({ no: String(i + 1), name: g.name, short: g.name })),
     pose() {},
     setExplode() {},
     setHidden() {},
-    stepName: () => '서보 메커니즘 전용 (서보 가이드 15종 · 휠 가이드 15종)',
+    stepName: () => `서보 1개로 움직이는 메커니즘 ${MECHS.length}종`,
     stepShort: () => '서보 메커니즘',
     modOfStep: () => 0,
-    focus: () => full.getCenter(new THREE.Vector3()),
+    focus: () => f0.box.getCenter(new THREE.Vector3()),
   };
 
-  let phase = 0;
-
-  const tiersNow = () => TIERS_BY_GUIDE[state.guide] || TIERS_BY_GUIDE.servo;
-
-  const selectCode = (code) => {
-    state.code = code;
-    const sp = lab.select(code);
-    state.deg = sp.rest;
-    phase = 0;
-    if (ctx?.view) {
-      const f = frameFor(code);
-      ctx.view.frame(f.box, f.opts);
-    }
-  };
-
-  const buildItems = () => {
-    const tiers = tiersNow();
-    const tierObj = tiers.find((t) => String(t.tier) === state.tier) || tiers[0];
-    const sp = MECH_BY_CODE[state.code];
-    return [
-      { type: 'seg', id: 'guide', label: '가이드', wide: true, options: GUIDES.map((g) => [g.id, g.label]) },
-      { type: 'seg', id: 'tier', label: '난이도', wide: true, options: tiers.map((t) => [String(t.tier), t.label]) },
-      { type: 'seg', id: 'code', label: '코드', wide: true, options: tierObj.codes.map((c) => [c, MECH_BY_CODE[c].short]) },
-      ...(state.why ? [{ type: 'note', text: principleText(MECH_BY_CODE[state.code]) }] : []),
-      { type: 'toggles', items: [{ id: 'auto', label: '자동 왕복' }, { id: 'slow', label: '슬로우' }, { id: 'why', label: '원리 보기' }] },
-      { type: 'bar', id: 'deg', label: '서보 각도', min: sp.range[0], max: sp.range[1], step: 1, fmt: (x) => `${Math.round(x)}°` },
-    ];
-  };
-
-  const fn = {
-    get title() {
-      const sp = MECH_BY_CODE[state.code];
-      return `${sp.code} · ${sp.name}`;
-    },
+  ad.fn = {
+    get title() { return m.name; },
     get items() {
-      return buildItems();
+      const span = m.range[1] - m.range[0];
+      return [
+        { type: 'seg', id: 'group', label: '종류', wide: true, options: GROUPS.map((g) => [g.id, g.name]) },
+        { type: 'seg', id: 'code', label: '메커니즘', wide: true, options: MECHS.filter((x) => x.group === state.group).map((x) => [x.code, x.short]) },
+        { type: 'note', text: state.why ? m.steps.map((s, i) => `${DOT[s.role]} ${i + 1}. ${s.text}`).join(' → ') : m.use },
+        { type: 'toggles', items: [{ id: 'auto', label: '자동 왕복' }, { id: 'slow', label: '슬로우' }, { id: 'why', label: '원리 보기' }] },
+        { type: 'bar', id: 'turn', label: '서보 각도', min: 0, max: span, step: 1, fmt: (x) => `${Math.round(x)}°` },
+      ];
     },
     v: state,
     live: state,
     set(id, val) {
-      if (id === 'guide') {
-        if (state.guide === val) return;
-        state.guide = val;
-        state.tier = '1';
-        selectCode(tiersNow()[0].codes[0]);
+      if (id === 'group') {
+        if (val !== state.group) pick(MECHS.find((x) => x.group === val).code);
         return 'rebuild';
       }
-      if (id === 'tier') {
-        state.tier = String(val);
-        const tierObj = tiersNow().find((t) => String(t.tier) === state.tier) || tiersNow()[0];
-        selectCode(tierObj.codes[0]);
-        return 'rebuild';
-      }
-      if (id === 'code') {
-        selectCode(val);
-        return 'rebuild';
-      }
-      if (id === 'deg') {
+      if (id === 'code') { pick(val); return 'rebuild'; }
+      if (id === 'turn') {
         state.auto = false;
-        const dir = Number(val) < state.deg ? -1 : 1;
-        state.deg = Number(val);
-        lab.setAngle(state.deg, dir);
+        apply(Number(val), Number(val) < state.turn ? -1 : 1);
         return;
       }
       state[id] = val;
-      if (id === 'why') {
-        lab.setPrinciple(!!val);
-        if (ctx?.view) {
-          const f = frameFor(state.code);
-          ctx.view.frame(f.box, f.opts);
-        }
-        return 'rebuild';
-      }
+      if (id === 'why') { lab.setPrinciple(!!val); reframe(); return 'rebuild'; }
     },
     update(dt) {
       if (!state.auto) return false;
-      const sp = MECH_BY_CODE[state.code];
-      const [lo, hi] = sp.range;
-      phase += dt * (state.slow ? 0.55 : 1.75);
-      state.deg = lo + (0.5 - 0.5 * Math.cos(phase)) * (hi - lo);
-      lab.setAngle(state.deg, Math.sin(phase) < 0 ? -1 : 1);
+      phase += dt * (state.slow ? 0.5 : 1.5);
+      apply((0.5 - 0.5 * Math.cos(phase)) * (m.range[1] - m.range[0]), Math.sin(phase) < 0 ? -1 : 1);
       return true;
     },
     stats() {
-      const { spec, deg, res } = lab.getActive();
-      return [
-        ['코드', `${spec.code} (★${spec.tier})`],
-        ['S후크', `${spec.hooks}개`],
-        ['서보', `${deg.toFixed(0)}°`],
-        [res?.statLabel || '출력', res?.statVal || '-'],
-        ['오차', `${(res?.err ?? 0).toFixed(3)} mm`, 'ok'],
-      ];
+      const { last } = lab.getActive();
+      return [['서보', `${state.turn.toFixed(0)}°`], ...(last?.stat || []), ['쓰임', m.use]];
     },
     busy: () => state.auto,
-    exit() {
-      state.guide = 'servo';
-      state.tier = '1';
-      state.auto = true;
-      state.slow = false;
-      selectCode('M01');
-    },
+    exit() { state.auto = true; state.slow = false; pick(first.code); },
   };
-
-  ad.fn = fn;
   return ad;
 }
