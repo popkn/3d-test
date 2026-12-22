@@ -308,7 +308,7 @@ def make_overall():
     tw = lambda t, k: sum(k if ord(ch) > 0x1100 else k * 0.62 for ch in t)
     lw = max([34 + tw(f'{t}  · 부품 {len(sheet_parts(g)) if g else 0}개', 10.5) for t, g in SHEET_INFO.values()] + [tw('• ' + t, 10) for t in OVERALL_NOTES])
     W = max(m * 2 + vw_f + 60 + vw_s, m + vw_t + 40 + lw + 34)
-    H = 100 + vh_f + 72 + vh_t + 44
+    H = 100 + vh_f + 72 + max(vh_t, 34 + 20 * len(SHEET_INFO) + 15 * len(OVERALL_NOTES)) + 44
     sv = Svg(W, H)
     title_block(sv, '00', '전체 조립도', f'폭 {W_:.0f} × 높이 {H_:.0f} × 길이 {L_:.0f} mm · 부품 {sum(bom.values())}개 · 색 점선 = 파트 도면 번호')
     def pb(b): dx, dy = (b[1] - b[0]) * 0.03, (b[3] - b[2]) * 0.06; return (b[0] - dx, b[1] + dx, b[2] - dy, b[3] + dy)
