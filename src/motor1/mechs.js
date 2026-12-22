@@ -174,7 +174,6 @@ export const MECHS = [
     supports: [{"id":"sup","part":"frame-s7-pcb","at":[55,55],"dir":[0,-1],"posts":[0,20]},{"id":"sup2","part":"frame-s5-pcb","at":[75,-45],"dir":[0,1],"posts":[0,10]}],
   },
 ];
-export const GROUPS = [['A', '기본 움직임'], ['B', '손 움직임']];
 export const BY_CODE = Object.fromEntries(MECHS.map((m) => [m.code, m]));
 // 겹침 검사(tools/check-overlap.mjs)에서 끼워지는 짝: 후크 ↔ 막대, 휠가이드 ↔ 모터 축. 후크와 다른 막대 사이는 tools/check-motor1.mjs가 본다.
 export const TRACK = {
