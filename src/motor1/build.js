@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { MECHS as ONE } from './mechs.js';
 import { MULTI } from './multi.js';
 import { mergeStatic } from '../assembly/merge.js';
-import { BARS, DISC, MOTOR_POSTS, PITCH, R, barEnds, barLen, benchesOf, lvlY, motorPt, motorsOf, onBench, pinLvl, pinOf, realAngles, solve } from './engine.js';
+import { BARS, DISC, MOTOR_POSTS, PITCH, R, barEnds, camPosts, barLen, benchesOf, lvlY, motorPt, motorsOf, onBench, pinLvl, pinOf, realAngles, solve } from './engine.js';
 
 // 모터 1~6개 메커니즘을 실제 부품 모델로 조립하고, 힘의 종류마다 색을 칠한다. 위치 · 층은 engine.js 검사와 같은 값을 쓴다.
 export const FORCE = {
@@ -25,7 +25,7 @@ export const period = (play) => [1, 2, 4].find((k) => play.rate.every((x) => Num
 
 export const PART_IDS = [
   'frame-big-main', ...Object.keys(BARS), 'dc-motor-130-rs', 'wheel-guide-30-nylon', 'support-spacer',
-  's-hook-35', 's-nut-blue', 'bolt-m3x6', 'bolt-m3x10', 'bolt-m26x10', 'nut-m3',
+  's-hook-35', 's-nut-blue', 'bolt-m3x6', 'bolt-m3x10', 'bolt-m26x10', 'nut-m3', 'wheel-guide-40-yellow',
 ];
 const FAST = /^(bolt|nut|s-nut|s-hook)/;
 
@@ -53,7 +53,7 @@ function badge(no, color) {
   return s;
 }
 
-function buildOne(spec, mods, merge = true) {
+export function buildOne(spec, mods, merge = true) {
   const root = new THREE.Group();
   const holders = [];   // 겹침 검사(tools/check-motor1.mjs)용 부품 목록
   // up: 부품의 위쪽 방향(+1 위 / −1 아래), rot: Y축 둘레 각
@@ -84,6 +84,7 @@ function buildOne(spec, mods, merge = true) {
   const benches = benchesOf(spec), motors = motorsOf(spec), used = [];
   for (const m of motors) for (const [d, e] of MOTOR_POSTS) used.push(motorPt(spec.ground[m.s], m.dir, d, e));
   for (const s of spec.supports) for (const d of s.posts) used.push([s.at[0] + s.dir[0] * d, s.at[1] + s.dir[1] * d]);
+  for (const r of spec.rails || []) for (const x of r.gates) for (const h of r.posts || [0, 15]) used.push([x, r.z - r.side * 7.5 + r.side * h]);
   for (const [bx, bz] of benches) {
     for (const x of [-75, 75]) for (const z of [-55, 55]) {
       put(root, 'support-spacer', '벤치 다리 (서포트 5)', [bx + x, 0, bz + z], { len: 5 });
@@ -96,6 +97,7 @@ function buildOne(spec, mods, merge = true) {
       const free = (dx ? [-45, 45, -35, 35, -25, 25, -15, 15, -5, 5] : [-65, 65, -55, 55, -45, 45, -35, 35, -25, 25, -15, 15, -5, 5])
         .filter((v) => [0, 10, 20].every((d) => onBench(spec, at(v, d)) && used.every((u) => Math.hypot(u[0] - at(v, d)[0], u[1] - at(v, d)[1]) > 7.5)));
       for (const v of [free.find((x) => x < 0), free.find((x) => x > 0)]) {
+        used.push(at(v, 0), at(v, 10), at(v, 20));   // 네 장이 만나는 곳에서 잇는 막대끼리 겹치지 않게
         barAt(root, 'frame-s3-pcb', '바닥판 잇는 막대 (소3)', at(v, 0), [dx, dz], 6.6, 'join');
         for (const d of [0, 10]) {
           const [x, z] = at(v, d);
@@ -137,6 +139,22 @@ function buildOne(spec, mods, merge = true) {
       put(root, 'nut-m3', '레일 너트', [x, lvlY(1) + 6.6, q], { own: 'rail' });
     }
   }
+  // 레일 여러 줄 (engine.js spec.rails): 받침 막대의 posts 구멍에 기둥, 0 · 15 구멍에 벽, 벽 위에 덮개
+  for (const { z, side, gates, posts = [0, 15] } of spec.rails || []) for (const x of gates) {
+    const z0 = z - side * 7.5;
+    barAt(root, 'frame-s7-pcb', '레일 받침', [x, z0], [0, side], lvlY(0), 'rail');
+    barAt(root, 'frame-s7-pcb', '레일 덮개', [x, z0], [0, side], lvlY(1) + 5, 'rail');
+    for (const h of posts) {
+      post(x, z0 + side * h, 'rail');
+      if (h !== 0 && h !== 15) put(root, 'nut-m3', '레일 기둥 너트', [x, lvlY(1), z0 + side * h], { own: 'rail' });
+    }
+    for (const h of [0, 15]) {
+      const q = z0 + side * h;
+      if (!posts.includes(h)) put(root, 'bolt-m3x6', '레일 벽 볼트', [x, lvlY(0) + 6, q], { up: -1, own: 'rail' });
+      put(root, 'support-spacer', '레일 벽 (서포트 5)', [x, lvlY(1), q], { len: 5, own: 'rail' });
+      put(root, 'nut-m3', '레일 너트', [x, lvlY(1) + 6.6, q], { own: 'rail' });
+    }
+  }
   const statics = [...root.children];
 
   // 크랭크: 원판 + 소4 막대 + 가운데 볼트 + M3 볼트 2 + 핀(서포트 5) + 핀 끝 S너트
@@ -146,12 +164,29 @@ function buildOne(spec, mods, merge = true) {
     root.add(crank);
     const nPin = spec.bars.filter((b) => pinOf(b).includes(m.c)).length;
     put(crank, 'wheel-guide-30-nylon', '휠가이드 Ø30', [0, DISC - 0.3, 0], { up: -1, own });
+    if (m.cam) {
+      // 편심 캠: 원판 구멍 2곳에 서포트 5 (아래 너트) → 그 위에 큰 원판 Ø40 (허브는 위로) + 볼트
+      put(crank, 'bolt-m26x10', '가운데 볼트', [0, DISC - 10, 0], { own });
+      for (const [x, z] of camPosts(m.cam.at)) {
+        put(crank, 'support-spacer', '원판 받침 (서포트 5)', [x, DISC + 5, z], { up: -1, len: 5, own });
+        put(crank, 'nut-m3', '원판 받침 너트', [x, 47.8, z], { own });
+        put(crank, 'bolt-m3x6', '편심 볼트', [x, DISC + 2, z], { own });
+      }
+      put(crank, 'wheel-guide-40-yellow', '편심 원판 (휠가이드 Ø40)', [m.cam.at[0], DISC + 7.7, m.cam.at[1]], { up: -1, own });
+      return crank;
+    }
     barAt(crank, 'frame-s4-pcb', '크랭크 막대 (소4)', [-10, 0], [1, 0], DISC, own);
     if (m.tall) barAt(crank, 'frame-s4-pcb', '크랭크 막대 둘째 장 (소4)', [-10, 0], [1, 0], DISC + 1.6, own);
     put(crank, 'bolt-m26x10', '가운데 볼트', [0, DISC + 1.6 + up - 10, 0], { own });
     for (const d of [-10, 10]) {
       put(crank, 'bolt-m3x10', '크랭크 볼트', [d, DISC + 1.6 + up - 10, 0], { own });
       put(crank, 'nut-m3', '크랭크 너트', [d, 47.8, 0], { own });
+    }
+    if (m.slotPin) {
+      // 홈에 넣는 핀: 긴 서포트를 수나사가 아래로 가게 세우고 크랭크 막대 밑에서 너트 (머리 위는 매끈)
+      put(crank, 'support-spacer', `크랭크 핀 (서포트 ${m.slotPin})`, [R, DISC + 1.6 + up + m.slotPin, 0], { up: -1, len: m.slotPin, own });
+      put(crank, 'nut-m3', '핀 아래 너트', [R, DISC - 2.4, 0], { own });
+      return crank;
     }
     put(crank, m.tall ? 'bolt-m3x10' : 'bolt-m3x6', '핀 볼트', [R, DISC + (m.tall ? 10 : 6), 0], { up: -1, own });
     put(crank, 'support-spacer', '크랭크 핀 (서포트 5)', [R, DISC + 1.6 + up, 0], { len: 5, own });
@@ -161,6 +196,11 @@ function buildOne(spec, mods, merge = true) {
 
   const bars = spec.bars.map((b) => ({ b, g: put(root, b.part, b.name || b.id, [0, 0, 0], { own: b.id }) }));
   const hooks = spec.hooks.map((h) => ({ h, g: put(root, 's-hook-35', `후크 ${h.p}`, [0, 0, 0], { own: h.join.join('+') }) }));
+  // 볼트 + 너트로 조인 곳 (engine.js spec.bolts): 머리는 위 막대 위, 너트는 아래 막대 밑
+  const bolts = (spec.bolts || []).map((b) => {
+    const [up, low] = b.join.map((id) => spec.bars.find((x) => x.id === id).lvl), own = b.join.join('+');
+    return { b, head: put(root, 'bolt-m3x6', `볼트 ${b.p}`, [0, 0, 0], { own }), nut: put(root, 'nut-m3', `너트 ${b.p}`, [0, 0, 0], { own }), y: [lvlY(up) + 1.6 - 6, lvlY(low) - 2.4] };
+  });
 
   // ── 색 · 번호 · 화살표 ──
   const swaps = [];
@@ -236,6 +276,7 @@ function buildOne(spec, mods, merge = true) {
       g.rotation.y = -Math.atan2(q[1] - p[1], q[0] - p[0]);
     }
     for (const { h, g } of hooks) g.position.set(pts[h.p][0], lvlY(h.lvl) + 1.6, pts[h.p][1]);
+    for (const { b, head, nut, y } of bolts) { head.position.set(pts[b.p][0], y[0], pts[b.p][1]); nut.position.set(pts[b.p][0], y[1], pts[b.p][1]); }
     const S0 = spec.ground[motors[0].s];
     for (const { s, bar } of numbers) {
       let p = bar ? null : S0;
@@ -300,24 +341,26 @@ function buildOne(spec, mods, merge = true) {
   return { root, holders, statics, setAngle, setPlay, setColor, frame, setDegs: (degs) => { play = { rate: degs.map(() => 0), phase: degs }; setAngle(0); } };
 }
 
-export async function buildMotor1(loadPart, onProgress) {
+// list: 보여 줄 메커니즘 목록 (기본은 손 모터 메커니즘, 다른 화면은 그 화면의 목록을 넘긴다)
+export async function buildMotor1(loadPart, onProgress, list = MECHS) {
+  const byCode = list === MECHS ? BY_CODE : Object.fromEntries(list.map((m) => [m.code, m]));
   const mods = {};
   for (let i = 0; i < PART_IDS.length; i++) { mods[PART_IDS[i]] = await loadPart(PART_IDS[i]); onProgress?.((i + 1) / PART_IDS.length); }
   const root = new THREE.Group(), rigs = {};
   let code = null, colored = true;
   const rig = (c) => {
-    if (!rigs[c]) { rigs[c] = buildOne(BY_CODE[c], mods); root.add(rigs[c].root); }
+    if (!rigs[c]) { rigs[c] = buildOne(byCode[c], mods); root.add(rigs[c].root); }
     return rigs[c];
   };
   function select(c) {
     code = c;
     rig(c).setColor(colored);
     for (const [k, r] of Object.entries(rigs)) r.root.visible = k === c;
-    return BY_CODE[c];
+    return byCode[c];
   }
-  select(MECHS[0].code);
+  select(list[0].code);
   return {
-    root, rig, select, count: MECHS.length,
+    root, rig, select, count: list.length,
     setPlay: (id) => rigs[code].setPlay(id),
     setAngle: (deg, dir) => rigs[code].setAngle(deg, dir),
     setColor: (on) => { colored = on; rigs[code].setColor(on); },
@@ -326,15 +369,16 @@ export async function buildMotor1(loadPart, onProgress) {
 }
 
 // tools/check-overlap.mjs motor-<코드> 용: 한 종류만 만든다
-export async function buildCheck(loadPart, code) {
+export const buildCheck = (loadPart, code) => buildCheckSpec(loadPart, BY_CODE[code]);
+export async function buildCheckSpec(loadPart, spec) {
   const mods = {};
   for (const id of PART_IDS) mods[id] = await loadPart(id);
-  const r = buildOne(BY_CODE[code], mods, false);
+  const r = buildOne(spec, mods, false);
   // 모터 각의 짝을 고르게 흩어 n개 (모터가 여러 개면 모든 짝이 너무 많다)
-  const count = motorsOf(BY_CODE[code]).length;
+  const count = motorsOf(spec).length;
   const samples = (n) => Array.from({ length: n }, (_, k) => {
     const v = [0.7548777, 0.5698403, 0.4301597, 0.3247180, 0.8191725, 0.6710436].slice(0, count).map((q) => ((k * q) % 1) * 360);
-    return BY_CODE[code].sync ? v.map(() => v[0]) : v;
+    return spec.sync ? v.map(() => v[0]) : v;
   });
   return { root: r.root, order: { all: r.holders }, setAngle: r.setAngle, setDegs: r.setDegs, samples, reset: () => r.setAngle(0) };
 }
