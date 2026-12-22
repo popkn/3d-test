@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T08:01:48.000Z",
+  "updated": "2026-12-22T08:10:01.000Z",
   "robots": [
     {
       "id": "bot",
@@ -310,6 +310,16 @@
       "version": "a2333f2968",
       "size": 220570,
       "parts": 27
+    },
+    {
+      "id": "motormech",
+      "name": "모터 메커니즘",
+      "mods": 6,
+      "fnOnly": true,
+      "file": "motormech.js",
+      "version": "61a7cf2d03",
+      "size": 119073,
+      "parts": 33
     },
     {
       "id": "servomech",
