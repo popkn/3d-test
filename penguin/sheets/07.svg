@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 860" width="1260" height="860" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="832" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">펭귄 로봇 · 도면 07</text>
+<text x="220.0" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">날개 움직임 · 무게중심</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">서보 -15° ~ +45° · 서보 1개로 두 날개</text>
+<text x="60.0" y="96.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">① 뒤에서 본 날개: 빨강 = 돌리는 막대, 초록 = 미는 막대, 파랑 = 날개 (서보가 돌면 두 날개가 함께 올라감)</text>
+<rect x="155.0" y="165.0" width="150.0" height="200.0" fill="#eef2f7" stroke="#9aa3b0"/>
+<line x1="236.5" y1="203.4" x2="223.5" y2="251.6" stroke="#c8202b" stroke-width="7" stroke-linecap="round"/>
+<line x1="156.9" y1="192.7" x2="112.4" y2="333.3" stroke="#2f6fd0" stroke-width="6" stroke-linecap="round"/>
+<line x1="236.5" y1="203.4" x2="165.2" y2="226.8" stroke="#2fae67" stroke-width="5" stroke-linecap="round"/>
+<line x1="165.2" y1="226.8" x2="147.8" y2="221.3" stroke="#8a94a3" stroke-width="4" stroke-linecap="round"/>
+<circle cx="152.5" cy="190.0" r="5" fill="#1d2230"/>
+<line x1="303.1" y1="192.6" x2="345.5" y2="333.9" stroke="#2f6fd0" stroke-width="6" stroke-linecap="round"/>
+<line x1="223.5" y1="251.6" x2="294.2" y2="226.6" stroke="#2fae67" stroke-width="5" stroke-linecap="round"/>
+<line x1="294.2" y1="226.6" x2="311.7" y2="221.4" stroke="#8a94a3" stroke-width="4" stroke-linecap="round"/>
+<circle cx="307.5" cy="190.0" r="5" fill="#1d2230"/>
+<text x="230.0" y="470.0" font-size="11" fill="#1d2230" font-weight="700" text-anchor="middle">서보 -15° · 오른 날개 18° · 왼 날개 17°</text>
+<rect x="555.0" y="165.0" width="150.0" height="200.0" fill="#eef2f7" stroke="#9aa3b0"/>
+<line x1="623.5" y1="203.4" x2="636.5" y2="251.6" stroke="#c8202b" stroke-width="7" stroke-linecap="round"/>
+<line x1="555.8" y1="193.9" x2="469.4" y2="313.5" stroke="#2f6fd0" stroke-width="6" stroke-linecap="round"/>
+<line x1="623.5" y1="203.4" x2="553.0" y2="228.9" stroke="#2fae67" stroke-width="5" stroke-linecap="round"/>
+<line x1="553.0" y1="228.9" x2="538.2" y2="218.3" stroke="#8a94a3" stroke-width="4" stroke-linecap="round"/>
+<circle cx="552.5" cy="190.0" r="5" fill="#1d2230"/>
+<line x1="704.3" y1="194.0" x2="793.7" y2="311.3" stroke="#2f6fd0" stroke-width="6" stroke-linecap="round"/>
+<line x1="636.5" y1="251.6" x2="708.0" y2="228.9" stroke="#2fae67" stroke-width="5" stroke-linecap="round"/>
+<line x1="708.0" y1="228.9" x2="722.5" y2="217.9" stroke="#8a94a3" stroke-width="4" stroke-linecap="round"/>
+<circle cx="707.5" cy="190.0" r="5" fill="#1d2230"/>
+<text x="630.0" y="470.0" font-size="11" fill="#1d2230" font-weight="700" text-anchor="middle">서보 +15° · 오른 날개 36° · 왼 날개 37°</text>
+<rect x="955.0" y="165.0" width="150.0" height="200.0" fill="#eef2f7" stroke="#9aa3b0"/>
+<line x1="1012.3" y1="209.8" x2="1047.7" y2="245.2" stroke="#c8202b" stroke-width="7" stroke-linecap="round"/>
+<line x1="954.2" y1="194.9" x2="831.1" y2="276.1" stroke="#2f6fd0" stroke-width="6" stroke-linecap="round"/>
+<line x1="1012.3" y1="209.8" x2="939.2" y2="226.6" stroke="#2fae67" stroke-width="5" stroke-linecap="round"/>
+<line x1="939.2" y1="226.6" x2="929.2" y2="211.4" stroke="#8a94a3" stroke-width="4" stroke-linecap="round"/>
+<circle cx="952.5" cy="190.0" r="5" fill="#1d2230"/>
+<line x1="1105.7" y1="194.8" x2="1228.0" y2="277.4" stroke="#2f6fd0" stroke-width="6" stroke-linecap="round"/>
+<line x1="1047.7" y1="245.2" x2="1120.4" y2="226.8" stroke="#2fae67" stroke-width="5" stroke-linecap="round"/>
+<line x1="1120.4" y1="226.8" x2="1130.6" y2="211.6" stroke="#8a94a3" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1107.5" cy="190.0" r="5" fill="#1d2230"/>
+<text x="1030.0" y="470.0" font-size="11" fill="#1d2230" font-weight="700" text-anchor="middle">서보 +45° · 오른 날개 57° · 왼 날개 56°</text>
+<text x="60.0" y="520.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">② 서보 각도와 날개 각도 (0° = 몸에 붙음)</text>
+<text x="70.0" y="542.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">서보 -15°: 오른 18° · 왼 17°</text>
+<text x="70.0" y="560.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">서보 -5°: 오른 23° · 왼 24°</text>
+<text x="70.0" y="578.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">서보 +5°: 오른 29° · 왼 31°</text>
+<text x="70.0" y="596.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">서보 +15°: 오른 36° · 왼 37°</text>
+<text x="70.0" y="614.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">서보 +25°: 오른 43° · 왼 44°</text>
+<text x="70.0" y="632.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">서보 +35°: 오른 50° · 왼 50°</text>
+<text x="70.0" y="650.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">서보 +45°: 오른 57° · 왼 56°</text>
+<text x="60.0" y="680.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">③ 무게중심</text>
+<text x="70.0" y="702.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">(y 95, z -19) mm · 앞 23° · 뒤 40° · 옆 42°까지 기울어도 넘어지지 않음</text>
+<text x="70.0" y="720.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">키가 크므로 바퀴 속도는 60% 안쪽, 출발과 정지는 부드럽게</text></svg>
