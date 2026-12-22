@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1010" width="1260" height="1010" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="982" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">걷는 거북이 로봇 · 도면 08</text>
+<text x="262.7" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · 양축 DC 130 × 1 · 서보 1 · 센서 0 · 1179 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0.1 · 0.7 기본 차체</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">메인 PCB 2장 + 중프레임 PCB 이음 4볼트</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.1 · 2.5 모터</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">양축 DC 130 × 1 (M1 걷기) · 서보 × 1 (OUT1 고개)</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개 (블루투스는 조종용)</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">크랭크 0° ~ 360° × 고개 -10° ~ +18°: check-overlap --sweep</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">1179 g (기준 1300 g 이하)</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게중심</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">앞뒤 -0.1 mm (기준 -15 ~ +5) · 좌우 +0.0 mm (기준 ±5)</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 고개 서보 힘</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">수평에서 445 g·cm (서보 4000)</text>
+<rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 전선</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D 전선 없음 (포트 배정표만)</text>
+<text x="50.0" y="377.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="391" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="406.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="406.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="406.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="413" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="417" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="428.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
+<text x="160.0" y="428.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">걷기 모터 (DC 130rpm 양축)</text>
+<text x="520.0" y="428.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">좌우 크랭크를 함께 돌림</text>
+<rect x="58" y="441" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="452.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="452.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">고개 서보 (Digital)</text>
+<text x="520.0" y="452.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">-10° (숙임) ~ +18° (듦), 조립 자세 0°</text>
+<rect x="50" y="461" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="465" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="476.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="476.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="476.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">등껍질 1단 아래 · 스마트폰 조종</text>
+<rect x="58" y="489" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="500.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="500.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 1 (6V)</text>
+<text x="520.0" y="500.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">차체 위 가운데 뒤 (전압 스위치 6V)</text>
+<text x="50.0" y="533.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="549" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="564.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">다리 안내대 · 이전: 기둥이 x 41, u ±25 · ±65</text>
+<text x="60.0" y="579.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 바깥 x 59로 옮겨 L자를 안쪽으로 뒤집고 u ±25 · ±75. 원래 자리는 뒷다리 후크 · 로커와 부딪힘</text>
+<text x="60.0" y="602.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">안내 띠 · 이전: 가운데를 지나는 긴 띠 1장</text>
+<text x="60.0" y="617.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 앞 · 뒤로 나눈 중6 PCB 2장. 가운데는 크랭크 핀이 도는 자리라 비움</text>
+<rect x="50" y="625" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="640.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">다리 층 · 이전: 옆판 바깥 면 x 27.6</text>
+<text x="60.0" y="655.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 다리 전체를 바깥으로 3 mm. 옆판과 걸이 L자가 1 mm 겹쳐서 옆판을 L자 바깥에 붙임. 링크 길이와 고정점은 그대로</text>
+<text x="60.0" y="678.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">조립 자세 · 이전: 오른쪽 크랭크 0°</text>
+<text x="60.0" y="693.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 오른쪽 90°, 왼쪽 270°. 네 다리가 벌어져 볼트를 조이기 쉬움</text>
+<rect x="50" y="701" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="716.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">배터리 · 이전: 가로</text>
+<text x="60.0" y="731.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 앞뒤로 길게, 뒤로 30 mm. 귀 구멍이 이음 판 · 받침 판에 맞음</text>
+<text x="60.0" y="754.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">고개 서보 · 이전: L자 2×2 + 옵션 PCB 받침, 축 v 51.2</text>
+<text x="60.0" y="769.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 모터프레임 3×3 두 개로 차체에 바로, 축 v 59.6. 서보 귀가 L자 바닥과 부딪힘</text>
+<rect x="50" y="777" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="792.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">고개 범위 · 이전: -5° ~ +20°</text>
+<text x="60.0" y="807.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: -10° ~ +18°. 20°에서 휠가이드가 차체와 여유가 없음</text>
+<text x="60.0" y="830.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">등껍질 · 이전: 1단 기둥 35 · 2단 25 · 3단 10</text>
+<text x="60.0" y="845.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 1단 기둥 40, 2단은 CPU를 지나는 5 + 20, 꼭대기 5. 2단 옆면이 1단 경사까지 내려와 둥글게 이어짐</text>
+<rect x="50" y="853" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="868.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">2단 · CPU 자리 · 이전: 가운데</text>
+<text x="60.0" y="883.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 10 mm 뒤로. 머리가 무거워 무게중심이 앞으로 가던 것을 되돌림</text>
+<text x="60.0" y="906.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">뒤 처마 · 꼬리 · 이전: 처마 1줄, 짧은 꼬리</text>
+<text x="60.0" y="921.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 처마 2줄, 80 mm 꼬리. 무게중심을 가운데로 당기는 균형추 역할</text>
+<rect x="50" y="929" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="944.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">다리 살 · 이전: 기둥 2개만</text>
+<text x="60.0" y="959.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 두 기둥 사이에 옵션 플라스틱을 끼워 굵고 단단하게</text></svg>

@@ -38,6 +38,11 @@ const ROBOTS = {
     // 움직임: 코 전 범위(2° 간격) × 귀 양 끝, 귀 전 범위(3° 간격) × 코 아래 · 가운데 · 위, 실험 모드 코 전 범위(2° 간격) × 귀 최대
     poses: 'const P=[]; const C={minDeg:-70, maxDeg:0, expMinDeg:-60, ...D.TRACK.trunk}, E={minDeg:-15, maxDeg:45, ...D.TRACK.ear}; const add=(t,a,x)=>P.push({label:`${x?"실험 모드 · ":""}코 ${t}° · 귀 ${a}°`, set:()=>{e.setExperiment(x); e.setTrunk(t); e.setEars(a);}}); for(let t=C.minDeg; t<=C.maxDeg; t+=2) for(const a of [E.minDeg,E.maxDeg]) add(t,a,false); for(let a=E.minDeg; a<=E.maxDeg; a+=3) for(const t of [C.minDeg,(C.minDeg+C.maxDeg)/2,C.maxDeg]) add(t,a,false); for(let t=C.expMinDeg; t<=C.maxDeg; t+=2) add(t,E.maxDeg,true); return P;',
   },
+  turtle: {
+    mod: '/src/turtle/assemble.js', data: '/src/turtle/assembly.js', fn: 'buildTurtle',
+    // 움직임: 크랭크 한 바퀴(5° 간격, 고개 0° · 박자 180°), 박자 90° · 0°(15° 간격), 고개 전 범위(5° 간격 + 끝) × 크랭크 0 · 90 · 180 · 270°
+    poses: 'const P=[]; const H={restDeg:0, minDeg:-5, maxDeg:20, ...D.TRACK.head}; const add=(d,w,h)=>P.push({label:`박자 ${d}° · 크랭크 ${w}° · 고개 ${h}°`, set:()=>{e.setPhase(d); e.setWalk(w); e.setHead(h);}}); for(let w=0; w<360; w+=5) add(180,w,H.restDeg); for(const d of [90,0]) for(let w=0; w<360; w+=15) add(d,w,H.restDeg); const hs=[]; for(let h=H.minDeg; h<H.maxDeg; h+=5) hs.push(h); hs.push(H.maxDeg); for(const h of hs) for(const w of [0,90,180,270]) add(180,w,h); return P;',
+  },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
     // 움직임: 팔 전 범위(5° 간격) × 버킷(그 팔 각의 최소 ~ 90°, 15° 간격 + 양 끝), 실험 모드 팔 전 범위 × 같은 버킷, 궤도 0 · 2.5 · 5 · 7.5 mm
