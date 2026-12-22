@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 960" width="1300" height="960" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1272" height="932" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1272" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">짐 쌓는 로봇 팔 · 도면 07</text>
+<text x="254.5" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">3층까지 쌓기 · 곧게 올리기 실험</text>
+<text x="1272.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">두 서보를 함께 움직여야 곧은 길이 나온다</text>
+<text x="40.0" y="96.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">① 옆에서 본 순서 (오른쪽 = 앞). 주황 = 서보 1, 파랑 = 서보 2와 긴 막대, 노랑 = 팔뚝, 초록 = 나란한 막대</text>
+<line x1="309.5" y1="337.0" x2="90.5" y2="337.0" stroke="#5b6474" stroke-width="4" stroke-linecap="round"/>
+<line x1="309.5" y1="280.7" x2="164.1" y2="280.7" stroke="#1d2230" stroke-width="4" stroke-linecap="round"/>
+<line x1="307.6" y1="335.5" x2="307.6" y2="280.7" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round"/>
+<line x1="166.0" y1="335.5" x2="166.0" y2="280.7" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round"/>
+<line x1="264.4" y1="280.7" x2="264.4" y2="266.9" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="236.8" y1="280.7" x2="236.8" y2="266.9" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="268.1" y1="266.9" x2="233.1" y2="266.9" stroke="#7a5c2e" stroke-width="5" stroke-linecap="round"/>
+<line x1="264.4" y1="265.4" x2="264.4" y2="251.6" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="236.8" y1="265.4" x2="236.8" y2="251.6" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="268.1" y1="251.6" x2="233.1" y2="251.6" stroke="#7a5c2e" stroke-width="5" stroke-linecap="round"/>
+<line x1="218.4" y1="280.7" x2="218.4" y2="266.9" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="190.8" y1="280.7" x2="190.8" y2="266.9" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="222.1" y1="266.9" x2="187.1" y2="266.9" stroke="#7a5c2e" stroke-width="5" stroke-linecap="round"/>
+<line x1="126.4" y1="262.8" x2="100.2" y2="225.0" stroke="#d9542b" stroke-width="9" stroke-linecap="round"/>
+<line x1="126.4" y1="299.6" x2="89.7" y2="297.2" stroke="#2f6fd6" stroke-width="9" stroke-linecap="round"/>
+<line x1="89.7" y1="297.2" x2="64.2" y2="189.8" stroke="#2f6fd6" stroke-width="6" stroke-linecap="round"/>
+<line x1="154.0" y1="253.6" x2="127.8" y2="215.8" stroke="#2fae67" stroke-width="6" stroke-linecap="round"/>
+<line x1="100.2" y1="225.0" x2="100.2" y2="179.0" stroke="#7a8496" stroke-width="9" stroke-linecap="round"/>
+<line x1="100.2" y1="215.8" x2="127.8" y2="215.8" stroke="#7a8496" stroke-width="7" stroke-linecap="round"/>
+<line x1="64.2" y1="189.8" x2="163.2" y2="210.8" stroke="#e0a800" stroke-width="8" stroke-linecap="round"/>
+<line x1="100.2" y1="179.0" x2="163.2" y2="192.4" stroke="#2fae67" stroke-width="6" stroke-linecap="round"/>
+<line x1="170.6" y1="188.7" x2="170.6" y2="269.7" stroke="#5b6474" stroke-width="9" stroke-linecap="round"/>
+<line x1="170.6" y1="269.7" x2="222.1" y2="269.7" stroke="#1d2230" stroke-width="4" stroke-linecap="round"/>
+<circle cx="126.4" cy="262.8" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="126.4" cy="299.6" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="100.2" cy="225.0" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="100.2" cy="197.4" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="64.2" cy="189.8" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="89.7" cy="297.2" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="163.2" cy="210.8" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="154.0" cy="253.6" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="127.8" cy="215.8" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="100.2" cy="179.0" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="163.2" cy="192.4" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<text x="200.0" y="378.0" font-size="11.5" fill="#1d2230" font-weight="700" text-anchor="middle">1. 상자를 놓고 단추를 누름</text>
+<line x1="699.5" y1="337.0" x2="480.5" y2="337.0" stroke="#5b6474" stroke-width="4" stroke-linecap="round"/>
+<line x1="699.5" y1="280.7" x2="554.1" y2="280.7" stroke="#1d2230" stroke-width="4" stroke-linecap="round"/>
+<line x1="697.6" y1="335.5" x2="697.6" y2="280.7" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round"/>
+<line x1="556.0" y1="335.5" x2="556.0" y2="280.7" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round"/>
+<line x1="654.4" y1="280.7" x2="654.4" y2="266.9" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="626.8" y1="280.7" x2="626.8" y2="266.9" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="658.1" y1="266.9" x2="623.1" y2="266.9" stroke="#7a5c2e" stroke-width="5" stroke-linecap="round"/>
+<line x1="654.4" y1="265.4" x2="654.4" y2="251.6" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="626.8" y1="265.4" x2="626.8" y2="251.6" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="658.1" y1="251.6" x2="623.1" y2="251.6" stroke="#7a5c2e" stroke-width="5" stroke-linecap="round"/>
+<line x1="608.4" y1="243.5" x2="608.4" y2="229.7" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="580.8" y1="243.5" x2="580.8" y2="229.7" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="612.1" y1="229.7" x2="577.1" y2="229.7" stroke="#7a5c2e" stroke-width="5" stroke-linecap="round"/>
+<line x1="516.4" y1="262.8" x2="493.6" y2="222.9" stroke="#d9542b" stroke-width="9" stroke-linecap="round"/>
+<line x1="516.4" y1="299.6" x2="483.9" y2="316.9" stroke="#2f6fd6" stroke-width="9" stroke-linecap="round"/>
+<line x1="483.9" y1="316.9" x2="459.6" y2="209.3" stroke="#2f6fd6" stroke-width="6" stroke-linecap="round"/>
+<line x1="544.0" y1="253.6" x2="521.2" y2="213.7" stroke="#2fae67" stroke-width="6" stroke-linecap="round"/>
+<line x1="493.6" y1="222.9" x2="493.6" y2="176.9" stroke="#7a8496" stroke-width="9" stroke-linecap="round"/>
+<line x1="493.6" y1="213.7" x2="521.2" y2="213.7" stroke="#7a8496" stroke-width="7" stroke-linecap="round"/>
+<line x1="459.6" y1="209.3" x2="553.2" y2="170.8" stroke="#e0a800" stroke-width="8" stroke-linecap="round"/>
+<line x1="493.6" y1="176.9" x2="553.2" y2="152.4" stroke="#2fae67" stroke-width="6" stroke-linecap="round"/>
+<line x1="560.6" y1="148.8" x2="560.6" y2="229.7" stroke="#5b6474" stroke-width="9" stroke-linecap="round"/>
+<line x1="560.6" y1="229.7" x2="612.1" y2="229.7" stroke="#1d2230" stroke-width="4" stroke-linecap="round"/>
+<circle cx="516.4" cy="262.8" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="516.4" cy="299.6" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="493.6" cy="222.9" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="493.6" cy="195.3" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="459.6" cy="209.3" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="483.9" cy="316.9" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="553.2" cy="170.8" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="544.0" cy="253.6" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="521.2" cy="213.7" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="493.6" cy="176.9" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="553.2" cy="152.4" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<text x="590.0" y="378.0" font-size="11.5" fill="#1d2230" font-weight="700" text-anchor="middle">2. 곧게 위로</text>
+<line x1="309.5" y1="617.0" x2="90.5" y2="617.0" stroke="#5b6474" stroke-width="4" stroke-linecap="round"/>
+<line x1="309.5" y1="560.7" x2="164.1" y2="560.7" stroke="#1d2230" stroke-width="4" stroke-linecap="round"/>
+<line x1="307.6" y1="615.5" x2="307.6" y2="560.7" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round"/>
+<line x1="166.0" y1="615.5" x2="166.0" y2="560.7" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round"/>
+<line x1="264.4" y1="560.7" x2="264.4" y2="546.9" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="236.8" y1="560.7" x2="236.8" y2="546.9" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="268.1" y1="546.9" x2="233.1" y2="546.9" stroke="#7a5c2e" stroke-width="5" stroke-linecap="round"/>
+<line x1="264.4" y1="545.4" x2="264.4" y2="531.6" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="236.8" y1="545.4" x2="236.8" y2="531.6" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="268.1" y1="531.6" x2="233.1" y2="531.6" stroke="#7a5c2e" stroke-width="5" stroke-linecap="round"/>
+<line x1="264.4" y1="523.5" x2="264.4" y2="509.7" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="236.8" y1="523.5" x2="236.8" y2="509.7" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="268.1" y1="509.7" x2="233.1" y2="509.7" stroke="#7a5c2e" stroke-width="5" stroke-linecap="round"/>
+<line x1="126.4" y1="542.8" x2="149.8" y2="503.2" stroke="#d9542b" stroke-width="9" stroke-linecap="round"/>
+<line x1="126.4" y1="579.6" x2="94.6" y2="598.1" stroke="#2f6fd6" stroke-width="9" stroke-linecap="round"/>
+<line x1="94.6" y1="598.1" x2="115.8" y2="489.8" stroke="#2f6fd6" stroke-width="6" stroke-linecap="round"/>
+<line x1="154.0" y1="533.6" x2="177.4" y2="494.0" stroke="#2fae67" stroke-width="6" stroke-linecap="round"/>
+<line x1="149.8" y1="503.2" x2="149.8" y2="457.2" stroke="#7a8496" stroke-width="9" stroke-linecap="round"/>
+<line x1="149.8" y1="494.0" x2="177.4" y2="494.0" stroke="#7a8496" stroke-width="7" stroke-linecap="round"/>
+<line x1="115.8" y1="489.8" x2="209.2" y2="450.8" stroke="#e0a800" stroke-width="8" stroke-linecap="round"/>
+<line x1="149.8" y1="457.2" x2="209.2" y2="432.4" stroke="#2fae67" stroke-width="6" stroke-linecap="round"/>
+<line x1="216.6" y1="428.8" x2="216.6" y2="509.7" stroke="#5b6474" stroke-width="9" stroke-linecap="round"/>
+<line x1="216.6" y1="509.7" x2="268.1" y2="509.7" stroke="#1d2230" stroke-width="4" stroke-linecap="round"/>
+<circle cx="126.4" cy="542.8" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="126.4" cy="579.6" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="149.8" cy="503.2" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="149.8" cy="475.6" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="115.8" cy="489.8" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="94.6" cy="598.1" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="209.2" cy="450.8" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="154.0" cy="533.6" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="177.4" cy="494.0" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="149.8" cy="457.2" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="209.2" cy="432.4" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<text x="200.0" y="658.0" font-size="11.5" fill="#1d2230" font-weight="700" text-anchor="middle">3. 높이를 지키며 앞으로</text>
+<line x1="699.5" y1="617.0" x2="480.5" y2="617.0" stroke="#5b6474" stroke-width="4" stroke-linecap="round"/>
+<line x1="699.5" y1="560.7" x2="554.1" y2="560.7" stroke="#1d2230" stroke-width="4" stroke-linecap="round"/>
+<line x1="697.6" y1="615.5" x2="697.6" y2="560.7" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round"/>
+<line x1="556.0" y1="615.5" x2="556.0" y2="560.7" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round"/>
+<line x1="654.4" y1="560.7" x2="654.4" y2="546.9" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="626.8" y1="560.7" x2="626.8" y2="546.9" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="658.1" y1="546.9" x2="623.1" y2="546.9" stroke="#7a5c2e" stroke-width="5" stroke-linecap="round"/>
+<line x1="654.4" y1="545.4" x2="654.4" y2="531.6" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="626.8" y1="545.4" x2="626.8" y2="531.6" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="658.1" y1="531.6" x2="623.1" y2="531.6" stroke="#7a5c2e" stroke-width="5" stroke-linecap="round"/>
+<line x1="654.4" y1="530.2" x2="654.4" y2="516.4" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="626.8" y1="530.2" x2="626.8" y2="516.4" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="658.1" y1="516.4" x2="623.1" y2="516.4" stroke="#7a5c2e" stroke-width="5" stroke-linecap="round"/>
+<line x1="516.4" y1="542.8" x2="536.2" y2="501.3" stroke="#d9542b" stroke-width="9" stroke-linecap="round"/>
+<line x1="516.4" y1="579.6" x2="481.1" y2="590.2" stroke="#2f6fd6" stroke-width="9" stroke-linecap="round"/>
+<line x1="481.1" y1="590.2" x2="500.3" y2="481.5" stroke="#2f6fd6" stroke-width="6" stroke-linecap="round"/>
+<line x1="544.0" y1="533.6" x2="563.8" y2="492.1" stroke="#2fae67" stroke-width="6" stroke-linecap="round"/>
+<line x1="536.2" y1="501.3" x2="536.2" y2="455.3" stroke="#7a8496" stroke-width="9" stroke-linecap="round"/>
+<line x1="536.2" y1="492.1" x2="563.8" y2="492.1" stroke="#7a8496" stroke-width="7" stroke-linecap="round"/>
+<line x1="500.3" y1="481.5" x2="599.2" y2="460.2" stroke="#e0a800" stroke-width="8" stroke-linecap="round"/>
+<line x1="536.2" y1="455.3" x2="599.2" y2="441.8" stroke="#2fae67" stroke-width="6" stroke-linecap="round"/>
+<line x1="606.6" y1="438.2" x2="606.6" y2="519.1" stroke="#5b6474" stroke-width="9" stroke-linecap="round"/>
+<line x1="606.6" y1="519.1" x2="658.1" y2="519.1" stroke="#1d2230" stroke-width="4" stroke-linecap="round"/>
+<circle cx="516.4" cy="542.8" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="516.4" cy="579.6" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="536.2" cy="501.3" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="536.2" cy="473.7" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="500.3" cy="481.5" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="481.1" cy="590.2" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="599.2" cy="460.2" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="544.0" cy="533.6" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="563.8" cy="492.1" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="536.2" cy="455.3" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<circle cx="599.2" cy="441.8" r="2.6" fill="#ffffff" stroke="#1d2230" stroke-width="1.2"/>
+<text x="590.0" y="658.0" font-size="11.5" fill="#1d2230" font-weight="700" text-anchor="middle">4. 내려놓고 뒤로 빠짐</text>
+<text x="40.0" y="690.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">② 자세마다 두 서보의 팔 각도 (0 = 위, + = 앞)</text>
+<text x="40.0" y="714.0" font-size="10.5" fill="#6b7280" font-weight="400" text-anchor="start">자리 (높이, 앞으로)</text>
+<text x="250.0" y="714.0" font-size="10.5" fill="#6b7280" font-weight="400" text-anchor="start">서보 1</text>
+<text x="370.0" y="714.0" font-size="10.5" fill="#6b7280" font-weight="400" text-anchor="start">서보 2</text>
+<text x="490.0" y="714.0" font-size="10.5" fill="#6b7280" font-weight="400" text-anchor="start">팔뚝</text>
+<text x="40.0" y="734.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">기다림 (57, 40)</text>
+<text x="250.0" y="734.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">-35°</text>
+<text x="370.0" y="734.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">-86°</text>
+<text x="490.0" y="734.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">102°</text>
+<text x="40.0" y="754.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">위 (100, 40)</text>
+<text x="250.0" y="754.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">-30°</text>
+<text x="370.0" y="754.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">-118°</text>
+<text x="490.0" y="754.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">68°</text>
+<text x="40.0" y="774.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">위 앞 (100, 90)</text>
+<text x="250.0" y="774.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">31°</text>
+<text x="370.0" y="774.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">-120°</text>
+<text x="490.0" y="774.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">67°</text>
+<text x="40.0" y="794.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">1층 (60, 90)</text>
+<text x="250.0" y="794.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">26°</text>
+<text x="370.0" y="794.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">-81°</text>
+<text x="490.0" y="794.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">103°</text>
+<text x="40.0" y="814.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">2층 (76, 90)</text>
+<text x="250.0" y="814.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">24°</text>
+<text x="370.0" y="814.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">-94°</text>
+<text x="490.0" y="814.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">90°</text>
+<text x="40.0" y="834.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">3층 (93, 90)</text>
+<text x="250.0" y="834.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">27°</text>
+<text x="370.0" y="834.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">-110°</text>
+<text x="490.0" y="834.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">75°</text>
+<text x="850.0" y="110.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">③ 왜 짐판이 늘 반듯할까</text>
+<text x="860.0" y="133.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">초록 막대는 위팔, 팔뚝과 늘 나란하다</text>
+<text x="860.0" y="153.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">나란한 막대 두 개가 짐판을 잡아 상자가 기울지 않는다</text>
+<text x="850.0" y="187.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">④ 실험: 상자를 곧게 위로 올리려면?</text>
+<text x="860.0" y="210.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">높이 60에서 100까지 올릴 때 앞뒤로 벗어난 거리</text>
+<text x="860.0" y="230.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">서보 2만: 뒤로 5.6, 앞으로 0.9 mm</text>
+<text x="860.0" y="250.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">두 서보를 끝 각도까지 한 번에: 앞으로 2.5 mm</text>
+<text x="860.0" y="270.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">길을 4칸으로 나눠 각도 맞추기: 0.2 mm</text>
+<text x="860.0" y="290.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">차이가 작으니 상자 옆에 자를 세워 놓고 본다</text>
+<text x="850.0" y="324.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">⑤ 꼭 지킬 것</text>
+<text x="860.0" y="347.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">짐판 핀은 높이 57 ~ 100, 앞으로 40 ~ 90 안에서만 움직인다</text>
+<text x="860.0" y="367.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">그 밖에서는 막대가 후크 머리에 닿는다</text>
+<text x="860.0" y="387.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">첫 각도(도면의 자세)에 맞춘 채 서보 허브를 끼운다</text>
+<text x="860.0" y="407.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">3층을 쌓으면 멈추고 상자를 치운다</text>
+<text x="850.0" y="441.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">⑥ 힘과 무게</text>
+<text x="860.0" y="464.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">포크 37 g, 상자 하나 17 g</text>
+<text x="860.0" y="484.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">서보가 내는 힘은 가장 클 때 0.4 kg·cm (막대 무게와 마찰 뺌)</text>
+<text x="860.0" y="504.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">앞 68° · 뒤 55° · 옆 39°까지 기울어도 넘어지지 않음</text>
+<text x="860.0" y="524.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">모두 셈한 값이라 실물에서 다시 확인한다</text></svg>
