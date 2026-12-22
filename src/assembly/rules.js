@@ -172,7 +172,9 @@ function outsideRealShape(b, s, connMap) {
   const { xd, up, zd } = partBasis(s), off = connMap[s.id].off || [0, 0, 0];
   const d = [0, 1, 2].map((i) => b.c[i] - s.o[i]);
   const dot = (v) => v[0] * d[0] + v[1] * d[1] + v[2] * d[2];
-  const half = b.id === 'bolt-m3x10' ? 5 : 3;   // 볼트 반 길이: 가운데가 판 밖이어도 몸통은 판을 지난다
+  // 볼트가 판의 수직 방향으로 차지하는 반 길이: 가운데가 판 밖이어도 몸통은 판을 지난다. 판과 나란한 볼트는 굵기(반지름 1.5)만 남는다
+  const bu = b.up || [0, 1, 2].map((i) => (i === (b.axis ?? 1) ? 1 : 0)), across = Math.min(1, Math.abs(bu[0] * up[0] + bu[1] * up[1] + bu[2] * up[2]) / Math.hypot(...bu));
+  const half = (b.id === 'bolt-m3x10' ? 5 : 3) * across + 1.5 * Math.sqrt(1 - across * across);
   return Math.abs(dot(xd) + off[0]) > size[0] / 2 + 1 || Math.abs(dot(zd) + off[2]) > size[2] / 2 + 1
     || dot(up) + off[1] < -half - 1 || dot(up) + off[1] > size[1] + half + 1;
 }

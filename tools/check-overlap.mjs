@@ -198,6 +198,11 @@ const ROBOTS = {
     // 움직임: 물건을 잡는 길(엄지 → 옆 손가락, 2° 간격) + 물건 없이 엄지 0 ~ 50° × 옆 손가락 (엄지가 40°를 넘으면 벌린 채) + 고정 막대를 단 길
     poses: 'const P=[], G=D.TRACK.grip, H=D.TRACK.thumb, add=(o,x,t,g)=>P.push({label:`${x?"고정 · ":""}${o?"물건 · ":""}엄지 ${t}°, 옆 ${g}°`, set:()=>{ e.setExperiment(x); e.setObject(o); if(!o) e.pivots.obj.position.y=600; else e.pivots.obj.position.y=D.TRACK.object.at[1]; e.setThumb(t); e.setGrip(g); }}); for(const x of [false,true]){ for(let t=0;t<=H.hold;t+=4) add(true,x,t,G.open); for(let g=G.open;g<=44;g+=2) add(true,x,H.hold,g); for(let g=G.open;g<=(x?G.lockMax:G.max);g+=(x?2:3)) for(const t of (x?[0,30]:[0,10,20,30])) add(false,x,t,g); for(let t=40;t<=H.max;t+=5) add(false,x,t,G.open); } return P;',
   },
+  'robot-hand': {
+    mod: '/src/robot-hand/assemble.js', data: '/src/robot-hand/assembly.js', fn: 'buildRobotHand',
+    // 움직임: 두 서보의 모든 짝 (약 6° 간격)
+    poses: 'const P=[], n=10, {open:a, close:b}=D.TRACK.hand; for(let i=0;i<=n;i++) for(let j=0;j<=n;j++){ const x=a+(b-a)*i/n, y=a+(b-a)*j/n; P.push({label:`검지 ${x.toFixed(0)}°, 약지 ${y.toFixed(0)}°`, set:()=>e.setServos(x,y)}); } return P;',
+  },
   carousel: {
     mod: '/src/carousel/assemble.js', data: '/src/carousel/assembly.js', fn: 'buildCarousel',
     // 움직임: 15° 간격으로 90° (네 말이 똑같아서 한 바퀴의 모든 자리를 지남) + 판을 평평하게 한 실험
