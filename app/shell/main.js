@@ -292,7 +292,7 @@ async function downloadRobot(r, btn) {
   btn?.classList.add("busy");
   try { await loadRobot(r.id); } catch (e) { btn?.classList.remove("busy"); htoast("로봇 파일을 불러오지 못했어요"); return; }
   const rcode = JSON.stringify({ [r.id]: robotCode(r.id) }).replace(/</g, "\\u003c");
-  const rmeta = JSON.stringify({ [r.id]: { mods: r.mods } });
+  const rmeta = JSON.stringify({ [r.id]: { mods: r.mods, fnOnly: r.fnOnly } });
   const cfg = JSON.stringify({ id: r.id, name: r.name, maker: r.maker }).replace(/</g, "\\u003c");
   const title = `${r.name} · 조립 보기`;
   const head = (window.RoboNative ? window.RoboNative.webHead(SRC.head) : SRC.head).replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
@@ -989,7 +989,8 @@ function buildFnUI(F) {
   fnBars = {};
   fnSegs = {};
   const grid = $("#fnGrid");
-  const items = F.items.filter((it) => it.id !== "drive");
+  // 완성 로봇은 기능 버튼만 보여 준다 (SU 요청 2026-12-22). 설명 글(note)은 메커니즘 연구에서만 나온다
+  const items = F.items.filter((it) => it.id !== "drive" && (it.type !== "note" || cur?.fnOnly));
   grid.innerHTML = items.map((it, k) => {
     const d = `style="animation-delay:${0.04 + k * 0.035}s"` + (it.col ? ` data-col="${it.col}"` : "");
     if (it.type === "bar") return `<div class="frow fn-bar" ${d}><div class="fhead"><span class="flab">${it.label}</span><output data-out="${it.id}"></output></div><div class="tb sm" data-bar="${it.id}" role="slider" tabindex="0" aria-label="${it.label}"><canvas></canvas></div></div>`;

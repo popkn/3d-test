@@ -46,7 +46,7 @@ const SINGLE_CODE = window.__ROBOT_CODE || null;
 // 앱을 열 때: 쓸 목록 (저장본 → 기본본 순서, 더 새 것)
 export async function initRobots() {
   if (SINGLE_CODE) {
-    index = { robots: Object.keys(SINGLE_CODE).map((id) => ({ id, name: window.__SINGLE?.name || id, mods: window.__ROBOT_META?.[id]?.mods || 0 })) };
+    index = { robots: Object.keys(SINGLE_CODE).map((id) => ({ id, name: window.__SINGLE?.name || id, mods: window.__ROBOT_META?.[id]?.mods || 0, fnOnly: !!window.__ROBOT_META?.[id]?.fnOnly })) };
     Object.assign(codes, SINGLE_CODE);
     return index.robots;
   }
