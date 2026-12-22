@@ -1,6 +1,6 @@
 // 기본 조립 규칙 검사 (ASSEMBLY_RULES.md 0 · 1 · 2 · 3.1 · 3.2 · 3.3 · 4.2 · 10.7장)
 // 1) checkRobot(parts, name): 기본 차체 메인 프레임 2장(경고), 센서 기능 표시(경고), CPU 1개, 모터 수(움직이는 모터 2개 이상) · 연결 자리, 5×13 프레임 · 경첩 수, 없는 부품 · 규격 이름, 배틀 무기 400rpm, 전륜 모터 구동
-// 2) checkHoleAlignment(placements, partConnectors, tol): 규칙 4.2 — 부품별 조립 가능 구멍(mountHoles) 외 체결 금지
+// 2) checkHoleAlignment(placements, partConnectors, tol): 규칙 4.2 — 부품별 조립 가능 구멍(mountHoles) 외 체결 금지 (볼트 · 너트 · 서포트 나사)
 // 3) checkDynamicCollisions(poses): 규칙 10.7 — 동작·이동 반경 전 구간 3D 충돌(관통) 0건 검증
 export const LIMITS = { cpu: 1, motorPerCpu: 6, controlPerCpu: 4, alwaysPerCpu: 2, perDriveBoard: 4, stock: { 'dc-motor-130-rs': 4, 'dc-motor-400-rs': 2, 'motor-drive-set': 1 } };
 const DC = new Set(['dc-motor-130-rs', 'dc-motor-130-dual', 'dc-motor-400-rs']);
@@ -176,6 +176,31 @@ function outsideRealShape(b, s, connMap) {
     || dot(up) + off[1] < -half - 1 || dot(up) + off[1] > size[1] + half + 1;
 }
 
+// 규칙 4.2: 서포트의 수나사도 볼트처럼 판의 실제 구멍을 지나야 한다. 나사는 몸통 끝(o + up × 길이)에서 up 쪽으로 6 mm 나온다
+const STUD = 6;
+const PLATE = /^(frame|battle|pc-frame)-/;
+function checkSpacerStuds(placements, structs, holeCache, connMap, tol) {
+  const errors = [];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const plates = structs.filter((s) => PLATE.test(s.id) && s.o && connMap?.[s.id]?.size && holeCache.get(s)?.length);
+  for (const b of placements) {
+    if (b.id !== 'support-spacer' || !b.o || !b.up || !b.length) continue;
+    const l = Math.hypot(...b.up), u = b.up.map((v) => v / l);
+    const base = b.o.map((v, i) => v + u[i] * b.length);
+    for (const s of plates) {
+      const { xd, up, zd } = partBasis(s), { size, off = [0, 0, 0] } = connMap[s.id];
+      if (Math.abs(dot(u, up)) < 0.99) continue;
+      const d = base.map((v, i) => v - s.o[i]);
+      if (Math.abs(dot(d, xd) + off[0]) > size[0] / 2 || Math.abs(dot(d, zd) + off[2]) > size[2] / 2) continue;
+      const y = dot(d, up), tip = y + STUD * Math.sign(dot(u, up));
+      if (Math.max(y, tip) < 0.3 || Math.min(y, tip) > size[1] - 0.3) continue;   // 나사가 판을 지나지 않음
+      const best = Math.min(...holeCache.get(s).map((h) => axisDistance({ c: base, up: u }, h)));
+      if (best > tol) errors.push(`규칙 4.2 위반: '${b.n}'의 나사가 '${s.n}'(${s.id})의 구멍 없는 위치를 지남 (최근접 구멍 오차 ${best.toFixed(1)} mm)`);
+    }
+  }
+  return errors;
+}
+
 // 규칙 4.2: 모든 볼트·너트·캡너트는 겹치는 구조 부품의 실제 조립 가능 구멍(mountHoles)에만 체결되어야 한다
 export function checkHoleAlignment(placements, connMap, tol = 1.8) {
   const errors = [];
@@ -213,6 +238,7 @@ export function checkHoleAlignment(placements, connMap, tol = 1.8) {
       }
     }
   }
+  errors.push(...checkSpacerStuds(placements, structs, holeCache, connMap, tol));
   return { errors, ok: errors.length === 0 };
 }
 

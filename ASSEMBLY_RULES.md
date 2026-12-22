@@ -234,6 +234,7 @@
 - 모든 부품(`src/catalog/parts/<id>/spec.js`)에는 조립 가능한 실제 구멍 좌표와 체결 방식(`mountHoles: { boltAllowed, types, count, holes, otherMounts }`)이 지정되어 있으며, `src/catalog/connectors.js`에도 전 부품(97종)이 동일하게 등록되어 있다.
 - **조립 전 구멍 확인 필수:** 배틀 무기(`battle-g/i/j/s/t/u/v`), 센서, 보드, 프레임을 결합할 때는 반드시 먼저 해당 부품의 `mountHoles`에서 실제 구멍 위치를 확인해야 한다.
 - **구멍 없는 곳 체결 금지:** `boltAllowed: false`인 부품(예: `rgb-led-bright` 클립 전용, `motor-drive-a3` 핀 소켓 전용 등)이나 부품의 `mountHoles.holes`에 존재하지 않는 빈 면에는 볼트·너트·캡너트를 배치할 수 없다.
+- **서포트도 같다:** 서포트의 수나사(6 mm)가 지나가는 판에도 그 자리에 실제 구멍이 있어야 한다.
 - 자동 검사: `src/assembly/rules.js`의 `checkHoleAlignment()` 및 `tools/blueprint_lib.py`의 `verify_part_holes()`에서 오류 0건을 통과해야 한다.
 
 ---
