@@ -16,7 +16,6 @@ const MAP = {
   bigbot: { dir: 'bigbot' },
   gatling: { dir: 'gatling' },
   scorpion: { dir: 'scorpion' },
-  dualservo: { dir: 'dualservo' },
   engine: { dir: 'engine' },
 };
 const git = (c) => execSync(`git ${c}`, { cwd: root, maxBuffer: 64 << 20 }).toString();
