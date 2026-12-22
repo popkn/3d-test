@@ -118,6 +118,11 @@ const ROBOTS = {
     // 움직임: 앞다리 서보 10 ~ 70° (5° 간격, 바퀴도 함께 돌림) + 짧은 막대 35 ~ 70°
     poses: 'const P=[], A=D.TRACK.arm; for(let a=A.minDeg; a<=A.maxDeg; a+=5) P.push({label:`앞다리 ${a}°`, set:()=>{ e.setShortRod(false); e.setArm(a); e.setWheels(a, -a); }}); for(let a=A.shortMin; a<=A.maxDeg; a+=5) P.push({label:`짧은 막대 ${a}°`, set:()=>{ e.setShortRod(true); e.setArm(a); }}); return P;',
   },
+  'caterpillar': {
+    mod: '/src/caterpillar/assemble.js', data: '/src/caterpillar/assembly.js', fn: 'buildCaterpillar',
+    // 움직임: 캠축 한 바퀴 (15° 간격, 바퀴도 함께 돌림) × 물결 · 실험(원판을 모두 같은 각도로)
+    poses: 'const P=[]; for(const x of [false,true]) for(let a=0; a<360; a+=15) P.push({label:`${x?"실험 · ":""}캠 ${a}°`, set:()=>{ e.setExperiment(x); e.setCam(a); e.setWheels(a, a); }}); return P;',
+  },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
     // 움직임: 팔 전 범위(5° 간격) × 버킷(그 팔 각의 최소 ~ 90°, 15° 간격 + 양 끝), 실험 모드 팔 전 범위 × 같은 버킷, 궤도 0 · 2.5 · 5 · 7.5 mm
@@ -177,7 +182,7 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
   const FAST = new Set(['bolt-m3x6', 'bolt-m3x10', 'bolt-m26x10', 'nut-m3', 'cap-nut-m3', 's-nut-blue']);
   const allowed = new Set((D.TRACK?.allowedPairs || []).flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
   // 부품 = order에 든 홀더 하나 (궤도 고리는 마디 전체를 한 부품으로)
-  const holders = Object.values(e.order).flat().filter((h) => !h.userData.fastener && !FAST.has(h.userData.id));
+  const holders = [...Object.values(e.order).flat(), ...(e.extra || [])].filter((h) => !h.userData.fastener && !FAST.has(h.userData.id));
   // 자세마다 다시 모은다: 실험 모드에서 부품을 바꿔 끼우면(막대 길이 등) 메시도 바뀐다. 모양 재기는 메시마다 한 번만
   const measured = new Map();
   const meshesOf = (h) => {
