@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T08:28:04.000Z",
+  "updated": "2026-12-22T08:43:32.000Z",
   "robots": [
     {
       "id": "bot",
@@ -234,6 +234,15 @@
       "version": "52a85c6031",
       "size": 261623,
       "parts": 32
+    },
+    {
+      "id": "wiper",
+      "name": "와이퍼 로봇",
+      "mods": 7,
+      "file": "wiper.js",
+      "version": "47ea621c09",
+      "size": 234492,
+      "parts": 31
     },
     {
       "id": "train",
