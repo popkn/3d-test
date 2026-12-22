@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T06:42:16.000Z",
+  "updated": "2026-12-22T06:51:01.000Z",
   "robots": [
     {
       "id": "bot",
@@ -162,6 +162,15 @@
       "version": "60b67ff4be",
       "size": 182964,
       "parts": 34
+    },
+    {
+      "id": "scissor-lift",
+      "name": "고소작업차 로봇",
+      "mods": 6,
+      "file": "scissor-lift.js",
+      "version": "70f3ad0010",
+      "size": 176560,
+      "parts": 35
     },
     {
       "id": "train",
