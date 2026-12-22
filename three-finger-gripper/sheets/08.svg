@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1010" width="1260" height="1010" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="982" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">세 손가락 집게 · 도면 08</text>
+<text x="246.5" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · 서보 2 · 센서 0 · 1219 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0.1 · 0.7 기본 받침</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">메인 PCB 3장을 중프레임 4장으로 이음</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2 모터</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">서보 2개. DC 모터 없음</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.2 경첩</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 5.2 관절</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">후크 10개 (실험에서 2개 더). 하나에 판 2장씩</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">엄지와 옆 손가락을 짝지은 자세, 물건을 잡는 길, 고정 막대를 단 길: check-overlap --sweep</text>
+<rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 두 손가락이 함께 닿음</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">막대가 10° 기울어 왼쪽 5° · 오른쪽 18°에서 둘 다 닿음</text>
+<rect x="50" y="355" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 막대를 고정하면</text>
+<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">왼쪽만 닿고 오른쪽에 18 mm 틈</text>
+<rect x="50" y="382" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="399.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 넘어짐</text>
+<text x="350.0" y="399.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">앞 63° 뒤 53° 옆 37°까지 기울어도 버팀</text>
+<rect x="50" y="409" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="426.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
+<text x="350.0" y="426.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선 없음. 연습용 물건은 실제 부품으로 조립한 것</text>
+<text x="50.0" y="458.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="472" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="487.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="487.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="487.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="494" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="498" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="509.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="509.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">엄지 서보 (Digital)</text>
+<text x="520.0" y="509.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">0° (들어 올림) ~ 50°. 물건에 닿는 각 32°</text>
+<rect x="58" y="522" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="533.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT2</text>
+<text x="160.0" y="533.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">옆 손가락 서보 (Digital)</text>
+<text x="520.0" y="533.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">10° (벌림) ~ 56°. 연습용 물건에 두 손가락이 닿는 각 42°</text>
+<rect x="50" y="542" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="546" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="557.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="557.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="557.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">받침대 밑 · 스마트폰 조종</text>
+<rect x="58" y="570" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="581.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="581.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 2</text>
+<text x="520.0" y="581.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">받침 밑 뒤쪽</text>
+<text x="50.0" y="614.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="630" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="645.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">서보 2 축과 손가락 축 · 서보 (x −5, z 30), 손가락 축 ±40</text>
+<text x="60.0" y="660.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">서보 (x -10, z 30), 손가락 축 ±45. 받침판의 구멍 줄에 맞춤. 막대 길이는 그대로</text>
+<text x="60.0" y="683.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">옆 손가락 서보 범위 · 6 ~ 58°</text>
+<text x="60.0" y="698.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">10 ~ 56°</text>
+<rect x="50" y="706" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="721.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">손끝 판 · 손가락 막대 옆에 손잡이 판</text>
+<text x="60.0" y="736.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">옆 손가락과 엄지 끝에 옵션 PCB를 세워 달아 물건을 넓게 누름</text>
+<text x="60.0" y="759.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">엄지 서보 축 · y 150, z −15</text>
+<text x="60.0" y="774.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">y 165.6, z -20. 물건에 닿는 각 32°</text>
+<rect x="50" y="782" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="797.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">물건 크기와 서보 각 · 60: 46° · 50: 49° · 40: 52° · 30: 56°</text>
+<text x="60.0" y="812.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">60: 40° · 50: 44° · 40: 48° · 30: 51°</text>
+<text x="60.0" y="835.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">연습용 물건 · 약 10 튀어나옴, L자 2개</text>
+<text x="60.0" y="850.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">14 튀어나옴, 소7 48mm PCB 띠</text>
+<rect x="50" y="858" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="873.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">고정했을 때 남는 틈 · 약 10 mm</text>
+<text x="60.0" y="888.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">18 mm. 자유로우면 막대가 10° 기울어 틈 0</text>
+<text x="60.0" y="911.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">고정 막대 받침 · 서보 2 축에서 오른쪽 30 (x 25, z 30)</text>
+<text x="60.0" y="926.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">같은 자리 관계 (x 20, z 30). 실험에서는 서보를 35°까지만 돌림</text></svg>
