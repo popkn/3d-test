@@ -123,6 +123,26 @@ const ROBOTS = {
     // 움직임: 캠축 한 바퀴 (15° 간격, 바퀴도 함께 돌림) × 물결 · 실험(원판을 모두 같은 각도로)
     poses: 'const P=[]; for(const x of [false,true]) for(let a=0; a<360; a+=15) P.push({label:`${x?"실험 · ":""}캠 ${a}°`, set:()=>{ e.setExperiment(x); e.setCam(a); e.setWheels(a, a); }}); return P;',
   },
+  'drum-panda': {
+    mod: '/src/drum-panda/assemble.js', data: '/src/drum-panda/assembly.js', fn: 'buildDrumPanda',
+    // 움직임: 크랭크 한 바퀴 (15° 간격) × 번갈아 치기 · 실험(함께 치기). 발바닥은 쉴 때와 눌렀을 때
+    poses: 'const P=[]; for(const x of [false,true]) for(let a=0; a<360; a+=15) P.push({label:`${x?"실험 · ":""}크랭크 ${a}°`, set:()=>{ e.setExperiment(x); e.setCrank(a); e.setFoot((a/15)%2); }}); return P;',
+  },
+  'crab': {
+    mod: '/src/crab/assemble.js', data: '/src/crab/assembly.js', fn: 'buildCrab',
+    // 움직임: 집게 서보 −25 ~ 20° (5° 간격, 바퀴도 함께 돌림) + 실험(오른쪽 막대 60) −20 ~ 20°
+    poses: 'const P=[], C=D.TRACK.claw; for(const x of [false,true]) for(let a=x?C.exMin:C.minDeg; a<=C.maxDeg; a+=5) P.push({label:`${x?"실험 · ":""}집게 서보 ${a}°`, set:()=>{ e.setExperiment(x); e.setClaw(a); e.setWheels(a*3, -a*3); }}); return P;',
+  },
+  spider: {
+    mod: '/src/spider/assemble.js', data: '/src/spider/assembly.js', fn: 'buildSpider',
+    // 움직임: 좌우 크랭크 한 바퀴 (10° 간격). 좌우 다리는 서로 멀어 박자와 상관없다
+    poses: 'const P=[]; for(let w=0; w<360; w+=10) P.push({label:`크랭크 ${w}°`, set:()=>e.setCranks(w, w)}); return P;',
+  },
+  carousel: {
+    mod: '/src/carousel/assemble.js', data: '/src/carousel/assembly.js', fn: 'buildCarousel',
+    // 움직임: 15° 간격으로 90° (네 말이 똑같아서 한 바퀴의 모든 자리를 지남) + 판을 평평하게 한 실험
+    poses: 'const P=[]; for(const x of [false,true]) for(let a=0; a<90; a+=15) P.push({label:`${x?"실험 · ":""}회전 ${a}°`, set:()=>{ e.setExperiment(x); e.setTurn(a); }}); return P;',
+  },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
     // 움직임: 팔 전 범위(5° 간격) × 버킷(그 팔 각의 최소 ~ 90°, 15° 간격 + 양 끝), 실험 모드 팔 전 범위 × 같은 버킷, 궤도 0 · 2.5 · 5 · 7.5 mm

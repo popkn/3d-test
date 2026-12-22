@@ -35,7 +35,11 @@ const ROBOTS = {
   'fire-truck': async () => (await imp('src/fire-truck/assembly.js')).default.map((a) => a.id),
   'scissor-lift': async () => (await imp('src/scissor-lift/assembly.js')).default.map((a) => a.id),
   mantis: async () => (await imp('src/mantis/assembly.js')).default.map((a) => a.id),
+  'drum-panda': async () => (await imp('src/drum-panda/assembly.js')).default.map((a) => a.id),
   caterpillar: async () => (await imp('src/caterpillar/assembly.js')).default.map((a) => a.id),
+  crab: async () => (await imp('src/crab/assembly.js')).default.map((a) => a.id),
+  carousel: async () => (await imp('src/carousel/assembly.js')).default.map((a) => a.id),
+  spider: async () => (await imp('src/spider/assembly.js')).default.map((a) => a.id),
   train: async () => {
     const { A } = (await imp('src/train/tree.js')).buildTrainTree();
     return [...A.parts.map((p) => p.pid), ...A.fastens.flatMap((f) => [f.item, f.nut]).filter(Boolean)];
@@ -52,6 +56,25 @@ const ROBOTS = {
   engine: async () => (await imp('src/engine/assembly.js')).ENGINE_PART_IDS,
 };
 
+// 로봇 파일 한도 (main 브랜치 docs/stage4-optimization.md). 넘는 로봇만 줄여서 다른 로봇의 버전은 바뀌지 않는다
+const MAX_BYTES = 300 * 1024;
+// 조립 데이터에서 되풀이되는 부품 번호(id) · 이름(n) · 체결 설명(h) 글을 변수 하나로 묶는다. 값은 그대로다
+function hoistStrings(code) {
+  const field = /([{,](?:id|n|h):)("[^"\\\n]*")/g;
+  const count = new Map();
+  for (const [, , text] of code.matchAll(field)) count.set(text, (count.get(text) || 0) + 1);
+  const names = new Map();
+  for (const [text, n] of count) {
+    const name = `$${names.size.toString(36)}_`;
+    if (code.includes(name)) throw new Error('이미 쓰인 이름: ' + name);
+    const size = Buffer.byteLength(text), used = name.length;
+    if (n * (size - used) > size + used + 2) names.set(text, name);
+  }
+  if (!names.size) return code;
+  const vars = [...names].map(([text, name]) => `${name}=${text}`).join(',');
+  return `var ${vars};\n` + code.replace(field, (all, key, text) => (names.has(text) ? key + names.get(text) : all));
+}
+
 rmSync(gen, { recursive: true, force: true });
 mkdirSync(gen, { recursive: true });
 mkdirSync(out, { recursive: true });
@@ -64,7 +87,13 @@ for (const [id, partsOf] of Object.entries(ROBOTS)) {
   writeFileSync(resolve(gen, `${id}.entry.js`), readFileSync(resolve(root, `robots/${id}.js`), 'utf8').replaceAll("'virtual:parts'", `'./${id}.parts.js'`).replaceAll("'./lib.js'", "'../lib.js'").replaceAll("'../src/", "'../../src/"));
   const file = resolve(out, `${id}.js`);
   execFileSync('npx', ['--yes', 'esbuild@0.25.0', resolve(gen, `${id}.entry.js`), '--bundle', '--format=esm', '--minify', '--charset=utf8', '--external:three', '--external:three/addons/*', '--log-level=warning', `--outfile=${file}`], { cwd: root, stdio: 'inherit' });
-  const code = readFileSync(file, 'utf8');
+  let code = readFileSync(file, 'utf8');
+  if (Buffer.byteLength(code) > MAX_BYTES) {
+    const before = Buffer.byteLength(code);
+    code = hoistStrings(code);
+    writeFileSync(file, code);
+    console.log(`${id}: 한도 ${MAX_BYTES / 1024} KB를 넘어 되풀이되는 글을 묶음 (${Math.round(before / 1024)} → ${Math.round(Buffer.byteLength(code) / 1024)} KB)`);
+  }
   const m = (await import(pathToFileURL(file).href + `?v=${Date.now()}`)).meta;   // 만든 파일에서 이름 · 모듈 수
   index.robots.push({ ...m, file: `${id}.js`, version: createHash('sha1').update(code).digest('hex').slice(0, 10), size: code.length, parts: ids.length });
   console.log(`${id}: 부품 ${ids.length}종 · ${(code.length / 1024).toFixed(0)} KB`);
