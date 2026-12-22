@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T03:06:42.000Z",
+  "updated": "2026-12-22T03:17:16.000Z",
   "robots": [
     {
       "id": "bot",
@@ -63,6 +63,15 @@
       "version": "6740f1b8f6",
       "size": 162310,
       "parts": 30
+    },
+    {
+      "id": "windmill",
+      "name": "풍차 로봇",
+      "mods": 6,
+      "file": "windmill.js",
+      "version": "a9868e21df",
+      "size": 161573,
+      "parts": 27
     },
     {
       "id": "train",
