@@ -153,6 +153,11 @@ const ROBOTS = {
     // 움직임: 꼬리 서보 0 ~ 49° (3.5° 간격, 바퀴도 함께 돌림) × 기본 · 실험(안쪽 막대를 뒤로 옮겨 한 칸 위에)
     poses: 'const P=[]; for(const x of [false,true]) for(let a=0; a<=D.TRACK.tail.sweep; a+=3.5) P.push({label:`${x?"실험 · ":""}꼬리 ${a}°`, set:()=>{ e.setExperiment(x); e.setTail(a); e.setWheels(a*3, -a*3); }}); return P;',
   },
+  'gripper-carrier': {
+    mod: '/src/gripper-carrier/assemble.js', data: '/src/gripper-carrier/assembly.js', fn: 'buildGripperCarrier',
+    // 움직임: 집게 서보 79 ~ 29° (2.5° 간격, 바퀴도 함께 돌림) × 기본 · 실험(안쪽 다리를 떼고 집게 바를 바깥 다리에 고정)
+    poses: 'const P=[]; for(const x of [false,true]) for(let a=79; a>=29; a-=2.5) P.push({label:`${x?"실험 · ":""}집게 ${a}°`, set:()=>{ e.setExperiment(x); e.setGrip(a); e.setWheels(a*3, -a*3); }}); return P;',
+  },
   carousel: {
     mod: '/src/carousel/assemble.js', data: '/src/carousel/assembly.js', fn: 'buildCarousel',
     // 움직임: 15° 간격으로 90° (네 말이 똑같아서 한 바퀴의 모든 자리를 지남) + 판을 평평하게 한 실험
