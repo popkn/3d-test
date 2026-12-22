@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1420" width="1260" height="1420" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="1392" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">작은 자판기 · 도면 14</text>
+<text x="222.2" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 4 · 서보 2 · 센서 2 · 2009 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0.1 · 0.7 기본 받침</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">메인 PCB 6장을 옵션 PCB로 이음</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2 모터</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">DC 4개 · 서보 2개</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.6 움직이는 모터</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">크랭크축을 모터 2개가 함께 돌림</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">2개</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.2 경첩</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 5.2 관절</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">후크 17개. 하나에 판 2장씩</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">접촉 1개 (사기 단추), 적외선 1개 (상자가 왔는지). 둘 다 순서에 꼭 필요</text>
+<rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">크랭크축 · 승강대 · 문 · 상자가 나가는 길 · 두 번째와 세 번째 상자: check-overlap --sweep</text>
+<rect x="50" y="355" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 위 상자가 내려올 틈</text>
+<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">크랭크 115° (같은 각도로 달면 25°)</text>
+<rect x="50" y="382" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="399.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 크랭크축에 드는 힘</text>
+<text x="350.0" y="399.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">모터 2개가 함께 0.11 kg·cm (마찰 빼고)</text>
+<rect x="50" y="409" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="426.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 승강대에 드는 힘</text>
+<text x="350.0" y="426.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0.27 kg·cm (상자 37 g, 마찰 빼고)</text>
+<rect x="50" y="436" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="453.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 넘어짐</text>
+<text x="350.0" y="453.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">앞 44° 뒤 50° 옆 47°까지 기울어도 버팀</text>
+<rect x="50" y="463" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="480.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
+<text x="350.0" y="480.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선 없음. 설명용 물체 없음</text>
+<text x="50.0" y="512.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="526" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="541.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="541.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="541.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="548" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="552" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="563.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
+<text x="160.0" y="563.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">크랭크축 왼 모터 (DC 130)</text>
+<text x="520.0" y="563.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">밀기와 붙잡기. M2와 마주 보므로 도는 방향은 반대</text>
+<rect x="58" y="576" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="587.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M2</text>
+<text x="160.0" y="587.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">크랭크축 오른 모터 (DC 130)</text>
+<text x="520.0" y="587.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">1분에 15바퀴쯤</text>
+<rect x="50" y="596" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="600" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="611.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M3</text>
+<text x="160.0" y="611.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">왼 굴림 바퀴 모터 (DC 130)</text>
+<text x="520.0" y="611.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">상자를 앞으로 굴림. M4와 마주 보므로 도는 방향은 반대</text>
+<rect x="58" y="624" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="635.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M4</text>
+<text x="160.0" y="635.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">오른 굴림 바퀴 모터 (DC 130)</text>
+<text x="520.0" y="635.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">M3와 같은 빠르기</text>
+<rect x="50" y="644" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="648" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="659.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="659.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">승강대 서보 (Digital)</text>
+<text x="520.0" y="659.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">-42.5 ~ 44.5°</text>
+<rect x="58" y="672" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="683.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT2</text>
+<text x="160.0" y="683.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">문 서보 (Digital)</text>
+<text x="520.0" y="683.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">241 (닫힘) ~ 306° (열림)</text>
+<rect x="50" y="692" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="696" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="707.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN1</text>
+<text x="160.0" y="707.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">사기 단추 (접촉 센서)</text>
+<text x="520.0" y="707.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">누르면 상자 하나를 내준다</text>
+<rect x="58" y="720" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="731.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN2</text>
+<text x="160.0" y="731.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">승강대 적외선 센서</text>
+<text x="520.0" y="731.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">상자가 승강대에 왔는지 본다. 없으면 다시 민다</text>
+<rect x="50" y="740" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="744" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="755.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="755.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="755.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">받침 오른쪽 · 스마트폰 조종</text>
+<rect x="58" y="768" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="779.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="779.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 2</text>
+<text x="520.0" y="779.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">받침 밑</text>
+<text x="50.0" y="812.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="828" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="843.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">상자 · 위아래 판과 다리 서포트 4개 (손가락이 옆에서 들어옴)</text>
+<text x="60.0" y="858.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">중프레임 판에 옵션 플라스틱 옆면 2장과 흰 배틀무기 G 앞면. 밑이 열린 상자, 높이 20, 37 g. 적외선이 흰 앞면을 봄</text>
+<text x="60.0" y="881.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">받침 · 메인 PCB 4장, 다리 없음</text>
+<text x="60.0" y="896.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">메인 PCB 6장 (236 × 238). 윗면 26.6, 다리 25. 배터리 2개를 밑에 매닮</text>
+<rect x="50" y="904" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="919.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">크랭크축 · 핀 반지름 20</text>
+<text x="60.0" y="934.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">축 (f -170, y 165.6). 핀 반지름 20과 90° 차이는 그대로</text>
+<text x="60.0" y="957.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">밀기 · S1 치수</text>
+<text x="60.0" y="972.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">팔 축 y 210.2, 팔 90, 막대 70, 밀대 y 85.2. 밀대가 67 mm 움직임</text>
+<rect x="50" y="980" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="995.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">붙잡기 · 옆에서 들어오는 손가락</text>
+<text x="60.0" y="1010.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">상자 옆면이 막혀 있어, 뒤에서 들어오는 포크로 바꿈. 멈추는 팔 축 (f -55, y 190.6), 포크 판은 팔과 3 · 4 · 5 세모꼴로 붙여 멈출 때 수평</text>
+<text x="60.0" y="1033.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">승강대 · 축 자리</text>
+<text x="60.0" y="1048.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">왼쪽 축 (x −95, y 90.6), 팔 50, -42.5 ~ 44.5°. 69 mm 올림. 윗판은 배틀무기 G</text>
+<rect x="50" y="1056" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1071.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">굴림 바퀴 · 축과 자리</text>
+<text x="60.0" y="1086.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">축 (f 10, y 185.6), x ±40.5. 모터 2개가 바깥에서 마주 봄</text>
+<text x="60.0" y="1109.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">문 · 축 사이 90</text>
+<text x="60.0" y="1124.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">문 축 x ±50, 막대 60 두 개, 문 팔 20, 서보 (f 10, x 20), 241 ~ 306°. 문이 달린 판은 y 225</text>
+<rect x="50" y="1132" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1147.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">비탈과 쟁반 · 문턱 판 y 122와 120° L자 비탈, 쟁반 y 60</text>
+<text x="60.0" y="1162.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">60° 비탈 한 장 (윗끝 f 22.85, y 135.52), 쟁반 y 66.6, 끝에 턱</text>
+<text x="60.0" y="1185.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">상자 앞뒤 막이 · 없음</text>
+<text x="60.0" y="1200.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">앞 가림판 2장, 뒤 막대 2개. 밀대가 오갈 때 위 상자가 딸려 가지 않음</text>
+<rect x="50" y="1208" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1223.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">간판 · 배틀무기 S</text>
+<text x="60.0" y="1238.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">빼고 지붕만 둠. 하는 일이 없는 부품이라서</text>
+<text x="60.0" y="1261.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">모터 확장 보드 · 1개</text>
+<text x="60.0" y="1276.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">뺌. DC 모터 4개는 CPU에 모두 꽂힘</text></svg>
