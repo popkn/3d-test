@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 860" width="1260" height="860" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="832" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">풍차 로봇 · 도면 07</text>
+<text x="220.0" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">날개 돌기 · 무게중심</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">지름 253 mm · 모터 2개가 한 축</text>
+<text x="60.0" y="96.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">① 앞에서 본 날개가 지나는 자리</text>
+<rect x="199.7" y="542.2" width="200.6" height="132.6" fill="#e3e7ee" stroke="#9aa3b0"/>
+<rect x="250.7" y="406.9" width="98.6" height="132.6" fill="#e3e7ee" stroke="#9aa3b0"/>
+<rect x="230.3" y="336.8" width="139.4" height="67.3" fill="#e3e7ee" stroke="#9aa3b0"/>
+<circle cx="300.0" cy="369.1" r="215.2" fill="none" stroke="#c8202b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M 354.1 339.1 L 462.3 230.9 L 426.2 194.8 L 318.0 303.0 Z" fill="#c8202b" fill-opacity="0.15" stroke="#c8202b" stroke-width="1.5"/>
+<line x1="300.0" y1="369.1" x2="372.1" y2="297.0" stroke="#1d2230" stroke-width="6"/>
+<path d="M 269.9 315.0 L 161.8 206.8 L 125.7 242.9 L 233.9 351.1 Z" fill="#c8202b" fill-opacity="0.15" stroke="#c8202b" stroke-width="1.5"/>
+<line x1="300.0" y1="369.1" x2="227.9" y2="297.0" stroke="#1d2230" stroke-width="6"/>
+<path d="M 245.9 399.2 L 137.7 507.4 L 173.8 543.4 L 282.0 435.2 Z" fill="#c8202b" fill-opacity="0.15" stroke="#c8202b" stroke-width="1.5"/>
+<line x1="300.0" y1="369.1" x2="227.9" y2="441.2" stroke="#1d2230" stroke-width="6"/>
+<path d="M 330.1 423.2 L 438.2 531.4 L 474.3 495.3 L 366.1 387.2 Z" fill="#c8202b" fill-opacity="0.15" stroke="#c8202b" stroke-width="1.5"/>
+<line x1="300.0" y1="369.1" x2="372.1" y2="441.2" stroke="#1d2230" stroke-width="6"/>
+<text x="600.0" y="120.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">② 모터 두 개가 한 축을 돌림 (위에서 본 순서, 앞 → 뒤)</text>
+<text x="610.0" y="144.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">날개 휠가이드 (z −79)</text>
+<text x="610.0" y="164.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">앞 모터: 양축 130 rpm (몸통 z −67 ~ −34)</text>
+<text x="610.0" y="184.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">축 이음: 휠가이드 2개를 서포트 5 × 4로 묶음 (z −24, −19)</text>
+<text x="610.0" y="204.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 모터: 130 rpm (몸통 z −7 ~ 26)</text>
+<text x="600.0" y="238.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">③ 꼭 지킬 것</text>
+<text x="610.0" y="262.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">축을 잇기 전에 두 모터를 따로 돌려 같은 방향인지 확인</text>
+<text x="610.0" y="282.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">빠르기는 60% 안쪽 (최고 속도에서 날개 끝은 초속 약 1.7 m)</text>
+<text x="610.0" y="302.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">도는 동안 날개 앞에 손을 넣지 않기</text>
+<text x="600.0" y="336.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">④ 무게중심</text>
+<text x="610.0" y="360.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">(x +1, y 110, z -5) mm · 앞 32° · 뒤 36° · 옆 26°까지 기울어도 넘어지지 않음</text></svg>

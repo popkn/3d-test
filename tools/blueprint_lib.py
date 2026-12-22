@@ -129,6 +129,20 @@ def draw_part(sv, view, p, X, Y, S, ghost=False):
         if not ghost and p['color'] == WHITE:   # 배틀무기 빨간 무늬 (간략)
             sv.add(f'<polygon points="{pts(0.62)}" fill="none" stroke="{RED}" stroke-width="{1.4 * S:.1f}" stroke-opacity="0.8"/>')
         return
+    if p.get('slab'):   # 기울어진 판: 8개 꼭짓점의 바깥 윤곽 + 구멍
+        pts = sorted({(round(X(q[ha] * hs), 1), round(Y(q[va] * vs), 1)) for q in p['slab']})
+        def half(seq):
+            out = []
+            for q in seq:
+                while len(out) > 1 and (out[-1][0] - out[-2][0]) * (q[1] - out[-2][1]) <= (out[-1][1] - out[-2][1]) * (q[0] - out[-2][0]): out.pop()
+                out.append(q)
+            return out[:-1]
+        hull = ' '.join(f'{x},{y}' for x, y in half(pts) + half(pts[::-1]))
+        sv.add(f'<polygon points="{hull}" fill="{fill}" fill-opacity="{fo}" stroke="{stroke}" stroke-width="0.5">{tip}</polygon>')
+        if not ghost and p.get('normal') == la and S >= 1.2:
+            for q in p['holes']:
+                sv.add(f'<circle cx="{X(q[ha] * hs):.1f}" cy="{Y(q[va] * vs):.1f}" r="{max(0.6, 1.6 * S):.1f}" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>')
+        return
     sv.add(f'<rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{max(w, 0.8):.1f}" height="{max(h, 0.8):.1f}" rx="{0 if sh == "cyl" else 1.2}" fill="{fill}" fill-opacity="{fo}" stroke="{stroke}" stroke-width="0.5">{tip}</rect>')
     if ghost: return
     if sh == 'plate' and p['normal'] == la and S >= 1.2:
@@ -291,7 +305,9 @@ def make_overall():
     vw_s = (bs[1] - bs[0]) * S * 1.1
     vw_t, vh_t = (bt[1] - bt[0]) * S * 1.06, (bt[3] - bt[2]) * S * 1.08
     m = 44
-    W = m * 2 + vw_f + 60 + vw_s
+    tw = lambda t, k: sum(k if ord(ch) > 0x1100 else k * 0.62 for ch in t)
+    lw = max([34 + tw(f'{t}  · 부품 {len(sheet_parts(g)) if g else 0}개', 10.5) for t, g in SHEET_INFO.values()] + [tw('• ' + t, 10) for t in OVERALL_NOTES])
+    W = max(m * 2 + vw_f + 60 + vw_s, m + vw_t + 40 + lw + 34)
     H = 100 + vh_f + 72 + vh_t + 44
     sv = Svg(W, H)
     title_block(sv, '00', '전체 조립도', f'폭 {W_:.0f} × 높이 {H_:.0f} × 길이 {L_:.0f} mm · 부품 {sum(bom.values())}개 · 색 점선 = 파트 도면 번호')
