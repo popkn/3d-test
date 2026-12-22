@@ -163,8 +163,8 @@ export async function buildDrawingRobot(loadPart, onProgress, { merge = false } 
       pivots[k].position.set(...world(p[e]));
       pivots[k].rotation.y = dir(p[e], p.joint) - dir(rest[e], rest.joint);
     }
-    spin(0, p.left - rest.left);
-    spin(1, p.right - rest.right);
+    spin(0, rest.left - p.left);                        // 서보 축이 아래를 봐서 허브는 팔과 부호가 반대
+    spin(1, rest.right - p.right);
     moved();
     return { x: p.pen[0], d: p.pen[1], left: p.left, right: p.right };
   }

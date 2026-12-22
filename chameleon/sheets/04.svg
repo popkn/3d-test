@@ -744,6 +744,7 @@
 <rect x="449.7" y="309.4" width="21.1" height="38.5" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 허브 오른 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <line x1="447.6" y1="347.9" x2="473.0" y2="347.9" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="450.6" y="321.4" width="19.4" height="8.0" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 허브 오른 체결 (M3 너트) (nut-m3)</title></rect>
+<polygon points="125.0,337.5 213.6,337.5 213.6,342.9 125.0,342.9" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 서보 팔 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="158.7" y="309.4" width="21.1" height="38.5" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 허브 왼 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <line x1="156.6" y1="347.9" x2="182.0" y2="347.9" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="159.6" y="321.4" width="19.4" height="8.0" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 허브 왼 체결 (M3 너트) (nut-m3)</title></rect>
@@ -767,7 +768,6 @@
 <rect x="434.3" y="247.0" width="21.1" height="25.1" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 귀 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="432.2" y1="272.2" x2="457.5" y2="272.2" stroke="#1d2230" stroke-width="1.3"/>
 <polygon points="383.8,337.5 476.9,337.5 476.9,342.9 383.8,342.9" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 서보 팔 (옵션 PCB) (frame-option-pcb)</title></polygon>
-<polygon points="134.2,337.5 222.8,337.5 222.8,342.9 134.2,342.9" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 서보 팔 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="399.1" y="332.5" width="21.1" height="25.1" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 서보 팔 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="397.0" y1="332.5" x2="422.3" y2="332.5" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="399.9" y="348.2" width="19.4" height="8.0" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>오른 서보 팔 이음 체결 (M3 너트) (nut-m3)</title></rect>
@@ -1376,6 +1376,7 @@
 <rect x="871.7" y="310.7" width="100.5" height="26.8" rx="1.2" fill="#f4f3ee" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>서보 허브 왼 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
 <rect x="909.5" y="309.4" width="24.8" height="39.5" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 축 고정 왼 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <line x1="907.0" y1="348.9" x2="936.8" y2="348.9" stroke="#1d2230" stroke-width="1.3"/>
+<polygon points="776.5,337.5 1002.9,337.5 1002.9,342.9 776.5,342.9" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 서보 팔 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="879.2" y="309.4" width="21.1" height="38.5" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 허브 왼 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <line x1="877.0" y1="347.9" x2="902.4" y2="347.9" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="880.0" y="321.4" width="19.4" height="8.0" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 허브 왼 체결 (M3 너트) (nut-m3)</title></rect>
@@ -1387,7 +1388,6 @@
 <rect x="1029.5" y="128.4" width="19.4" height="8.0" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 기둥 왼 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="1028.6" y="247.0" width="21.1" height="25.1" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>서보 귀 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="1026.5" y1="272.2" x2="1051.8" y2="272.2" stroke="#1d2230" stroke-width="1.3"/>
-<polygon points="744.3,337.5 970.7,337.5 970.7,342.9 744.3,342.9" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 서보 팔 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="782.2" y="331.1" width="21.8" height="26.8" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 팔 관절 (후크 S35) (s-hook-35)</title></rect>
 <rect x="730.1" y="336.5" width="21.8" height="26.8" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>X자 1칸 왼 앞 (후크 S35) (s-hook-35)</title></rect>
 <rect x="678.0" y="336.5" width="21.8" height="26.8" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>X자 2칸 왼 앞 (후크 S35) (s-hook-35)</title></rect>
@@ -2056,18 +2056,18 @@
 <circle cx="441.8" cy="705.9" r="10.6" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>오른 서보 팔 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <path d="M 436.0 705.9 H 447.6 M 441.8 700.1 V 711.7" stroke="#1d2230" stroke-width="0.6"/>
 <circle cx="197.0" cy="650.7" r="10.9" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 팔 관절 (후크 S35) (s-hook-35)</title></circle>
-<polygon points="134.2,820.9 197.0,601.9 222.8,609.3 160.0,828.3" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 서보 팔 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="125.0,853.1 187.8,634.1 213.6,641.5 150.8,860.5" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 서보 팔 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
+<circle cx="141.6" cy="843.9" r="5.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="146.2" cy="827.8" r="5.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="150.8" cy="811.7" r="5.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="155.4" cy="795.6" r="5.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="160.1" cy="779.5" r="5.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
-<circle cx="164.7" cy="763.4" r="5.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="169.3" cy="747.3" r="5.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="178.5" cy="715.1" r="5.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="183.1" cy="699.0" r="5.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="187.8" cy="682.9" r="5.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="192.4" cy="666.8" r="5.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="197.0" cy="650.7" r="5.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
-<circle cx="201.6" cy="634.6" r="5.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
-<circle cx="206.2" cy="618.5" r="5.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <polygon points="383.8,673.7 441.8,657.1 476.9,779.5 418.9,796.1" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 서보 팔 (옵션 PCB) (frame-option-pcb)</title></polygon>
 <circle cx="460.3" cy="770.3" r="5.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="428.1" cy="779.5" r="5.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
@@ -2162,14 +2162,14 @@
 <circle cx="245.5" cy="533.4" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="649.7" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
 <text x="54.0" y="653.3" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">24</text>
-<polyline points="178.5,715.1 66.0,677.7 63.0,677.7" fill="none" stroke="#e8432a" stroke-width="0.7"/>
-<circle cx="178.5" cy="715.1" r="1.7" fill="#e8432a"/>
-<circle cx="54.0" cy="677.7" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="54.0" y="681.3" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">6</text>
-<polyline points="143.3,729.3 66.0,705.7 63.0,705.7" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<polyline points="143.3,729.3 66.0,677.7 63.0,677.7" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="143.3" cy="729.3" r="1.7" fill="#e8432a"/>
+<circle cx="54.0" cy="677.7" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="54.0" y="681.3" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">3</text>
+<polyline points="169.3,747.3 66.0,705.7 63.0,705.7" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="169.3" cy="747.3" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="705.7" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="54.0" y="709.3" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">3</text>
+<text x="54.0" y="709.3" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">6</text>
 <polyline points="160.1,779.5 66.0,733.7 63.0,733.7" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="160.1" cy="779.5" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="733.7" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>

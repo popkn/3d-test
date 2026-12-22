@@ -167,8 +167,8 @@ export async function buildPalletizerArm(loadPart, onProgress, { merge = false }
       pivots[k].position.set(...world(p));
       pivots[k].rotation.x = -(a - rest[k][1]) * DEG;
     }
-    spin(0, t1 - T.rest[0]);
-    spin(1, t2 - T.rest[1]);
+    spin(0, T.rest[0] - t1);
+    spin(1, T.rest[1] - t2);
     moved();
     return now.pin;
   }
