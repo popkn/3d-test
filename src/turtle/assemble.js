@@ -12,9 +12,9 @@ import {
 // 걷는 거북이 로봇 조립 (도면: tools/turtle_blueprint.py)
 // - 부품은 모두 실측 origin · xdir · up으로 놓는다 (assembly.js, 생성기가 만듦). 배치는 모두 조립 자세 기준
 //   (오른쪽 크랭크 restDeg, 왼쪽 restDeg + 180, 고개 0°, 몸통 수평)
-// - 움직이는 묶음: 크랭크(crank_L · R: 휠가이드 · 크랭크 핀) · 앞다리(F_*) · 뒷다리(R_*) · 앞 로커(rf_*) ·
+// - 움직이는 묶음: 크랭크(crank_L · R: 안쪽 · 바깥쪽 휠가이드와 그 사이의 크랭크 핀) · 앞다리(F_*) · 뒷다리(R_*) · 앞 로커(rf_*) ·
 //   뒤 로커(rr_*) · 고개(head, 서보 허브와 함께). 묶음 없는 부품은 몸통에 고정
-// - 걷기: 크랭크를 돌린 각(walk) 하나로 네 다리가 정해진다. 양축 모터의 두 허브는 한 축
+// - 걷기: 크랭크를 돌린 각(walk) 하나로 네 다리가 정해진다. 가운데 양축 모터와 바깥 모터 2개의 허브는 모두 한 축
 // - 박자 실험: 오른쪽 핀을 휠가이드의 다른 구멍으로 (오른쪽 = 왼쪽 + delta)
 // - 바닥에 놓기(setGround): 안쪽 몸통 묶음(body)만 높이 · 앞뒤 · 좌우 기울기를 따라 움직인다 (바깥 root는 그대로). 기본은 꺼짐
 // - 전선은 만들지 않는다 (규칙 10.8)
@@ -141,7 +141,7 @@ export async function buildTurtle(loadPart, onProgress, { merge = false } = {}) 
     const { holder: h, handles } = placePart(a, mods, shared);
 
     // 허브 방향은 몸통에 옮겨 넣기 전(세계 좌표)에 잰다
-    if (a.id === 'dc-motor-130-dual') {
+    if (a.id === 'dc-motor-130-dual' || a.id === 'dc-motor-130-rs') {
       for (const { hub } of handles?.hubs || []) {
         if (hub.userData.spin) motorHubs.push({ spin: hub.userData.spin, sign: axisSignX(hub) });
       }

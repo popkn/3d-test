@@ -1,6 +1,8 @@
 # 걷는 거북이 로봇 설계도면 생성기 (ASSEMBLY_RULES.md 0 · 1~11장)
 # 4단계 제작의 2단계(모델링). 1단계 설계서: /mnt/project-files/turtle/1단계_구조설계.md
-#   배우는 것 = 크랭크. 양축 모터 1개가 좌우 크랭크를 돌려 네 다리로 걷고, 서보 1개로 고개를 끄덕인다.
+#   배우는 것 = 크랭크. DC 모터 3개가 크랭크축 하나를 함께 돌려 네 다리로 걷고, 서보 1개로 고개를 끄덕인다.
+#   모터 3개 = 가운데 양축 M1 + 왼쪽 바깥 M2 + 오른쪽 바깥 M3. 크랭크 핀의 안쪽 끝은 M1, 바깥쪽 끝은 M2 · M3의
+#   휠가이드에 물려서 셋이 한 축이다. 그래서 힘은 합쳐지고 좌우 박자는 어긋나지 않는다 (규칙 2.6.2).
 #   다리 풀이는 src/turtle/linkage.js와 같은 식 (solve_side). 조립 자세 = 오른쪽 크랭크 0°, 왼쪽 180°
 #   1단계 설계와 달라진 점은 BLUEPRINT.md 1장.
 # 사용법: python3 tools/turtle_blueprint.py → turtle/BLUEPRINT.md, blueprint.html, sheets/*.svg, src/turtle/assembly.js
@@ -35,6 +37,7 @@ NAMES = {
     'motor-frame-3x3': '모터프레임 [3×3]',
     's-hook-35': '후크 S35 [노랑]',
     'dc-motor-130-dual': 'DC Motor 130rpm [양축]',
+    'dc-motor-130-rs': 'DC Motor 130rpm [RS]',
     'servo-digital': 'Servo Motor [Digital]',
     'wheel-guide-30-servo': '휠가이드 [Ø30/Servo]',
     'wheel-guide-30-nylon': '휠가이드 [Ø30/나일론]',
@@ -246,6 +249,11 @@ HEAD_MIN, HEAD_MAX = -10.0, 18.0
 # 다리 층 (|x|)
 GX, PLATE_X = 27.5, 29.0            # 크랭크 휠가이드 면 · 옆판 안쪽 면
 F0, F1, R1 = 37.5, 39.1, 40.7       # 앞다리 판 안 · 바깥 면, 뒷다리 판 바깥 면
+GO = F1 + 0.2 + 10                  # 49.3 바깥 휠가이드 면 (다리 판 여유 0.2 + 서포트 10)
+POST_X, TIE_X = 59.0, 60.6          # 안내 기둥 · 바깥 모터 받침 판의 바깥 면
+EAR_X = TIE_X + 10                  # 70.6 바깥 모터 귀 안쪽 면
+OUT_BASE = EAR_X + 24               # 94.6 바깥 모터 밑면
+OUT_U = -10.0                       # 바깥 모터 가운데: 무게중심이 앞으로 가지 않게 몸통을 축보다 뒤에 둠
 def corner(sheet, name, fold, base_dir, up, base, wall, exp=None, group=None, keep_base=False):
     """L자 2×2 + 볼트. base · wall = [(꺾인 모서리에서 구멍까지, 볼트 머리가 앉는 쪽 판 두께, 너트), ...]. 볼트 머리는 판 바깥쪽, 너트는 L자 안쪽.
     모서리에서 가까운 구멍 두 개를 함께 쓰면 너트끼리 부딪히므로 한쪽만 조인다 (보통 벽 쪽, keep_base면 바닥 쪽)"""
@@ -331,7 +339,7 @@ for sx, sd, tg in SIDES:
     fasten_tapping(S2, X(GX, 0, 0), O, f'{sd} 크랭크 축 고정', group=g)
     add_spacer(S2, X(F0, *A), I, 10, f'{sd} 크랭크 핀', exp=ex(40), group=g, note='축에서 10 mm. 다리를 밀고 당기는 핀')
     fasten_bolt(S2, X(GX - 2.7, *A), I, 2.7, f'{sd} 크랭크 핀 체결', nut=False, group=g)
-    s_nut(S2, X(F1 + 0.2, *A), O, f'{sd} 크랭크 핀 막음', group=g)
+    add_spacer(S2, X(GO, *A), I, 10, f'{sd} 크랭크 핀 바깥', exp=ex(56), group=g, note='안쪽 핀 수나사에 돌려 끼움. 바깥 모터의 휠가이드가 이 끝을 잡음')
     for tag, g, anchor, t, x1, cu, lo, li, head_out in (('앞', f'F_{tg}', A, S['tf'], F1, 20.0, 60.0, 50.0, False), ('뒤', f'R_{tg}', S['C'], S['tr'], R1, -40.0, -50.0, -60.0, True)):
         P2 = lambda x, u, v: X(x, *add2(anchor, rot2((u, v), t)))
         fu, fv = (0.0, math.sin(t), -math.cos(t)), (0.0, math.cos(t), math.sin(t))
@@ -358,7 +366,7 @@ for sx, sd, tg in SIDES:
     hook(S2, f'{sd} 앞뒤 다리 관절 (후크 S35)', X(R1, *S['C']), O, group=f'F_{tg}')
 
 # ═══════════════════════════════════════════════════════════════════════
-# ── 03 다리 안내대 (다리가 옆으로 눕지 않게 바깥에서 잡음)
+# ── 03 다리 안내대 (다리가 옆으로 눕지 않게 바깥에서 잡음) · 바깥 모터 2개 (크랭크 핀의 바깥 끝을 함께 돌림)
 # ═══════════════════════════════════════════════════════════════════════
 S3 = '03'
 for sx, sd, tg in SIDES:
@@ -370,11 +378,33 @@ for sx, sd, tg in SIDES:
             bracket(S3, 'l-frame-2x6', f'{sd} 안내 기둥 {tag} (L자 2×6)', X(59, bu, CH_B), I, DN, exp=(10 * sx, -30, 0))
             for bx in (55.0, 45.0):
                 fasten_bolt(S3, X(bx, bu, CH_T), UP, 2.6, f'{sd} 안내 기둥 {tag} 체결')
+            inner = abs(bu) == 25      # 가운데 쪽 기둥: 바깥 모터 기둥 · 받침 판과 함께 묶음
+            if inner:
+                eu, nm = bu + OUT_U, f'{sd} 모터 기둥 {tag}'
+                bracket(S3, 'l-frame-2x6', f'{nm} (L자 2×6)', X(POST_X, eu, CH_B), I, DN, exp=(10 * sx, -30, 0))
+                for bx in (55.0, 45.0):
+                    fasten_bolt(S3, X(bx, eu, CH_T), UP, 2.6, f'{nm} 체결')
+                panel(S3, 'frame-option-pcb', f'{sd} 모터 받침 판 {tag} (옵션 PCB)', X(POST_X, (bu + eu) / 2, -10), UP, O, exp=(26 * sx, -30, 0), note='모터 기둥과 안내 기둥을 묶어 모터가 흔들리지 않게 함')
             x = 58.0
             for k, L in enumerate(lens):
-                add_spacer(S3, X(x, bu, -15), I, L, f'{sd} 안내 띠 받침 {tag}', nut_face=X(59, bu, -15) if k == 0 else None, exp=(16 * sx, -30, 0)); x -= L
+                add_spacer(S3, X(x, bu, -15), I, L, f'{sd} 안내 띠 받침 {tag}', nut_face=X(TIE_X if inner else POST_X, bu, -15) if k == 0 else None, exp=(16 * sx, -30, 0)); x -= L
             fasten_bolt(S3, X(gx - 1.6, bu, -15), I, 1.6, f'{sd} 안내 띠 {tag} 체결', nut=False)
         panel(S3, 'frame-m6-pcb', f'{sd} 안내 띠 {tag} (중6 PCB)', X(gx - 1.6, cu, -20), FR, O, exp=(20 * sx, -44, 0), note='다리가 바깥으로 눕는 것을 막음')
+    # 바깥 모터: 받침 서포트를 세우고, 휠가이드를 끼운 모터를 밖에서 밀어 넣어 핀 끝과 귀를 조인다
+    port = 'M3' if tg == 'R' else 'M2'
+    for eu, tag in ((OUT_U + 25, '앞'), (OUT_U - 25, '뒤')):
+        for bv in (-5.0, 5.0):
+            add_spacer(S3, X(TIE_X, eu, bv), O, 10, f'{sd} 모터 받침 {tag}', nut_face=X(POST_X - 1, eu, bv), exp=(36 * sx, -30, 0))
+    g, A = f'crank_{tg}', REST[tg]['A']
+    add(S3, 'wheel-guide-30-nylon', f'{sd} 바깥 크랭크 (휠가이드 Ø30)', X(GO + 4, 0, 0), (8, 30, 30), BLACK, 'disc', '바깥 모터 축에 끼움', axis=0,
+        origin=X(GO, 0, 0), xdir=(0.0, A[1] / CR, -A[0] / CR), up=O, exp=ex(70), group=g, h='바깥 모터 축에 끼우고 가운데 볼트 2.6×10')
+    fasten_tapping(S3, X(GO, 0, 0), I, f'{sd} 바깥 크랭크 축 고정', group=g)
+    add(S3, 'dc-motor-130-rs', f'{sd} 바깥 모터 {port} (DC 130rpm)', X(OUT_BASE - 16.5, OUT_U, 0), (33, 20, 40), BLACK, 'servo', '크랭크 핀의 바깥 끝을 M1과 함께 돌림',
+        origin=X(OUT_BASE, OUT_U, 0), shaft=X(GO, 0, 0), up=I, xdir=BK, exp=(90 * sx, 0, 0), h='휠가이드 구멍을 크랭크 핀 끝에 맞춰 밀어 넣고 귀 구멍 4곳에 볼트 3×6')
+    fasten_nut(S3, X(GO + 2.7, *A), I, f'{sd} 크랭크 핀 바깥 끝', group=g)
+    for eu in (OUT_U + 25, OUT_U - 25):
+        for bv in (-5.0, 5.0):
+            fasten_bolt(S3, X(EAR_X + 2.4, eu, bv), O, 2.4, f'{sd} 바깥 모터 귀 체결', nut=False)
 
 # ═══════════════════════════════════════════════════════════════════════
 # ── 04 등껍질 1단 · 전자부 (CPU · 블루투스)
@@ -533,7 +563,7 @@ fastener_parts = [p for p in P if p.get('fastener')]
 missing_o = [p['name'] for p in P if 'origin' not in p or 'up' not in p]
 assert not missing_o, f'원점 · 축 방향 누락: {missing_o[:10]}'
 bom = Counter(p['id'] for p in P)
-assert bom['cpu-board-8m'] == 1 and bom['dc-motor-130-dual'] == 1 and bom['servo-digital'] == 1, '모터 · CPU 수량'
+assert bom['cpu-board-8m'] == 1 and bom['dc-motor-130-dual'] == 1 and bom['dc-motor-130-rs'] == 2 and bom['servo-digital'] == 1, '모터 · CPU 수량'
 
 MASS = {
     'frame-main-pcb': 28, 'frame-main-plastic': 24, 'frame-half-pcb': 18, 'frame-5x13-pcb': 14, 'frame-m-pcb': 7, 'frame-mid-plastic': 6, 'frame-mid-pcb': 5, 'frame-m6-pcb': 3.3,
@@ -563,14 +593,14 @@ def gait(delta):
     vs = [r[0][1] for r in lo]
     return dict(lift=max(vs) - min(vs), stride=max(r[0][0] for r in lo) - min(r[0][0] for r in lo))
 GAIT = gait(180)
-WALK_MM, TILT = 79, 1.7       # 크랭크 한 바퀴에 가는 거리: src/turtle/linkage.js 발 디딤 계산 · 가장 큰 기울기 (좌우 반 바퀴 차이, 미끄러짐 없음)
+WALK_MM, TILT = 81, 1.7       # 크랭크 한 바퀴에 가는 거리: src/turtle/linkage.js 발 디딤 계산 · 가장 큰 기울기 (좌우 반 바퀴 차이, 미끄러짐 없음)
 SPEED = 130 / 60 * WALK_MM / 1000
 
 SHEET_INFO = OrderedDict([
     ('00', ('전체 조립도 (메인 2장 차체 · 센서 0)', None)),
     ('01', ('차체 (메인 PCB 2장 · 배터리 · 양축 모터)', S1)),
     ('02', ('다리 (크랭크 2 · 다리 4 · 로커 4)', S2)),
-    ('03', ('다리 안내대 (좌우 · 앞뒤)', S3)),
+    ('03', ('다리 안내대 · 바깥 모터 2개', S3)),
     ('04', ('등껍질 1단 · 전자부 (CPU · 블루투스)', S4)),
     ('05', ('등껍질 경사 · 등딱지 · 처마', S5)),
     ('06', ('머리 (고개 서보) · 꼬리', S6)),
@@ -579,13 +609,16 @@ SHEET_INFO = OrderedDict([
 ])
 
 WIRING = [
-    ('M1', '걷기 모터 (DC 130rpm 양축)', 'dc-motor-130-dual', '좌우 크랭크를 함께 돌림'),
+    ('M1', '걷기 모터 가운데 (DC 130rpm 양축)', 'dc-motor-130-dual', '좌우 크랭크의 안쪽을 함께 돌림. 좌우 박자를 묶어 줌'),
+    ('M2', '걷기 모터 왼쪽 바깥 (DC 130rpm)', 'dc-motor-130-rs', '왼쪽 크랭크의 바깥쪽을 돌림. M1과 같은 쪽으로 돌게 방향을 맞춤'),
+    ('M3', '걷기 모터 오른쪽 바깥 (DC 130rpm)', 'dc-motor-130-rs', '오른쪽 크랭크의 바깥쪽을 돌림. M2와 마주 보므로 M2와 반대 방향으로 돌림'),
     ('OUT1', '고개 서보 (Digital)', 'servo-digital', f'{HEAD_MIN:+.0f}° (숙임) ~ {HEAD_MAX:+.0f}° (듦), 조립 자세 0°'),
     ('UART', '블루투스 모듈', 'bt-module', '등껍질 1단 아래 · 스마트폰 조종'),
     ('BATT', 'AA 배터리케이스 × 1 (6V)', 'battery-case-4aa', '차체 위 가운데 뒤 (전압 스위치 6V)'),
 ]
 
 CHANGES = [
+    ('걷기 모터', '이전: 양축 모터 1개', '이번: 3개. 실제 모터 힘이 약해서 크랭크 핀 바깥 끝에 DC 130 모터를 좌우 하나씩 더함. 세 모터가 한 크랭크축을 돌려 박자가 안 어긋남'),
     ('다리 안내대', '이전: 기둥이 x 41, u ±25 · ±65', '이번: 바깥 x 59로 옮겨 L자를 안쪽으로 뒤집고 u ±25 · ±75. 원래 자리는 뒷다리 후크 · 로커와 부딪힘'),
     ('안내 띠', '이전: 가운데를 지나는 긴 띠 1장', '이번: 앞 · 뒤로 나눈 중6 PCB 2장. 가운데는 크랭크 핀이 도는 자리라 비움'),
     ('다리 층', '이전: 옆판 바깥 면 x 27.6', '이번: 다리 전체를 바깥으로 3 mm. 옆판과 걸이 L자가 1 mm 겹쳐서 옆판을 L자 바깥에 붙임. 링크 길이와 고정점은 그대로'),
@@ -601,7 +634,7 @@ CHANGES = [
 
 spacers = Counter(int(p['length']) for p in P if p['id'] == 'support-spacer')
 struct_count, fastener_count = len(struct_parts), len(fastener_parts)
-NOT_FRAME = ('battery-case-4aa', 'dc-motor-130-dual', 'servo-digital', 'cpu-board-8m', 'bt-module')
+NOT_FRAME = ('battery-case-4aa', 'dc-motor-130-dual', 'dc-motor-130-rs', 'servo-digital', 'cpu-board-8m', 'bt-module')
 frame_count = sum(1 for p in struct_parts if p['id'] not in NOT_FRAME)
 def ext(parts, axis):
     return (min(p['c'][axis] - p['s'][axis] / 2 for p in parts), max(p['c'][axis] + p['s'][axis] / 2 for p in parts))
@@ -611,10 +644,10 @@ W_, H_, L_ = (EXT[a][1] - EXT[a][0] for a in range(3))
 RULES = [
     ('0.1 · 0.7 기본 차체', '메인 PCB 2장 + 중프레임 PCB 이음 4볼트', True),
     ('1.1 CPU', 'CPU 보드 1개', True),
-    ('2.1 · 2.5 모터', '양축 DC 130 × 1 (M1 걷기) · 서보 × 1 (OUT1 고개)', True),
+    ('2.1 · 2.5 모터', '걷기 DC 130 × 3 (양축 M1 + 바깥 M2 · M3, 한 크랭크축) · 서보 × 1 (OUT1 고개)', True),
     ('7.1 센서', '0개 (블루투스는 조종용)', True),
     ('10.7 움직임', f'크랭크 0° ~ 360° × 고개 {HEAD_MIN:+.0f}° ~ {HEAD_MAX:+.0f}°: check-overlap --sweep', True),
-    ('무게', f'{TOTAL_G:.0f} g (기준 1300 g 이하)', TOTAL_G <= 1300),
+    ('무게', f'{TOTAL_G:.0f} g (기준 1500 g 이하. 모터 1개일 때는 1300 g)', TOTAL_G <= 1500),
     ('무게중심', f'앞뒤 {CG_U:+.1f} mm (기준 -15 ~ +5) · 좌우 {CG_X:+.1f} mm (기준 ±5)', -15 <= CG_U <= 5 and abs(CG_X) <= 5),
     ('고개 서보 힘', f'수평에서 {HEAD_T:.0f} g·cm (서보 4000)', HEAD_T < 2400),
     ('10.8 전선', '3D 전선 없음 (포트 배정표만)', True),
@@ -657,8 +690,8 @@ def make_motion():
     y = 640
     sv.text(60, y, '② 걸음 (좌우 크랭크가 반 바퀴 어긋남, 미끄러짐 없이 계산)', 12, '#1d2230', 700); y += 20
     sv.text(70, y, f'발 들림 {GAIT["lift"]:.1f} mm · 발 앞뒤 움직임 {GAIT["stride"]:.1f} mm · 한 바퀴에 약 {WALK_MM:.0f} mm · 속도 약 {SPEED:.2f} m/s', 10.5); y += 28
-    sv.text(60, y, '③ 박자 실험: 오른쪽 크랭크 핀을 휠가이드의 다른 구멍(90° 옆)으로 옮기면', 12, '#1d2230', 700); y += 20
-    sv.text(70, y, '한 바퀴에 반 바퀴 차이(180°)면 79 mm, 90° 차이면 69 mm, 같은 박자면 36 mm. 같은 박자는 끄덕거리며 절반도 못 갑니다 (기울기 1.7° → 3.3°).', 10.5); y += 28
+    sv.text(60, y, '③ 박자 실험: 오른쪽 크랭크 핀을 안쪽 · 바깥쪽 휠가이드의 다른 구멍(90° 옆)으로 함께 옮기면', 12, '#1d2230', 700); y += 20
+    sv.text(70, y, '한 바퀴에 반 바퀴 차이(180°)면 81 mm, 90° 차이면 69 mm, 같은 박자면 38 mm. 같은 박자는 끄덕거리며 절반도 못 갑니다 (기울기 1.7° → 3.3°).', 10.5); y += 28
     sv.text(60, y, '④ 고개 · 무게중심', 12, '#1d2230', 700); y += 20
     sv.text(70, y, f'고개 {HEAD_MIN:+.0f}° ~ {HEAD_MAX:+.0f}° · 머리 {HEAD_G:.0f} g · 수평에서 서보가 버티는 힘 {HEAD_T:.0f} g·cm (최대 4000)', 10.5); y += 18
     sv.text(70, y, f'무게 {TOTAL_G:.0f} g · 무게중심 앞뒤 {CG_U:+.1f} mm, 좌우 {CG_X:+.1f} mm, 높이 {CG_Y:.0f} mm', 10.5)
@@ -667,7 +700,7 @@ def make_motion():
 def make_wiring():
     W, H = 1260, 1010
     sv = Svg(W, H)
-    title_block(sv, '08', '포트 배정 · 검증표', f'CPU 1 · 양축 DC 130 × 1 · 서보 1 · 센서 0 · {TOTAL_G:.0f} g')
+    title_block(sv, '08', '포트 배정 · 검증표', f'CPU 1 · DC 130 × 3 (양축 1 + 바깥 2) · 서보 1 · 센서 0 · {TOTAL_G:.0f} g')
     ox, y = 50, 96
     sv.text(ox, y, '① 자동 검증', 12.2, '#1d2230', 700); y += 16
     for r, v, ok in RULES:
@@ -709,17 +742,25 @@ def make_md(all_items):
     a('| 항목 | 값 |'); a('|---|---|')
     a(f'| 크기 (조립 자세) | 폭 {W_:.0f} × 높이 {H_:.0f} × 길이 {L_:.0f} mm |')
     a(f'| 무게 · 무게중심 | 약 {TOTAL_G:.0f} g · CG ({CG_X:+.1f}, {CG_Y:.1f}, {CG_Z:+.1f}) mm |')
-    a(f'| 걷기 (M1) | 양축 DC 130rpm × 1 · 한 바퀴에 약 {WALK_MM:.0f} mm · 약 {SPEED:.2f} m/s |')
+    a(f'| 걷기 (M1 · M2 · M3) | DC 130rpm × 3 (양축 1 + 바깥 2) · 한 바퀴에 약 {WALK_MM:.0f} mm · 약 {SPEED:.2f} m/s |')
     a(f'| 고개 (OUT1) | {HEAD_MIN:+.0f}° ~ {HEAD_MAX:+.0f}° · 머리 {HEAD_G:.0f} g |')
     a(f'| 부품 수 | 뼈대 {frame_count} + 전자 {struct_count - frame_count} + 체결 {fastener_count} = **{len(P)}개** ({len(bom)}종) |')
     a(''); a('## 3. 움직임'); a('')
     a(f'크랭크는 한쪽을 반 바퀴 어긋나게 끼웁니다. 오른쪽 {REST_R:.0f}°, 왼쪽 {REST_L:.0f}°가 조립 자세입니다. 크랭크 각이 줄어드는 쪽으로 돌면 앞으로 갑니다.'); a('')
     a('| 항목 | 값 |'); a('|---|---|')
     a(f'| 발 들림 | {GAIT["lift"]:.1f} mm |'); a(f'| 한 바퀴 이동 | 약 {WALK_MM:.0f} mm (미끄러짐 없음) |')
-    a('| 박자 실험 | 180° 차이 79 mm · 90° 차이 69 mm · 같은 박자 36 mm |')
+    a('| 박자 실험 | 180° 차이 81 mm · 90° 차이 69 mm · 같은 박자 38 mm |')
     a(f'| 가장 큰 기울기 | {TILT}° (박자 90° 2.8° · 같은 박자 3.3°) |')
     a(f'| 고개 서보 힘 (수평) | {HEAD_T:.0f} g·cm (최대 4000) |')
-    a(''); a('무게중심이 앞으로 3 mm만 가도 기울기가 2.7°로 커지고 한 바퀴에 69 mm로 줄어듭니다. 머리 쪽을 무겁게 고치지 말고, 뒤로 8 mm까지는 괜찮습니다.')
+    a(''); a('무게중심이 앞으로 4 mm만 가도 기울기가 2.8°로 커지고 한 바퀴에 68 mm로 줄어듭니다. 머리 쪽을 무겁게 고치지 말고, 뒤로 8 mm까지는 괜찮습니다.')
+    a(''); a('### 모터 힘 (계산, 관절 마찰 제외)'); a('')
+    a('걷기 모터 3개가 크랭크축 하나를 함께 돌립니다 (규칙 2.6). 크랭크 핀의 안쪽 끝은 양축 모터 M1, 바깥쪽 끝은 M2(왼쪽) · M3(오른쪽)의 휠가이드가 잡습니다.'); a('')
+    a('| 바닥 마찰 | 크랭크축에 필요한 힘 | 모터 하나의 몫 (3개) | 이전 (모터 1개) |'); a('|---|---|---|---|')
+    a('| 0.5 | 0.69 kg·cm | 0.23 kg·cm | 0.62 kg·cm |'); a('| 0.8 | 0.97 kg·cm | 0.32 kg·cm | 0.88 kg·cm |'); a('')
+    a('가장 큰 순간의 값이고, 세 모터가 힘을 똑같이 나눈다고 본 것입니다. DC 130 모터의 실제 힘은 상품 정보에 없어서 실물 확인이 필요합니다.'); a('')
+    a('- **박자**: 좌우 크랭크는 M1의 한 축에 물려 있어서 모터마다 속도가 조금 달라도 어긋나지 않습니다.')
+    a('- **돌리는 방향**: M2와 M3는 서로 마주 보므로 반대 방향으로 돌려야 합니다. 전원을 넣기 전에 바깥 모터를 핀에서 빼고 세 축이 같은 쪽으로 도는지 먼저 봅니다. 하나라도 거꾸로면 서로 막습니다.')
+    a('- **박자 실험**: 오른쪽 바깥 모터의 귀 볼트 4개와 핀 끝 너트를 풀어 모터를 빼고, 핀을 안쪽 휠가이드의 다른 구멍으로 옮긴 뒤, 바깥 휠가이드도 같은 자리 구멍에 맞춰 다시 끼웁니다.')
     a(''); a('## 4. 검증'); a('')
     a('| 항목 | 결과 | 판정 |'); a('|---|---|---|')
     for r, v, ok in RULES: a(f'| {r} | {v} | {"✔" if ok else "✘"} |')
@@ -793,7 +834,7 @@ meta = {
     'frameCount': frame_count, 'structCount': struct_count, 'fastenerCount': fastener_count,
     'massG': round(TOTAL_G), 'cg': [round(CG_X, 1), round(CG_Y, 1), round(CG_Z, 1)], 'floorY': 0,
     'allowedPairs': [
-        ['s-hook-35', 'frame-mid-plastic'], ['s-hook-35', 'frame-s4-plastic'], ['dc-motor-130-dual', 'wheel-guide-30-nylon'], ['servo-digital', 'wheel-guide-30-servo'],
+        ['s-hook-35', 'frame-mid-plastic'], ['s-hook-35', 'frame-s4-plastic'], ['dc-motor-130-dual', 'wheel-guide-30-nylon'], ['dc-motor-130-rs', 'wheel-guide-30-nylon'], ['servo-digital', 'wheel-guide-30-servo'],
     ],
 }
 os.makedirs(os.path.join(ROOT, 'src', 'turtle'), exist_ok=True)

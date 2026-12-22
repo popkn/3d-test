@@ -7,7 +7,7 @@ import { loadPart } from 'virtual:parts';
 
 export const meta = { id: 'turtle', name: '걷는 거북이 로봇', mods: 6 };
 
-const MOTOR = 130 / 60 * 360;   // 걷기 모터(DC 130 rpm)의 최고 속도, °/s
+const MOTOR = 130 / 60 * 360;   // 걷기 모터(DC 130 rpm 3개, 한 크랭크축)의 최고 속도, °/s
 const START_TIME = 0.6;         // 출발 · 정지에 걸리는 시간 (초)
 const HOME_SPEED = 330;         // 실험 전에 다리를 처음 자세로 모으는 속도 (°/s)
 const MEASURE_TIME = 3;         // 한 바퀴 실험 시간 (초)
@@ -46,7 +46,9 @@ export async function makeAdapter(ctx) {
     moduleDir: EXPLODE,
     // 조립도 마지막 페이지: 전선 연결 (포트 → 부품)
     wiring: [
-      { port: 'M1', label: '걷기 모터 (양축)', match: /^양축 모터 M1/ },
+      { port: 'M1', label: '걷기 모터 가운데 (양축)', match: /^양축 모터 M1/ },
+      { port: 'M2', label: '걷기 모터 왼쪽 바깥', match: /^왼 바깥 모터 M2/ },
+      { port: 'M3', label: '걷기 모터 오른쪽 바깥', match: /^오른 바깥 모터 M3/ },
       { port: 'OUT1', label: '고개 서보', match: /^고개 서보 OUT1/ },
       { port: 'UART', label: '블루투스 모듈', match: /^블루투스 \(/ },
       { port: '전원', label: '배터리케이스 → CPU 전원', match: /^배터리케이스 \(/ },
@@ -54,8 +56,8 @@ export async function makeAdapter(ctx) {
     // 움직이는 부분을 다 조립한 바로 다음에 한 번 움직여 본다 (규칙 10.6)
     extraSteps: [
       {
-        id: 'legs', afterHolder: last('02'), focusPt: new V3(30, WALK.axisY, 0),
-        name: '★ 다리 시험: 모터 하나가 크랭크를 돌리면 네 다리가 걷는다', short: '02 · ★ 다리 시험',
+        id: 'legs', afterHolder: last('03'), focusPt: new V3(30, WALK.axisY, 0),
+        name: '★ 다리 시험: 모터 3개가 크랭크축 하나를 함께 돌리면 네 다리가 걷는다', short: '03 · ★ 다리 시험',
       },
       {
         id: 'head', afterHolder: last('06'), focusPt: new V3(...HEAD.pivot),
@@ -89,8 +91,8 @@ export async function makeAdapter(ctx) {
 }
 
 // ── 바닥 매트: 10 mm 눈금이 있는 줄자 바닥. 걷는 동안 뒤로 흐르고, 실험 때는 간 거리를 색 막대로 남긴다 ──
-const MAT = { x0: -84, x1: 146, z0: -290, z1: 190, tile: 100, y: 0.4 };
-const LANE = { x: 92, gap: 20, width: 14, text: [46, 17] };
+const MAT = { x0: -100, x1: 158, z0: -290, z1: 190, tile: 100, y: 0.4 };
+const LANE = { x: 104, gap: 20, width: 14, text: [46, 17] };
 
 function createMat(root) {
   const group = new THREE.Group();
@@ -327,6 +329,7 @@ function turtleFn(e) {
     },
     live,
     stats: () => [
+      ['걷기 모터', '3개가 한 축'],
       ['박자', `${beat()}°`],
       ['한 바퀴', `${Math.round(e.travel(-360))} mm`],
       ['속도', `${(speed / 360 * e.travel(-360) / 1000).toFixed(2)} m/s`],

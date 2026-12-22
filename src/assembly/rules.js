@@ -128,6 +128,12 @@ function axisDistance(b, h) {
 function outsideRealShape(b, s, connMap) {
   if (WHEELS.has(s.id)) return Math.hypot(b.c[1] - s.c[1], b.c[2] - s.c[2]) > Math.max(s.z[1], s.z[2]) / 2 + 1;   // 바퀴는 둥글다 (축 X)
   const size = connMap?.[s.id]?.size;
+  // 휠가이드: 판은 2.7 mm뿐이고 그 뒤는 가는 허브(반지름 5)라, 판 뒤쪽 허브 바깥은 빈 곳이다
+  if (s.id.startsWith('wheel-guide-30') && s.o && s.up) {
+    const d = [0, 1, 2].map((i) => b.c[i] - s.o[i]);
+    const h = d[0] * s.up[0] + d[1] * s.up[1] + d[2] * s.up[2];
+    if (h > 2.7 + 4 && Math.sqrt(Math.max(0, d[0] ** 2 + d[1] ** 2 + d[2] ** 2 - h * h)) > 5 + 4) return true;
+  }
   if ((!tilted(s.up) && !tilted(s.xdir)) || s.bend || !size || !s.o) return false;
   const { xd, up, zd } = partBasis(s), off = connMap[s.id].off || [0, 0, 0];
   const d = [0, 1, 2].map((i) => b.c[i] - s.o[i]);
