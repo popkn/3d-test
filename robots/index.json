@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T16:08:14.000Z",
+  "updated": "2026-12-22T16:46:22.000Z",
   "robots": [
     {
       "id": "bot",
@@ -407,6 +407,16 @@
       "file": "vending-machine.js",
       "version": "6357eb90cf",
       "size": 245979,
+      "parts": 35
+    },
+    {
+      "id": "bottle-opener",
+      "name": "병뚜껑 여는 로봇",
+      "level": 4,
+      "mods": 11,
+      "file": "bottle-opener.js",
+      "version": "6d8ad8cd0f",
+      "size": 199291,
       "parts": 35
     },
     {
