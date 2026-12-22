@@ -178,6 +178,11 @@ const ROBOTS = {
     // 움직임: 그리는 네모 안 13 × 13자리 (5 mm 간격) + 꼭짓점만 이은 네모 (변마다 8자리)
     poses: 'const P=[], T=D.TRACK.draw, [x0,x1,d0,d1]=T.box; for(let x=x0; x<=x1; x+=5) for(let d=d0; d<=d1; d+=5) P.push({label:`펜 (${x}, ${d})`, set:()=>e.setPen(x,d)}); const c=[[x0,d0],[x1,d0],[x1,d1],[x0,d1],[x0,d0]].map((p)=>e.setPen(...p)); for(let i=0;i<4;i++) for(let k=1;k<8;k++) P.push({label:`꼭짓점만 ${i+1}변 ${k}/8`, set:()=>e.setArms(c[i].left+(c[i+1].left-c[i].left)*k/8, c[i].right+(c[i+1].right-c[i].right)*k/8)}); return P;',
   },
+  chameleon: {
+    mod: '/src/chameleon/assemble.js', data: '/src/chameleon/assembly.js', fn: 'buildChameleon',
+    // 움직임: 두 혀 서보 16 ~ 46° (5° 간격, 차이 20° 안쪽) × X자 2칸 · 3칸(실험)
+    poses: 'const P=[], T=D.TRACK.tongue; for(const x of [false,true]) for(let l=T.in; l<=T.out; l+=5) for(let r=T.in; r<=T.out; r+=5) if(Math.abs(l-r)<=T.aim) P.push({label:`${x?"실험 · ":""}혀 ${l}° ${r}°`, set:()=>{ e.setExperiment(x); e.setTongue(l,r); }}); return P;',
+  },
   carousel: {
     mod: '/src/carousel/assemble.js', data: '/src/carousel/assembly.js', fn: 'buildCarousel',
     // 움직임: 15° 간격으로 90° (네 말이 똑같아서 한 바퀴의 모든 자리를 지남) + 판을 평평하게 한 실험
