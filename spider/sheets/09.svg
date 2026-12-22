@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1010" width="1260" height="1010" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="982" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">거미 로봇 · 도면 09</text>
+<text x="220.0" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 130 × 4 · 서보 0 · 센서 1 · 2125 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0.1 · 0.7 기본 차체</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">메인 PCB 2장 + 중프레임 PCB 이음 4볼트</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.6 모터 힘</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">한쪽마다 DC 모터 2개가 크랭크축 하나를 양 끝에서 돌림 (모두 4개)</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.2 경첩</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">적외선 1개: 앞을 막은 물체를 알아채고 피함</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">한 바퀴 (10° 간격, 왼쪽과 오른쪽 모두): check-overlap --sweep</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 걷기</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">좌우 박자 12가지 모두 섬 · 기울기 2.6° 안 · 한 바퀴 49~73 mm</text>
+<rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 5.2 후크 S35</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">12개. 모두 맞닿은 2장</text>
+<rect x="50" y="355" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 전선</text>
+<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D 전선 없음 (포트 배정표만)</text>
+<text x="50.0" y="404.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="418" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="433.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="433.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="433.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="440" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="444" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="455.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
+<text x="160.0" y="455.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">왼쪽 안쪽 · 바깥 모터 (DC 130rpm × 2)</text>
+<text x="520.0" y="455.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">왼쪽 다리 4개. 마주 보므로 한 개는 전선을 뒤집어 같은 쪽으로 돌게</text>
+<rect x="58" y="468" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="479.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M2</text>
+<text x="160.0" y="479.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">오른쪽 안쪽 · 바깥 모터 (DC 130rpm × 2)</text>
+<text x="520.0" y="479.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">오른쪽 다리 4개. 마찬가지로 한 개는 전선을 뒤집음</text>
+<rect x="50" y="488" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="492" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="503.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN1</text>
+<text x="160.0" y="503.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">적외선 센서</text>
+<text x="520.0" y="503.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">앞을 막은 물체를 알아채면 멈추기 → 뒤로 → 돌기</text>
+<rect x="58" y="516" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="527.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="527.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="527.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">머리 속 · 스마트폰 조종</text>
+<rect x="50" y="536" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="540" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="551.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="551.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 2</text>
+<text x="520.0" y="551.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">차체 밑 가운데 · 배 속</text>
+<text x="50.0" y="584.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="600" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="615.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">크기 · 340 × 225 × 185</text>
+<text x="60.0" y="630.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">438 × 321 × 201. 큰 다리가 위로 솟았다가 바깥으로 길게 내려와 거미다운 모습이 됨</text>
+<text x="60.0" y="653.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">큰 다리 · 윗마디만 장식</text>
+<text x="60.0" y="668.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">몸에 고정한 큰 다리 8개. 앞뒤 한 쌍은 37도 벌림. 걷는 다리 8개는 몸 밑에 따로 있음</text>
+<rect x="50" y="676" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="691.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">배터리 · 차체 위 가운데 2개</text>
+<text x="60.0" y="706.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">차체 밑 가운데와 차체 위 뒤쪽에 하나씩</text>
+<text x="60.0" y="729.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">안쪽 묶음 옆판 · 모터 A 쪽 x 51</text>
+<text x="60.0" y="744.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">x 41. 안쪽 · 바깥 옆판 모두 중16 PCB</text>
+<rect x="50" y="752" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="767.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">무게 · 1.69 kg</text>
+<text x="60.0" y="782.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">2.13 kg (건전지 포함). 실물에서 힘이 모자라면 큰 다리 끝부터 가볍게</text>
+<text x="60.0" y="805.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">피하기 실험 · 벽 앞에서 뒤로 1바퀴</text>
+<text x="60.0" y="820.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">폭 20 cm 안쪽 상자 앞에서 뒤로 3바퀴. 큰 다리가 길어져 도는 데 더 넓은 자리가 필요함</text></svg>
