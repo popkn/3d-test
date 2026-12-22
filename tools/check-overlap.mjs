@@ -43,6 +43,11 @@ const ROBOTS = {
     // 움직임: 크랭크 한 바퀴(5° 간격, 고개 0° · 박자 180°), 박자 90° · 0°(15° 간격), 고개 전 범위(5° 간격 + 끝) × 크랭크 0 · 90 · 180 · 270°
     poses: 'const P=[]; const H={restDeg:0, minDeg:-5, maxDeg:20, ...D.TRACK.head}; const add=(d,w,h)=>P.push({label:`박자 ${d}° · 크랭크 ${w}° · 고개 ${h}°`, set:()=>{e.setPhase(d); e.setWalk(w); e.setHead(h);}}); for(let w=0; w<360; w+=5) add(180,w,H.restDeg); for(const d of [90,0]) for(let w=0; w<360; w+=15) add(d,w,H.restDeg); const hs=[]; for(let h=H.minDeg; h<H.maxDeg; h+=5) hs.push(h); hs.push(H.maxDeg); for(const h of hs) for(const w of [0,90,180,270]) add(180,w,h); return P;',
   },
+  crocodile: {
+    mod: '/src/crocodile/assemble.js', data: '/src/crocodile/assembly.js', fn: 'buildCrocodile',
+    // 움직임: 턱 0 ~ 40°(2° 간격, 꼬리 0° · 혀 쉼), 꼬리 −20 ~ 20°(2° 간격, 턱 0°), 혀 눌림 0 ~ 1(5단계) × 턱 0 · 40°, 턱 · 꼬리 · 혀 끝끼리
+    poses: 'const P=[]; const J={minDeg:0, maxDeg:40, ...D.TRACK.jaw}, T={minDeg:-20, maxDeg:20, ...D.TRACK.tail}; const add=(j,t,g)=>P.push({label:`턱 ${j}° · 꼬리 ${t}° · 혀 눌림 ${g}`, set:()=>{e.setJaw(j); e.setTail(t); e.setTongue(g);}}); for(let j=J.minDeg; j<=J.maxDeg; j+=2) add(j,0,0); for(let t=T.minDeg; t<=T.maxDeg; t+=2) add(0,t,0); for(let k=0; k<=5; k++) for(const j of [J.minDeg,J.maxDeg]) add(j,0,k/5); for(const j of [J.minDeg,J.maxDeg]) for(const t of [T.minDeg,T.maxDeg]) for(const g of [0,1]) add(j,t,g); return P;',
+  },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
     // 움직임: 팔 전 범위(5° 간격) × 버킷(그 팔 각의 최소 ~ 90°, 15° 간격 + 양 끝), 실험 모드 팔 전 범위 × 같은 버킷, 궤도 0 · 2.5 · 5 · 7.5 mm
