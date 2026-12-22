@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T02:59:12.000Z",
+  "updated": "2026-12-22T03:06:42.000Z",
   "robots": [
     {
       "id": "bot",
@@ -54,6 +54,15 @@
       "version": "08e87bd082",
       "size": 258139,
       "parts": 35
+    },
+    {
+      "id": "penguin",
+      "name": "펭귄 로봇",
+      "mods": 6,
+      "file": "penguin.js",
+      "version": "6740f1b8f6",
+      "size": 162310,
+      "parts": 30
     },
     {
       "id": "train",
