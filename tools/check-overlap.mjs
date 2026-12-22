@@ -123,6 +123,11 @@ const ROBOTS = {
     // 움직임: 캠축 한 바퀴 (15° 간격, 바퀴도 함께 돌림) × 물결 · 실험(원판을 모두 같은 각도로)
     poses: 'const P=[]; for(const x of [false,true]) for(let a=0; a<360; a+=15) P.push({label:`${x?"실험 · ":""}캠 ${a}°`, set:()=>{ e.setExperiment(x); e.setCam(a); e.setWheels(a, a); }}); return P;',
   },
+  'drum-panda': {
+    mod: '/src/drum-panda/assemble.js', data: '/src/drum-panda/assembly.js', fn: 'buildDrumPanda',
+    // 움직임: 크랭크 한 바퀴 (15° 간격) × 번갈아 치기 · 실험(함께 치기). 발바닥은 쉴 때와 눌렀을 때
+    poses: 'const P=[]; for(const x of [false,true]) for(let a=0; a<360; a+=15) P.push({label:`${x?"실험 · ":""}크랭크 ${a}°`, set:()=>{ e.setExperiment(x); e.setCrank(a); e.setFoot((a/15)%2); }}); return P;',
+  },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
     // 움직임: 팔 전 범위(5° 간격) × 버킷(그 팔 각의 최소 ~ 90°, 15° 간격 + 양 끝), 실험 모드 팔 전 범위 × 같은 버킷, 궤도 0 · 2.5 · 5 · 7.5 mm
