@@ -700,7 +700,7 @@
 <rect x="605.9" y="478.5" width="82.7" height="31.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>궤도 마디 (caterpillar-link)</title></rect>
 <rect x="19.8" y="281.5" width="67.6" height="23.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>궤도 러버 (caterpillar-rubber)</title></rect>
 <rect x="613.4" y="281.5" width="67.6" height="23.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>궤도 러버 (caterpillar-rubber)</title></rect>
-<rect x="128.7" y="327.3" width="443.3" height="142.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>차체 앞 막음판 (4×12 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="128.7" y="327.3" width="443.3" height="142.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>차체 앞 막음판 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <rect x="543.5" y="71.1" width="67.6" height="142.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>서보 덮개 앞 (옵션 PCB) (frame-option-pcb)</title></rect>
 <rect x="429.3" y="136.4" width="37.6" height="24.0" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>팔 바깥 받침 (서포트 10) (support-spacer)</title></rect>
 <rect x="472.9" y="137.6" width="9.0" height="21.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>팔 바깥 받침 고정 (M3 너트) (nut-m3)</title></rect>
@@ -856,7 +856,7 @@
 <circle cx="218.9" cy="186.0" r="12.0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>무게추 받침 2 (서포트 10) (support-spacer)</title></circle>
 <circle cx="481.9" cy="298.7" r="12.0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>무게추 받침 2 (서포트 10) (support-spacer)</title></circle>
 <circle cx="481.9" cy="186.0" r="12.0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>무게추 받침 2 (서포트 10) (support-spacer)</title></circle>
-<rect x="128.7" y="171.0" width="443.3" height="142.8" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>무게추 2 (4×12 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="128.7" y="171.0" width="443.3" height="142.8" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>무게추 2 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <circle cx="143.8" cy="186.0" r="6.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="143.8" cy="223.6" r="6.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="143.8" cy="242.4" r="6.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
@@ -926,7 +926,7 @@
 <circle cx="218.9" cy="186.0" r="12.0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>무게추 받침 1 (서포트 10) (support-spacer)</title></circle>
 <circle cx="481.9" cy="298.7" r="12.0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>무게추 받침 1 (서포트 10) (support-spacer)</title></circle>
 <circle cx="481.9" cy="186.0" r="12.0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>무게추 받침 1 (서포트 10) (support-spacer)</title></circle>
-<rect x="128.7" y="171.0" width="443.3" height="142.8" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>엔진실 뒷벽 = 무게추 1 (4×12 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="128.7" y="171.0" width="443.3" height="142.8" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>엔진실 뒷벽 = 무게추 1 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <circle cx="143.8" cy="186.0" r="6.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="143.8" cy="223.6" r="6.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="143.8" cy="242.4" r="6.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
@@ -2187,8 +2187,8 @@
 <rect x="774.5" y="278.1" width="105.2" height="35.7" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>블루투스 (블루투스 모듈) (bt-module)</title></rect>
 <rect x="766.9" y="165.0" width="300.6" height="6.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>엔진실 지붕 (메인 플라스틱 8×12) (frame-main-plastic)</title></rect>
 <rect x="808.3" y="132.7" width="217.9" height="6.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>엔진 덮개 (반판 PCB 6×8) (frame-half-pcb)</title></rect>
-<rect x="1063.8" y="171.0" width="6.0" height="142.8" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>엔진실 뒷벽 = 무게추 1 (4×12 PCB) (frame-5x13-pcb)</title></rect>
-<rect x="1107.3" y="171.0" width="6.0" height="142.8" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>무게추 2 (4×12 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="1063.8" y="171.0" width="6.0" height="142.8" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>엔진실 뒷벽 = 무게추 1 (5×13 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="1107.3" y="171.0" width="6.0" height="142.8" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>무게추 2 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <rect x="1150.9" y="246.1" width="6.0" height="67.6" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>무게추 3 아래 (중프레임 PCB) (frame-mid-pcb)</title></rect>
 <rect x="1150.9" y="171.0" width="6.0" height="67.6" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>무게추 3 위 (중프레임 PCB) (frame-mid-pcb)</title></rect>
 <rect x="793.2" y="187.9" width="229.2" height="50.7" rx="1.2" fill="#f4f3ee" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>CPU 보드 (CPU보드 8M) (cpu-board-8m)</title></rect>
@@ -3147,8 +3147,8 @@
 <rect x="508.6" y="773.2" width="21.8" height="9.0" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>엔진실 오른 뒤 모서리 벽 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="122.7" y="492.9" width="6.0" height="293.1" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>엔진실 왼 옆벽 (ㅁ자 PCB) (frame-m-pcb)</title></rect>
 <rect x="572.1" y="492.9" width="6.0" height="293.1" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>엔진실 오른 옆벽 (ㅁ자 PCB) (frame-m-pcb)</title></rect>
-<rect x="128.7" y="785.9" width="443.3" height="6.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>엔진실 뒷벽 = 무게추 1 (4×12 PCB) (frame-5x13-pcb)</title></rect>
-<rect x="128.7" y="829.5" width="443.3" height="6.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>무게추 2 (4×12 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="128.7" y="785.9" width="443.3" height="6.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>엔진실 뒷벽 = 무게추 1 (5×13 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="128.7" y="829.5" width="443.3" height="6.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>무게추 2 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <circle cx="218.9" cy="545.5" r="11.8" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <path d="M 212.4 545.5 H 225.4 M 218.9 539.0 V 552.0" stroke="#1d2230" stroke-width="0.6"/>
 <circle cx="218.9" cy="733.3" r="11.8" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></circle>

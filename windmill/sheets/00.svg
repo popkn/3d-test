@@ -518,8 +518,8 @@
 <rect x="118.5" y="407.0" width="12.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>난간 왼 (소4 PCB) (frame-s4-pcb)</title></rect>
 <rect x="283.5" y="407.0" width="12.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>난간 오른 (소4 PCB) (frame-s4-pcb)</title></rect>
 <rect x="147.0" y="312.5" width="120.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>지붕 방 바닥 (메인 플라스틱 8×12) (frame-main-plastic)</title></rect>
-<rect x="143.7" y="255.5" width="2.4" height="57.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>지붕 방 왼쪽 벽 (4×12 PCB) (frame-5x13-pcb)</title></rect>
-<rect x="267.9" y="255.5" width="2.4" height="57.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>지붕 방 오른쪽 벽 (4×12 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="143.7" y="255.5" width="2.4" height="57.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>지붕 방 왼쪽 벽 (5×13 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="267.9" y="255.5" width="2.4" height="57.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>지붕 방 오른쪽 벽 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <rect x="147.0" y="253.1" width="120.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>천장 (메인 플라스틱 8×12) (frame-main-plastic)</title></rect>
 <rect x="186.0" y="205.7" width="12.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>용마루 받침 띠 (소8 PCB) (frame-s8-pcb)</title></rect>
 <rect x="201.0" y="205.7" width="12.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>용마루 받침 띠 (소8 PCB) (frame-s8-pcb)</title></rect>
@@ -1594,7 +1594,7 @@
 <rect x="573.2" y="429.6" width="9.4" height="11.2" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>아래층 왼쪽 벽 받침 위 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="572.2" y1="429.6" x2="583.5" y2="429.6" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="573.5" y="435.8" width="8.7" height="3.6" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>아래층 왼쪽 벽 받침 위 바닥 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="481.9" y="255.5" width="177.0" height="57.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>지붕 방 왼쪽 벽 (4×12 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="481.9" y="255.5" width="177.0" height="57.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>지붕 방 왼쪽 벽 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <circle cx="487.9" cy="261.5" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="487.9" cy="276.5" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="487.9" cy="284.0" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
@@ -2318,7 +2318,7 @@
 <circle cx="637.9" cy="291.5" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="637.9" cy="276.5" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="637.9" cy="261.5" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
-<rect x="481.9" y="255.5" width="177.0" height="57.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>지붕 방 오른쪽 벽 (4×12 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="481.9" y="255.5" width="177.0" height="57.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>지붕 방 오른쪽 벽 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <circle cx="487.9" cy="306.5" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="487.9" cy="291.5" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="487.9" cy="284.0" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
@@ -3737,10 +3737,10 @@
 <rect x="254.8" y="828.1" width="9.4" height="11.2" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤 모터 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="253.9" y1="828.1" x2="265.2" y2="828.1" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="255.2" y="835.5" width="8.7" height="3.6" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤 모터 귀 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="143.7" y="740.4" width="2.4" height="177.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>지붕 방 왼쪽 벽 (4×12 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="143.7" y="740.4" width="2.4" height="177.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>지붕 방 왼쪽 벽 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <rect x="146.1" y="785.4" width="2.4" height="12.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼쪽 벽 받침 띠 (소4 PCB) (frame-s4-pcb)</title></rect>
 <rect x="146.1" y="890.4" width="2.4" height="12.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼쪽 벽 받침 띠 (소4 PCB) (frame-s4-pcb)</title></rect>
-<rect x="267.9" y="740.4" width="2.4" height="177.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>지붕 방 오른쪽 벽 (4×12 PCB) (frame-5x13-pcb)</title></rect>
+<rect x="267.9" y="740.4" width="2.4" height="177.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>지붕 방 오른쪽 벽 (5×13 PCB) (frame-5x13-pcb)</title></rect>
 <rect x="265.5" y="785.4" width="2.4" height="12.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른쪽 벽 받침 띠 (소4 PCB) (frame-s4-pcb)</title></rect>
 <rect x="265.5" y="890.4" width="2.4" height="12.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른쪽 벽 받침 띠 (소4 PCB) (frame-s4-pcb)</title></rect>
 <rect x="192.0" y="728.4" width="60.0" height="49.5" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 모터 M1 (DC 130rpm 양축) (dc-motor-130-dual)</title></rect>

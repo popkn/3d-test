@@ -23,7 +23,7 @@ NAMES = {
     'bt-module': '무선 통신보드 (블루투스 모듈)',
     'cpu-board-8m': 'CPU Board 8M [12V/S]',
     'dc-motor-130-rs': 'DC Motor 130rpm [RS]',
-    'frame-5x13-pcb': '프레임 [PCB] 4×12',
+    'frame-5x13-pcb': '프레임 [PCB] 5×13',
     'frame-half-pcb': '프레임 반판 [PCB] 6×8',
     'frame-m6-pcb': '프레임 중6 [PCB]',
     'frame-main-pcb': '프레임 Main PCB 8×12',
@@ -350,7 +350,7 @@ add(S3, 'cpu-board-8m', 'CPU 보드 (CPU보드 8M)', (2.5, CPU_B + 6.75, 2.5), (
     origin=(2.5, CPU_B, 2.5), xdir=BK, up=UP, exp=(0, 46, 0), h='받침 3개에 볼트 3×6')
 F32 = (14.0, 3.2, True)
 for sx, sd in SIDES:
-    panel(S3, 'frame-5x13-pcb', f'옆구리 {sd} (4×12 PCB)', (WALL * sx, FL_T + 19, 0), BK, (sx, 0, 0), exp=(46 * sx, 30, 0))
+    panel(S3, 'frame-5x13-pcb', f'옆구리 {sd} (5×13 PCB)', (WALL * sx, FL_T + 19, 0), BK, (sx, 0, 0), exp=(46 * sx, 30, 0))
     for bz in (-45.0, 45.0): corner(S3, f'옆구리 {sd} 받침 아래', (WALL * sx, FL_T, bz), (-sx, 0, 0), UP, [F], [N, F], exp=(14 * sx, 28, 0))
     for bz in (-35.0, 35.0): corner(S3, f'옆구리 {sd} 받침 위', (WALL * sx, DK_B, bz), (-sx, 0, 0), DN, [F32 if bz < 0 else F], [N, F], exp=(14 * sx, 34, 0))
 panel(S3, 'frame-main-plastic', '등 (메인 플라스틱 8×12)', (0, DK_B, 0), BK, UP, exp=(0, 60, 0))
