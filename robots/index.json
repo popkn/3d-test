@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T07:06:15.397Z",
+  "updated": "2026-12-22T01:11:36.000Z",
   "robots": [
     {
       "id": "bot",
@@ -18,6 +18,15 @@
       "version": "6d94ba1bcd",
       "size": 123445,
       "parts": 21
+    },
+    {
+      "id": "elephant",
+      "name": "코끼리 로봇",
+      "mods": 8,
+      "file": "elephant.js",
+      "version": "8a29d5269e",
+      "size": 250148,
+      "parts": 30
     },
     {
       "id": "train",
