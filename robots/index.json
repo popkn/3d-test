@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T04:57:08.000Z",
+  "updated": "2026-12-22T05:06:35.000Z",
   "robots": [
     {
       "id": "bot",
@@ -107,6 +107,15 @@
       "file": "orca.js",
       "version": "efcf125d5a",
       "size": 128889,
+      "parts": 27
+    },
+    {
+      "id": "butterfly",
+      "name": "나비 로봇",
+      "mods": 6,
+      "file": "butterfly.js",
+      "version": "bd952ea540",
+      "size": 142346,
       "parts": 27
     },
     {
