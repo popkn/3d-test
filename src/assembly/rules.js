@@ -18,12 +18,17 @@ const NO_SUCH_SIZE = '4×12';
 const FASTENER_IDS = new Set(['bolt-m3x6', 'bolt-m3x10', 'bolt-m26x10', 'nut-m3', 'cap-nut-m3', 's-nut-blue']);
 const BOLT_HOLE_TYPES = new Set(['M3', 'H4.2', 'TAP', 'TAP_M3', 'HEXNUT', 'M3_NUT', 'M26']);
 
+// 사용자가 갖고 있지 않은 부품 (규칙 3.3.2). 목록에는 있어도 로봇에 쓰지 않는다
+export const NOT_OWNED = new Set(['bt-wireless-board2']);
+
 // catalogIds: 부품 목록 id (Set). 넘기면 목록에 없는 부품도 오류로 잡는다 (규칙 3.3.1)
 export function checkRobot(parts, name = '로봇', catalogIds = null) {
   const errors = [], warnings = [];
   // 규칙 3.3: 없는 부품 · 실제와 다른 규격 이름
   const missing = catalogIds ? [...new Set(parts.map((p) => p.pid).filter((pid) => !catalogIds.has(pid)))] : [];
   if (missing.length) errors.push(`${name}: 부품 목록에 없는 부품 ${missing.join(', ')} (규칙 3.3.1)`);
+  const notOwned = [...new Set(parts.map((p) => p.pid).filter((pid) => NOT_OWNED.has(pid)))];
+  if (notOwned.length) errors.push(`${name}: 갖고 있지 않은 부품 ${notOwned.join(', ')} (규칙 3.3.2)`);
   const wrongSize = new Set();
   for (const p of parts) {
     for (const [, a, b] of String(p.name || '').matchAll(/(\d+) ?[×x] ?(\d+)/g)) {
