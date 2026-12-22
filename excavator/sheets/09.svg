@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 960" width="1260" height="960" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="932" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">굴착기 로봇 · 도면 09</text>
+<text x="222.2" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 130 × 2 · 서보 2 · 센서 0 · 1612 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0.1 · 0.7 기본 차체</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">메인 PCB 2장 + 중프레임 PCB 이음 4볼트</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.1 · 2.5 모터 · 궤도</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">DC 130 × 2 (M1 왼쪽 · M2 오른쪽) 뒤 구동, 앞은 궤도 종동륜 · 서보 × 2 (OUT1 팔 · OUT2 버킷)</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개 (블루투스는 조종용)</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">팔 -22° ~ +45° × 버킷 한계 표 · 짧은 팔 -5° ~ +45°: check-overlap --sweep</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 넘어짐 여유</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">앞 최소 1.79 · 뒤 최소 2.52 (짐 100 g까지, 기준 1.2)</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 팔 서보 힘</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">팔 자체 1707 g·cm (서보 4000) · 권장 짐 긴 팔 41 g, 짧은 팔 66 g</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 전선</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D 전선 없음 (포트 배정표만)</text>
+<text x="50.0" y="350.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="364" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="379.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="379.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="379.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="386" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="390" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="401.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
+<text x="160.0" y="401.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">왼쪽 구동 모터 (DC 130rpm)</text>
+<text x="520.0" y="401.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">왼쪽 캐터필러</text>
+<rect x="58" y="414" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="425.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M2</text>
+<text x="160.0" y="425.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">오른쪽 구동 모터 (DC 130rpm)</text>
+<text x="520.0" y="425.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">오른쪽 캐터필러</text>
+<rect x="50" y="434" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="438" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="449.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="449.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">팔 서보 (Digital)</text>
+<text x="520.0" y="449.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">-22° (내림) ~ +45° (올림), 조립 자세 0° · 짧은 팔 실험은 -5°부터</text>
+<rect x="58" y="462" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="473.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT2</text>
+<text x="160.0" y="473.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">버킷 서보 (Digital)</text>
+<text x="520.0" y="473.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">팔 기준 -75° (쏟기) ~ +90° (담기), 조립 자세 0° · 팔이 낮으면 한계가 줄어듦</text>
+<rect x="50" y="482" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="486" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="497.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="497.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="497.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">엔진실 상판 위 · 스마트폰 조종</text>
+<rect x="58" y="510" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="521.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="521.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 1 (6V)</text>
+<text x="520.0" y="521.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">차체 한가운데 (전압 스위치 6V)</text>
+<text x="50.0" y="554.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="570" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="585.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">버킷 걸이 · 이전: 허브에 바로 붙임, 휠가이드 면 x -26.6</text>
+<text x="60.0" y="600.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 허브에서 서포트 7로 띄움, 휠가이드 면 x -29. 바로 붙이면 버킷을 젖힐 때 받침 L자가 버킷 서보 몸통과 부딪힘</text>
+<text x="60.0" y="623.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">버킷 높이 · 이전: 바닥이 서보 축 아래 47 mm</text>
+<text x="60.0" y="638.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 57 mm (그랩 뒷벽 구멍 한 줄 위에 체결). 47이면 버킷을 25° 넘게 말아 올릴 때 서보 귀와 부딪힘</text>
+<rect x="50" y="646" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="661.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">버킷 각도 · 이전: 팔 기준 -60° ~ +90°</text>
+<text x="60.0" y="676.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: -75° ~ +90°. 그랩 앞 끝이 위로 굽어서 -60°로는 짐이 턱에 걸려 안 쏟아짐</text>
+<text x="60.0" y="699.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">팔 최저 각도 · 이전: -25°</text>
+<text x="60.0" y="714.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: -22°. 버킷이 10 mm 내려와서 이 각도에서 바닥이 땅에 닿기 직전</text>
+<rect x="50" y="722" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="737.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">짧은 팔 실험 · 이전: 세 칸(95 mm), 팔 -10°부터</text>
+<text x="60.0" y="752.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 두 칸(105 mm), 팔 -5°부터. 세 칸이면 팔 뒤 끝이 엔진실 벽 · 지붕과 부딪힘</text>
+<text x="60.0" y="775.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">팔 보강 · 이전: 옵션 플라스틱 2장</text>
+<text x="60.0" y="790.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 바깥은 중 플라스틱(90 × 40), 안쪽은 옵션 플라스틱. 두 겹 팔</text>
+<rect x="50" y="798" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="813.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">운전석 · 이전: x -49 ~ -11, 오른쪽은 반판</text>
+<text x="60.0" y="828.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 10 mm 안쪽(x -39 ~ -1), 네 면 모두 ㅁ자 창틀. 왼쪽 궤도 덮개 기둥 자리를 만듦</text>
+<text x="60.0" y="851.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">엔진실 지붕 · 이전: 서포트 기둥 4개 이상, y 98</text>
+<text x="60.0" y="866.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 기둥 없이 네 벽이 받침, y 96.1. 벽 구멍 줄과 L자 구멍을 맞춤</text>
+<rect x="50" y="874" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="889.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">무게추 · 이전: 4×12 PCB 4장</text>
+<text x="60.0" y="904.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 4×12 PCB 2장 + 중프레임 2장, 뒤로 갈수록 좁아짐</text>
+<text x="60.0" y="927.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">궤도 덮개 · 이전: 4×12 PCB 한 장으로 앞뒤를 덮음</text>
+<text x="60.0" y="942.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 앞은 중 플라스틱 + 기둥 3개, 뒤는 엔진실 옆벽에 단 발판. 한 장이면 엔진실 벽과 겹침</text>
+<rect x="50" y="950" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="965.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">팔 서보 덮개 · 이전: 없음 (서보가 드러남)</text>
+<text x="60.0" y="980.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 오른쪽 궤도 덮개 위에 옆 · 위 · 앞을 감싸는 덮개</text>
+<text x="60.0" y="1003.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">차체 뒤 · 이전: 4×12 PCB</text>
+<text x="60.0" y="1018.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 중프레임 PCB 2장. 4×12는 모터 귀와 1 mm 겹침</text></svg>
