@@ -73,6 +73,11 @@ const ROBOTS = {
     // 움직임: 등딱지 서보 0 ~ 30° (2.5° 간격)
     poses: 'const P=[]; for(let a=D.TRACK.shell.minDeg; a<=D.TRACK.shell.maxDeg; a+=2.5) P.push({label:`등딱지 서보 ${a}°`, set:()=>e.setShell(a)}); return P;',
   },
+  orca: {
+    mod: '/src/orca/assemble.js', data: '/src/orca/assembly.js', fn: 'buildOrca',
+    // 움직임: 꼬리 서보 −20 ~ 25° (2.5° 간격)
+    poses: 'const P=[]; for(let a=D.TRACK.tail.minDeg; a<=D.TRACK.tail.maxDeg; a+=2.5) P.push({label:`꼬리 서보 ${a}°`, set:()=>e.setTail(a)}); return P;',
+  },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
     // 움직임: 팔 전 범위(5° 간격) × 버킷(그 팔 각의 최소 ~ 90°, 15° 간격 + 양 끝), 실험 모드 팔 전 범위 × 같은 버킷, 궤도 0 · 2.5 · 5 · 7.5 mm
