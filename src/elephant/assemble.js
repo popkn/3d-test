@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { loadModules, makeHolder } from '../eagle/assemble.js';
 import { createGuideLines } from '../assembly/render.js';
 import { BOLT_PITCH } from '../assembly/solver.js';
+import { mergeStatic } from '../assembly/merge.js';
 import ASSEMBLY, { TRACK } from './assembly.js';
 import { TRUNK_DEFAULTS, EAR_DEFAULTS, createTrunkSolver, solveEar } from './linkage.js';
 
@@ -17,6 +18,10 @@ import { TRUNK_DEFAULTS, EAR_DEFAULTS, createTrunkSolver, solveEar } from './lin
 const DEG = Math.PI / 180;
 const TWO_PI = Math.PI * 2;
 const FASTENER_IDS = new Set(['bolt-m3x6', 'bolt-m3x10', 'bolt-m26x10', 'nut-m3', 'cap-nut-m3']);
+
+// 수가 많고 움직이는 곳이 없는 부품. merge를 켜면(앱) 메시를 합치고 같은 부품끼리 모양을 같이 쓴다 (휴대폰 속도).
+// 겹침 검사(tools/check-overlap.mjs)는 메시 하나하나의 모양을 재므로 합치지 않는다
+const STATIC_IDS = new Set([...FASTENER_IDS, 'support-spacer']);
 
 const TRK = { ...TRUNK_DEFAULTS, ...TRACK.trunk };
 const EAR = { ...EAR_DEFAULTS, ...TRACK.ear };
@@ -50,7 +55,18 @@ function setBasisQuat(q, xdir, up) {
   q.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z));
 }
 
-function placePart(a, mods) {
+function buildStatic(a, mods, shared) {
+  const key = `${a.id}|${a.length || ''}`;
+  if (!shared.has(key)) {
+    const model = mods[a.id].build();
+    hideDemo(model.object3d);
+    if (a.length && model.handles?.setLength) model.handles.setLength(a.length);
+    shared.set(key, mergeStatic(model.object3d));
+  }
+  return shared.get(key).clone();
+}
+
+function placePart(a, mods, shared) {
   const ud = {
     name: a.n, id: a.id, sheet: a.s,
     fastener: !!a.fastener || FASTENER_IDS.has(a.id),
@@ -62,9 +78,14 @@ function placePart(a, mods) {
     h.userData = { ...h.userData, ...ud };
     return { holder: h, handles: null };
   }
-  const model = mods[a.id].build();
-  hideDemo(model.object3d);
-  if (a.id === 'support-spacer' && a.length && model.handles?.setLength) model.handles.setLength(a.length);
+  let model;
+  if (shared && STATIC_IDS.has(a.id)) {
+    model = { object3d: buildStatic(a, mods, shared) };
+  } else {
+    model = mods[a.id].build();
+    hideDemo(model.object3d);
+    if (a.id === 'support-spacer' && a.length && model.handles?.setLength) model.handles.setLength(a.length);
+  }
   const holder = new THREE.Group();
   holder.userData = ud;
   holder.add(model.object3d);
@@ -74,11 +95,12 @@ function placePart(a, mods) {
   return { holder, handles: model.handles || null };
 }
 
-export async function buildElephant(loadPart, onProgress) {
+export async function buildElephant(loadPart, onProgress, { merge = false } = {}) {
   const mods = await loadModules(ASSEMBLY, loadPart, onProgress);
   const root = new THREE.Group();
   const groups = {}, order = {};
   const items = [];
+  const shared = merge ? new Map() : null;
 
   // 코 · 귀의 기본 자세 (배치 기준). 여기서부터 달라진 만큼만 돌린다
   const solveTrunk = createTrunkSolver(TRK);
@@ -116,7 +138,7 @@ export async function buildElephant(loadPart, onProgress) {
   let trunkServo = null, earServo = null;
 
   for (const a of ASSEMBLY) {
-    const { holder: h, handles } = placePart(a, mods);
+    const { holder: h, handles } = placePart(a, mods, shared);
     let parent = groups[a.s] ??= new THREE.Group();
     if (a.id === 'dc-motor-130-rs' && handles?.hubs?.[0]?.hub?.userData?.spin) {
       driveHubs.push({ spin: handles.hubs[0].hub.userData.spin, side: Math.sign(a.o[0]) });

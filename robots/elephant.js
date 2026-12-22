@@ -29,7 +29,7 @@ function approach(now, target, speed, dt) {
 }
 
 export async function makeAdapter(ctx) {
-  const e = await buildElephant(loadPart, ctx.onProgress);
+  const e = await buildElephant(loadPart, ctx.onProgress, { merge: true });
   e.reset();
   const keys = Object.keys(SHEETS).filter((k) => e.order[k]);
   const last = (k) => e.order[k][e.order[k].length - 1];
