@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T01:11:36.000Z",
+  "updated": "2026-12-22T02:04:37.000Z",
   "robots": [
     {
       "id": "bot",
@@ -27,6 +27,15 @@
       "version": "8a29d5269e",
       "size": 250148,
       "parts": 30
+    },
+    {
+      "id": "excavator",
+      "name": "굴착기 로봇",
+      "mods": 7,
+      "file": "excavator.js",
+      "version": "e5581a5104",
+      "size": 238923,
+      "parts": 33
     },
     {
       "id": "train",

@@ -10,6 +10,7 @@ const only = process.argv.slice(2);
 // press = 누를 버튼, wait = 움직임이 끝날 때까지(ms), dir = 카메라 방향 (로봇 앞 = -z)
 const POSE = {
   elephant: { press: '코 말기', wait: 8000, dir: [1.3, 0.4, -1.2] },
+  excavator: { press: '들어 올리기', wait: 5000, dir: [1.1, 0.35, -1.1] },
 };
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
 const server = http.createServer((q, s) => {
