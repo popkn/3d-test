@@ -320,11 +320,11 @@ for sx, sd in SIDES:
             add_spacer(S1, (x * sx, LEG, z), DN, 5, '배터리 기둥', nut_face=(x * sx, FL + (1.6 if x == 15 else 0), z), exp=(0, -14, 0))
             fasten_bolt(S1, (x * sx, LEG - 7.5, z), DN, 2.5, f'배터리 {sd} 귀 체결', nut=False)
     for x, z in ((115, -75), (115, 75), (65, 75), (65, -75), (55, -175), (55, -105)): add_spacer(S1, (x * sx, LEG, z), DN, 25, '발', nut_face=(x * sx, FL, z), exp=(0, -30, 0))
-for x, z in ((-35.0, 20.0), (-35.0, 70.0), (35.0, 70.0)):
+for x, z in ((-35.0, 25.0), (-35.0, 75.0), (35.0, 75.0)):
     add_spacer(S1, (x, LEG, z), DN, 10, 'CPU 받침', nut_face=(x, FL, z), exp=(0, -14, 0))
     fasten_bolt(S1, (x, LEG - 11.6, z), DN, 1.6, 'CPU 체결', nut=False)
-add(S1, 'cpu-board-8m', 'CPU 보드 (CPU보드 8M)', (2.5, LEG - 16.75, 42.5), (81, 13.5, 61), WHITE, note='바닥 밑 뒤쪽',
-    origin=(2.5, LEG - 10, 42.5), xdir=RT, up=DN, exp=(0, -44, 0), h='받침 3개에 볼트 3×6')
+add(S1, 'cpu-board-8m', 'CPU 보드 (CPU보드 8M)', (2.5, LEG - 16.75, 47.5), (81, 13.5, 61), WHITE, note='바닥 밑 뒤쪽',
+    origin=(2.5, LEG - 10, 47.5), xdir=RT, up=DN, exp=(0, -44, 0), h='받침 3개에 볼트 3×6')
 add(S1, 'bt-module', '블루투스 (블루투스 모듈)', (0, FL + 4.75, 56), (48, 9.5, 28), BLUE, note='물길 밑 뒤쪽',
     origin=(0, FL, 56), xdir=RT, up=UP, exp=(0, 26, 20), use='조종: 스마트폰 블루투스로 다리를 올리고 내리기', h='구멍 2곳에 볼트 3×6 + 너트')
 for x in (-15.0, 15.0): fasten_bolt(S1, (x, FL + 1.6, 45.0), UP, 3.2, '블루투스 체결')

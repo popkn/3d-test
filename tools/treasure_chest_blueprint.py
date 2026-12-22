@@ -428,9 +428,9 @@ for x in (35.0, 45.0): fasten_bolt(S5, (x, TPB + 1.6, ZR - 4), UP, 4.2, '뚜껑 
 S6 = '06'
 WF = -WZ - 1.6               # -40.6 앞벽 바깥 면
 for x in (-5.0, 5.0):
-    add_spacer(S6, (x, FL + 19, WF), FR, 5, '왕관 기둥', nut_face=(x, FL + 19, -WZ), exp=(0, 0, -20))
-    fasten_bolt(S6, (x, FL + 19, WF - 6.6), FR, 1.6, '왕관 체결', nut=False)
-panel(S6, 'battle-u', '왕관 무늬 (배틀무기 U)', (0, FL + 19 + 15.5, WF - 5), LT, FR, WHITE, exp=(0, 0, -40), note='앞벽 두 장을 함께 잡음')
+    add_spacer(S6, (x, FL + 24, WF), FR, 5, '왕관 기둥', nut_face=(x, FL + 24, -WZ), exp=(0, 0, -20))
+    fasten_bolt(S6, (x, FL + 24, WF - 6.6), FR, 1.6, '왕관 체결', nut=False)
+panel(S6, 'battle-u', '왕관 무늬 (배틀무기 U)', (0, FL + 24 + 15.5, WF - 5), LT, FR, WHITE, exp=(0, 0, -40), note='앞벽 두 장을 함께 잡음')
 for sx, sd in SIDES:
     add(S6, 'wheel-guide-40-yellow', f'자물쇠 {sd} (노란 휠가이드 Ø40)', (55 * sx, WC, WF - 4), (40, 40, 8), YELLOW, 'disc', '둥근 자물쇠. 가운데 기둥이 앞으로', axis=2,
         origin=(55 * sx, WC, WF - 2.7), xdir=RT, up=BK, exp=(0, 0, -34), h='앞벽 구멍에 볼트 3×6 2개')
