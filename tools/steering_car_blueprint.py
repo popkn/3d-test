@@ -402,7 +402,7 @@ for sx, sd in SIDES:
 panel(S3, 'frame-s12-pcb', '잇는 막대 (소12 PCB)', (0, UT, ARM_BACK - KZ), RT, UP, exp=(0, 22, 0), group='tie', note='두 앞바퀴를 함께 꺾음. 구멍 사이 90')['swap'] = 'arm'
 HD = (math.cos(REST * DEG), 0.0, -math.sin(REST * DEG))
 add(S3, 'servo-digital', '조향 서보 OUT1 (서보모터)', (0, UT - 28.5, SZ), (40, 33, 20), BLACK, 'servo', '축이 위를 봄',
-    origin=(0, UT - 45, SZ), shaft=(SX, UT - 4.8, SZ), up=UP, xdir=LT, exp=(0, -34, 0), h='귀 구멍 4곳을 서보 기둥에 볼트 3×10')
+    origin=(0, UT - 45, SZ), shaft=(SX, UT - 4.8, SZ), up=UP, xdir=RT, exp=(0, -34, 0), h='귀 구멍 4곳을 서보 기둥에 볼트 3×10')
 for x in (-25.0, 25.0):
     for n in (1, 2, 3): panel(S3, 'frame-s3-pcb', '서보 맞춤 띠 (소3 PCB)', (x, UT - 23.4 - 1.6 * n, 5), BK, UP, exp=(0, -10 - 4 * n, 0), note='서보 높이를 4.8 올림')
     for z in (5.0, 15.0):

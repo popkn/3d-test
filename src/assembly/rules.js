@@ -1,7 +1,8 @@
 // 기본 조립 규칙 검사 (ASSEMBLY_RULES.md 0 · 1 · 2 · 3.1 · 3.2 · 3.3 · 4.2 · 10.7장)
 // 1) checkRobot(parts, name): 기본 차체 메인 프레임 2장(경고), 센서 기능 표시(경고), CPU 1개, 모터 수(움직이는 모터 2개 이상) · 연결 자리, 5×13 프레임 · 경첩 수, 없는 부품 · 규격 이름, 배틀 무기 400rpm, 전륜 모터 구동
 // 2) checkHoleAlignment(placements, partConnectors, tol): 규칙 4.2 — 부품별 조립 가능 구멍(mountHoles) 외 체결 금지 (볼트 · 너트 · 서포트 나사)
-// 3) checkDynamicCollisions(poses): 규칙 10.7 — 동작·이동 반경 전 구간 3D 충돌(관통) 0건 검증
+// 3) checkShaftAlignment(placements, tol): 모터 · 서보의 출력축과 허브 중심이 한 줄인지
+// 4) checkDynamicCollisions(poses): 규칙 10.7 — 동작·이동 반경 전 구간 3D 충돌(관통) 0건 검증
 export const LIMITS = { cpu: 1, motorPerCpu: 6, controlPerCpu: 4, alwaysPerCpu: 2, perDriveBoard: 4, stock: { 'dc-motor-130-rs': 4, 'dc-motor-400-rs': 2, 'motor-drive-set': 1 } };
 const DC = new Set(['dc-motor-130-rs', 'dc-motor-130-dual', 'dc-motor-400-rs']);
 const WHEELS = new Set(['wheel-80-buggy-set', 'wheel-50-set', 'wheel-set-130', 'wheel-50-v2', 'wheel-buggy-80']);
@@ -258,6 +259,24 @@ export function checkDynamicCollisions(poses, margin = 0.2) {
         }
       }
     }
+  }
+  return { errors, ok: errors.length === 0 };
+}
+
+// 모터 · 서보의 출력축과 거기 끼운 허브(휠가이드 · 바퀴)의 중심이 한 줄인지. 몸통을 반대로 놓아도 귀 구멍은 맞아서 구멍 검사로는 걸리지 않는다
+const SHAFT_X = -10, SHAFT_TOP = 37, HUB_IDS = /^wheel-(guide-|50-|80-|set-)/;      // 모델 좌표의 출력축 자리 (src/kit/motorCase.js)
+export function checkShaftAlignment(placements, tol = 1) {
+  const errors = [], sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+  const hubs = placements.filter((a) => HUB_IDS.test(a.id) && a.c);
+  for (const m of placements) {
+    if (!/^(servo-digital|dc-motor-)/.test(m.id) || !m.o || !m.xdir || !m.up) continue;
+    const top = m.o.map((v, i) => v + SHAFT_X * m.xdir[i] + SHAFT_TOP * m.up[i]);
+    let near = null;
+    for (const h of hubs) {
+      const d = sub(h.c, top), along = dot(d, m.up), off = Math.sqrt(Math.max(0, dot(d, d) - along * along));
+      if (Math.abs(along) < 15 && off < 30 && (!near || off < near.off)) near = { off, name: h.n };
+    }
+    if (near && near.off > tol) errors.push(`출력축 어긋남: '${m.n}'(${m.id})의 축이 '${near.name}'의 중심에서 ${near.off.toFixed(1)} mm 떨어짐 (몸통을 반대로 놓았는지 확인)`);
   }
   return { errors, ok: errors.length === 0 };
 }

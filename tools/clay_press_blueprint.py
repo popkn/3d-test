@@ -363,7 +363,7 @@ fasten_bolt(S2, at(20, Z1), BK, 4.8, '두 벌 이음 뒤 체결', nut=False, bol
 fasten_bolt(S2, at(10, Z1), BK, 4.8, '맞춤 띠 체결', group='upper')
 HD = (math.cos(REST * DEG), math.sin(REST * DEG), 0.0)
 add(S2, 'servo-digital', '누름 서보 OUT1 (서보모터)', (SX, SY + 10, HZ + 28.5), (20, 40, 33), BLACK, 'servo', '축이 앞을 봄',
-    origin=(SX, SY + 10, HZ + 45), shaft=(SX, SY, HZ + 4.8), up=FR, xdir=DN, exp=(30, 0, 40), h='귀 구멍 4곳을 서보 기둥에 볼트 3×6')
+    origin=(SX, SY + 10, HZ + 45), shaft=(SX, SY, HZ + 4.8), up=FR, xdir=UP, exp=(30, 0, 40), h='귀 구멍 4곳을 서보 기둥에 볼트 3×6')
 for y in (SY - 15, SY + 35):
     panel(S2, 'frame-s4-pcb', '서보 맞춤 띠 (소4 PCB)', (SX, y, RZ[1.0]), RT, FR, exp=(30, 0, 14))
     for x in (SX - 5, SX + 5):
