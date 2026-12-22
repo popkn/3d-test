@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 860" width="1260" height="860" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="832" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">배틀로봇 썬더 해머 · 도면 08</text>
+<text x="279.0" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 130 × 4 · 서보 1 · 센서 0 · 1647 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0.1 · 0.7 기본 차체</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">메인 PCB 2장 + 중프레임 PCB 이음 4볼트</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.1 · 2.5 모터 · 바퀴</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">DC 130 × 4 (같은 쪽 2개씩 M1 · M2) · 바퀴 4개 모두 모터 구동 · 서보 × 1 (OUT1)</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개 (블루투스는 조종용)</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 망치 동작</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">+115° ~ -5° 땅 위 최소 38.7 mm · 부품 겹침은 check-overlap --sweep</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 넘어짐 여유</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">바퀴만 최소 1.88 (기준 1.2) · 스키드 최소 2.77 (기준 1.6)</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 전선</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D 전선 없음 (포트 배정표만)</text>
+<text x="50.0" y="323.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="337" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="352.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="352.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="352.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="359" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="363" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="374.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
+<text x="160.0" y="374.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">왼쪽 구동 모터 2개 (DC 130rpm)</text>
+<text x="520.0" y="374.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">왼 앞 + 왼 뒤 바퀴 (같은 쪽 두 모터를 한 포트에)</text>
+<rect x="58" y="387" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="398.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M2</text>
+<text x="160.0" y="398.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">오른쪽 구동 모터 2개 (DC 130rpm)</text>
+<text x="520.0" y="398.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">오른 앞 + 오른 뒤 바퀴</text>
+<rect x="50" y="407" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="411" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="422.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="422.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">망치 서보 (Digital)</text>
+<text x="520.0" y="422.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">망치 +115° (젖힘) ~ -5° (끝 멈춤), 기본 +90°</text>
+<rect x="58" y="435" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="446.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="446.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="446.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">앞 데크 아래 · 스마트폰 조종</text>
+<rect x="50" y="455" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="459" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="470.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="470.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 2 (12V)</text>
+<text x="520.0" y="470.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">차체 아래 앞 · 뒤 (전압 스위치 12V)</text>
+<text x="50.0" y="503.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="519" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="534.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">장갑 몸통 · 이전: 메인 프레임 위가 비어 바퀴와 망치만 보임</text>
+<text x="60.0" y="549.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 옆벽 + 앞 포탑 + 60° 경사 앞판 + 바퀴 덮개 4 + 뒤 엔진룸으로 차체를 상자처럼 감쌈</text>
+<text x="60.0" y="572.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">망치 손잡이 · 이전: 중16 PCB 1장 (왼쪽만)</text>
+<text x="60.0" y="587.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 중16 PCB 2장 (왼쪽 = 서보 허브, 오른쪽 = 서포트 20 축). 축 (x -11, y 89, z -40) · 포탑 가운데 틈에서 올라옴</text>
+<rect x="50" y="595" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="610.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">망치 머리 · 이전: 배틀무기 G 1장 (98 × 20)</text>
+<text x="60.0" y="625.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 배틀무기 I 2장 (손잡이 양쪽) + 서포트 20 가로대 · 머리 중심 R 95</text>
+<text x="60.0" y="648.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">기둥 · 이전: 왼쪽만 L자 2×6 × 2</text>
+<text x="60.0" y="663.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 양쪽 L자 2×6 × 4 + 오른쪽 축 받침 판(중프레임 PCB)</text>
+<rect x="50" y="671" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="686.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">배터리 · 이전: 차체 바로 아래</text>
+<text x="60.0" y="701.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 서포트 5로 5 mm 내려 차체 아래 너트 자리를 만듦</text>
+<text x="60.0" y="724.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">동작 범위 · 이전: +110° ~ -45°</text>
+<text x="60.0" y="739.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: +115° (젖힘) ~ +0° (때리기) ~ -5° (끝 멈춤) — 앞 경사 장갑에 안 닿는 범위</text>
+<rect x="50" y="747" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="762.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">센서 · 캡너트 · 이전: 센서 0, 캡너트 4</text>
+<text x="60.0" y="777.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">이번: 센서 0, 캡너트 0</text></svg>

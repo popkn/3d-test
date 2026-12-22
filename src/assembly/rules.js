@@ -100,6 +100,25 @@ function worldHolesOf(a, connMap) {
   });
 }
 
+// 비스듬히 놓인 부품 · 볼트(경사 장갑)는 축 방향 상자(AABB)가 실제보다 커서, 부품 좌표로 다시 본다
+const tilted = (v) => !!v && Math.max(...v.map(Math.abs)) < 0.999;
+function axisDistance(b, h) {
+  const l = Math.hypot(...b.up), d = [0, 1, 2].map((i) => h[i] - b.c[i]);
+  const t = d.reduce((m, v, i) => m + v * b.up[i] / l, 0);
+  return Math.hypot(...d.map((v, i) => v - t * b.up[i] / l));
+}
+function outsideRealShape(b, s, connMap) {
+  if (WHEELS.has(s.id)) return Math.hypot(b.c[1] - s.c[1], b.c[2] - s.c[2]) > Math.max(s.z[1], s.z[2]) / 2 + 1;   // 바퀴는 둥글다 (축 X)
+  const size = connMap?.[s.id]?.size;
+  if (!tilted(s.up) || !size || !s.o) return false;
+  const { xd, up, zd } = partBasis(s), off = connMap[s.id].off || [0, 0, 0];
+  const d = [0, 1, 2].map((i) => b.c[i] - s.o[i]);
+  const dot = (v) => v[0] * d[0] + v[1] * d[1] + v[2] * d[2];
+  const half = b.id === 'bolt-m3x10' ? 5 : 3;   // 볼트 반 길이: 가운데가 판 밖이어도 몸통은 판을 지난다
+  return Math.abs(dot(xd) + off[0]) > size[0] / 2 + 1 || Math.abs(dot(zd) + off[2]) > size[2] / 2 + 1
+    || dot(up) + off[1] < -half - 1 || dot(up) + off[1] > size[1] + half + 1;
+}
+
 // 규칙 4.2: 모든 볼트·너트·캡너트는 겹치는 구조 부품의 실제 조립 가능 구멍(mountHoles)에만 체결되어야 한다
 export function checkHoleAlignment(placements, connMap, tol = 1.8) {
   const errors = [];
@@ -118,6 +137,7 @@ export function checkHoleAlignment(placements, connMap, tol = 1.8) {
       if (Math.abs(bx - sx) > wx / 2 + 1 || Math.abs(by - sy) > wy / 2 + 1 || Math.abs(bz - sz) > wz / 2 + 1) continue;
       const wh = holeCache.get(s);
       if (!wh) continue;
+      if (outsideRealShape(b, s, connMap)) continue;
       if (wh.length === 0) {
         errors.push(`규칙 4.2 위반: '${s.n}'(${s.id})은 볼트 체결 구멍이 없는 부품인데 '${b.n}'(${b.id})가 배치됨`);
         continue;
@@ -125,7 +145,8 @@ export function checkHoleAlignment(placements, connMap, tol = 1.8) {
       // 볼트 축에 수직인 평면(2D) 거리로 가장 가까운 실제 구멍 검사
       let best = Infinity;
       for (const h of wh) {
-        const d2 = ax === 0 ? Math.hypot(by - h[1], bz - h[2])
+        const d2 = tilted(b.up) ? axisDistance(b, h)
+          : ax === 0 ? Math.hypot(by - h[1], bz - h[2])
           : ax === 1 ? Math.hypot(bx - h[0], bz - h[2])
             : Math.hypot(bx - h[0], by - h[1]);
         if (d2 < best) best = d2;

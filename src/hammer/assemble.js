@@ -21,6 +21,7 @@ export const EXPLODE = {
   '03': [-20, 50, -20],
   '04': [30, 90, -40],
   '05': [0, 70, 30],
+  '06': [0, 0, 0],
 };
 
 function hideDemo(obj) {
