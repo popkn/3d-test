@@ -93,6 +93,11 @@ const ROBOTS = {
     // 움직임: 포크 서보 −42 ~ +40° (2.5° 간격). 바퀴는 팔과 함께 돌림
     poses: 'const P=[], f=D.TRACK.fork; for(let a=f.minDeg; a<=f.maxDeg; a+=2.5) P.push({label:`포크 서보 ${a}°`, set:()=>{ e.setFork(a); e.setWheels(a, -a); }}); return P;',
   },
+  'long-neck-dino': {
+    mod: '/src/long-neck-dino/assemble.js', data: '/src/long-neck-dino/assembly.js', fn: 'buildLongNeckDino',
+    // 움직임: 목 −5 ~ +70° (5° 간격, 바퀴도 함께 돌림) + 꼬리 ±25° (5° 간격). 목과 꼬리는 서로 닿지 않는 자리라 따로 돌림
+    poses: 'const P=[], T=D.TRACK, z=()=>{ e.setNeck(0); e.setTail(0); }; for(let a=T.neck.minDeg; a<=T.neck.maxDeg; a+=5) P.push({label:`목 ${a}°`, set:()=>{ z(); e.setNeck(a); e.setWheels(a, -a); }}); for(let a=T.tail.minDeg; a<=T.tail.maxDeg; a+=5) P.push({label:`꼬리 ${a}°`, set:()=>{ z(); e.setTail(a); }}); return P;',
+  },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
     // 움직임: 팔 전 범위(5° 간격) × 버킷(그 팔 각의 최소 ~ 90°, 15° 간격 + 양 끝), 실험 모드 팔 전 범위 × 같은 버킷, 궤도 0 · 2.5 · 5 · 7.5 mm
