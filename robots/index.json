@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T15:11:04.000Z",
+  "updated": "2026-12-22T16:08:14.000Z",
   "robots": [
     {
       "id": "bot",
@@ -398,6 +398,16 @@
       "version": "d049ecae36",
       "size": 260180,
       "parts": 37
+    },
+    {
+      "id": "vending-machine",
+      "name": "작은 자판기",
+      "level": 4,
+      "mods": 12,
+      "file": "vending-machine.js",
+      "version": "6357eb90cf",
+      "size": 245979,
+      "parts": 35
     },
     {
       "id": "train",
