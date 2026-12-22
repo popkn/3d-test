@@ -377,7 +377,7 @@ for x in (-5.0, 5.0):
         add_spacer(S3, (x, DECK + 3.2, z), UP, 25, '서보 기둥', nut_face=(x, DECK, z), exp=(0, 20, -10))
         fasten_bolt(S3, (x, EAR + 2.4, z), UP, 2.4, '서보 귀 체결', nut=False)
 add(S3, 'servo-digital', '집게 서보 OUT1 (서보모터)', (0, HR - 28.5, -70), (20, 33, 40), BLACK, 'servo', '축이 위를 봄',
-    origin=(0, HR - 45, -70), shaft=(0, HR - 4.8, SZ), up=UP, xdir=FR, exp=(0, 36, -10), h='귀 구멍 4곳을 서보 기둥 위에 볼트 3×6')
+    origin=(0, HR - 45, -70), shaft=(0, HR - 4.8, SZ), up=UP, xdir=BK, exp=(0, 36, -10), h='귀 구멍 4곳을 서보 기둥 위에 볼트 3×6')
 panel(S3, 'frame-s12-pcb', '앞 기둥 이음 띠 (소12 PCB)', (0, DB, -25), RT, UP, exp=(0, 26, 0), note='앞 기둥 두 개를 잇고 짐칸 바닥과 높이를 맞춤')
 panel(S3, 'frame-main-plastic', '짐칸 바닥 (메인 플라스틱 8×12)', (0, DB, 60), RT, UP, exp=(0, 26, 10))
 for x in (-45.0, 45.0):

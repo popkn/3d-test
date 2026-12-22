@@ -339,7 +339,7 @@ Y1, Y2, Y3 = HY, HY - 1.6, HY - 3.2     # 막대 세 층의 윗면
 for sx, sd, a, e, g in ((-1.0, '왼', K0['l'], K0['e1'], 'armL'), (1.0, '오른', K0['r'], K0['e2'], 'armR')):
     X = SX * sx; o = (X, 0.0); D = (math.cos(a * DEG), 0.0, -math.sin(a * DEG))
     add(S2, 'servo-digital', f'{sd} 어깨 서보 OUT{1 if sx < 0 else 2} (서보모터)', (X, HY + 28.5, SZ + 10), (20, 33, 40), BLACK, 'servo', '축이 아래를 봄',
-        origin=(X, HY + 45, SZ + 10), shaft=(X, HY + 4.8, SZ), up=DN, xdir=FR, exp=(10 * sx, 0, -30), h='귀 구멍 4곳을 서보 기둥에 볼트 3×6')
+        origin=(X, HY + 45, SZ + 10), shaft=(X, HY + 4.8, SZ), up=DN, xdir=BK, exp=(10 * sx, 0, -30), h='귀 구멍 4곳을 서보 기둥에 볼트 3×6')
     for x in (X - 5, X + 5):
         for z in (SZ - 15, SZ + 35):
             add_spacer(S2, (x, CF, z), DN, 35, f'서보 기둥 {sd}', nut_face=(x, CT, z), exp=(0, 16, 0))
