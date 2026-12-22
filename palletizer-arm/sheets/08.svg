@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1010" width="1260" height="1010" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="982" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">짐 쌓는 로봇 팔 · 도면 08</text>
+<text x="254.5" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · 서보 2 · 접촉 센서 1 · 1188 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0.1 · 0.7 기본 받침</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">메인 PCB 3장을 중프레임 4장으로 이음</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2 모터</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">서보 2개. DC 모터 없음</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.2 경첩</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 5.2 관절</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">후크 9개. 하나에 판 2장씩</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">접촉 1개: 시작 단추</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">상자 3개를 차례로 쌓는 길 전체와 네모 구역: check-overlap --sweep</text>
+<rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 포크 틈</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">상자가 앉으면 포크가 윗판에서 3 mm 아래, 아래 층 윗판에서 10.4 mm 위</text>
+<rect x="50" y="355" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 옮기는 높이</text>
+<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">상자 다리 끝이 2층 상자 윗판 위 7.2 mm로 지나감</text>
+<rect x="50" y="382" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="399.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 서보 힘</text>
+<text x="350.0" y="399.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">포크 37 g + 상자 17 g에서 최대 0.4 kg·cm (막대 무게와 마찰 뺌)</text>
+<rect x="50" y="409" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="426.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 넘어짐</text>
+<text x="350.0" y="426.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">앞 68° 뒤 55° 옆 39°까지 기울어도 버팀</text>
+<rect x="50" y="436" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="453.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
+<text x="350.0" y="453.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선 없음. 상자 3개는 실제 부품으로 조립한 것</text>
+<text x="50.0" y="485.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="499" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="514.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="514.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="514.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="521" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="525" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="536.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="536.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">위팔 서보 (Digital)</text>
+<text x="520.0" y="536.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">팔 각도 -37 ~ 31° (0 = 위, + = 앞). 서보 값 = 각도 + 90</text>
+<rect x="58" y="549" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="560.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT2</text>
+<text x="160.0" y="560.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">긴 막대 서보 (Digital)</text>
+<text x="520.0" y="560.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">팔 각도 -120 ~ -70°. 서보 값 = 각도 + 180</text>
+<rect x="50" y="569" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="573" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="584.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN1</text>
+<text x="160.0" y="584.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">접촉 센서</text>
+<text x="520.0" y="584.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">시작 단추. 상자를 놓고 누르면 1.5초 뒤에 움직임</text>
+<rect x="58" y="597" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="608.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="608.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="608.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">받침대 밑 · 스마트폰 조종</text>
+<rect x="50" y="617" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="621" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="632.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="632.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 2</text>
+<text x="520.0" y="632.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">서보 벽 밑</text>
+<text x="50.0" y="665.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="681" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="696.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">서보 1 축 · y 90, z 35</text>
+<text x="60.0" y="711.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">y 105.6, z 40. 서보 벽과 받침의 구멍 줄에 맞춤. 배터리가 받침 밑으로 가서 전체가 높아짐</text>
+<text x="60.0" y="734.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">포크 · 핀에서 55 아래, 수평판 1장</text>
+<text x="60.0" y="749.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">핀에서 64 아래, 중6 PCB 두 장으로 만든 발 두 개. 세로판 양쪽에서 L자 4개로 붙잡음</text>
+<rect x="50" y="757" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="772.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">상자 · 한 층 18.6, 2번 상자 다리 (±35, ±5)</text>
+<text x="60.0" y="787.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">한 층 16.6, 2번 상자 다리 (±25, ±15). 다리 사이가 넓어 더 안정됨</text>
+<text x="60.0" y="810.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">층마다 핀 높이 · 58 · 76.6 · 95.2</text>
+<text x="60.0" y="825.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">59.6 · 76.2 · 92.8. 기다리는 높이 56.6</text>
+<rect x="50" y="833" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="848.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">놓는 자리 · 쌓는 자리 · z −50 · −100</text>
+<text x="60.0" y="863.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">z -45 · -95. 받침대 윗면 y 86.2</text>
+<text x="60.0" y="886.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">시작 단추 · 놓는 자리 뒤쪽 아래</text>
+<text x="60.0" y="901.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">놓는 자리 왼쪽 위. 상자를 놓은 뒤 옆에서 누름</text>
+<rect x="50" y="909" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="924.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">실험에서 벗어나는 거리 · 서보 2만 4.3 · 한 번에 3.3 · 4칸 0.3 mm</text>
+<text x="60.0" y="939.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">서보 2만 5.6 · 한 번에 2.5 · 4칸 0.2 mm. 올리는 구간이 60 ~ 100으로 바뀜</text>
+<text x="60.0" y="962.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">CPU · 블루투스 · 맨 뒤</text>
+<text x="60.0" y="977.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">받침대 밑. 긴 막대가 뒤로 쓸고 가는 자리를 비움</text></svg>

@@ -188,6 +188,11 @@ const ROBOTS = {
     // 움직임: 두 상자가 두 길을 끝까지 (10 mm 간격, 다른 상자는 제 통에) + 흰 상자를 멈춘 채 돌림판 ±26.6° (약 2.7° 간격)
     poses: 'const P=[], T=D.TRACK.sort; for(const [k,o,q] of [["B","W",-1],["W","B",1],["W","B",-1]]) for(let s=T.start; s<=(o==="B"&&q<0?T.sensor-T.box[0]/2:T.end); s+=10) P.push({label:`${k==="W"?"흰":"검은"} 상자 ${s}, 겨눔 ${q*26.6}°`, set:()=>{ e.setAim(q*T.aim); e.setBox(k,s,q*T.aim); e.setBox(o,T.end,o==="W"?T.aim:-T.aim,T.binDrop); }}); for(let i=-10;i<=10;i++) P.push({label:`돌림판 ${(i*T.aim/10).toFixed(1)}°`, set:()=>{ e.setAim(i*T.aim/10); e.setBox("W",T.sensor-T.box[0]/2,i*T.aim/10); e.setBox("B",T.end,-T.aim,T.binDrop); }}); return P;',
   },
+  'palletizer-arm': {
+    mod: '/src/palletizer-arm/assemble.js', data: '/src/palletizer-arm/assembly.js', fn: 'buildPalletizerArm',
+    // 움직임: 상자 1 · 2 · 3을 차례로 1 · 2 · 3층에 쌓는 길 전체 (5 mm 간격) + 빈 포크로 네모 구역 전체 (10 mm 간격, 받침대 비움)
+    poses: 'const P=[], T=D.TRACK.arm, B=D.TRACK.box, F=T.f, top=T.h[1], z=(f)=>T.axis[1]-f-B.ahead, far=(n)=>e.setBox(n,B.floor+400*n,z(F[1])); const line=(a,b)=>{ const k=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/5); return Array.from({length:k+1},(_,i)=>[a[0]+(b[0]-a[0])*i/k,a[1]+(b[1]-a[1])*i/k]); }; for(const n of [1,2,3]){ const c=T.carry[n-1], put=(m,s)=>{ for(const k of [1,2,3]) if(k!==n){ if(k<n) e.setBox(k,B.floor+(k-1)*B.layer,z(F[1])); else far(k); } if(s===0) e.setBox(n,B.floor,z(F[0])); if(s===1) e.carryBox(n); if(s===2) e.setBox(n,B.floor+(n-1)*B.layer,z(F[1])); }; for(const [s,a,b] of [[0,[T.h[0],F[0]],[T.carry[0],F[0]]],[1,[T.carry[0],F[0]],[top,F[0]]],[1,[top,F[0]],[top,F[1]]],[1,[top,F[1]],[c,F[1]]],[2,[c,F[1]],[c-T.drop,F[1]]],[2,[c-T.drop,F[1]],[c-T.drop,F[0]]]]) for(const [h,f] of line(a,b)) P.push({label:`${n}번 상자 단계 ${s}, 핀 (${h.toFixed(0)}, ${f.toFixed(0)})`, set:()=>{ e.setPin(h,f); put(n,s); }}); } for(let h=T.h[0];h<top+1;h+=10) for(let f=F[0];f<=F[1];f+=10) P.push({label:`빈 포크 (${h.toFixed(0)}, ${f})`, set:()=>{ e.setPin(Math.min(h,top),f); [1,2,3].forEach(far); }}); return P;',
+  },
   carousel: {
     mod: '/src/carousel/assemble.js', data: '/src/carousel/assembly.js', fn: 'buildCarousel',
     // 움직임: 15° 간격으로 90° (네 말이 똑같아서 한 바퀴의 모든 자리를 지남) + 판을 평평하게 한 실험
