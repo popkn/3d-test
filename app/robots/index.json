@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T11:18:06.000Z",
+  "updated": "2026-12-22T11:30:12.000Z",
   "robots": [
     {
       "id": "bot",
@@ -333,6 +333,15 @@
       "version": "99286dc5b3",
       "size": 163767,
       "parts": 25
+    },
+    {
+      "id": "robot-hand",
+      "name": "로봇 손",
+      "mods": 6,
+      "file": "robot-hand.js",
+      "version": "c64265c8e4",
+      "size": 172489,
+      "parts": 27
     },
     {
       "id": "train",
