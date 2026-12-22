@@ -30,6 +30,7 @@ for (const r of index.robots) {
   const code = readFileSync(f, 'utf8');
   const ver = createHash('sha1').update(code).digest('hex').slice(0, 10);
   if (r.version !== ver) fail(r.id, `version 불일치 (index ${r.version} · 실제 ${ver})`);
+  if (r.level !== undefined && ![1, 2, 3, 4].includes(r.level)) fail(r.id, `level은 1 ~ 4여야 함 (지금 ${r.level})`);
   if (r.size !== code.length) fail(r.id, `size 불일치 (index ${r.size} · 실제 ${code.length})`);
 }
 if (!fails.length) console.log(`  ✓ ${index.robots.length}개 항목 일치`);

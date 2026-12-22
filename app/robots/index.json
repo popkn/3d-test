@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T11:30:12.000Z",
+  "updated": "2026-12-22T11:55:59.000Z",
   "robots": [
     {
       "id": "bot",
@@ -22,6 +22,7 @@
     {
       "id": "elephant",
       "name": "코끼리 로봇",
+      "level": 2,
       "mods": 8,
       "file": "elephant.js",
       "version": "f44a7636b8",
@@ -31,6 +32,7 @@
     {
       "id": "excavator",
       "name": "굴착기 로봇",
+      "level": 1,
       "mods": 7,
       "file": "excavator.js",
       "version": "9bee7c3f21",
@@ -40,6 +42,7 @@
     {
       "id": "turtle",
       "name": "걷는 거북이 로봇",
+      "level": 2,
       "mods": 6,
       "file": "turtle.js",
       "version": "8c13185fda",
@@ -49,6 +52,7 @@
     {
       "id": "crocodile",
       "name": "악어 로봇",
+      "level": 2,
       "mods": 8,
       "file": "crocodile.js",
       "version": "987691c13b",
@@ -58,6 +62,7 @@
     {
       "id": "penguin",
       "name": "펭귄 로봇",
+      "level": 1,
       "mods": 6,
       "file": "penguin.js",
       "version": "21306773c4",
@@ -67,6 +72,7 @@
     {
       "id": "windmill",
       "name": "풍차 로봇",
+      "level": 1,
       "mods": 6,
       "file": "windmill.js",
       "version": "8ed8e82bc6",
@@ -76,6 +82,7 @@
     {
       "id": "helicopter",
       "name": "헬리콥터 로봇",
+      "level": 1,
       "mods": 6,
       "file": "helicopter.js",
       "version": "61ea7b96cd",
@@ -85,6 +92,7 @@
     {
       "id": "puppy",
       "name": "강아지 로봇",
+      "level": 1,
       "mods": 6,
       "file": "puppy.js",
       "version": "5d006a193e",
@@ -94,6 +102,7 @@
     {
       "id": "ladybug",
       "name": "무당벌레 로봇",
+      "level": 1,
       "mods": 6,
       "file": "ladybug.js",
       "version": "12f8231807",
@@ -103,6 +112,7 @@
     {
       "id": "orca",
       "name": "범고래 로봇",
+      "level": 1,
       "mods": 6,
       "file": "orca.js",
       "version": "4054487cc1",
@@ -112,6 +122,7 @@
     {
       "id": "butterfly",
       "name": "나비 로봇",
+      "level": 1,
       "mods": 6,
       "file": "butterfly.js",
       "version": "7fd2f67cc7",
@@ -121,6 +132,7 @@
     {
       "id": "treasure-chest",
       "name": "보물상자 로봇",
+      "level": 1,
       "mods": 6,
       "file": "treasure-chest.js",
       "version": "ba66dc601d",
@@ -130,6 +142,7 @@
     {
       "id": "forklift",
       "name": "지게차 로봇",
+      "level": 1,
       "mods": 7,
       "file": "forklift.js",
       "version": "f8e45fe03f",
@@ -139,6 +152,7 @@
     {
       "id": "long-neck-dino",
       "name": "목 긴 공룡 로봇",
+      "level": 1,
       "mods": 7,
       "file": "long-neck-dino.js",
       "version": "aa919379a3",
@@ -148,6 +162,7 @@
     {
       "id": "fishing-bear",
       "name": "낚시하는 곰 로봇",
+      "level": 1,
       "mods": 6,
       "file": "fishing-bear.js",
       "version": "7db643fa67",
@@ -157,6 +172,7 @@
     {
       "id": "fire-truck",
       "name": "사다리 소방차 로봇",
+      "level": 2,
       "mods": 6,
       "file": "fire-truck.js",
       "version": "60b67ff4be",
@@ -166,6 +182,7 @@
     {
       "id": "scissor-lift",
       "name": "고소작업차 로봇",
+      "level": 2,
       "mods": 6,
       "file": "scissor-lift.js",
       "version": "70f3ad0010",
@@ -175,6 +192,7 @@
     {
       "id": "mantis",
       "name": "사마귀 로봇",
+      "level": 2,
       "mods": 7,
       "file": "mantis.js",
       "version": "bdf221c325",
@@ -184,6 +202,7 @@
     {
       "id": "caterpillar",
       "name": "애벌레 로봇",
+      "level": 2,
       "mods": 8,
       "file": "caterpillar.js",
       "version": "45cdb2ba04",
@@ -193,6 +212,7 @@
     {
       "id": "drum-panda",
       "name": "드럼 치는 판다",
+      "level": 2,
       "mods": 7,
       "file": "drum-panda.js",
       "version": "98c15cb10e",
@@ -202,6 +222,7 @@
     {
       "id": "crab",
       "name": "꽃게 로봇",
+      "level": 2,
       "mods": 7,
       "file": "crab.js",
       "version": "0bbdf67fe1",
@@ -211,6 +232,7 @@
     {
       "id": "carousel",
       "name": "회전목마",
+      "level": 2,
       "mods": 7,
       "file": "carousel.js",
       "version": "8bef81e05e",
@@ -220,6 +242,7 @@
     {
       "id": "spider",
       "name": "거미 로봇",
+      "level": 2,
       "mods": 7,
       "file": "spider.js",
       "version": "80cff726e1",
@@ -229,6 +252,7 @@
     {
       "id": "drawbridge",
       "name": "도개교",
+      "level": 2,
       "mods": 7,
       "file": "drawbridge.js",
       "version": "52a85c6031",
@@ -238,6 +262,7 @@
     {
       "id": "wiper",
       "name": "와이퍼 로봇",
+      "level": 3,
       "mods": 7,
       "file": "wiper.js",
       "version": "47ea621c09",
@@ -247,6 +272,7 @@
     {
       "id": "peacock",
       "name": "공작새 로봇",
+      "level": 3,
       "mods": 7,
       "file": "peacock.js",
       "version": "366c2fa489",
@@ -256,6 +282,7 @@
     {
       "id": "gripper-carrier",
       "name": "집게 운반차",
+      "level": 3,
       "mods": 7,
       "file": "gripper-carrier.js",
       "version": "16e650df8b",
@@ -265,6 +292,7 @@
     {
       "id": "clay-press",
       "name": "점토 프레스",
+      "level": 3,
       "mods": 7,
       "file": "clay-press.js",
       "version": "33095e1fd6",
@@ -274,6 +302,7 @@
     {
       "id": "steering-car",
       "name": "조향 자동차",
+      "level": 3,
       "mods": 7,
       "file": "steering-car.js",
       "version": "741d0c5eba",
@@ -283,6 +312,7 @@
     {
       "id": "wave-boat",
       "name": "파도 타는 배",
+      "level": 3,
       "mods": 7,
       "file": "wave-boat.js",
       "version": "972715da46",
@@ -292,6 +322,7 @@
     {
       "id": "drawing-robot",
       "name": "그림 그리는 로봇",
+      "level": 3,
       "mods": 6,
       "file": "drawing-robot.js",
       "version": "b552f32bee",
@@ -301,6 +332,7 @@
     {
       "id": "chameleon",
       "name": "카멜레온",
+      "level": 3,
       "mods": 8,
       "file": "chameleon.js",
       "version": "fa02405902",
@@ -310,6 +342,7 @@
     {
       "id": "sorting-conveyor",
       "name": "분류 컨베이어",
+      "level": 3,
       "mods": 7,
       "file": "sorting-conveyor.js",
       "version": "7b66283a66",
@@ -319,6 +352,7 @@
     {
       "id": "palletizer-arm",
       "name": "짐 쌓는 로봇 팔",
+      "level": 3,
       "mods": 6,
       "file": "palletizer-arm.js",
       "version": "d13ec15f81",
@@ -328,6 +362,7 @@
     {
       "id": "three-finger-gripper",
       "name": "세 손가락 집게",
+      "level": 3,
       "mods": 6,
       "file": "three-finger-gripper.js",
       "version": "99286dc5b3",
@@ -337,6 +372,7 @@
     {
       "id": "robot-hand",
       "name": "로봇 손",
+      "level": 3,
       "mods": 6,
       "file": "robot-hand.js",
       "version": "c64265c8e4",
