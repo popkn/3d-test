@@ -83,6 +83,11 @@ const ROBOTS = {
     // 움직임: 날개 서보 0 ~ 28° (2° 간격)
     poses: 'const P=[]; for(let a=D.TRACK.wing.minDeg; a<=D.TRACK.wing.maxDeg; a+=2) P.push({label:`날개 서보 ${a}°`, set:()=>e.setWings(a)}); return P;',
   },
+  'treasure-chest': {
+    mod: '/src/treasure-chest/assemble.js', data: '/src/treasure-chest/assembly.js', fn: 'buildTreasureChest',
+    // 움직임: 뚜껑 서보 0 ~ 40° (2.5° 간격)
+    poses: 'const P=[]; for(let a=D.TRACK.chest.minDeg; a<=D.TRACK.chest.maxDeg; a+=2.5) P.push({label:`뚜껑 서보 ${a}°`, set:()=>e.setLid(a)}); return P;',
+  },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
     // 움직임: 팔 전 범위(5° 간격) × 버킷(그 팔 각의 최소 ~ 90°, 15° 간격 + 양 끝), 실험 모드 팔 전 범위 × 같은 버킷, 궤도 0 · 2.5 · 5 · 7.5 mm
