@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { MECHS, MECH_BY_CODE } from './catalog.js';
+import { attachPrinciple } from './principle.js';
 
 // 서보 메커니즘 30종(M01~M15 · S01~S15) + 모터 메커니즘 15종(W01~W15) = 총 45종 실시간 3D 기구학 엔진
 const DEG = Math.PI / 180;
@@ -705,9 +706,11 @@ export function solveMech(spec, deg) {
 function buildSingleRig(spec, mods) {
   const root = new THREE.Group();
   const hingePivots = [];
+  const statics = [];
   for (const p of spec.staticParts) {
     const { g, handles } = makePart(mods, p.id, p.o, p.xdir, p.up, p.length);
     if (p.id === 'hinge-3x3' && handles?.pivot) hingePivots.push(handles.pivot);
+    statics.push(g);
     root.add(g);
   }
 
@@ -774,7 +777,10 @@ function buildSingleRig(spec, mods) {
       return r;
     };
     setAngle(spec.rest);
-    return { root, setAngle };
+    const principle = attachPrinciple({
+      root, statics, crank: crankPivot, links: [{ g: coupler, lk: { a: 'C', b: 'T', L: k.L } }], sliders: [], extras: [wedgePivot],
+    }, spec, solveMech);
+    return { root, setAngle, principle };
   }
 
   // 공통 수평(H: Layer 0 상면 Y=53.2) / 수직(V: Layer 0 전면 Z=-46.6) 크랭크 허브
@@ -960,7 +966,11 @@ function buildSingleRig(spec, mods) {
 
   const resetRatchet = () => { ratchetCum = 0; lastPawlX = null; };
   setAngle(spec.rest);
-  return { root, setAngle, resetRatchet };
+  const principle = attachPrinciple({
+    root, statics, crank: crankPivot, links: linkObjs, sliders: sliderObjs,
+    extras: [ratchetWheel, scoopGrab, hammerBlade].filter(Boolean),
+  }, spec, solveMech);
+  return { root, setAngle, resetRatchet, principle };
 }
 
 export async function buildMechLab(loadPart, onProgress, opts = {}) {
@@ -985,29 +995,40 @@ export async function buildMechLab(loadPart, onProgress, opts = {}) {
   let activeCode = opts.initialCode || specs[0].code;
   let activeDeg = MECH_BY_CODE[activeCode].rest;
   let lastResult = null;
+  let principleOn = false;
 
   function select(code) {
     if (!rigs[code]) return null;
     for (const [c, r] of Object.entries(rigs)) r.root.visible = (c === code);
+    rigs[activeCode].principle.setOn(false);
     activeCode = code;
     const sp = MECH_BY_CODE[code];
     activeDeg = sp.rest;
     if (rigs[code].resetRatchet) rigs[code].resetRatchet();
     lastResult = rigs[code].setAngle(activeDeg);
+    rigs[code].principle.update(lastResult, activeDeg, 1);
+    rigs[code].principle.setOn(principleOn);
     return sp;
   }
 
-  function setAngle(deg) {
+  // dir: 도는 방향 (+1 / −1) — 원리 보기 화살표에 쓴다
+  function setAngle(deg, dir = 1) {
     const sp = MECH_BY_CODE[activeCode];
     const [lo, hi] = sp.range;
     activeDeg = sp.robot === 'motor' ? ((deg % 360) + 360) % 360 : Math.max(lo, Math.min(hi, deg));
     lastResult = rigs[activeCode].setAngle(activeDeg);
+    rigs[activeCode].principle.update(lastResult, activeDeg, dir);
     return lastResult;
+  }
+
+  function setPrinciple(on) {
+    principleOn = on;
+    rigs[activeCode].principle.setOn(on);
   }
 
   select(activeCode);
   return {
-    root, rigs, select, setAngle,
+    root, rigs, select, setAngle, setPrinciple,
     getActive: () => ({ spec: MECH_BY_CODE[activeCode], deg: activeDeg, res: lastResult }),
     count: specs.length,
   };

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { buildMechLab, MOTOR_PART_IDS } from '../src/mechlab/assemble.js';
 import { TIERS_BY_GUIDE, MECH_BY_CODE } from '../src/mechlab/catalog.js';
+import { principleText } from '../src/mechlab/principle.js';
 import { partBounds } from './lib.js';
 import { loadPart } from 'virtual:parts';
 
@@ -12,11 +13,24 @@ export async function makeAdapter(ctx) {
     partIds: MOTOR_PART_IDS,
     initialCode: 'W01',
   });
+  lab.setPrinciple(true);
   lab.root.updateMatrixWorld(true);
   const full = partBounds(lab.rigs.W01.root);
 
+  const state = {
+    tier: '1',
+    code: 'W01',
+    deg: MECH_BY_CODE.W01.rest,
+    rpm: 60,
+    run: true,
+    rev: false,
+    slow: false,
+    why: true,   // 원리 보기 (색 · 번호 · 화살표)
+  };
+
   const frameFor = (code) => {
     const sp = MECH_BY_CODE[code];
+    if (state.why) return lab.rigs[code].principle.frame();   // 원리 보기: 움직이는 부분을 크게
     const box = partBounds(lab.rigs[code].root);
     const dir = sp.rig === 'H' ? [0.15, 1.35, 0.95] : [0.35, 0.35, -1.25];
     return { box, opts: { dir, fit: 1.25, minDist: 20 } };
@@ -31,7 +45,7 @@ export async function makeAdapter(ctx) {
     hasBolts: false,
     fnOnly: true,
     frameOpts: frameFor('W01').opts,
-    full,
+    full: frameFor('W01').box,
     count: lab.count,
     mods: tiers.map((t) => ({ no: `★${t.tier}`, name: t.title, short: t.label })),
     pose() {},
@@ -43,15 +57,6 @@ export async function makeAdapter(ctx) {
     focus: () => full.getCenter(new THREE.Vector3()),
   };
 
-  const state = {
-    tier: '1',
-    code: 'W01',
-    deg: MECH_BY_CODE.W01.rest,
-    rpm: 60,
-    run: true,
-    rev: false,
-    slow: false,
-  };
 
   const selectCode = (code) => {
     state.code = code;
@@ -68,7 +73,9 @@ export async function makeAdapter(ctx) {
     return [
       { type: 'seg', id: 'tier', label: '난이도', wide: true, options: tiers.map((t) => [String(t.tier), t.label]) },
       { type: 'seg', id: 'code', label: '코드', wide: true, options: tierObj.codes.map((c) => [c, MECH_BY_CODE[c].short]) },
-      { type: 'toggles', items: [{ id: 'run', label: '모터 회전' }, { id: 'rev', label: '역회전' }, { id: 'slow', label: '슬로우' }] },
+      ...(state.why ? [{ type: 'note', text: principleText(MECH_BY_CODE[state.code]) }] : []),
+      { type: 'toggles', items: [{ id: 'run', label: '모터 회전' }, { id: 'rev', label: '역회전' }, { id: 'slow', label: '슬로우' }, { id: 'why', label: '원리 보기' }] },
+      { type: 'bar', id: 'deg', label: '모터 각도 (손으로 돌리기)', min: 0, max: 360, step: 1, fmt: (x) => `${Math.round(x)}°` },
       { type: 'bar', id: 'rpm', label: 'DC 속도', min: 0, max: 130, step: 5, fmt: (x) => `${Math.round(x)} rpm` },
     ];
   };
@@ -94,6 +101,12 @@ export async function makeAdapter(ctx) {
         selectCode(val);
         return 'rebuild';
       }
+      if (id === 'deg') {
+        state.run = false;
+        state.deg = Number(val) % 360;
+        lab.setAngle(state.deg, state.rev ? -1 : 1);
+        return;
+      }
       if (id === 'run') {
         state.run = !!val;
         state.rpm = state.run ? (state.rpm > 0 ? state.rpm : 60) : 0;
@@ -105,13 +118,21 @@ export async function makeAdapter(ctx) {
         return;
       }
       state[id] = val;
+      if (id === 'why') {
+        lab.setPrinciple(!!val);
+        if (ctx?.view) {
+          const f = frameFor(state.code);
+          ctx.view.frame(f.box, f.opts);
+        }
+        return 'rebuild';
+      }
     },
     update(dt) {
       if (!state.run || state.rpm < 0.5) return false;
       const scale = state.slow ? 0.25 : 1;
       const dir = state.rev ? -1 : 1;
       state.deg = (state.deg + dir * (state.rpm / 60) * 360 * dt * scale + 360) % 360;
-      lab.setAngle(state.deg);
+      lab.setAngle(state.deg, dir);
       return true;
     },
     stats() {
