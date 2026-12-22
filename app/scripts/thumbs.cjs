@@ -26,7 +26,9 @@ const server = http.createServer((q, s) => {
   await p.route(/raw\.githubusercontent|fonts\.g/, (r) => r.abort());
   await p.goto(url);
   await p.waitForSelector('.card');
-  const ids = (await p.$$eval('.card', (cs) => cs.map((c) => c.dataset.id))).filter((id) => !only.length || only.includes(id));
+  // 첫 화면은 갈래(완성 로봇 · 메커니즘 연구)마다 카드가 따로 나오므로 목록은 index.json에서 읽는다
+  const all = JSON.parse(fs.readFileSync(path.join(www, 'robots/index.json'), 'utf8')).robots.map((r) => r.id);
+  const ids = all.filter((id) => !only.length || only.includes(id));
   for (const id of ids) {
     await p.goto(url + '#' + id);
     await p.waitForFunction(() => document.querySelector('#loading').hidden && window.__mode, null, { timeout: 120000 });
