@@ -113,6 +113,11 @@ const ROBOTS = {
     // 움직임: 올리기 서보 12 ~ 55° (약 5° 간격, 바퀴도 함께 돌림)
     poses: 'const P=[], T=D.TRACK.lift, n=9; for(let i=0; i<=n; i++){ const a=T.minDeg+(T.maxDeg-T.minDeg)*i/n; P.push({label:`서보 ${Math.round(a)}°`, set:()=>{ e.setLift(a); e.setWheels(i*9, -i*9); }}); } return P;',
   },
+  'mantis': {
+    mod: '/src/mantis/assemble.js', data: '/src/mantis/assembly.js', fn: 'buildMantis',
+    // 움직임: 앞다리 서보 10 ~ 70° (5° 간격, 바퀴도 함께 돌림) + 짧은 막대 35 ~ 70°
+    poses: 'const P=[], A=D.TRACK.arm; for(let a=A.minDeg; a<=A.maxDeg; a+=5) P.push({label:`앞다리 ${a}°`, set:()=>{ e.setShortRod(false); e.setArm(a); e.setWheels(a, -a); }}); for(let a=A.shortMin; a<=A.maxDeg; a+=5) P.push({label:`짧은 막대 ${a}°`, set:()=>{ e.setShortRod(true); e.setArm(a); }}); return P;',
+  },
   excavator: {
     mod: '/src/excavator/assemble.js', data: '/src/excavator/assembly.js', fn: 'buildExcavator',
     // 움직임: 팔 전 범위(5° 간격) × 버킷(그 팔 각의 최소 ~ 90°, 15° 간격 + 양 끝), 실험 모드 팔 전 범위 × 같은 버킷, 궤도 0 · 2.5 · 5 · 7.5 mm

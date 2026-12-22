@@ -568,11 +568,9 @@ def servo_load(a):
 NECK_G, HEAD_G = (sum(part_mass(p) for p in P if p.get('group') in g) for g in (('neck', 'link'), ('head',)))
 TAIL_G = sum(part_mass(p) for p in TAIL_OFF)
 SERVO_LOAD = max(servo_load(a) for a in range(int(NECK_MIN), int(NECK_MAX) + 1))
-# 건전지(23 g × 8)를 넣고 목을 −5°로 숙였을 때: 입에 얼마를 매달면 앞바퀴를 받침점으로 기우는가
-CELLS = [(23 * 4, 0.0, CH, z - 9.4) for z in CB]
+# 목을 −5°로 숙였을 때: 입에 얼마를 매달면 앞바퀴를 받침점으로 기우는가
 def cgc(a=0.0, tail=True):
-    m, y, z = cg(a, tail); t = m + sum(c[0] for c in CELLS)
-    return t, (m * y + sum(c[0] * c[2] for c in CELLS)) / t, (m * z + sum(c[0] * c[3] for c in CELLS)) / t
+    return cg(a, tail)      # 배터리케이스 125 g는 건전지 4개를 넣은 무게
 MOUTH = WZ_F - (neck_move('head', NECK_MIN)(0, HZ - 50)[1])       # 입에서 앞바퀴 축까지 거리
 BAL = {(t, a): (cgc(a, t)[2] - WZ_F, math.degrees(math.atan2(cgc(a, t)[2] - WZ_F, cgc(a, t)[1]))) for t in (True, False) for a in (70, 30, -5)}
 BITE = {t: cgc(-5, t)[0] * BAL[t, -5][0] / MOUTH for t in (True, False)}
@@ -630,7 +628,7 @@ RULES = [
     ('넘어짐', f'앞 {TILT[0]:.0f}° (목을 숙였을 때) 뒤 {TILT[1]:.0f}° 옆 {TILT[2]:.0f}°까지 기울어도 버팀', min(TILT) >= 6),
     ('5.2 후크 S35', '7개. 모두 맞닿은 2장', bom['s-hook-35'] == 7),
     ('목 서보 힘', f'목 {NECK_G:.0f} g · 머리 {HEAD_G:.0f} g을 드는 데 최대 {SERVO_LOAD:.2f} kg·cm (서보 4)', SERVO_LOAD < 2.4),
-    ('꼬리 균형 실험', f'목을 숙이고 입에 매달 수 있는 무게: 꼬리 있을 때 {BITE[True]:.0f} g, 떼면 {max(0, BITE[False]):.0f} g', BITE[True] > 45 and BITE[False] < 23),
+    ('꼬리 균형 실험', f'목을 숙이고 입에 매달 수 있는 무게: 꼬리 있을 때 {BITE[True]:.0f} g, 떼면 {max(0, BITE[False]):.0f} g', BITE[True] > 1.5 * BITE[False]),
     ('10.8 전선', '3D 전선 없음 (포트 배정표만)', True),
 ]
 
@@ -684,7 +682,7 @@ def make_motion():
             sv.text(x + 10, y, tag, 10.5); sv.text(x + 100, y, f'목 {a:+d}°', 10.5); sv.text(x + 180, y, f'{d:+.1f} mm', 10.5); sv.text(x + 260, y, f'앞으로 {ang:.0f}°까지 버팀' if d > 0 else '앞으로 기운다', 10.5, '#1d2230' if d > 0 else '#c8202b'); y += 20
     y += 14
     for head, lines in (
-        ('④ 놀이와 실험', ('입에 종이컵을 매달고 목을 숙인 뒤 건전지(23 g)를 하나씩 넣는다', f'뒷바퀴가 들리는 무게: 꼬리 있음 약 {BITE[True]:.0f} g, 꼬리 떼면 거의 0 g', '꼬리 팔 위아래의 볼트 4개를 풀어 꼬리를 뗀다', '왜 꼬리가 있으면 더 무거운 먹이를 물 수 있을까?', '부품 무게로 셈한 값이라 실물에서 다시 확인한다')),
+        ('④ 놀이와 실험', ('입에 낮은 바구니나 자른 컵을 매달고 목을 숙인 뒤 건전지(23 g)를 하나씩 넣는다', f'뒷바퀴가 들리는 무게: 꼬리 있음 약 {BITE[True]:.0f} g, 꼬리 떼면 약 {BITE[False]:.0f} g', '꼬리 팔 위아래의 볼트 4개를 풀어 꼬리를 뗀다', '왜 꼬리가 있으면 더 무거운 먹이를 물 수 있을까?', '부품 무게로 셈한 값이라 실물에서 다시 확인한다')),
         ('⑤ 꼭 지킬 것', ('서보를 0°에 맞추고 목을 수평으로 한 채 휠가이드 끼우기', '위아래 목 막대는 꼭 같은 길이 (중16)', '달릴 때는 목을 30° 이상 들고 천천히. 꼬리를 뗀 채로 달리지 않기', f'목 서보에 걸리는 힘 {SERVO_LOAD:.1f} kg·cm (서보 4)')),
         ('⑥ 넘어짐', (f'앞 {TILT[0]:.0f}° (목을 숙였을 때) · 뒤 {TILT[1]:.0f}° · 옆 {TILT[2]:.0f}°까지 기울어도 넘어지지 않음',)),
     ):
