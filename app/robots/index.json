@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T12:20:12.000Z",
+  "updated": "2026-12-23T12:39:43.000Z",
   "robots": [
     {
       "id": "bot",
@@ -448,6 +448,16 @@
       "version": "dc3f04d53f",
       "size": 188906,
       "parts": 31
+    },
+    {
+      "id": "biped-walker",
+      "name": "두 발로 걷는 로봇",
+      "level": 5,
+      "mods": 8,
+      "file": "biped-walker.js",
+      "version": "98824ee99d",
+      "size": 223398,
+      "parts": 29
     },
     {
       "id": "train",
