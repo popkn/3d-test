@@ -233,6 +233,11 @@ const ROBOTS = {
     // 움직임: 크랭크 한 바퀴(10° 간격), 양쪽으로 제자리 돌기 한 차례 전부 (동작 하나를 8로 나눔)
     poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let a=0;a<360;a+=10) add(`걷기 ${a}°`,()=>e.setWalk(a)); for(const d of [1,-1]) for(let k=0;k<=40;k++) add(`${d>0?"오른쪽":"왼쪽"} 돌기 ${k/8}`,()=>e.setTurn(k/8,d)); for(let a=0;a<360;a+=30) add(`실험 · 걷기 ${a}°`,()=>{e.setBar("short"); e.setWalk(a);}); return P;',
   },
+  'walk-learner': {
+    mod: '/src/walk-learner/assemble.js', data: '/src/walk-learner/assembly.js', fn: 'buildWalkLearner',
+    // 움직임: 자세 25가지와 그 사이(반 칸) × 어깨 높이 낮게 · 가운데 · 높게, 자세마다 어깨 높이 바꾸기, 팔을 들고 바퀴 내리기, 바퀴와 굴림대 돌리기
+    poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(const h of [0,0.5,1]) for(let i=0;i<=8;i++) for(let j=0;j<=8;j++) if(h!==0.5||(i%2===0&&j%2===0)) add(`높이 ${h} 자세 ${i/2},${j/2}`,()=>{e.setShoulder(h); e.setPose(i/2,j/2);}); for(let k=0;k<=24;k++) add(`어깨 높이 ${k}/24`,()=>{e.setPose(0,2); e.setShoulder(k/24);}); for(const h of [0,1]) for(let k=0;k<=24;k++) add(`바퀴 내리기 ${k}/24 높이 ${h}`,()=>{e.setShoulder(h); e.setPose(0,4); e.setWheels(k/24); e.setSpin(k*7);}); for(let x=0;x<24;x+=2) add(`굴림대 ${x} mm`,()=>e.setX(x)); return P;',
+  },
   'warehouse-sorter': {
     mod: '/src/warehouse-sorter/assemble.js', data: '/src/warehouse-sorter/assembly.js', fn: 'buildWarehouseSorter',
     // 움직임: 칸마다 꺼내기(낮게 뻗음 · 들기 · 당김) · 넣기(다른 칸은 상자로 채움), 상자를 싣고 돌기, 층 바꾸기, 통로 달리기, 칸마다 색 읽기

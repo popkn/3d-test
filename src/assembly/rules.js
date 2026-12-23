@@ -161,6 +161,10 @@ function outsideRealShape(b, s, connMap) {
     if (Math.abs(at(xd)) > half - 1e-6 && Math.abs(at(up)) > half - 1e-6) return true;
   }
   if (WHEELS.has(s.id)) return Math.hypot(b.c[1] - s.c[1], b.c[2] - s.c[2]) > Math.max(s.z[1], s.z[2]) / 2 + 1;   // 바퀴는 둥글다 (축 X)
+  if (s.id === 'tire-50') {   // 타이어 안은 비어 있다 (입구 Ø45). 축 = 가장 얇은 쪽
+    const k = s.z.indexOf(Math.min(...s.z)), r = Math.hypot(...[0, 1, 2].filter((i) => i !== k).map((i) => b.c[i] - s.c[i]));
+    if (r < 22.5 - 3.5) return true;
+  }
   if (s.id === 'wheel-guide-40-yellow' && s.o && s.up) {   // Ø40은 허브가 판의 아래쪽(−up). 판과 나란한 볼트가 판 뒤, 허브 바깥에 있으면 빈 곳이다
     const d = [0, 1, 2].map((i) => b.c[i] - s.o[i]), h = d[0] * s.up[0] + d[1] * s.up[1] + d[2] * s.up[2];
     const bu = b.up || [0, 1, 2].map((i) => (i === (b.axis ?? 1) ? 1 : 0));
