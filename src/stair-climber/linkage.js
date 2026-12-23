@@ -20,7 +20,7 @@ export const LIFTS = {
   F: { dir: 1, P: [5, 55], S: [80, 78.4], pin: 20, rod: 40 },
   R: { dir: -1, P: [5, 35], S: [80, 78.4], pin: 20, rod: 70 },
 };
-export const ROLL = { F: 45, R: -15 };                         // 굴림대 축의 x (높이 15)
+export const ROLL = { F: 30, R: -10 };                         // 굴림대 축의 x (높이 15)
 // 부품으로 만든 계단: 첫 턱의 앞면이 x = 0, 디딤판 깊이, 윗면 높이
 export const STAIRS = { depth: 240, tops: [28.1, 58.1] };
 

@@ -20,7 +20,7 @@ const TRIAL = 45;           // 바퀴 시험에서 가는 거리 (mm)
 // 다음 동작 단추에 쓰는 이름
 const NAMES = { drive: '앞으로', frontUp: '앞바퀴 들기', bodyUp: '몸 올리기', rearUp: '뒷바퀴 들기', rearDown: '뒷바퀴 내리기' };
 // 배터리 자리마다 미는 바퀴에 실리는 무게: 앞바퀴를 들고 갈 때 뒷바퀴, 뒷바퀴를 들고 갈 때 앞바퀴 (도면의 계산값)
-const LOAD = { front: '24% · 27%', back: '34% · 14%' };
+const LOAD = { front: '14% · 23%', back: '25% · 10%' };
 
 const F_MAX = SERVO.front.up - SERVO.front.down, R_MAX = SERVO.rear.up - SERVO.rear.flat;      // 평지에서 바퀴를 드는 서보 각 (°)
 const FLAT = lift('F', SERVO.front.down).w;

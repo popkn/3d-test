@@ -41,6 +41,7 @@ NAMES = {
     's-nut-blue': 'S 너트 [파랑]',
     'sensor-ir-tr': '적외선 센서 보드 [TR]',
     'servo-digital': 'Servo Motor [Digital]',
+    'axle-guide': '축가이드',
     'shaft-75': '축 75mm [Ø3]',
     'support-spacer': '서포트',
     'wheel-50-set': '바퀴 Ø50 세트 (휠 + 타이어)',
@@ -251,7 +252,7 @@ import subprocess
 def _link(expr):
     code = f"import * as L from {json.dumps('file://' + os.path.join(ROOT, 'src/stair-climber/linkage.js'))}; console.log(JSON.stringify({expr}))"
     return json.loads(subprocess.run(['node', '--input-type=module', '-e', code], check=True, capture_output=True, text=True).stdout)
-K = _link('{LIFT: L.LIFT, LIFTS: L.LIFTS, ARM: L.ARM, UNIT: L.UNIT, ROLL: L.ROLL, SERVO: L.SERVO, STAIRS: L.STAIRS, START: L.START, STEPS: L.STEPS, REST: L.poses()}')
+K = _link('{LIFT: L.LIFT, ROLLER: L.ROLLER, LIFTS: L.LIFTS, ARM: L.ARM, UNIT: L.UNIT, ROLL: L.ROLL, SERVO: L.SERVO, STAIRS: L.STAIRS, START: L.START, STEPS: L.STEPS, REST: L.poses()}')
 REST, LIFT = K['REST'], K['LIFT']
 RT, LT, UP, DN, FR, BK = (1.0, 0.0, 0.0), (-1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, -1.0, 0.0), (0.0, 0.0, -1.0), (0.0, 0.0, 1.0)
 SIDES = ((-1.0, '왼'), (1.0, '오른'))
@@ -405,30 +406,38 @@ S3 = '03'
 n0 = len(P); DT = DK + T
 for sx, sd in SIDES:
     I, O = (-sx, 0.0, 0.0), (sx, 0.0, 0.0)
-    panel(S3, 'frame-half-pcb', f'몸 옆판 {sd} (반판 PCB 6×8)', V(ZP * sx, 50, 0), FR, O, exp=(16 * sx, 0, 0), note='앞뒤 팔 여덟 개의 축과 굴림대가 모두 여기에 달림')
+    panel(S3, 'frame-half-pcb', f'몸 옆판 {sd} (반판 PCB 6×8)', V(ZP * sx, 60, 0), FR, O, exp=(16 * sx, 0, 0), note='앞뒤 팔 여덟 개의 축이 모두 여기에 달림. 아래는 배 밑 판과 이어짐')
     for x in (-25, -5):      # 앞쪽은 위 팔이 지나가는 자리라 뒤쪽 두 줄에
         bracket(S3, 'l-frame-2x6', f'몸 옆판 매달림 {sd} (L자 2×6)', V(ZM * sx, DK - T, x), O, DN, exp=(22 * sx, 14, 0))
-        for y in (75, 85): fasten_bolt(S3, V(ZP * sx, y, x), I, 2.6, f'몸 옆판 매달림 {sd} 벽 체결')
+        for y in (75, 85, 95): fasten_bolt(S3, V(ZP * sx, y, x), I, 2.6, f'몸 옆판 매달림 {sd} 벽 체결')
         for z in (4, 14): fasten_bolt(S3, V((ZM + z) * sx, DT, x), UP, 4.2, f'몸 옆판 매달림 {sd} 바닥 체결')
-    panel(S3, 'frame-s7-pcb', f'앞 굴림대 막대 {sd} (소7 68mm PCB)', V(ZA * sx, 15, 25), FR, O, exp=(8 * sx, -10, -10), note='앞 굴림대의 축이 지나감')
-    fasten_bolt(S3, V(ZA * sx, 15, 25), I, 3.2, f'앞 굴림대 막대 {sd} 체결')
-# 옆판 사이를 버티는 기둥
-add_spacer(S3, V(ZA, 15, 15), LT, 30, '몸 가로 기둥', nut_face=V(ZM, 15, 15), exp=(6, -14, 0)); add_spacer(S3, V(ZA - 30, 15, 15), LT, 25, '몸 가로 기둥', exp=(-6, -14, 0))
-fasten_bolt(S3, V(-ZM, 15, 15), LT, 3.2, '몸 가로 기둥 체결', nut=False)
-add_spacer(S3, V(ZP, 15, -25), LT, 5, '배 밑 센서 기둥', nut_face=V(ZM, 15, -25), exp=(8, -14, 0)); add_spacer(S3, V(22.6, 15, -25), LT, 25, '배 밑 센서 기둥', exp=(4, -14, 0)); add_spacer(S3, V(-2.4, 15, -25), LT, 20, '배 밑 센서 기둥', exp=(-4, -14, 0)); add_spacer(S3, V(-24, 15, -25), LT, 5, '배 밑 센서 기둥', exp=(-8, -14, 0))
-fasten_bolt(S3, V(-ZM, 15, -25), LT, T, '배 밑 센서 기둥 체결', nut=False)
+# 배 밑 판: 앞뒤로 놓은 판 세 장을 축가이드 네 개와 가로 판이 한 장으로 묶고, 옆판에 네 곳을 매단다. 굴림대 축은 축가이드에만 끼운다 (규칙 2.7)
+AP = K['ROLLER'] + 5.4      # 판 아랫면 = 축에서 5.4 위
+panel(S3, 'frame-mid-pcb', '배 밑 판 가운데 (중프레임 PCB)', V(0, AP, 0), FR, UP, exp=(0, -18, 0), note='축가이드와 배 밑 센서를 붙이는 판')
+panel(S3, 'frame-m6-pcb', '배 밑 가로 판 (중6 PCB)', V(0, AP + T, 10), LT, UP, exp=(0, -10, 0), note='앞뒤로 놓은 판 세 장을 묶음')
+for x, z in ((5, -5), (15, 5)): fasten_bolt(S3, V(z, AP + 2 * T, x), UP, 2 * T, '배 밑 가로 판 체결')
 for sx, sd in SIDES:
-    bracket(S3, 'l-frame-2x1', f'배 밑 센서 받침 {sd} (L자 2×1)', V(24.1 * sx, 29, -25), DN, (-sx, 0.0, 0.0), exp=(6 * sx, -20, 0))
-    fasten_bolt(S3, V(20.1 * sx, 30.6, -25), UP, 2.6, f'배 밑 센서 받침 {sd} 체결')
-add(S3, 'sensor-ir-tr', '배 밑 적외선 센서 IN2 (적외선 센서 보드 TR)', V(0, 26.1, -36), (48, 9, 28), GREEN, note='아래를 봄', origin=V(0, 30.6, -36), xdir=RT, up=DN, exp=(0, -34, 10), use='배 밑 굴림대가 윗단에 올라왔는지 본다', h='L자 두 개에 볼트 3×6 + 너트')
+    I, O = (-sx, 0.0, 0.0), (sx, 0.0, 0.0)
+    panel(S3, 'frame-m6-pcb', f'배 밑 판 {sd} (중6 PCB)', V(20 * sx, AP, 10), FR, UP, exp=(6 * sx, -18, 0), note='축가이드를 붙이는 판')
+    for x in (5, 15):
+        bracket(S3, 'l-frame-2x1', f'배 밑 판 매달림 {sd} (L자 2×1)', V(ZP * sx, 31, x), I, UP, exp=(10 * sx, -4, 0), note='옆판과 배 밑 판을 이음')
+        fasten_bolt(S3, V(ZM * sx, 35, x), O, 2.6, f'배 밑 판 매달림 {sd} 벽 체결')
+        add_spacer(S3, V((ZP - 14) * sx, AP + 2 * T, x), UP, 5, f'배 밑 판 기둥 {sd}', nut_face=V((ZP - 14) * sx, AP, x), exp=(4 * sx, -8, 0))
+        fasten_nut(S3, V((ZP - 14) * sx, 31, x), UP, f'배 밑 판 기둥 {sd} 띄움')
+        fasten_bolt(S3, V((ZP - 14) * sx, 32, x), UP, 3.4, f'배 밑 판 매달림 {sd} 바닥 체결', nut=False, bolt_id='bolt-m3x6')
+add(S3, 'sensor-ir-tr', '배 밑 적외선 센서 IN2 (적외선 센서 보드 TR)', V(0, AP - 4.5, -36), (48, 9, 28), GREEN, note='아래를 봄', origin=V(0, AP, -36), xdir=RT, up=DN, exp=(0, -34, 10), use='배 밑 굴림대가 윗단에 올라왔는지 본다', h='배 밑 판에 볼트 3×6 + 너트')
+for z in (-5, 5): fasten_bolt(S3, V(z, AP + T, -25), UP, 3.2, '배 밑 센서 체결')
 mark(n0, group='body')
-for k, nm, z in (('F', '앞', 19.0), ('R', '뒤', 31.2)):
-    g = G(f'{k}_roller')
-    add(S3, 'shaft-75', f'{nm} 굴림대 축 (축 75mm)', g.at(0, 0, 0), (75, 3, 3), METAL, 'cyl', '판의 구멍 안에서 헛돎', axis=0, origin=g.at(0, -1.5, 0), xdir=RT, up=UP, exp=(0, -24, 0), group=g.n, h='두 판의 구멍에 꿰고 양쪽에 굴림대를 눌러 끼움')
+for k, nm in (('F', '앞'), ('R', '뒤')):
+    x0 = K['ROLL'][k]; g = G(f'{k}_roller')
     for sx, sd in SIDES:
-        O = (sx, 0.0, 0.0); o = g.at(0, 0, (z + 8 if k == 'F' else z) * sx)
-        up = O if k == 'F' else neg(O)      # 굴림대의 평평한 면이 판 쪽
-        add(S3, 'wheel-guide-30-nylon', f'{nm} 굴림대 {sd} (휠가이드 Ø30)', pl(o, (up, -4)), (8, 30, 30), BLACK, 'disc', '배 밑에서 몸을 받치며 구름', axis=0, origin=pl(o, (up, -.3)), xdir=FR, up=neg(up), exp=(20 * sx, -24, 0), group=g.n, h='축에 눌러 끼움')
+        add(S3, 'axle-guide', f'{nm} 축가이드 {sd} (축가이드)', V(15 * sx, AP - 4.55, x0), (28, 9.9, 18), BLUE, note='굴림대 축을 받치는 베어링. 배 밑 판 두 장을 잇는 일도 함', origin=V(15 * sx, AP - .4, x0), xdir=RT, up=DN, exp=(0, -34, 0), h='구멍 4곳을 배 밑 판에 볼트로 고정', group='body')
+        for x in (x0 - 5, x0 + 5):
+            for z in (5, 25): fasten_bolt(S3, V(z * sx, AP - 3.3, x), DN, 3.3 + T, f'{nm} 축가이드 체결', bolt_id=M10, group='body')
+    add(S3, 'shaft-75', f'{nm} 굴림대 축 (축 75mm)', g.at(0, 0, 0), (75, 3, 3), METAL, 'cyl', '축가이드 두 개가 받침', axis=0, origin=g.at(0, -1.5, 0), xdir=RT, up=UP, exp=(0, -30, 0), group=g.n, h='두 축가이드의 구멍에 꿰고 양 끝에 굴림대를 눌러 끼움')
+    for sx, sd in SIDES:
+        O = (sx, 0.0, 0.0); o = g.at(0, 0, 31.2 * sx)
+        add(S3, 'wheel-guide-30-nylon', f'{nm} 굴림대 {sd} (휠가이드 Ø30)', pl(o, (O, 4)), (8, 30, 30), BLACK, 'disc', '배 밑에서 몸을 받치며 구름', axis=0, origin=pl(o, (O, .3)), xdir=FR, up=O, exp=(20 * sx, -24, 0), group=g.n, h='축 끝의 오톨도톨한 곳에 눌러 끼움')
 # ═══════════════════════════════════════════════════════════════════════
 # ── 04 갑판과 전기 부품
 # ═══════════════════════════════════════════════════════════════════════
@@ -506,7 +515,7 @@ MASS = {
     'battery-case-4aa': 125, 'bolt-m26x10': 0.7, 'bolt-m3x10': 0.8, 'bolt-m3x6': 0.6, 'bt-module': 10, 'cpu-board-8m': 35, 'dc-motor-130-rs': 42,
     'frame-big-main': 56, 'frame-half-pcb': 18, 'frame-m16-pcb': 10, 'frame-m6-pcb': 3.3, 'frame-main-pcb': 28, 'frame-mid-pcb': 5, 'frame-option-pcb': 2.2,
     'frame-s3-pcb': 0.7, 'frame-s4-pcb': 1, 'frame-s5-pcb': 1.2, 'frame-s7-pcb': 1.5, 'frame-s8-pcb': 2, 'l-frame-2x1': 1.4, 'l-frame-2x2': 2.0, 'l-frame-2x6': 4,
-    'nut-m3': 0.4, 's-hook-35': 0.5, 'sensor-ir-tr': 9, 'servo-digital': 44, 'shaft-75': 4.5, 'wheel-50-set': 18, 'wheel-guide-30-nylon': 2, 'wheel-guide-30-servo': 2.5,
+    'nut-m3': 0.4, 's-hook-35': 0.5, 'sensor-ir-tr': 9, 'servo-digital': 44, 'shaft-75': 4.5, 'axle-guide': 5, 'wheel-50-set': 18, 'wheel-guide-30-nylon': 2, 'wheel-guide-30-servo': 2.5,
 }
 def part_mass(p): return p['length'] * 0.14 if p['id'] == 'support-spacer' else MASS[p['id']]
 BOT = [p for p in P if p['sheet'] < '05']; STAIR = [p for p in P if p['sheet'] >= '05']
@@ -561,11 +570,11 @@ CHANGES = [
     ('서보 축 · 핀', '(±73, 92), 반지름 15', f"(±{PF['S'][0]}, {PF['S'][1]}), 반지름 {PF['pin']}. 미는 막대 40 · 70은 그대로"),
     ('미는 막대가 거는 곳', '아래 팔의 50 자리', '바퀴 틀을 잇는 가로 기둥'),
     ('뒤 승강 각', '89 / 42 / −90°', f"{SV['rear']['up']:.0f} / {SV['rear']['flat']:.0f} / {SV['rear']['down']:.0f}°"),
-    ('굴림대', '짧은 축에서 헛돎', '축 75mm 양 끝에 눌러 끼우고, 축이 옆판의 구멍에서 돎. 자리 x 45와 −15는 그대로'),
+    ('굴림대', '짧은 축에서 헛돎', f"축 75mm를 배 밑 판에 고정한 축가이드 두 개씩에 끼우고, 양 끝을 굴림대가 막음 (규칙 2.7). 자리 앞 {K['ROLL']['F']}, 뒤 {K['ROLL']['R']}"),
     ('갑판', '메인 PCB 두 장', '메인 PCB 세 장 (236 × 118). 서보 두 개와 배터리를 모두 받침'),
     ('배터리', '갑판 밑 x 50', f'갑판 위 x {BATX}. 갑판 밑은 서보와 바퀴 틀이 씀'),
     ('계단', '높이 30 · 60, 깊이 236', f"높이 {ST['tops'][0]} · {ST['tops'][1]} (서포트와 판을 쌓은 값), 깊이 {ST['depth']}. 두 칸을 밑에서 판 두 장으로 묶음"),
-    ('배 밑 적외선', '높이 12', '높이 24. 윗단까지 약 24, 아랫단까지 약 53'),
+    ('배 밑 적외선', '높이 12', '배 밑 판에 바로 붙임. 높이 14, 윗단까지 약 14, 아랫단까지 약 43'),
 ]
 
 spacers = Counter(int(p['length']) for p in P if p['id'] == 'support-spacer')
@@ -584,6 +593,7 @@ RULES = [
     ('3.1 5×13 프레임', '0개', bom['frame-5x13-pcb'] == 0),
     ('3.2 경첩', '0개', bom['hinge-3x3'] == 0),
     ('5.2 관절', f"후크 {bom['s-hook-35']}개 (하나에 판 2장씩), 핀 축 4개", bom['s-hook-35'] == 16),
+    ('2.7 축', '축 75 두 개 모두 축가이드 두 개에 끼움. 프레임 구멍에 끼운 축 없음. 양 끝은 굴림대가 막음', bom['shaft-75'] == 2 and bom['axle-guide'] == 4),
     ('7.1 센서', '적외선 2개: 앞에 턱이 왔는지, 배 밑 굴림대가 윗단에 올라왔는지', bom['sensor-ir-tr'] == 2),
     ('10.7 움직임', '앞뒤 승강의 전 범위와 두 칸을 오르는 차례 전부: check-overlap --sweep', True),
     ('몸의 기울기', f'오르는 동안 가장 클 때 {TILT_MAX:.1f}°', TILT_MAX < 2),
@@ -761,7 +771,7 @@ meta = {
     'frameCount': frame_count, 'structCount': struct_count, 'fastenerCount': fastener_count,
     'massG': round(TOTAL_G), 'cg': [round(CG_X, 1), round(CG_Y, 1), round(CG_Z, 1)], 'floorY': 0,
     'cgBody': [round(CG_FRONT, 1), round(CG_BACK, 1)], 'lift': LIFT,
-    'allowedPairs': [['dc-motor-130-rs', 'wheel-50-set'], ['servo-digital', 'wheel-guide-30-servo'], ['support-spacer', 'wheel-guide-30-servo'], ['shaft-75', 'wheel-guide-30-nylon'], ['shaft-75', 'frame-half-pcb'], ['shaft-75', 'frame-s7-pcb']] + [['support-spacer', q] for q in ('frame-s5-pcb', 'frame-s8-pcb')] + [['s-hook-35', q] for q in
+    'allowedPairs': [['dc-motor-130-rs', 'wheel-50-set'], ['servo-digital', 'wheel-guide-30-servo'], ['support-spacer', 'wheel-guide-30-servo'], ['shaft-75', 'wheel-guide-30-nylon'], ['shaft-75', 'axle-guide'], ['shaft-75', 'frame-half-pcb'], ['shaft-75', 'frame-s7-pcb']] + [['support-spacer', q] for q in ('frame-s5-pcb', 'frame-s8-pcb')] + [['s-hook-35', q] for q in
         ('frame-option-pcb', 'frame-s7-pcb', 'frame-half-pcb')]}
 os.makedirs(os.path.join(ROOT, 'src', 'stair-climber'), exist_ok=True)
 with open(os.path.join(ROOT, 'src', 'stair-climber', 'assembly.js'), 'w', encoding='utf-8') as f:
