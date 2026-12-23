@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T12:39:43.000Z",
+  "updated": "2026-12-23T13:14:51.000Z",
   "robots": [
     {
       "id": "bot",
@@ -458,6 +458,16 @@
       "version": "98824ee99d",
       "size": 223398,
       "parts": 29
+    },
+    {
+      "id": "cube-solver",
+      "name": "큐브 맞추는 로봇",
+      "level": 5,
+      "mods": 8,
+      "file": "cube-solver.js",
+      "version": "ad818e1ce2",
+      "size": 216579,
+      "parts": 30
     },
     {
       "id": "train",
