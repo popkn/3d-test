@@ -4,12 +4,12 @@ import { createGuideLines } from '../assembly/render.js';
 import { BOLT_PITCH } from '../assembly/solver.js';
 import { mergeStatic } from '../assembly/merge.js';
 import ASSEMBLY, { EXPERIMENT, TRACK } from './assembly.js';
-import { FINGER, HOLD, REST, THUMB, gap, index, poses, seat, ROLLER } from './linkage.js';
+import { FRAMES, HOLD, MEAN, REST, THUMB, FINGERS, drive, gap, pinAt, poses, seat, thumbMin, yaw, ROLLER } from './linkage.js';
 
 // 만능 로봇 손 조립 (도면: tools/feeling_hand_blueprint.py)
 // - 부품은 모두 실측 origin · xdir · up으로 놓는다 (assembly.js, 생성기가 만듦). 배치는 손목 수평, 손을 편 자세 기준
-// - 움직이는 묶음의 이름 · 자리 · 붙어 있는 곳은 linkage.js의 poses()가 정한다. 손(hand) 안에 손가락 묶음(pairA 검지 · 중지, pairB 약지 · 새끼)과 엄지가 있고, 그 안에 마디가 있다
-// - 잡을 롤러 두 개(큰 · 작은)는 setRoller로 하나씩 보인다 (부품 swap = thick · thin, 진짜 부품으로 만듦). 전선은 만들지 않는다 (규칙 10.8)
+// - 움직이는 묶음의 이름 · 자리 · 붙어 있는 곳은 linkage.js의 poses()가 정한다. 손(hand) 안에 손가락 넷(A 검지 · B 중지 · C 약지 · D 새끼)의 마디, 캠축(cam), 받침틀(frame), 엄지를 실은 회전판(turn)이 있다
+// - 잡을 롤러 두 개(큰 · 작은)는 setRoller로 하나씩 보인다 (부품 swap = thick · thin, 진짜 부품으로 만듦). 캠 핀의 자리는 setPins로 바꾼다 (swap = wave · pair). 전선은 만들지 않는다 (규칙 10.8)
 
 const DEG = Math.PI / 180;
 const TWO_PI = Math.PI * 2;
@@ -161,7 +161,8 @@ export async function buildFeelingHand(loadPart, onProgress, { merge = false } =
   const turn = (P, k) => (P[k].a - P0[k].a) * (P[k].axis === 'up' ? -1 : 1);      // 축(+X · +Y)을 따라 본 도는 각
   function place() {
     if (now.roller) now.palm = 1; else now.palm = 0;
-    now.touching = !!now.roller && gap(now.thumb, seat(index(now.index).a, ROLLER[now.roller]), ROLLER[now.roller]).d < 0.05;
+    now.fingers = FINGERS.map((_, i) => drive(now.frame, pinAt(now.cam, i, now.pins)).a);      // 손가락 넷의 첫 마디 (°)
+    now.touching = !!now.roller && Math.abs(yaw(now.yaw).a) < 3 && gap(now.thumb, seat(Math.max(...now.fingers), ROLLER[now.roller]), ROLLER[now.roller]).d < 0.05;
     const P = poses(now);
     for (const k of names) {
       const g = pivots[k], q = P[k], p = world(q.p);
@@ -170,19 +171,21 @@ export async function buildFeelingHand(loadPart, onProgress, { merge = false } =
       if (q.axis === 'up') g.rotation.y = turn(P, k) * DEG; else g.rotation.x = turn(P, k) * DEG;
     }
     for (const m of motors) m.spin.rotation.y = m.x * turn(P, m.by) * DEG;
-    // 서보 1은 검지 묶음, 서보 2는 손바닥에 붙어 있다. 두 축 모두 +X를 본다
-    [turn(P, 'A_crank'), turn(P, 'th1')].forEach((d, i) => { const horn = servos[i]?.hub?.userData?.spin; if (horn) horn.rotation.y = d * DEG; });
+    // 서보 1은 받침틀을 당기고, 서보 2는 엄지를 굽힌다. 두 축 모두 +X를 본다
+    [turn(P, 'pull'), turn(P, 'th1')].forEach((d, i) => { const horn = servos[i]?.hub?.userData?.spin; if (horn) horn.rotation.y = d * DEG; });
     moved();
   }
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const set = (k, v) => { now[k] = v; place(); return v; };
 
-  const setIndex = (deg) => set('index', clamp(deg, FINGER.open, FINGER.max));      // 검지 · 중지 서보 (°, 206 폄 ~ 225 잡음 ~ 262 꽉)
-  const setRing = (deg) => set('ring', deg);                                        // 약지 · 새끼 크랭크 (°, 0 활짝 폄 ~ 180 굽힘)
-  const setThumb = (deg) => set('thumb', clamp(deg, THUMB.min, THUMB.open));        // 엄지 서보 (°, 80 폄 ~ 0 굽힘)
-  const setSpread = (deg) => set('spread', deg);                                    // 펼치기 크랭크 (°, 0 모음 ~ 180 펼침)
+  const setFrame = (deg) => set('frame', clamp(deg, FRAMES.tight, FRAMES.open));   // 받침틀 (°, FRAMES.open 폄 ~ thick 잡음 ~ tight 꽉): 네 손가락을 함께
+  const setCam = (deg) => set('cam', deg);                                          // 캠축 (°): 0 검지 · 90 중지 · 180 약지 · 270 새끼가 접힘, MEAN = 네 손가락이 고르게
+  const setThumb = (deg) => set('thumb', clamp(deg, thumbMin(yaw(now.yaw).a), THUMB.open));      // 엄지 서보 (°, 80 폄 ~ 20 굽힘. 옆으로 돌리면 38까지)
+  const setYaw = (deg) => { now.thumb = Math.max(now.thumb, thumbMin(yaw(deg).a)); return set('yaw', deg); };      // 엄지 옆 돌리기 크랭크 (°)
   const setWrist = (deg) => set('wrist', deg);                                      // 손목 크랭크 (°, 0 내림 ~ 180 듦)
-  const shown = (a) => !a.swap || a.swap === now.roller;
+  /** 캠 핀의 자리: 'wave' 하나씩 · 'pair' 둘씩 (실험) */
+  function setPins(kind) { now.pins = kind === 'pair' ? 'pair' : 'wave'; place(); applyPose(); return now.pins; }
+  const shown = (a) => !a.swap || a.swap === now.roller || a.swap === now.pins;
   // 롤러 올리기: 'thick' · 'thin' · null. 손바닥 지렛대가 눌린다. 엄지가 닿아 있는지는 get().touching
   function setRoller(kind) { set('roller', kind || null); applyPose(); return now.roller; }
 
@@ -227,7 +230,7 @@ export async function buildFeelingHand(loadPart, onProgress, { merge = false } =
   reset();
   return {
     root, groups, order, extra, pivots,
-    setIndex, setRing, setThumb, setSpread, setWrist, setRoller, HOLD, setExplode, showBolts, setGuides, setHidden, reset,
+    setFrame, setCam, setThumb, setYaw, setWrist, setRoller, setPins, FRAMES, HOLD, MEAN, setExplode, showBolts, setGuides, setHidden, reset,
     get: () => ({ ...now }),
     count: ASSEMBLY.length,
   };
