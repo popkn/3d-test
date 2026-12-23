@@ -246,7 +246,7 @@ function handFn(e) {
           { id: 'meet', label: meet + 1 < MEETS.length ? `맞대기: ${MEETS[meet + 1].name}` : '엄지 떼기' },
         ] },
         { type: 'seg', id: 'roller', label: '잡을 롤러', wide: true, options: Object.entries(ROLLER).map(([k, x]) => [k, `${k === 'thick' ? '큰' : '작은'} 것 ${Math.floor(x * 2)} mm`]) },
-        { type: 'seg', id: 'pins', label: `캠 핀 자리 (${v.pins === 'wave' ? '하나씩' : '둘씩'} 접힘)`, wide: true, options: [['wave', '0 · 90 · 180 · 270°'], ['pair', '0 · 90 · 0 · 90°']] },
+        { type: 'seg', id: 'pins', label: `손가락 접는 차례 (캠 핀 ${v.pins === 'wave' ? '0 · 90 · 180 · 270°' : '0 · 90 · 0 · 90°'})`, wide: true, options: [['wave', '하나씩'], ['pair', '둘씩']] },
         { type: 'bar', id: 'frame', label: '네 손가락', col: 'ca', min: 0, max: 100, step: 1, fmt: (x) => `${Math.round(x)}%` },
         { type: 'bar', id: 'rpm', label: '물결', col: 'cb', min: 4, max: 30, step: 1, fmt: (x) => `${Math.round(x)}바퀴/분` },
         { type: 'bar', id: 'thumb', label: '엄지 굽힘', col: 'ca', min: 0, max: THUMB.open - THUMB.min, step: 1, fmt: (x) => `${Math.round(x)}°` },
