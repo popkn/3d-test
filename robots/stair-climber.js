@@ -61,8 +61,8 @@ export async function makeAdapter(ctx) {
     wiring: [
       { port: 'M1', label: '왼쪽 앞바퀴 모터', match: /^앞바퀴 모터 왼 M1/ },
       { port: 'M2', label: '오른쪽 앞바퀴 모터', match: /^앞바퀴 모터 오른 M2/ },
-      { port: 'M3', label: '왼쪽 뒷바퀴 모터', match: /^뒤바퀴 모터 왼 M3/ },
-      { port: 'M4', label: '오른쪽 뒷바퀴 모터', match: /^뒤바퀴 모터 오른 M4/ },
+      { port: 'M3', label: '왼쪽 뒷바퀴 모터', match: /^뒷바퀴 모터 왼 M3/ },
+      { port: 'M4', label: '오른쪽 뒷바퀴 모터', match: /^뒷바퀴 모터 오른 M4/ },
       { port: 'OUT1', label: '앞 승강 서보', match: /^앞 승강 서보 1 OUT1/ },
       { port: 'OUT2', label: '뒤 승강 서보', match: /^뒤 승강 서보 2 OUT2/ },
       { port: 'IN1', label: '앞 적외선 센서 (턱이 왔는지)', match: /^앞 적외선 센서 IN1/ },

@@ -360,10 +360,10 @@ def lift(S, k, nm, ports):
                     add_spacer(S, U(EB * sx, y, x), I, 25, f'{nm} 모터 기둥 {sd}', nut_face=U(EFZ * sx, y, x), exp=e(30, 0, 26 * sx), group=ut)
                     if not tied: fasten_bolt(S, U(ZM * sx, y, x), I, T, f'{nm} 모터 기둥 {sd} 체결', nut=False, group=ut)
         m = ports[right]
-        dc130(S, f'{nm}바퀴 모터 {sd} {m}', None, U(EFZ * sx, 0, 0), O, Bk, wh, e(40, 0, 44 * sx), group=ut)
+        dc130(S, f'{nm if k == "F" else "뒷"}바퀴 모터 {sd} {m}', None, U(EFZ * sx, 0, 0), O, Bk, wh, e(40, 0, 44 * sx), group=ut)
         o = U((EFZ + 17.6) * sx, 0, 0); w = G(wh)
-        add(S, 'wheel-50-set', f'{nm}바퀴 {sd} (바퀴 Ø50 세트)', o, (14, 50, 50), BLACK, 'disc', '모터가 돌리는 바퀴', axis=0, origin=pl(o, (w.v, -25)), xdir=w.u if right else neg(w.u), up=w.v, exp=e(44, 0, 74 * sx), group=wh, h='모터 축에 끼우고 가운데 볼트 2.6×10')
-        fasten_tapping(S, U((EFZ + 24.6) * sx, 0, 0), O, f'{nm}바퀴 {sd} 축 고정', group=wh)
+        add(S, 'wheel-50-set', f'{nm if k == "F" else "뒷"}바퀴 {sd} (바퀴 Ø50 세트)', o, (14, 50, 50), BLACK, 'disc', '모터가 돌리는 바퀴', axis=0, origin=pl(o, (w.v, -25)), xdir=w.u if right else neg(w.u), up=w.v, exp=e(44, 0, 74 * sx), group=wh, h='모터 축에 끼우고 가운데 볼트 2.6×10')
+        fasten_tapping(S, U((EFZ + 24.6) * sx, 0, 0), O, f'{nm if k == "F" else "뒷"}바퀴 {sd} 축 고정', group=wh)
     # 두 바퀴 틀을 잇는 가로 기둥: 미는 막대가 걸리는 것 하나, 앞(뒤) 끝에 하나
     fasten_bolt(S, U(ZO, -5, -5), RT, T, f'{nm} 가로 기둥 체결', nut=False, group=ut)
     add_spacer(S, U(RODZ + T, -5, -5), RT, 5, f'{nm} 가로 기둥', exp=e(26, -10, 6), group=ut, note='수나사가 미는 막대를 꿰는 축. 막대가 돌 만큼 덜 조임')
