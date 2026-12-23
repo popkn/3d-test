@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T22:03:19.000Z",
+  "updated": "2026-12-23T22:36:48.000Z",
   "robots": [
     {
       "id": "bot",
@@ -488,6 +488,16 @@
       "version": "4986665311",
       "size": 259148,
       "parts": 35
+    },
+    {
+      "id": "walk-learner",
+      "name": "걸음을 스스로 배우는 로봇",
+      "level": 5,
+      "mods": 8,
+      "file": "walk-learner.js",
+      "version": "e5f5e934ec",
+      "size": 177048,
+      "parts": 30
     },
     {
       "id": "train",
