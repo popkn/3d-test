@@ -233,6 +233,11 @@ const ROBOTS = {
     // 움직임: 크랭크 한 바퀴(10° 간격), 양쪽으로 제자리 돌기 한 차례 전부 (동작 하나를 8로 나눔)
     poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let a=0;a<360;a+=10) add(`걷기 ${a}°`,()=>e.setWalk(a)); for(const d of [1,-1]) for(let k=0;k<=40;k++) add(`${d>0?"오른쪽":"왼쪽"} 돌기 ${k/8}`,()=>e.setTurn(k/8,d)); for(let a=0;a<360;a+=30) add(`실험 · 걷기 ${a}°`,()=>{e.setBar("short"); e.setWalk(a);}); return P;',
   },
+  'cube-solver': {
+    mod: '/src/cube-solver/assemble.js', data: '/src/cube-solver/assembly.js', fn: 'buildCubeSolver',
+    // 움직임: 넘기는 팔(벽 열림), 벽 여닫기, 접시 돌리기(벽 열림 · 닫힘), 색 센서 팔 한 바퀴(접시 0 · 45°), 밀대 한 바퀴(센서는 뒤로 비킴)
+    poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let a=20;a<=82;a+=2) add(`넘기기 ${a}°`,()=>e.setFlip(a)); for(let a=22;a<=82;a+=5) add(`발톱 접고 ${a}°`,()=>e.setFlip(a,60)); for(let k=0;k<=10;k++) add(`벽 ${k/10}`,()=>e.setWall(k/10)); for(const w of [0,1]) for(let a=-96;a<=96;a+=6) add(`접시 ${a}° 벽 ${w}`,()=>{e.setWall(w); e.setTray(a);}); for(let a=0;a<360;a+=15) add(`색 읽기 ${a}°`,()=>{e.setTray(a%30?45:0); e.setScan(a);}); for(let a=0;a<360;a+=10) add(`밀기 ${a}°`,()=>{e.setScan(e.PARK.back); e.setPush(a);}); return P;',
+  },
   'stair-climber': {
     mod: '/src/stair-climber/assemble.js', data: '/src/stair-climber/assembly.js', fn: 'buildStairClimber',
     // 움직임: 앞뒤 승강을 끝에서 끝까지 (평지에서), 계단 두 칸을 오르는 차례 전부 (동작 하나를 8로 나눔)

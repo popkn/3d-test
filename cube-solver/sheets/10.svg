@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1420" width="1260" height="1420" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="1392" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">큐브 맞추는 로봇 · 도면 10</text>
+<text x="262.7" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 4 · 서보 2 · 센서 2 · 1584 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0장 기본 차체</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">메인 PCB 6장을 중프레임으로 이음</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2 모터</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">DC 4개 · 서보 2개</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.2 경첩</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 5.2 관절</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">후크 4개 (하나에 판 2장씩), 핀 축 12개</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">접촉 1개: 큐브를 올렸는지. 색 1개: 스티커의 색</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">넘기기, 발톱, 벽, 접시, 색 읽기, 밀기의 전 범위: check-overlap --sweep</text>
+<rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.9.6 큐브</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에만 보이는 예외. 조립 데이터 · 부품표 · 부품 개수에 없음</text>
+<rect x="50" y="355" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 큐브와 부품</text>
+<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">넣기 · 넘기기 · 돌리기 · 읽기 · 아래층 돌리기에서 따로 재어 가장 깊이 닿은 곳 0.5 mm (밀대 앞판, 큐브를 미는 자리)</text>
+<rect x="50" y="382" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="399.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 넘기는 서보에 드는 힘</text>
+<text x="350.0" y="399.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">쉬는 자리 0.51, 큐브를 기울이기 시작할 때 0.87 kg·cm (서보 4, 마찰 빼고)</text>
+<rect x="50" y="409" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="426.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게중심</text>
+<text x="350.0" y="426.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">가운데에서 앞뒤 -8, 옆 -9 mm (받침 발은 ±115), 높이 60</text>
+<rect x="50" y="436" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="453.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게</text>
+<text x="350.0" y="453.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">약 1584 g (큐브 빼고)</text>
+<rect x="50" y="463" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="480.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 구조 부품</text>
+<text x="350.0" y="480.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">222개</text>
+<rect x="50" y="490" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="507.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
+<text x="350.0" y="507.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선 없음. 큐브 말고는 설명용 물체 없음</text>
+<text x="50.0" y="539.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="553" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="568.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="568.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="568.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="575" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="579" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="590.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="590.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">접시 서보 (Digital)</text>
+<text x="520.0" y="590.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">가운데에서 ±90°. 아래층을 돌릴 때는 6° 더 돌렸다가 돌아옴</text>
+<rect x="58" y="603" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="614.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT2</text>
+<text x="160.0" y="614.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">넘기기 서보 (Digital)</text>
+<text x="520.0" y="614.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">20 (쉼) ~ 82° (다 넘김)</text>
+<rect x="50" y="623" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="627" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="638.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
+<text x="160.0" y="638.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">앞 벽 모터 (DC 130)</text>
+<text x="520.0" y="638.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">벽을 닫고 엶. 닿으면 멈춤</text>
+<rect x="58" y="651" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="662.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M2</text>
+<text x="160.0" y="662.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">뒤 벽 모터 (DC 130)</text>
+<text x="520.0" y="662.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">벽을 닫고 엶. 닿으면 멈춤</text>
+<rect x="50" y="671" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="675" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="686.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M3</text>
+<text x="160.0" y="686.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">색 센서 모터 (DC 130)</text>
+<text x="520.0" y="686.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">반 바퀴에 접시 위를 한 번 훑음 (x -70 ~ +41)</text>
+<rect x="58" y="699" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="710.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M4</text>
+<text x="160.0" y="710.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">밀대 모터 (DC 130)</text>
+<text x="520.0" y="710.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">한 바퀴에 큐브를 접시로 밀고 돌아옴 (76 mm)</text>
+<rect x="50" y="719" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="723" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="734.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN1</text>
+<text x="160.0" y="734.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">접촉 센서</text>
+<text x="520.0" y="734.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">선반 가운데. 큐브를 올려 살짝 누르면 시작</text>
+<rect x="58" y="747" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="758.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN2</text>
+<text x="160.0" y="758.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">색 센서</text>
+<text x="520.0" y="758.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">큐브 스티커의 색을 읽음</text>
+<rect x="50" y="767" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="771" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="782.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="782.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="782.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">받침 뒤 · 스마트폰 조종. 푸는 차례는 앱이 계산</text>
+<rect x="58" y="795" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="806.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="806.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 2</text>
+<text x="520.0" y="806.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">받침 오른쪽</text>
+<text x="50.0" y="839.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="855" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="870.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">넘기는 팔 · 팔 끝에 롤러</text>
+<text x="60.0" y="885.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">팔 끝에 한쪽으로만 접히는 발톱 (20 mm). 롤러가 팔에 고정되어 있으면 돌아올 때 놓인 큐브의 위 모서리에 4 mm 걸림. 돌아올 때 37°까지 접혀 타고 넘음</text>
+<text x="60.0" y="908.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">팔의 축 · (−30, −60)</text>
+<text x="60.0" y="923.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">(-30, -62.4). 받침 기둥의 구멍 자리</text>
+<rect x="50" y="931" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="946.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">접시 테두리 · 높이 12, 안쪽 60 × 60</text>
+<text x="60.0" y="961.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">높이 11.2, 안쪽 61.2. L자 2×1의 짧은 다리와 소4 두 장</text>
+<text x="60.0" y="984.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">더 돌리는 각 · 5°</text>
+<text x="60.0" y="999.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">6°. 틈이 2.1이라 5.9°를 헛돎</text>
+<rect x="50" y="1007" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1022.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">벽의 높이 · y 22 ~ 40</text>
+<text x="60.0" y="1037.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">y 28.6 ~ 46.6. 도는 아래층(19까지)에서 떨어뜨리고 위 두 층을 함께 잡음</text>
+<text x="60.0" y="1060.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">벽의 다리 · 축 y −50, 지렛대 40, z ±48</text>
+<text x="60.0" y="1075.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">축 y -27.4, 지렛대 30, z ±45</text>
+<rect x="50" y="1083" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1098.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">색 센서 팔 · 축 (−20, z −110), 지렛대 45, 핀 20</text>
+<text x="60.0" y="1113.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">축 (-15, z +110) 뒤쪽 탑, 지렛대 20, 핀 10. 앞쪽은 서보 2와 CPU 자리</text>
+<text x="60.0" y="1136.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">밀어 넣기 · S1 슬라이드 71 mm</text>
+<text x="60.0" y="1151.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">흔들리는 두 팔, 76 mm. 선반 밑에 다 들어감. 모터는 받침 왼쪽 바깥</text>
+<rect x="50" y="1159" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1174.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">선반 · 높이 12, 큐브 가운데 x −71</text>
+<text x="60.0" y="1189.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">높이 13.2, x −67</text>
+<text x="60.0" y="1212.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">접촉 센서 · 지렛대 60 : 15</text>
+<text x="60.0" y="1227.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">지렛대를 없앰. 단추가 선반보다 0.9 위. 사람이 큐브를 올리며 살짝 누르면 시작</text>
+<rect x="50" y="1235" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1250.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">받침 · 메인 PCB 4장</text>
+<text x="60.0" y="1265.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">메인 PCB 6장 (240 × 240)</text></svg>
