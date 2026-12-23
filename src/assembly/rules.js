@@ -161,6 +161,11 @@ function outsideRealShape(b, s, connMap) {
     if (Math.abs(at(xd)) > half - 1e-6 && Math.abs(at(up)) > half - 1e-6) return true;
   }
   if (WHEELS.has(s.id)) return Math.hypot(b.c[1] - s.c[1], b.c[2] - s.c[2]) > Math.max(s.z[1], s.z[2]) / 2 + 1;   // 바퀴는 둥글다 (축 X)
+  if (s.id === 'wheel-guide-40-yellow' && s.o && s.up) {   // Ø40은 허브가 판의 아래쪽(−up). 판과 나란한 볼트가 판 뒤, 허브 바깥에 있으면 빈 곳이다
+    const d = [0, 1, 2].map((i) => b.c[i] - s.o[i]), h = d[0] * s.up[0] + d[1] * s.up[1] + d[2] * s.up[2];
+    const bu = b.up || [0, 1, 2].map((i) => (i === (b.axis ?? 1) ? 1 : 0));
+    if (Math.abs(bu[0] * s.up[0] + bu[1] * s.up[1] + bu[2] * s.up[2]) < 0.01 && h < -3 && Math.sqrt(Math.max(0, d[0] ** 2 + d[1] ** 2 + d[2] ** 2 - h * h)) > 5 + 6) return true;
+  }
   const size = connMap?.[s.id]?.size;
   // 휠가이드: 판은 2.7 mm뿐이고 그 뒤는 가는 허브(반지름 5)라, 판 뒤쪽 허브 바깥은 빈 곳이다
   if (s.id.startsWith('wheel-guide-30') && s.o && s.up) {
