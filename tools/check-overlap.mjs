@@ -228,6 +228,11 @@ const ROBOTS = {
     // 움직임: 몸 세우기 3° 간격 (팔 내림), 팔 들기 5° 간격 (다 일어선 자세), 머리를 고정한 실험
     poses: 'const P=[]; const T=D.TRACK; const add=(l,b,a,x)=>P.push({label:l, set:()=>{e.setFixed(!!x); e.setBody(b); e.setArm(a);}}); for(let b=0;b<=90;b+=3) add(`몸 ${b}°`,b,T.arm[0]); for(const b of [90]) for(let a=T.arm[0];a<=T.arm[1];a+=5) add(`몸 ${b}° 팔 ${a}°`,b,a); for(let b=0;b<=90;b+=15) add(`실험 ${b}°`,b,T.arm[0],true); return P;',
   },
+  'biped-walker': {
+    mod: '/src/biped-walker/assemble.js', data: '/src/biped-walker/assembly.js', fn: 'buildBipedWalker',
+    // 움직임: 크랭크 한 바퀴(10° 간격), 양쪽으로 제자리 돌기 한 차례 전부 (동작 하나를 8로 나눔)
+    poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let a=0;a<360;a+=10) add(`걷기 ${a}°`,()=>e.setWalk(a)); for(const d of [1,-1]) for(let k=0;k<=40;k++) add(`${d>0?"오른쪽":"왼쪽"} 돌기 ${k/8}`,()=>e.setTurn(k/8,d)); for(let a=0;a<360;a+=30) add(`실험 · 걷기 ${a}°`,()=>{e.setBar("short"); e.setWalk(a);}); return P;',
+  },
   'stair-climber': {
     mod: '/src/stair-climber/assemble.js', data: '/src/stair-climber/assembly.js', fn: 'buildStairClimber',
     // 움직임: 앞뒤 승강을 끝에서 끝까지 (평지에서), 계단 두 칸을 오르는 차례 전부 (동작 하나를 8로 나눔)
