@@ -226,6 +226,8 @@
 <rect x="92.0" y="277.0" width="2.4" height="14.2" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>바퀴 틀 고리판 (소7 48mm PCB) (frame-s5-pcb)</title></rect>
 <rect x="99.2" y="314.0" width="87.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 굴림대 받침판 (중6 PCB) (frame-m6-pcb)</title></rect>
 <rect x="144.2" y="315.8" width="42.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 축가이드 오른 (축가이드) (axle-guide)</title></rect>
+<rect x="99.2" y="315.8" width="42.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 축가이드 왼 (축가이드) (axle-guide)</title></rect>
+<rect x="86.5" y="322.2" width="112.5" height="4.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 굴림대 축 (축 75mm) (shaft-75)</title></rect>
 <rect x="190.0" y="302.0" width="12.0" height="45.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 굴림대 오른 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></rect>
 <rect x="193.0" y="304.7" width="11.2" height="9.4" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>눈금 볼트 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="204.2" y1="303.8" x2="204.2" y2="315.1" stroke="#1d2230" stroke-width="1.3"/>
@@ -233,7 +235,6 @@
 <rect x="193.0" y="334.7" width="11.2" height="9.4" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>눈금 볼트 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="204.2" y1="333.8" x2="204.2" y2="345.1" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="194.3" y="335.1" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>눈금 볼트 (M3 너트) (nut-m3)</title></rect>
-<rect x="99.2" y="315.8" width="42.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 축가이드 왼 (축가이드) (axle-guide)</title></rect>
 <rect x="83.5" y="302.0" width="12.0" height="45.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 굴림대 왼 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></rect>
 <rect x="81.2" y="304.7" width="11.2" height="9.4" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>눈금 볼트 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="81.2" y1="303.8" x2="81.2" y2="315.1" stroke="#1d2230" stroke-width="1.3"/>
@@ -241,7 +242,6 @@
 <rect x="81.2" y="334.7" width="11.2" height="9.4" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>눈금 볼트 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="81.2" y1="333.8" x2="81.2" y2="345.1" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="87.5" y="335.1" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>눈금 볼트 (M3 너트) (nut-m3)</title></rect>
-<rect x="86.5" y="322.2" width="112.5" height="4.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 굴림대 축 (축 75mm) (shaft-75)</title></rect>
 <rect x="186.2" y="154.1" width="2.4" height="87.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>어깨 기둥 (중6 PCB) (frame-m6-pcb)</title></rect>
 <rect x="96.8" y="154.1" width="2.4" height="87.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>어깨 기둥 (중6 PCB) (frame-m6-pcb)</title></rect>
 <rect x="145.5" y="306.3" width="9.4" height="17.2" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤 축가이드 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
@@ -584,10 +584,10 @@
 <line x1="147.2" y1="196.9" x2="147.2" y2="210.2" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="99.2" y="314.0" width="87.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 굴림대 받침판 (중6 PCB) (frame-m6-pcb)</title></rect>
 <rect x="144.2" y="315.8" width="42.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 축가이드 오른 (축가이드) (axle-guide)</title></rect>
-<rect x="187.7" y="302.0" width="12.0" height="45.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 굴림대 오른 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></rect>
 <rect x="99.2" y="315.8" width="42.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 축가이드 왼 (축가이드) (axle-guide)</title></rect>
-<rect x="85.7" y="302.0" width="12.0" height="45.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 굴림대 왼 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></rect>
 <rect x="86.5" y="322.2" width="112.5" height="4.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 굴림대 축 (축 75mm) (shaft-75)</title></rect>
+<rect x="187.7" y="302.0" width="12.0" height="45.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 굴림대 오른 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></rect>
+<rect x="85.7" y="302.0" width="12.0" height="45.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 굴림대 왼 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></rect>
 <rect x="147.7" y="213.8" width="17.2" height="9.4" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>발 서보 허브 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <line x1="147.7" y1="212.8" x2="147.7" y2="224.2" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="156.4" y="214.2" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>발 서보 허브 체결 (M3 너트) (nut-m3)</title></rect>
@@ -1954,9 +1954,10 @@
 <rect x="81.2" y="728.4" width="11.2" height="9.4" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>눈금 볼트 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="81.2" y1="727.5" x2="81.2" y2="738.8" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="87.5" y="728.8" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>눈금 볼트 (M3 너트) (nut-m3)</title></rect>
+<rect x="86.5" y="595.9" width="112.5" height="4.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 굴림대 축 (축 75mm) (shaft-75)</title></rect>
 <rect x="187.7" y="575.6" width="12.0" height="45.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 굴림대 오른 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></rect>
 <rect x="85.7" y="575.6" width="12.0" height="45.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 굴림대 왼 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></rect>
-<rect x="86.5" y="595.9" width="112.5" height="4.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 굴림대 축 (축 75mm) (shaft-75)</title></rect>
+<rect x="86.5" y="730.9" width="112.5" height="4.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 굴림대 축 (축 75mm) (shaft-75)</title></rect>
 <rect x="190.0" y="710.6" width="12.0" height="45.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 굴림대 오른 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></rect>
 <rect x="193.0" y="743.4" width="11.2" height="9.4" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>눈금 볼트 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="204.2" y1="742.5" x2="204.2" y2="753.8" stroke="#1d2230" stroke-width="1.3"/>
@@ -1971,7 +1972,6 @@
 <rect x="81.2" y="713.4" width="11.2" height="9.4" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>눈금 볼트 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="81.2" y1="712.5" x2="81.2" y2="723.8" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="87.5" y="713.8" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>눈금 볼트 (M3 너트) (nut-m3)</title></rect>
-<rect x="86.5" y="730.9" width="112.5" height="4.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 굴림대 축 (축 75mm) (shaft-75)</title></rect>
 <rect x="144.2" y="584.6" width="42.0" height="27.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 축가이드 오른 (축가이드) (axle-guide)</title></rect>
 <rect x="99.2" y="584.6" width="42.0" height="27.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 축가이드 왼 (축가이드) (axle-guide)</title></rect>
 <rect x="144.2" y="719.6" width="42.0" height="27.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 축가이드 오른 (축가이드) (axle-guide)</title></rect>

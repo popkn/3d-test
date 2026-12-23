@@ -302,11 +302,12 @@ for k in 'FR':
                 if post:
                     add_spacer(S1, V(f, DB, s * sx), DN, 7, f'{nm} 굴림대 기둥 위', nut_face=None if foot else V(f, DT, s * sx), exp=(0, -10, 0), note='수나사가 몸판을 꿰어 위에서 너트로 고정', **BD)
                     add_spacer(S1, V(f, DB - 7, s * sx), DN, 40, f'{nm} 굴림대 기둥', exp=(0, -14, 0), note='몸판과 받침판 사이. 아래 암나사에 축가이드 볼트가 들어옴', **BD)
+    add(S1, 'shaft-75', f'{nm} 굴림대 축 (축 75mm)', q.at(0, 0, 0), (75, 3, 3), METAL, 'cyl', '축가이드 두 개가 받침', axis=0, origin=q.at(0, -1.5, 0), xdir=RT, up=UP, exp=(0, -30, 0), group=g, h='두 축가이드의 구멍에 꿰고 양 끝에 굴림대를 눌러 끼움')
+    for sx in (-1, 1):
         O = tuple(v * sx for v in LT); wh = k == 'R'; w = -(31.5 if wh else 30.0) * sx; o = q.at(0, 0, w - 8 * sx)
         add(S1, 'wheel-guide-30-nylon', f'{nm} 굴림대 {"왼" if sx > 0 else "오른"} (휠가이드 Ø30)', pl(o, (O, -4)), (8, 30, 30), BLACK, 'disc', '몸을 받치며 구름' + (' · 검은 면의 은색 볼트 머리 네 개를 센서가 읽음' if wh else ''), axis=0, origin=pl(o, (O, -.3)), xdir=q.u, up=neg(O), exp=(-26 * sx, -20, 0), h='축 끝의 오톨도톨한 곳에 눌러 끼움', **rot)
         if wh:
             for r, t in ((10, 0), (-10, 0), (0, 10), (0, -10)): fasten_bolt(S1, q.at(r, t, w - 8 * sx), O, 2.7, '눈금 볼트', bolt_id='bolt-m3x6', **rot)
-    add(S1, 'shaft-75', f'{nm} 굴림대 축 (축 75mm)', q.at(0, 0, 0), (75, 3, 3), METAL, 'cyl', '축가이드 두 개가 받침', axis=0, origin=q.at(0, -1.5, 0), xdir=RT, up=UP, exp=(0, -30, 0), group=g, h='두 축가이드의 구멍에 꿰고 양 끝에 굴림대를 눌러 끼움')
 # ═══════════════════════════════════════════════════════════════════════
 # ── 02 되돌아가는 바퀴 (모터 1 · 2). 앞 옆판에 걸린 틀이 오르내리고, 두 바퀴는 모터에 바로 끼움
 # ═══════════════════════════════════════════════════════════════════════
