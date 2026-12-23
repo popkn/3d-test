@@ -291,3 +291,22 @@ export function checkShaftAlignment(placements, tol = 1) {
   }
   return { errors, ok: errors.length === 0 };
 }
+
+// 규칙 2.7: 축(shaft-75)은 프레임 구멍에 들어가지 않는다. 축이 판 · L자 · 모터프레임을 지나면 알린다
+const AXLE_FRAME = /^(frame-|l-frame-|motor-frame-|nut-frame-|pc-frame-|hinge-)/;
+export function checkAxleThroughFrame(placements, connMap) {
+  const warnings = [];
+  const frames = placements.filter((a) => AXLE_FRAME.test(a.id) && a.c && a.z);
+  for (const s of placements) {
+    if (s.id !== 'shaft-75' || !s.c || !s.z) continue;
+    const ax = s.z.indexOf(Math.max(...s.z)), side = [0, 1, 2].filter((i) => i !== ax);
+    for (const f of frames) {
+      if (Math.abs(f.c[ax] - s.c[ax]) > (f.z[ax] + s.z[ax]) / 2) continue;
+      const straight = !tilted(f.xdir) && !tilted(f.up);   // 비스듬한 판은 상자가 실제보다 커서 구멍으로만 본다
+      const flat = straight && f.z[ax] <= 2.5 && side.every((i) => Math.abs(f.c[i] - s.c[i]) < f.z[i] / 2);
+      const hole = (worldHolesOf(f, connMap) || []).some((h) => Math.hypot(...side.map((i) => h[i] - s.c[i])) < 1.6 && Math.abs(h[ax] - s.c[ax]) < s.z[ax] / 2);
+      if (flat || hole) warnings.push(`'${s.n}'이(가) '${f.n}'(${f.id})을(를) 지남 — 축은 프레임 구멍에 들어가지 않으므로 축가이드에 끼우기 (규칙 2.7)`);
+    }
+  }
+  return { warnings, ok: warnings.length === 0 };
+}
