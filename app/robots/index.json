@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T13:14:51.000Z",
+  "updated": "2026-12-23T21:42:54.000Z",
   "robots": [
     {
       "id": "bot",
@@ -467,6 +467,16 @@
       "file": "cube-solver.js",
       "version": "ad818e1ce2",
       "size": 216579,
+      "parts": 30
+    },
+    {
+      "id": "tictactoe-player",
+      "name": "틱택토 두는 로봇",
+      "level": 5,
+      "mods": 8,
+      "file": "tictactoe-player.js",
+      "version": "9defb649ca",
+      "size": 217921,
       "parts": 30
     },
     {
