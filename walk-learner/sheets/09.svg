@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1060" width="1300" height="1060" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1272" height="1032" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1272" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">걸음을 스스로 배우는 로봇 · 도면 09</text>
+<text x="335.8" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">움직임 · 프로그램 · 실험</text>
+<text x="1272.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">해 보고, 점수를 받고, 더 나은 동작을 고른다</text>
+<text x="40.0" y="92.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 모터가 멈춤판에서 멈춤판까지 도는 동안</text>
+<text x="40.0" y="122.0" font-size="11.5" fill="#1d2230" font-weight="700" text-anchor="start">어깨 높이 (모터 4, mm)</text>
+<rect x="40" y="130" width="230" height="110" fill="#f7f9fc" stroke="#d5dde8"/>
+<polyline points="40.0,232.0 43.8,231.9 47.7,231.7 51.5,231.3 55.3,230.9 59.2,230.4 63.0,229.7 66.8,229.0 70.7,228.1 74.5,227.2 78.3,226.1 82.2,225.0 86.0,223.7 89.8,222.3 93.7,220.9 97.5,219.3 101.3,217.6 105.2,215.9 109.0,214.0 112.8,212.1 116.7,210.0 120.5,207.9 124.3,205.7 128.2,203.4 132.0,201.1 135.8,198.7 139.7,196.2 143.5,193.7 147.3,191.1 151.2,188.5 155.0,185.9 158.8,183.3 162.7,180.6 166.5,177.9 170.3,175.3 174.2,172.6 178.0,170.0 181.8,167.4 185.7,164.9 189.5,162.4 193.3,160.0 197.2,157.7 201.0,155.4 204.8,153.2 208.7,151.2 212.5,149.2 216.3,147.4 220.2,145.7 224.0,144.2 227.8,142.8 231.7,141.5 235.5,140.5 239.3,139.6 243.2,138.9 247.0,138.4 250.8,138.1 254.7,138.0 258.5,138.1 262.3,138.5 266.2,139.1 270.0,139.9" fill="none" stroke="#0aa5a5" stroke-width="2.4"/>
+<text x="276.0" y="144.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">116.2</text>
+<text x="276.0" y="236.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">95.6</text>
+<text x="330.0" y="122.0" font-size="11.5" fill="#1d2230" font-weight="700" text-anchor="start">바퀴 밑의 높이 (모터 3, mm)</text>
+<rect x="330" y="130" width="230" height="110" fill="#f7f9fc" stroke="#d5dde8"/>
+<polyline points="330.0,143.4 333.8,142.6 337.7,141.8 341.5,141.0 345.3,140.4 349.2,139.8 353.0,139.3 356.8,138.9 360.7,138.5 364.5,138.3 368.3,138.1 372.2,138.0 376.0,138.0 379.8,138.1 383.7,138.3 387.5,138.6 391.3,139.0 395.2,139.5 399.0,140.2 402.8,141.0 406.7,141.9 410.5,143.0 414.3,144.3 418.2,145.7 422.0,147.2 425.8,149.0 429.7,150.9 433.5,153.0 437.3,155.2 441.2,157.7 445.0,160.2 448.8,163.0 452.7,165.9 456.5,168.9 460.3,172.0 464.2,175.2 468.0,178.5 471.8,181.8 475.7,185.1 479.5,188.5 483.3,191.8 487.2,195.1 491.0,198.4 494.8,201.6 498.7,204.7 502.5,207.7 506.3,210.6 510.2,213.4 514.0,216.0 517.8,218.4 521.7,220.7 525.5,222.8 529.3,224.6 533.2,226.3 537.0,227.8 540.8,229.1 544.7,230.1 548.5,230.9 552.3,231.5 556.2,231.9 560.0,232.0" fill="none" stroke="#c0397b" stroke-width="2.4"/>
+<text x="566.0" y="144.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">4.6</text>
+<text x="566.0" y="236.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">-3.8</text>
+<text x="40.0" y="276.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② 자세 25가지에서 한 칸 움직이면 나아가는 거리 (mm). 가로 발 막대 0 ~ 4, 세로 위팔 0 ~ 4</text>
+<text x="40.0" y="294.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">칸 안: 위 = 위팔 올리기, 아래 = 위팔 내리기, 왼쪽 = 발 앞으로, 오른쪽 = 발 당기기. 진한 색 = 발로 서는 자세</text>
+<text x="40.0" y="314.0" font-size="11" fill="#1d2230" font-weight="700" text-anchor="start">어깨 낮게</text>
+<rect x="40" y="322" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="95.0" y="375.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="128.0" y="356.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="152" y="322" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="207.0" y="375.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="240.0" y="356.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="174.0" y="356.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="264" y="322" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="319.0" y="375.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="352.0" y="356.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="286.0" y="356.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="376" y="322" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="431.0" y="375.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="464.0" y="356.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="398.0" y="356.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="488" y="322" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="543.0" y="375.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="510.0" y="356.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="40" y="384" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="95.0" y="437.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="95.0" y="399.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="128.0" y="418.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="152" y="384" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="207.0" y="437.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="207.0" y="399.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="240.0" y="418.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="174.0" y="418.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="264" y="384" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="319.0" y="437.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="319.0" y="399.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="352.0" y="418.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="286.0" y="418.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="376" y="384" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="431.0" y="437.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="431.0" y="399.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="464.0" y="418.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="398.0" y="418.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="488" y="384" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="543.0" y="437.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="543.0" y="399.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="510.0" y="418.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="40" y="446" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="95.0" y="499.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="95.0" y="461.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="128.0" y="480.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="152" y="446" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="207.0" y="499.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="207.0" y="461.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="240.0" y="480.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+5</text>
+<text x="174.0" y="480.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="264" y="446" width="110" height="60" fill="#d8e8ff" stroke="#c3cede"/>
+<text x="319.0" y="499.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="319.0" y="461.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="352.0" y="480.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+19</text>
+<text x="286.0" y="480.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-5</text>
+<rect x="376" y="446" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="431.0" y="499.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="431.0" y="461.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="464.0" y="480.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="398.0" y="480.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-19</text>
+<rect x="488" y="446" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="543.0" y="499.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="543.0" y="461.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="510.0" y="480.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="40" y="508" width="110" height="60" fill="#d8e8ff" stroke="#c3cede"/>
+<text x="95.0" y="561.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+2</text>
+<text x="95.0" y="523.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="128.0" y="542.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+18</text>
+<rect x="152" y="508" width="110" height="60" fill="#d8e8ff" stroke="#c3cede"/>
+<text x="207.0" y="561.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+1</text>
+<text x="207.0" y="523.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="240.0" y="542.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+19</text>
+<text x="174.0" y="542.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-18</text>
+<rect x="264" y="508" width="110" height="60" fill="#d8e8ff" stroke="#c3cede"/>
+<text x="319.0" y="561.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+1</text>
+<text x="319.0" y="523.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="352.0" y="542.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+20</text>
+<text x="286.0" y="542.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-19</text>
+<rect x="376" y="508" width="110" height="60" fill="#d8e8ff" stroke="#c3cede"/>
+<text x="431.0" y="561.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+1</text>
+<text x="431.0" y="523.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="464.0" y="542.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+20</text>
+<text x="398.0" y="542.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-20</text>
+<rect x="488" y="508" width="110" height="60" fill="#d8e8ff" stroke="#c3cede"/>
+<text x="543.0" y="561.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+1</text>
+<text x="543.0" y="523.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="510.0" y="542.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-20</text>
+<rect x="40" y="570" width="110" height="60" fill="#d8e8ff" stroke="#c3cede"/>
+<text x="95.0" y="585.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-2</text>
+<text x="128.0" y="604.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+18</text>
+<rect x="152" y="570" width="110" height="60" fill="#d8e8ff" stroke="#c3cede"/>
+<text x="207.0" y="585.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-1</text>
+<text x="240.0" y="604.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+19</text>
+<text x="174.0" y="604.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-18</text>
+<rect x="264" y="570" width="110" height="60" fill="#d8e8ff" stroke="#c3cede"/>
+<text x="319.0" y="585.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-1</text>
+<text x="352.0" y="604.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+20</text>
+<text x="286.0" y="604.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-19</text>
+<rect x="376" y="570" width="110" height="60" fill="#d8e8ff" stroke="#c3cede"/>
+<text x="431.0" y="585.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-1</text>
+<text x="464.0" y="604.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+20</text>
+<text x="398.0" y="604.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-20</text>
+<rect x="488" y="570" width="110" height="60" fill="#d8e8ff" stroke="#c3cede"/>
+<text x="543.0" y="585.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-1</text>
+<text x="510.0" y="604.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-20</text>
+<text x="40.0" y="664.0" font-size="11" fill="#1d2230" font-weight="700" text-anchor="start">어깨 높게</text>
+<rect x="40" y="672" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="95.0" y="725.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="128.0" y="706.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="152" y="672" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="207.0" y="725.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="240.0" y="706.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="174.0" y="706.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="264" y="672" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="319.0" y="725.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="352.0" y="706.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="286.0" y="706.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="376" y="672" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="431.0" y="725.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="464.0" y="706.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="398.0" y="706.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="488" y="672" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="543.0" y="725.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="510.0" y="706.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="40" y="734" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="95.0" y="787.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="95.0" y="749.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="128.0" y="768.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="152" y="734" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="207.0" y="787.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="207.0" y="749.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="240.0" y="768.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="174.0" y="768.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="264" y="734" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="319.0" y="787.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="319.0" y="749.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="352.0" y="768.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="286.0" y="768.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="376" y="734" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="431.0" y="787.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="431.0" y="749.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="464.0" y="768.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="398.0" y="768.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="488" y="734" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="543.0" y="787.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="543.0" y="749.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="510.0" y="768.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="40" y="796" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="95.0" y="849.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="95.0" y="811.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="128.0" y="830.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="152" y="796" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="207.0" y="849.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="207.0" y="811.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="240.0" y="830.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="174.0" y="830.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="264" y="796" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="319.0" y="849.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="319.0" y="811.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="352.0" y="830.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="286.0" y="830.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="376" y="796" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="431.0" y="849.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="431.0" y="811.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="464.0" y="830.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="398.0" y="830.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="488" y="796" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="543.0" y="849.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="543.0" y="811.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="510.0" y="830.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="40" y="858" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="95.0" y="911.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="95.0" y="873.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="128.0" y="892.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="152" y="858" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="207.0" y="911.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+1</text>
+<text x="207.0" y="873.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="240.0" y="892.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="174.0" y="892.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="264" y="858" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="319.0" y="911.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+1</text>
+<text x="319.0" y="873.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="352.0" y="892.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="286.0" y="892.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="376" y="858" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="431.0" y="911.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+1</text>
+<text x="431.0" y="873.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="464.0" y="892.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="398.0" y="892.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="488" y="858" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="543.0" y="911.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="543.0" y="873.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="510.0" y="892.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<rect x="40" y="920" width="110" height="60" fill="#f7f9fc" stroke="#c3cede"/>
+<text x="95.0" y="935.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="128.0" y="954.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+10</text>
+<rect x="152" y="920" width="110" height="60" fill="#d8e8ff" stroke="#c3cede"/>
+<text x="207.0" y="935.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-1</text>
+<text x="240.0" y="954.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+19</text>
+<text x="174.0" y="954.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-10</text>
+<rect x="264" y="920" width="110" height="60" fill="#d8e8ff" stroke="#c3cede"/>
+<text x="319.0" y="935.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-1</text>
+<text x="352.0" y="954.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+20</text>
+<text x="286.0" y="954.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-19</text>
+<rect x="376" y="920" width="110" height="60" fill="#d8e8ff" stroke="#c3cede"/>
+<text x="431.0" y="935.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-1</text>
+<text x="464.0" y="954.0" font-size="9.6" fill="#1f9e8f" font-weight="700" text-anchor="middle">+20</text>
+<text x="398.0" y="954.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-20</text>
+<rect x="488" y="920" width="110" height="60" fill="#d8e8ff" stroke="#c3cede"/>
+<text x="543.0" y="935.0" font-size="9.6" fill="#8a93a3" font-weight="700" text-anchor="middle">0</text>
+<text x="510.0" y="954.0" font-size="9.6" fill="#c8202b" font-weight="700" text-anchor="middle">-20</text>
+<text x="690.0" y="100.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 점수표</text>
+<text x="700.0" y="123.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">자세 25가지마다 동작 네 개의 점수를 적는다. 처음에는 모두 600점</text>
+<text x="700.0" y="143.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">새 점수 = 옛 점수와 (나아간 눈금 × 64 + 다음 자세의 가장 높은 점수 × 7/8)의 가운데</text>
+<text x="690.0" y="177.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">④ 배우는 차례</text>
+<text x="700.0" y="200.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">점수가 가장 높은 동작을 고른다. 처음에는 45%, 갈수록 줄여 5%는 아무 동작이나</text>
+<text x="700.0" y="220.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">250번 뒤 시험: 가장 높은 동작만으로 40번 걷고, 한 동작에 4 mm 이상이면 걷기</text>
+<text x="700.0" y="240.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">모자라면 100번 더 배우고 다시 시험. 걷다가 느려지면 다시 배운다</text>
+<text x="690.0" y="274.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">⑤ 배운 결과 (계산, 100번씩)</text>
+<text x="700.0" y="297.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">처음 배움 (낮은 어깨): 한 동작에 4.9 mm, 성공 100 / 100, 동작 보통 290, 가장 길게 850번</text>
+<text x="700.0" y="317.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">어깨를 높이고 옛 걸음 그대로: 한 동작에 0.0 mm</text>
+<text x="700.0" y="337.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">이어서 다시 배움: 한 동작에 6.5 mm, 성공 100 / 100, 동작 보통 290, 가장 길게 570번</text>
+<text x="700.0" y="357.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">어깨를 낮추고 옛 걸음 그대로: 한 동작에 0.3 mm</text>
+<text x="700.0" y="377.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">이어서 다시 배움: 한 동작에 4.9 mm, 성공 100 / 100, 동작 보통 290, 가장 길게 710번</text>
+<text x="690.0" y="411.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">⑥ 실험: 어깨 높이 바꾸기</text>
+<text x="700.0" y="434.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">모터 4로 어깨를 올리면 배운 걸음이 갑자기 안 통한다. 점수표를 남긴 채 이어서 배우게 하고</text>
+<text x="700.0" y="454.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">처음부터 배울 때와 동작 수를 견준다</text>
+<text x="690.0" y="488.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">⑦ 되돌아가기</text>
+<text x="700.0" y="511.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">팔을 들고(위팔 0, 발 막대 4) 모터 3으로 바퀴를 내린 뒤 모터 1 · 2로 달린다</text>
+<text x="700.0" y="531.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">바퀴를 내린 채 팔을 땅에 대지 않는다</text>
+<text x="690.0" y="565.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">⑧ 거리 재기</text>
+<text x="700.0" y="588.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">십자의 날개 네 개가 두 센서 앞을 지나간다. 한 바퀴 94 mm를 두 센서로 16칸, 한 칸 약 6 mm</text>
+<text x="700.0" y="608.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">두 센서가 바뀌는 차례로 앞뒤를 구별한다</text>
+<text x="690.0" y="642.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">⑨ 꼭 지킬 것</text>
+<text x="700.0" y="665.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">나란한 팔, 나란한 막대, 팔꿈치의 볼트와 너트는 부품이 돌 만큼 덜 조인다</text>
+<text x="700.0" y="685.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">굴림대 축이 옆판 구멍에서 아주 가볍게 돌아야 한다. 뻑뻑하면 배우기가 실패한다</text>
+<text x="700.0" y="705.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">몸이 기울면 센서 보드와 바닥 사이가 4 mm까지 가까워진다. 평평하고 단단한 바닥에서 한다</text>
+<text x="700.0" y="725.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">고무발이 미끄러지는 정도는 계산으로 알 수 없다. 실물에서 먼저 확인한다</text></svg>
