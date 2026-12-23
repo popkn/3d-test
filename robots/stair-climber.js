@@ -49,7 +49,7 @@ export async function makeAdapter(ctx) {
   const last = (k) => e.order[k][e.order[k].length - 1];
   let testing = null;
   const ad = detailAdapter(e.root, keys.map((k) => ({ no: k, name: SHEETS[k], holders: e.order[k] })), {
-    frameOpts: { dir: [-1, 0.5, -0.5], fit: 1.42, minDist: 20 },
+    frameOpts: { dir: [-1, 0.5, -0.5], fit: 1.5, minDist: 20 },
     count: e.count,
     granular: true,
     hasBolts: true,
@@ -179,7 +179,7 @@ function stairFn(e) {
           { id: 'liftF', label: want.front > F_MAX / 2 ? '앞 승강 내리기' : '앞 승강 올리기' },
           { id: 'liftR', label: want.rear > R_MAX / 2 ? '뒤 승강 내리기' : '뒤 승강 올리기' },
         ] },
-        { type: 'seg', id: 'battery', label: `배터리 자리 (미는 바퀴에 실리는 무게 ${LOAD[v.battery]})`, wide: true, options: [['front', '앞'], ['back', '가운데']] },
+        { type: 'seg', id: 'battery', label: `배터리 자리 (미는 바퀴에 무게 ${LOAD[v.battery]})`, wide: true, options: [['front', '앞'], ['back', '가운데']] },
         { type: 'bar', id: 'step', label: '차례', col: 'ca', min: 0, max: LAST, step: 0.1, fmt: (x) => `${Math.min(LAST, Math.ceil(x - 0.001))} / ${LAST}` },
         { type: 'bar', id: 'high', label: '몸 높이', col: 'cb', min: 0, max: STAIRS.tops[STAIRS.tops.length - 1] + 2, step: 1, fmt: mm },
         { type: 'bar', id: 'front', label: '앞바퀴 들기', col: 'ca', min: 0, max: F_MAX, step: 1, fmt: (x) => mm(frontMm(SERVO.front.down + x)) },
