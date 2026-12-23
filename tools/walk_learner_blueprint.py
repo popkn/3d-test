@@ -17,6 +17,7 @@ BLACK, WHITE, RED, ORANGE, GRAY, METAL, YELLOW, CLEAR, BLUE, GREEN = (
 BOLT_COL, NUT_COL, CAP_COL = '#e6b800', '#7e8694', '#8e9196'
 
 NAMES = {
+    'axle-guide': '축가이드',
     'battery-case-4aa': 'AA 배터리케이스 1×4',
     'bt-module': '무선 통신보드 (블루투스 모듈)',
     'cpu-board-8m': 'CPU Board 8M [12V/S]',
@@ -24,7 +25,6 @@ NAMES = {
     'frame-m6-pcb': '프레임 중6 [PCB]',
     'frame-main-pcb': '프레임 Main PCB 8×12',
     'frame-mid-pcb': '프레임 중 [PCB] 2×8',
-    'frame-option-pcb': '프레임 옵션 [PCB] 2×4',
     'frame-s12-pcb': '프레임 소12 [PCB]',
     'frame-s3-pcb': '프레임 소3 [PCB]',
     'frame-s4-pcb': '프레임 소4 [PCB]',
@@ -287,22 +287,26 @@ panel(S1, 'frame-mid-pcb', '몸판 이음 아래 (중프레임 PCB)', V(-25, DB 
 for f in (-30, -20):
     for s in (-25, -5, 15): fasten_bolt(S1, V(f, DT + T, s), UP, 4.8, '몸판 이음 체결', **BD)
     fasten_bolt(S1, V(f, DT + T, -35), UP, 3.2, '몸판 이음 위 체결', **BD); fasten_bolt(S1, V(f, DT, 45), UP, 3.2, '몸판 이음 아래 체결', **BD)
-HS = 31.0                                                # 굴림대 옆판의 바깥 면
-for k, f0, ls in (('F', 45, (40, 50)), ('R', -45, (-50, -40))):
-    fx, fy = K['ROLL'][k]; nm = '앞' if k == 'F' else '뒤'; g = f'roll{k}'
+# 굴림대: 축을 파란 축가이드(축 받침) 두 개에 꿰고, 축가이드는 받침판에, 받침판은 서포트 기둥으로 몸판에 고정. 축 = 받침판 아랫면에서 5.4 아래
+AP = 20.4                                                # 받침판의 아랫면
+POST = {'F': ((40, 25), (40, -25), (50, 5), (50, -5)), 'R': ((-40, 25), (-40, -25), (-50, -25))}      # 기둥 자리. 뒤 왼쪽은 바퀴 올리는 크랭크가 지나가 하나만
+for k in 'FR':
+    fx, fy = K['ROLL'][k]; nm = '앞' if k == 'F' else '뒤'; g = f'roll{k}'; q = G(g); rot = dict(group=g)
+    panel(S1, 'frame-m6-pcb', f'{nm} 굴림대 받침판 (중6 PCB)', V(fx, AP, 0), LT, UP, exp=(0, -20, 0), note='축가이드 두 개를 붙이는 판', **BD)
     for sx in (-1, 1):
-        O = tuple(v * sx for v in LT)
-        panel(S1, 'frame-m6-pcb', f'{nm} 굴림대 옆판 (중6 PCB)', V(f0, 40, (HS - T) * sx), UP, O, exp=(-12 * sx, -20, 0), note='굴림대 축이 구멍 안에서 헛돎', **BD)
-        for f in ls: corner(S1, f'{nm} 굴림대 옆판 꺾쇠', V(f, DB, HS * sx), O, DN, [F], [N, F] if k == 'F' else [N], exp=(-20 * sx, -10, 0), group='body')
-        q = G(g); rot = dict(group=g); w = -(HS + (1.0 if k == 'R' else .2)) * sx; wh = k == 'R'; pid = 'wheel-guide-30-servo' if wh else 'wheel-guide-30-nylon'
-        o = q.at(0, 0, w - 8 * sx)
-        add(S1, pid, f'{nm} 굴림대 {"왼" if sx > 0 else "오른"} (휠가이드 {"서보" if wh else "Ø30"})', pl(o, (O, -4)), (8, 30, 30), WHITE if wh else BLACK, 'disc', '몸을 받치며 구름' + (' · 바깥 면의 검은 십자를 센서가 읽음' if wh else ''), axis=0, origin=pl(o, (O, 0 if wh else -.3)), xdir=q.u, up=neg(O), exp=(-26 * sx, -20, 0), h='축에 눌러 끼움', **rot)
+        add(S1, 'axle-guide', f'{nm} 축가이드 {"왼" if sx > 0 else "오른"} (축가이드)', V(fx, AP - 4.55, 15 * sx), (28, 9.9, 18), BLUE, note='축을 받치는 베어링. 축은 구멍 안에서 가볍게 돎', origin=V(fx, AP - .4, 15 * sx), xdir=RT, up=DN, exp=(0, -34, 0), h='구멍 4곳을 받침판에 볼트로 고정', group='body')
+        for f in (fx - 5, fx + 5):
+            for s in (5, 25):
+                post = (f, s * sx) in POST[k]; foot = k == 'R' and s == 25
+                fasten_bolt(S1, V(f, AP - 3.3, s * sx), DN, 3.3 + T, f'{nm} 축가이드 체결', nut=not post, bolt_id=M10, **BD)
+                if post:
+                    add_spacer(S1, V(f, DB, s * sx), DN, 7, f'{nm} 굴림대 기둥 위', nut_face=None if foot else V(f, DT, s * sx), exp=(0, -10, 0), note='수나사가 몸판을 꿰어 위에서 너트로 고정', **BD)
+                    add_spacer(S1, V(f, DB - 7, s * sx), DN, 40, f'{nm} 굴림대 기둥', exp=(0, -14, 0), note='몸판과 받침판 사이. 아래 암나사에 축가이드 볼트가 들어옴', **BD)
+        O = tuple(v * sx for v in LT); wh = k == 'R'; w = -(31.5 if wh else 30.0) * sx; o = q.at(0, 0, w - 8 * sx)
+        add(S1, 'wheel-guide-30-nylon', f'{nm} 굴림대 {"왼" if sx > 0 else "오른"} (휠가이드 Ø30)', pl(o, (O, -4)), (8, 30, 30), BLACK, 'disc', '몸을 받치며 구름' + (' · 검은 면의 은색 볼트 머리 네 개를 센서가 읽음' if wh else ''), axis=0, origin=pl(o, (O, -.3)), xdir=q.u, up=neg(O), exp=(-26 * sx, -20, 0), h='축 끝의 오톨도톨한 곳에 눌러 끼움', **rot)
         if wh:
-            panel(S1, 'frame-s3-pcb', '눈금 십자 안쪽 (소3 PCB)', o, q.u, O, exp=(-34 * sx, -20, 0), note='흰 굴림대 위의 검은 눈금', **rot)
-            for r in (-10, 10): fasten_bolt(S1, q.at(r, 0, w - (8 + T) * sx), O, 4.3, '눈금 십자 안쪽 체결', bolt_id='bolt-m3x6', **rot)
-            for r in (-10, 10): fasten_nut(S1, q.at(0, r, w - (8 + 2.4) * sx), neg(O), '눈금 십자 바깥쪽 띄움', group=g); fasten_bolt(S1, q.at(0, r, w - (8 + 2.4 + T) * sx), O, 6.7, '눈금 십자 바깥쪽 체결', nut=False, bolt_id=M10, **rot)
-            panel(S1, 'frame-s3-pcb', '눈금 십자 바깥쪽 (소3 PCB)', q.at(0, 0, w - 10.4 * sx), q.v, O, exp=(-42 * sx, -20, 0), note='안쪽 막대와 90° 엇갈림', **rot)
-    q = G(g); add(S1, 'shaft-75', f'{nm} 굴림대 축 (축 75mm)', q.at(0, 0, 0), (75, 3, 3), METAL, 'cyl', '옆판 구멍 안에서 헛돎', axis=0, origin=q.at(0, -1.5, 0), xdir=RT, up=UP, exp=(0, -30, 0), group=g, h='두 옆판의 구멍에 꿰고 양쪽에 굴림대를 눌러 끼움')
+            for r, t in ((10, 0), (-10, 0), (0, 10), (0, -10)): fasten_bolt(S1, q.at(r, t, w - 8 * sx), O, 2.7, '눈금 볼트', bolt_id='bolt-m3x6', **rot)
+    add(S1, 'shaft-75', f'{nm} 굴림대 축 (축 75mm)', q.at(0, 0, 0), (75, 3, 3), METAL, 'cyl', '축가이드 두 개가 받침', axis=0, origin=q.at(0, -1.5, 0), xdir=RT, up=UP, exp=(0, -30, 0), group=g, h='두 축가이드의 구멍에 꿰고 양 끝에 굴림대를 눌러 끼움')
 # ═══════════════════════════════════════════════════════════════════════
 # ── 02 되돌아가는 바퀴 (모터 1 · 2). 앞 옆판에 걸린 틀이 오르내리고, 두 바퀴는 모터에 바로 끼움
 # ═══════════════════════════════════════════════════════════════════════
@@ -311,57 +315,66 @@ WF, WH_ = K['WH']['W']; FR = G('frame'); fg = dict(group='frame'); WA = K['WH'][
 def VW(f, h, s):          # 틀에 달린 것: 앞 축에서 [앞, 위] (틀이 반듯할 때)
     x = -s; p = FR.at(h, -f, x); return p
 WU, WFw = FR.u, neg(FR.v)      # 틀의 위, 앞
-B0 = 27.8                      # 틀 막대의 안쪽 면
+B0 = 30.6                      # 틀 막대의 안쪽 면 = 걸이판의 바깥 면
 for sx, no in ((1, 1), (-1, 2)):
     O = tuple(v * sx for v in LT); I = neg(O); nm = '왼' if sx > 0 else '오른'
     panel(S2, 'frame-s12-pcb', f'바퀴 틀 막대 {nm} (소12 PCB)', VW(-55 if sx > 0 else -45, 0, B0 * sx), WFw, O, WHITE, exp=(-10 * sx, -16, 10), note='앞 끝을 축으로 오르내림', **fg)
-    hook(S2, f'바퀴 틀 앞 축 {nm}', V(WF, WH_, B0 * sx), I, group='body')
+    corner(S2, f'바퀴 틀 걸이판 꺾쇠 {nm}', V(WF, DB, (B0 - T) * sx), I, DN, [F], [N, F], exp=(8 * sx, -10, 0), group='body')
+    panel(S2, 'frame-s3-pcb', f'바퀴 틀 걸이판 {nm} (소3 PCB)', V(WF, 55, (B0 - T) * sx), UP, O, exp=(-10 * sx, -14, 0), note='바퀴 틀의 앞 끝이 걸리는 곳', **BD)
+    hook(S2, f'바퀴 틀 앞 축 {nm}', V(WF, WH_, (B0 + T) * sx), O, group='body')
     for f in (-30, -80):
-        panel(S2, 'frame-s3-pcb', '바퀴 모터 귀판 (소3 PCB)', VW(f, -10, (B0 + T) * sx), WU, O, exp=(-16 * sx, -16, 10), **fg)
-        fasten_bolt(S2, VW(f, 0, (B0 + 2 * T) * sx), O, 3.2 + (T if sx > 0 and f == -80 else 0), '바퀴 모터 귀판 체결', **fg)
-        for h in (-10, -20): fasten_bolt(S2, VW(f, h, (B0 + 2 * T + 2.4) * sx), O, 4.0, '바퀴 모터 귀 체결', **fg)
-    ES = B0 + 2 * T + 2.4      # 모터 귀 앞면
+        panel(S2, 'frame-s3-pcb', '바퀴 모터 귀판 (소3 PCB)', VW(f, -10, (B0 - T) * sx), WU, O, exp=(-6 * sx, -16, 10), **fg)
+        e = T if sx > 0 and f == -80 else 0; fasten_bolt(S2, VW(f, 0, (B0 + T + e) * sx), O, 3.2 + e, '바퀴 모터 귀판 체결', **fg)      # 왼쪽 뒤는 고리판도 함께
+        for h in (-10, -20): fasten_bolt(S2, VW(f, h, B0 * sx), O, 4.0, '바퀴 모터 귀 체결', **fg)
+    ES = B0 - T      # 모터 귀 앞면
     d = add(S2, 'dc-motor-130-rs', f'{nm} 바퀴 모터 M{no} (DC 130rpm)', pl(VW(*WA, ES * sx), (WFw, -10), (O, -7.5)), _aabb(BK, O, (40, 33, 20)), BLACK, 'servo', '바퀴를 돌림', origin=pl(VW(*WA, ES * sx), (WFw, -10), (O, -24)), shaft=pl(VW(*WA, ES * sx), (O, 16)), up=O, xdir=neg(WFw), exp=(-24 * sx, -20, 10), h='귀 구멍 4곳에 볼트 + 너트', **fg); d['role'] = 'wheels'
     c = VW(*WA, (ES + 18.4) * sx)
     add(S2, 'wheel-50-v2', f'{nm} 바퀴 (휠 Ø50)', c, (14, 48, 48), WHITE, 'disc', '모터 축에 바로 끼움', axis=0, origin=pl(c, (UP, -25)), xdir=FW if sx > 0 else BK, up=UP, exp=(-54 * sx, -20, 10), group='wheels', h='모터 D컷 축에 끼움')
     add(S2, 'tire-50', f'{nm} 바퀴 타이어 (타이어 Ø50)', c, (8.5, 50, 50), BLACK, 'disc', '휠의 돌기에 끼움', axis=0, origin=pl(c, (UP, -25)), xdir=FW if sx > 0 else BK, up=UP, exp=(-68 * sx, -20, 10), group='wheels', h='휠에 씌움')
 for f in (-20, -60):
-    add_spacer(S2, VW(f, 0, B0), RT, 35, '바퀴 틀 가로대 왼', nut_face=VW(f, 0, B0 + T), exp=(0, -16, 10), note='두 막대를 하나로 묶음', **fg)
-    add_spacer(S2, VW(f, 0, B0 - 35), RT, 20, '바퀴 틀 가로대 오른', exp=(0, -16, 10), note='왼쪽 가로대의 암나사에 들어감', **fg); fasten_bolt(S2, VW(f, 0, -B0 - T), RT, T, '바퀴 틀 가로대 체결', nut=False, **fg)
+    b = B0
+    for n, l in enumerate((40, 7, 7, 7)):
+        add_spacer(S2, VW(f, 0, b), RT, l, '바퀴 틀 가로대', nut_face=None if n else VW(f, 0, B0 + T), exp=(0, -16, 10), note='두 막대를 하나로 묶음' if not n else '앞 서포트의 암나사에 들어감', **fg); b -= l
+    fasten_bolt(S2, VW(f, 0, -B0 - T), RT, T, '바퀴 틀 가로대 체결', nut=False, **fg)
 # ═══════════════════════════════════════════════════════════════════════
 # ── 03 바퀴 올리기 (모터 3). 크랭크가 왼쪽 틀 막대의 뒤 끝을 밀어 바퀴를 내림
 # ═══════════════════════════════════════════════════════════════════════
 S3 = '03'
 M3F, M3H = K['WH']['M']; C3, R3 = G('crank3'), G('rod3'); E3 = WL + 1 + T + 2.4; D3 = E3 + 21.2; c3 = dict(group='crank3')      # 모터 귀 앞면, 원판의 바깥 면
 for f in (-50, -100):
-    bracket(S3, 'l-frame-2x6' if f == -50 else 'l-frame-2x2', f'바퀴 올리기 모터 기둥 (L자 2×{6 if f == -50 else 2})', V(f, DB, WL), LT, DN, exp=(0, -12, 10), **BD)
-    for s in (-5, 5): fasten_bolt(S3, V(f, DT + (T if f == -50 else 0), s), UP, 2.6 + (T if f == -50 else 0), '바퀴 올리기 모터 기둥 바닥 체결', **BD)
-    panel(S3, 'frame-s5-pcb' if f == -50 else 'frame-s3-pcb', f'바퀴 올리기 모터 귀판 ({"소7 48mm" if f == -50 else "소3"} PCB)', V(f, 35 if f == -50 else 45, WL + 1), UP, LT, exp=(6, -12, 10), **BD)
-    for h in (45, 55): st = 0 if f == -100 and h == 45 else 1; fasten_bolt(S3, V(f, h, WL + 1 - st), RT, st + T + 2.4, '바퀴 올리기 모터 귀 체결', **BD)
+    a = f == -50
+    bracket(S3, 'l-frame-2x2', '바퀴 올리기 모터 기둥 (L자 2×2)', V(f, DB, WL), LT, DN, exp=(0, -12, 10), **BD)
+    for s in (-5, 5): fasten_bolt(S3, V(f, DT + (T if a else 0), s), UP, 2.6 + (T if a else 0), '바퀴 올리기 모터 기둥 바닥 체결', **BD)
+    panel(S3, 'frame-s3-pcb', '바퀴 올리기 모터 귀판 (소3 PCB)', V(f, 45, WL + 1), UP, LT, exp=(6, -12, 10), **BD)
+    for h in (45, 55): st = 0 if h == 45 else 1; fasten_bolt(S3, V(f, h, WL + 1 - st), RT, st + T + 2.4, '바퀴 올리기 모터 귀 체결', **BD)
 dc130(S3, '바퀴 올리기 모터 M3', V(M3F, M3H, E3), LT, BK, 'crank3', (8, -14, 10))
-disc30(S3, '바퀴 올리기 원판', C3.at(0, 0, -D3), LT, C3.u, 'crank3', (-10, -14, 10)); fasten_tapping(S3, C3.at(0, 0, -D3), LT, '바퀴 올리기 원판 축 고정', **c3)
-fasten_bolt(S3, C3.at(10, 0, -D3 + 2.7), RT, 2.7, '바퀴 올리기 크랭크 핀 체결', nut=False, **c3); W3 = -D3 - 5      # 막대의 안쪽 면
-add_spacer(S3, C3.at(10, 0, W3), RT, 5, '바퀴 올리기 크랭크 핀', exp=(-16, -14, 10), note='수나사가 막대를 꿰는 축. 멈춤판에 닿아 멈추는 곳', **c3); fasten_nut(S3, C3.at(10, 0, W3 - T), RT, '바퀴 올리기 크랭크 핀 끝', group='crank3')
+disc30(S3, '바퀴 올리기 원판', C3.at(0, 0, -D3), LT, C3.u, 'crank3', (-10, -14, 10))
+bracket(S3, 'l-frame-2x1', '바퀴 올리기 크랭크 끝 (L자 2×1)', C3.at(14, 0, -D3), neg(C3.u), LT, exp=(-13, -14, 10), note='세운 다리가 멈춤판의 옆면에 닿아 멈춤', **c3)
+fasten_tapping(S3, C3.at(0, 0, -D3 - 1), LT, '바퀴 올리기 원판 축 고정', **c3)
+fasten_bolt(S3, C3.at(10, 0, -D3 + 2.7), RT, 3.7, '바퀴 올리기 크랭크 핀 체결', nut=False, **c3); W3 = -D3 - 11      # 막대의 안쪽 면
+add_spacer(S3, C3.at(10, 0, W3), RT, 10, '바퀴 올리기 크랭크 핀', exp=(-16, -14, 10), note='수나사가 막대를 꿰는 축', **c3); fasten_nut(S3, C3.at(10, 0, W3 - T), RT, '바퀴 올리기 크랭크 핀 끝', group='crank3')
 panel(S3, 'frame-s3-pcb', '바퀴 미는 막대 (소3 PCB)', R3.at(10, 0, W3), R3.u, LT, ORANGE, exp=(-20, -14, 10), group='rod3', note='크랭크와 바퀴 틀을 이음')
-panel(S3, 'frame-option-pcb', '바퀴 틀 고리판 (프레임 옵션 PCB)', VW(-95, -5, B0 - T), WFw, LT, exp=(4, -16, 10), note='막대가 걸리는 구멍을 틀 막대보다 10 아래에 둠', **fg)
-fasten_bolt(S3, VW(-110, 0, B0 - T), RT, 2 * T, '바퀴 틀 고리판 체결', **fg)
+panel(S3, 'frame-s5-pcb', '바퀴 틀 고리판 (소7 48mm PCB)', VW(-100, 0, B0 + T), WFw, LT, exp=(-10, -16, 10), note='틀 막대를 뒤로 늘여 미는 막대를 거는 곳', **fg)
+fasten_bolt(S3, VW(-110, 0, B0), RT, 2 * T, '바퀴 틀 고리판 체결', **fg)
 fasten_bolt(S3, R3.at(20, 0, W3), RT, 2 * T + 2.4, '바퀴 미는 막대 아래 축', bolt_id=M10, **fg); fasten_nut(S3, R3.at(20, 0, W3 - T), RT, '바퀴 미는 막대 아래 축 띄움', group='frame')
-for h in (25, 35):
-    add_spacer(S3, V(-50, h, WL + 1 + T), LT, 25, '바퀴 멈춤판 기둥', nut_face=V(-50, h, WL), exp=(-10, -14, 10), **BD)
+add_spacer(S3, V(-50, 35, WL + 1 + T), LT, 25, '바퀴 멈춤판 기둥', nut_face=V(-50, 35, WL + 1), exp=(-10, -14, 10), **BD)
+b = WL + 1.2; fasten_nut(S3, V(-50, 65, b), RT, '바퀴 멈춤판 기둥 띄움', group='body'); b += 2.4
+for l in (10, 7, 7): add_spacer(S3, V(-50, 65, b), LT, l, '바퀴 멈춤판 기둥', nut_face=V(-50, 65, WL) if l == 10 else None, exp=(-10, -14, 10), **BD); b += l
+for h in (35, 65):
     fasten_bolt(S3, V(-50, h, WL + 27.6 + T), LT, T, '바퀴 멈춤판 체결', nut=False, **BD)
-panel(S3, 'frame-m6-pcb', '바퀴 멈춤판 (중6 PCB)', V(-50, 40, WL + 27.6), UP, LT, YELLOW, exp=(-14, -14, 10), note='크랭크 핀이 이 판의 옆면에 닿아 멈춤. 뒤 굴림대 축도 받침', **BD)
+panel(S3, 'frame-s4-pcb', '바퀴 멈춤판 (소4 PCB)', V(-50, 50, WL + 27.6), UP, LT, YELLOW, exp=(-14, -14, 10), note='크랭크 끝이 이 판의 옆면에 닿아 멈춤', **BD)
 # ═══════════════════════════════════════════════════════════════════════
-# ── 07 거리 재는 센서. 뒤 굴림대의 검은 십자를 읽음. 두 센서는 눈금 반 칸만큼 어긋남
+# ── 07 거리 재는 센서. 뒤 굴림대의 볼트 머리 네 개를 읽음. 두 센서는 눈금 반 칸만큼 어긋남
 # ═══════════════════════════════════════════════════════════════════════
 S7 = '07'
 for sx, h, z, no in ((1, 40, 11, 1), (-1, 35, 11, 2)):
     O = tuple(v * sx for v in LT); I = neg(O); nm = '왼' if sx > 0 else '오른'
     panel(S7, 'frame-m6-pcb', f'센서 받침 {nm} (중6 PCB)', V(-60, 40, 59 * sx), UP, O, exp=(-20 * sx, -6, 14), **BD)
     corner(S7, f'센서 받침 {nm} 꺾쇠', V(-60, DB, 59 * sx), I, DN, [N, F], [F], exp=(-10 * sx, -6, 14), group='body')
-    b = 59 - 2.4; yc = h - z
+    b = 59 - 5; yc = h - z
     x = FW if _vcross(FW, I)[1] > 0 else BK
-    add(S7, 'sensor-ir-tr', f'거리 센서 {nm} IN{no} (적외선 센서 보드 TR)', V(-55, yc, (b - 4.5) * sx), _aabb(BK, I, (48, 9, 28)), BLACK, note='뒤 굴림대의 검은 십자를 읽음', origin=V(-55, yc, b * sx), xdir=x, up=I, exp=(-30 * sx, -6, 14), use='몸이 앞뒤로 나아간 거리를 재서 점수를 준다', h='볼트 2개', **BD)
-    for f in (-65, -55): fasten_bolt(S7, V(f, h, (59 + T) * sx), O, T + 2.4 + 1.6, '거리 센서 체결', bolt_id=M10, **BD); fasten_nut(S7, V(f, h, 59 * sx), O, '거리 센서 띄움', group='body')
+    add(S7, 'sensor-ir-tr', f'거리 센서 {nm} IN{no} (적외선 센서 보드 TR)', V(-55, yc, (b - 4.5) * sx), _aabb(BK, I, (48, 9, 28)), BLACK, note='뒤 굴림대의 볼트 머리 네 개를 읽음', origin=V(-55, yc, b * sx), xdir=x, up=I, exp=(-30 * sx, -6, 14), use='몸이 앞뒤로 나아간 거리를 재서 점수를 준다', h='볼트 2개', **BD)
+    for f in (-65, -55): fasten_bolt(S7, V(f, h, (59 + T) * sx), O, T, '거리 센서 체결', nut=False, **BD); add_spacer(S7, V(f, h, b * sx), O, 5, '거리 센서 띄움', nut_face=V(f, h, (b - 1.6) * sx), exp=(-20 * sx, -6, 14), note='센서를 굴림대에서 약 4 mm까지 가까이 둠', **BD)
 # ═══════════════════════════════════════════════════════════════════════
 # ── 04 어깨 높이 (모터 4). 뒤 기둥에서 뻗은 나란한 팔이 어깨 받침을 반듯하게 올리고 내림
 # ═══════════════════════════════════════════════════════════════════════
@@ -370,7 +383,8 @@ PF, PH = K['UP']['P']; GP = K['UP']['gap']; AU, AD = G('armU'), G('armD'); PS = 
 for sx in (-1, 1):
     O = tuple(v * sx for v in LT); I = neg(O)
     panel(S4, 'frame-m6-pcb', '어깨 기둥 (중6 PCB)', V(-45, 99.6, (PS - T) * sx), UP, O, exp=(-8 * sx, 10, 20), **BD)
-    for f in (-50, -40): corner(S4, '어깨 기둥 받침', V(f, DT, (PS - T) * sx), I, UP, [F], [N] if f == -50 else [N, F], exp=(0, 8, 20), group='body')
+    for f in (-50, -40): corner(S4, '어깨 기둥 받침', V(f, DT, (PS - T) * sx), I, UP, [F], [N, F] if (f, sx) == (-50, 1) else [F], exp=(0, 8, 20), group='body')
+    for f in ((-40,) if sx > 0 else (-40, -50)): fasten_nut(S4, V(f, DT + 1, 25 * sx), DN, '어깨 기둥 받침 고정', group='body')      # 뒤 굴림대 기둥의 수나사가 몸판과 꺾쇠를 함께 꿰어 올라옴
     for g, h, nm in ((AD, PH, '아래'), (AU, PH + GP, '위')):
         st = T + (1 if nm == '아래' else 0)
         fasten_bolt(S4, V(PF, h, (PS - st) * sx), I, st + 2.4 + T, f'나란한 팔 뒤 축 {nm}', bolt_id=M10, **BD); fasten_nut(S4, V(PF, h, PS * sx), I, f'나란한 팔 뒤 축 {nm} 띄움', group='body')
@@ -492,7 +506,7 @@ bom = Counter(p['id'] for p in P)
 assert bom['cpu-board-8m'] == 1 and bom['dc-motor-130-rs'] == 4 and bom['servo-digital'] == 2 and bom['sensor-ir-tr'] == 2, '모터 · CPU 수량'
 
 MASS = {
-    'battery-case-4aa': 125, 'bolt-m26x10': 0.7, 'bolt-m3x10': 0.8, 'bolt-m3x6': 0.6, 'bt-module': 10, 'cpu-board-8m': 35, 'dc-motor-130-rs': 42,
+    'axle-guide': 5, 'battery-case-4aa': 125, 'bolt-m26x10': 0.7, 'bolt-m3x10': 0.8, 'bolt-m3x6': 0.6, 'bt-module': 10, 'cpu-board-8m': 35, 'dc-motor-130-rs': 42,
     'frame-m6-pcb': 3.3, 'frame-main-pcb': 28, 'frame-mid-pcb': 5, 'frame-option-pcb': 2.2, 'frame-s12-pcb': 3, 'frame-s3-pcb': 0.7, 'frame-s4-pcb': 1, 'frame-s5-pcb': 1.2, 'frame-s7-pcb': 1.5, 'frame-s8-pcb': 2,
     'l-frame-2x1': 1.4, 'l-frame-2x2': 2.0, 'l-frame-2x6': 4, 'nut-m3': 0.4, 's-hook-35': 0.5, 'servo-digital': 44, 'wheel-guide-30-nylon': 2, 'wheel-guide-30-servo': 2.5,
     'wheel-50-v2': 7, 'tire-50': 5, 'sensor-ir-tr': 9, 'shaft-75': 4.5,
@@ -567,7 +581,7 @@ WIRING = [
     ('M2', '오른 바퀴 모터 (DC 130)', 'dc-motor-130-rs', '모터 1과 함께 돎'),
     ('M3', '바퀴 올리기 모터 (DC 130)', 'dc-motor-130-rs', '멈춤판에 닿을 때까지 돌아 바퀴를 내리고, 거꾸로 돌아 올림'),
     ('M4', '어깨 높이 모터 (DC 130)', 'dc-motor-130-rs', f'멈춤판에 닿을 때까지 돌아 어깨 높이를 {SH[0]:.0f} 또는 {SH[-1]:.0f}로 바꿈'),
-    ('IN1', '왼 거리 센서', 'sensor-ir-tr', '뒤 굴림대의 검은 십자. 두 센서를 함께 읽어 방향까지 앎'),
+    ('IN1', '왼 거리 센서', 'sensor-ir-tr', '뒤 굴림대의 볼트 머리 네 개. 두 센서를 함께 읽어 방향까지 앎'),
     ('IN2', '오른 거리 센서', 'sensor-ir-tr', '왼쪽과 눈금 반 칸 어긋나게 달림'),
     ('UART', '블루투스 모듈', 'bt-module', '몸판 뒤쪽 · 스마트폰 조종'),
     ('BATT', 'AA 배터리케이스 × 2', 'battery-case-4aa', '몸판 양옆'),
@@ -579,8 +593,8 @@ CHANGES = [
     ('어깨 자리', '앞뒤로 안 움직임', f"낮을 때 앞 {POSE[0][5][0]:.0f}, 높을 때 {POSE[25][5][0]:.0f}. 나란한 팔이 원을 그려 조금 뒤로 감"),
     ('자세 칸', '위팔 30 ~ 0°, 발 막대 50 ~ −30°', f'위팔 {_a}°, 발 막대 {_c}°. 두 높이 모두 발이 땅에 닿도록 다시 정함'),
     ('두 서보', '한 축에 마주 보기', '그대로. 발 서보는 나란한 막대로 발 막대를 움직임. 오른쪽 틀은 모터 4의 등이 지나가게 2.4 바깥'),
-    ('굴림대', '뒤 −30, 앞 40', f"뒤 {RR}, 앞 {RF}, 반지름 15. 축은 옆판 구멍에서 헛돎"),
-    ('거리 센서', '뒤 굴림대 하나에 둘', '왼쪽 굴림대에 하나, 오른쪽 굴림대에 하나. 두 굴림대는 한 축에 눌러 끼워 함께 돎'),
+    ('굴림대', '뒤 −30, 앞 40', f"뒤 {RR}, 앞 {RF}, 반지름 15. 축은 몸판에 고정한 파란 축가이드 두 개씩이 받침 (규칙 2.7)"),
+    ('거리 센서', '뒤 굴림대 하나에 둘', '왼쪽 굴림대에 하나, 오른쪽 굴림대에 하나. 두 굴림대는 한 축에 눌러 끼워 함께 돎. 눈금은 검은 십자 대신 검은 굴림대의 은색 볼트 머리 네 개'),
     ('배우는 동작 수', '보통 290, 가장 길게 430 (처음 배울 때)', '보통 290, 가장 길게 850. 한 동작에 나아가는 거리는 7.1에서 4.9 (높은 어깨 6.5)'),
 ]
 
@@ -598,6 +612,7 @@ RULES = [
     ('1.1 CPU', 'CPU 보드 1개', True),
     ('2 모터', 'DC 4개 · 서보 2개', bom['dc-motor-130-rs'] == 4 and bom['servo-digital'] == 2),
     ('2.5 바퀴', '두 개 모두 모터에 바로 끼움. 앞뒤 굴림대는 몸을 받치는 받침 (계단 오르는 로봇과 같음)', bom['wheel-50-v2'] == 2),
+    ('2.7 축', '축 75 두 개 모두 축가이드 두 개에 끼움. 프레임 구멍에 끼운 축 없음. 양 끝은 굴림대가 막음', bom['shaft-75'] == 2 and bom['axle-guide'] == 4),
     ('3.1 5×13 프레임', '0개', bom['frame-5x13-pcb'] == 0),
     ('3.2 경첩', '0개', bom['hinge-3x3'] == 0),
     ('7.1 센서', '적외선 2개: 굴림대의 눈금을 세어 나아간 거리와 방향을 앎. 이 거리가 점수가 됨', bom['sensor-ir-tr'] == 2),
@@ -652,8 +667,8 @@ def make_motion():
         ('⑤ 배운 결과 (계산, 100번씩)', tuple(f'{n}: 한 동작에 {v} mm' + (f', 성공 {k}, 동작 {m}번' if k else '') for n, v, k, m in LEARN)),
         ('⑥ 실험: 어깨 높이 바꾸기', ('모터 4로 어깨를 올리면 배운 걸음이 갑자기 안 통한다. 점수표를 남긴 채 이어서 배우게 하고', '처음부터 배울 때와 동작 수를 견준다')),
         ('⑦ 되돌아가기', ('팔을 들고(위팔 0, 발 막대 4) 모터 3으로 바퀴를 내린 뒤 모터 1 · 2로 달린다', '바퀴를 내린 채 팔을 땅에 대지 않는다')),
-        ('⑧ 거리 재기', ('십자의 날개 네 개가 두 센서 앞을 지나간다. 한 바퀴 94 mm를 두 센서로 16칸, 한 칸 약 6 mm', '두 센서가 바뀌는 차례로 앞뒤를 구별한다')),
-        ('⑨ 꼭 지킬 것', ('나란한 팔, 나란한 막대, 팔꿈치의 볼트와 너트는 부품이 돌 만큼 덜 조인다', '굴림대 축이 옆판 구멍에서 아주 가볍게 돌아야 한다. 뻑뻑하면 배우기가 실패한다', f'몸이 기울면 센서 보드와 바닥 사이가 {LOW:.0f} mm까지 가까워진다. 평평하고 단단한 바닥에서 한다', '고무발이 미끄러지는 정도는 계산으로 알 수 없다. 실물에서 먼저 확인한다')),
+        ('⑧ 거리 재기', ('볼트 머리 네 개가 두 센서 앞을 지나간다. 한 바퀴 94 mm를 두 센서로 16칸, 한 칸 약 6 mm', '두 센서가 바뀌는 차례로 앞뒤를 구별한다')),
+        ('⑨ 꼭 지킬 것', ('나란한 팔, 나란한 막대, 팔꿈치의 볼트와 너트는 부품이 돌 만큼 덜 조인다', '굴림대 축이 축가이드 안에서 아주 가볍게 돌아야 한다. 뻑뻑하면 배우기가 실패한다', f'몸이 기울면 센서 보드와 바닥 사이가 {LOW:.0f} mm까지 가까워진다. 평평하고 단단한 바닥에서 한다', '고무발이 미끄러지는 정도는 계산으로 알 수 없다. 실물에서 먼저 확인한다')),
     ):
         sv.text(x, y, head, 12.2, '#1d2230', 700); y += 23
         for s_ in lines: sv.text(x + 10, y, s_, 10.0); y += 20
@@ -789,7 +804,7 @@ meta = {
     'frameCount': frame_count, 'structCount': struct_count, 'fastenerCount': fastener_count,
     'massG': round(TOTAL_G), 'cg': [round(CG_X, 1), round(CG_Y, 1), round(CG_Z, 1)], 'floorY': 0,
     'lift': LIFT,
-'allowedPairs': [['dc-motor-130-rs', 'wheel-guide-30-nylon'], ['dc-motor-130-rs', 'wheel-50-v2'], ['dc-motor-130-rs', 'tire-50'], ['tire-50', 'wheel-50-v2'], ['servo-digital', 'wheel-guide-30-servo'], ['support-spacer', 'wheel-guide-30-nylon'], ['shaft-75', 'wheel-guide-30-nylon'], ['shaft-75', 'wheel-guide-30-servo'], ['shaft-75', 'frame-m6-pcb'], ['tire-50', 'frame-s5-pcb'], ['support-spacer', 'tire-50']] + [['s-hook-35', q] for q in ('frame-s8-pcb', 'frame-s5-pcb', 'frame-s12-pcb', 'frame-m6-pcb')]}
+'allowedPairs': [['dc-motor-130-rs', 'wheel-guide-30-nylon'], ['dc-motor-130-rs', 'wheel-50-v2'], ['dc-motor-130-rs', 'tire-50'], ['tire-50', 'wheel-50-v2'], ['servo-digital', 'wheel-guide-30-servo'], ['support-spacer', 'wheel-guide-30-nylon'], ['shaft-75', 'wheel-guide-30-nylon'], ['shaft-75', 'axle-guide'], ['l-frame-2x1', 'support-spacer'], ['tire-50', 'frame-s5-pcb'], ['support-spacer', 'tire-50']] + [['s-hook-35', q] for q in ('frame-s8-pcb', 'frame-s5-pcb', 'frame-s3-pcb', 'frame-s12-pcb', 'frame-m6-pcb')]}
 os.makedirs(os.path.join(ROOT, 'src', 'walk-learner'), exist_ok=True)
 with open(os.path.join(ROOT, 'src', 'walk-learner', 'assembly.js'), 'w', encoding='utf-8') as f:
     f.write('// 걸음을 스스로 배우는 로봇 조립 데이터 — tools/walk_learner_blueprint.py가 자동 생성 (직접 고치지 말 것)\n')

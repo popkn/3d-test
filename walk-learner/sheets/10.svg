@@ -2,7 +2,7 @@
 <rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
 <text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">걸음을 스스로 배우는 로봇 · 도면 10</text>
 <text x="335.8" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
-<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 4 · 서보 2 · 센서 2 · 1106 g</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 4 · 서보 2 · 센서 2 · 1153 g</text>
 <text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
 <rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0장 기본 차체</text>
@@ -17,106 +17,109 @@
 <text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.5 바퀴</text>
 <text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">두 개 모두 모터에 바로 끼움. 앞뒤 굴림대는 몸을 받치는 받침 (계단 오르는 로봇과 같음)</text>
 <rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
-<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임</text>
-<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.7 축</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">축 75 두 개 모두 축가이드 두 개에 끼움. 프레임 구멍에 끼운 축 없음. 양 끝은 굴림대가 막음</text>
 <rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
-<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.2 경첩</text>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임</text>
 <text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
 <rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
-<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
-<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">적외선 2개: 굴림대의 눈금을 세어 나아간 거리와 방향을 앎. 이 거리가 점수가 됨</text>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.2 경첩</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개</text>
 <rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
-<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
-<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">자세 25가지와 그 사이 × 어깨 높이, 높이 바꾸기, 바퀴 내리기: check-overlap --sweep</text>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">적외선 2개: 굴림대의 눈금을 세어 나아간 거리와 방향을 앎. 이 거리가 점수가 됨</text>
 <rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
-<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 몸의 기울기</text>
-<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">발로 설 때 어깨 낮게 9.8°, 높게 1.9°. 바퀴를 내리면 4.2°</text>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">자세 25가지와 그 사이 × 어깨 높이, 높이 바꾸기, 바퀴 내리기: check-overlap --sweep</text>
 <rect x="50" y="355" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
-<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 바닥과의 틈</text>
-<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">어느 자세에서도 몸의 가장 낮은 곳이 바닥에서 4.3 mm (거리 센서 오른 IN2 (적외선 센서 보드 TR))</text>
+<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 몸의 기울기</text>
+<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">발로 설 때 어깨 낮게 9.8°, 높게 1.9°. 바퀴를 내리면 3.0°</text>
 <rect x="50" y="382" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
-<text x="60.0" y="399.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게중심</text>
-<text x="350.0" y="399.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">모든 자세에서 앞뒤 -18 ~ -16 (굴림대 -45 ~ 40), 옆 +0.4</text>
+<text x="60.0" y="399.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 바닥과의 틈</text>
+<text x="350.0" y="399.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">어느 자세에서도 몸의 가장 낮은 곳이 바닥에서 4.3 mm (거리 센서 오른 IN2 (적외선 센서 보드 TR))</text>
 <rect x="50" y="409" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
-<text x="60.0" y="426.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 서보에 드는 힘</text>
-<text x="350.0" y="426.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">어깨 1.7, 발 0.6 kg·cm (서보 4, 마찰 빼고). 발에 가장 클 때 236 g</text>
+<text x="60.0" y="426.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게중심</text>
+<text x="350.0" y="426.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">모든 자세에서 앞뒤 -16 ~ -14 (굴림대 -45 ~ 45), 옆 +0.5</text>
 <rect x="50" y="436" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
-<text x="60.0" y="453.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게</text>
-<text x="350.0" y="453.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">1106 g (건전지 8개 포함)</text>
+<text x="60.0" y="453.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 서보에 드는 힘</text>
+<text x="350.0" y="453.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">어깨 1.9, 발 0.6 kg·cm (서보 4, 마찰 빼고). 발에 가장 클 때 263 g</text>
 <rect x="50" y="463" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
-<text x="60.0" y="480.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 구조 부품</text>
-<text x="350.0" y="480.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">135개</text>
+<text x="60.0" y="480.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게</text>
+<text x="350.0" y="480.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">1153 g (건전지 8개 포함)</text>
 <rect x="50" y="490" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
-<text x="60.0" y="507.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
-<text x="350.0" y="507.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선과 설명용 물체 없음</text>
-<text x="50.0" y="539.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
-<rect x="50" y="553" width="1160" height="22" fill="#1d2230"/>
-<text x="60.0" y="568.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
-<text x="160.0" y="568.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
-<text x="520.0" y="568.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
-<rect x="50" y="575" width="1160" height="24" fill="#eef2f7"/>
-<rect x="58" y="579" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="590.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
-<text x="160.0" y="590.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">어깨 서보 (Digital)</text>
-<text x="520.0" y="590.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">위팔 20 · 9.5 · -1 · -11.5 · -22° (다섯 칸)</text>
-<rect x="58" y="603" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="614.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT2</text>
-<text x="160.0" y="614.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">발 서보 (Digital)</text>
-<text x="520.0" y="614.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">발 막대 28 · 16 · 4 · -8 · -20° (다섯 칸, + = 앞)</text>
-<rect x="50" y="623" width="1160" height="24" fill="#eef2f7"/>
-<rect x="58" y="627" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="638.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
-<text x="160.0" y="638.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">왼 바퀴 모터 (DC 130)</text>
-<text x="520.0" y="638.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">되돌아갈 때만 돎</text>
-<rect x="58" y="651" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="662.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M2</text>
-<text x="160.0" y="662.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">오른 바퀴 모터 (DC 130)</text>
-<text x="520.0" y="662.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">모터 1과 함께 돎</text>
-<rect x="50" y="671" width="1160" height="24" fill="#eef2f7"/>
-<rect x="58" y="675" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="686.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M3</text>
-<text x="160.0" y="686.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">바퀴 올리기 모터 (DC 130)</text>
-<text x="520.0" y="686.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">멈춤판에 닿을 때까지 돌아 바퀴를 내리고, 거꾸로 돌아 올림</text>
-<rect x="58" y="699" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="710.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M4</text>
-<text x="160.0" y="710.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">어깨 높이 모터 (DC 130)</text>
-<text x="520.0" y="710.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">멈춤판에 닿을 때까지 돌아 어깨 높이를 96 또는 116로 바꿈</text>
-<rect x="50" y="719" width="1160" height="24" fill="#eef2f7"/>
-<rect x="58" y="723" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="734.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN1</text>
-<text x="160.0" y="734.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">왼 거리 센서</text>
-<text x="520.0" y="734.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">뒤 굴림대의 검은 십자. 두 센서를 함께 읽어 방향까지 앎</text>
-<rect x="58" y="747" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="758.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN2</text>
-<text x="160.0" y="758.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">오른 거리 센서</text>
-<text x="520.0" y="758.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">왼쪽과 눈금 반 칸 어긋나게 달림</text>
-<rect x="50" y="767" width="1160" height="24" fill="#eef2f7"/>
-<rect x="58" y="771" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="782.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
-<text x="160.0" y="782.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
-<text x="520.0" y="782.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">몸판 뒤쪽 · 스마트폰 조종</text>
-<rect x="58" y="795" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="806.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
-<text x="160.0" y="806.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 2</text>
-<text x="520.0" y="806.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">몸판 양옆</text>
-<text x="50.0" y="839.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
-<rect x="50" y="855" width="1160" height="36" fill="#eef2f7"/>
-<text x="60.0" y="870.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">팔 길이 · 위팔 70, 발 막대 80</text>
-<text x="60.0" y="885.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">위팔 70, 팔꿈치에서 발 가운데까지 70, 발은 반지름 25의 둥근 고무 (타이어 두 개, 돌지 않음)</text>
-<text x="60.0" y="908.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">어깨 높이 · 55 · 65</text>
-<text x="60.0" y="923.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">96 · 116. 서보와 바퀴가 들어갈 자리 때문에 몸판이 높아짐</text>
-<rect x="50" y="931" width="1160" height="36" fill="#eef2f7"/>
-<text x="60.0" y="946.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">어깨 자리 · 앞뒤로 안 움직임</text>
-<text x="60.0" y="961.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">낮을 때 앞 45, 높을 때 42. 나란한 팔이 원을 그려 조금 뒤로 감</text>
-<text x="60.0" y="984.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">자세 칸 · 위팔 30 ~ 0°, 발 막대 50 ~ −30°</text>
-<text x="60.0" y="999.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">위팔 20 · 9.5 · -1 · -11.5 · -22°, 발 막대 28 · 16 · 4 · -8 · -20°. 두 높이 모두 발이 땅에 닿도록 다시 정함</text>
-<rect x="50" y="1007" width="1160" height="36" fill="#eef2f7"/>
-<text x="60.0" y="1022.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">두 서보 · 한 축에 마주 보기</text>
-<text x="60.0" y="1037.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">그대로. 발 서보는 나란한 막대로 발 막대를 움직임. 오른쪽 틀은 모터 4의 등이 지나가게 2.4 바깥</text>
-<text x="60.0" y="1060.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">굴림대 · 뒤 −30, 앞 40</text>
-<text x="60.0" y="1075.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">뒤 -45, 앞 40, 반지름 15. 축은 옆판 구멍에서 헛돎</text>
-<rect x="50" y="1083" width="1160" height="36" fill="#eef2f7"/>
-<text x="60.0" y="1098.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">거리 센서 · 뒤 굴림대 하나에 둘</text>
-<text x="60.0" y="1113.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">왼쪽 굴림대에 하나, 오른쪽 굴림대에 하나. 두 굴림대는 한 축에 눌러 끼워 함께 돎</text>
-<text x="60.0" y="1136.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">배우는 동작 수 · 보통 290, 가장 길게 430 (처음 배울 때)</text>
-<text x="60.0" y="1151.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">보통 290, 가장 길게 850. 한 동작에 나아가는 거리는 7.1에서 4.9 (높은 어깨 6.5)</text></svg>
+<text x="60.0" y="507.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 구조 부품</text>
+<text x="350.0" y="507.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">154개</text>
+<rect x="50" y="517" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="534.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
+<text x="350.0" y="534.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선과 설명용 물체 없음</text>
+<text x="50.0" y="566.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="580" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="595.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="595.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="595.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="602" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="606" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="617.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="617.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">어깨 서보 (Digital)</text>
+<text x="520.0" y="617.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">위팔 20 · 9.5 · -1 · -11.5 · -22° (다섯 칸)</text>
+<rect x="58" y="630" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="641.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT2</text>
+<text x="160.0" y="641.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">발 서보 (Digital)</text>
+<text x="520.0" y="641.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">발 막대 28 · 16 · 4 · -8 · -20° (다섯 칸, + = 앞)</text>
+<rect x="50" y="650" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="654" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="665.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
+<text x="160.0" y="665.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">왼 바퀴 모터 (DC 130)</text>
+<text x="520.0" y="665.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">되돌아갈 때만 돎</text>
+<rect x="58" y="678" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="689.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M2</text>
+<text x="160.0" y="689.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">오른 바퀴 모터 (DC 130)</text>
+<text x="520.0" y="689.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">모터 1과 함께 돎</text>
+<rect x="50" y="698" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="702" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="713.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M3</text>
+<text x="160.0" y="713.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">바퀴 올리기 모터 (DC 130)</text>
+<text x="520.0" y="713.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">멈춤판에 닿을 때까지 돌아 바퀴를 내리고, 거꾸로 돌아 올림</text>
+<rect x="58" y="726" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="737.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M4</text>
+<text x="160.0" y="737.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">어깨 높이 모터 (DC 130)</text>
+<text x="520.0" y="737.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">멈춤판에 닿을 때까지 돌아 어깨 높이를 96 또는 116로 바꿈</text>
+<rect x="50" y="746" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="750" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="761.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN1</text>
+<text x="160.0" y="761.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">왼 거리 센서</text>
+<text x="520.0" y="761.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">뒤 굴림대의 볼트 머리 네 개. 두 센서를 함께 읽어 방향까지 앎</text>
+<rect x="58" y="774" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="785.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN2</text>
+<text x="160.0" y="785.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">오른 거리 센서</text>
+<text x="520.0" y="785.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">왼쪽과 눈금 반 칸 어긋나게 달림</text>
+<rect x="50" y="794" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="798" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="809.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="809.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="809.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">몸판 뒤쪽 · 스마트폰 조종</text>
+<rect x="58" y="822" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="833.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="833.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 2</text>
+<text x="520.0" y="833.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">몸판 양옆</text>
+<text x="50.0" y="866.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="882" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="897.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">팔 길이 · 위팔 70, 발 막대 80</text>
+<text x="60.0" y="912.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">위팔 70, 팔꿈치에서 발 가운데까지 70, 발은 반지름 25의 둥근 고무 (타이어 두 개, 돌지 않음)</text>
+<text x="60.0" y="935.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">어깨 높이 · 55 · 65</text>
+<text x="60.0" y="950.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">96 · 116. 서보와 바퀴가 들어갈 자리 때문에 몸판이 높아짐</text>
+<rect x="50" y="958" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="973.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">어깨 자리 · 앞뒤로 안 움직임</text>
+<text x="60.0" y="988.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">낮을 때 앞 45, 높을 때 42. 나란한 팔이 원을 그려 조금 뒤로 감</text>
+<text x="60.0" y="1011.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">자세 칸 · 위팔 30 ~ 0°, 발 막대 50 ~ −30°</text>
+<text x="60.0" y="1026.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">위팔 20 · 9.5 · -1 · -11.5 · -22°, 발 막대 28 · 16 · 4 · -8 · -20°. 두 높이 모두 발이 땅에 닿도록 다시 정함</text>
+<rect x="50" y="1034" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1049.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">두 서보 · 한 축에 마주 보기</text>
+<text x="60.0" y="1064.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">그대로. 발 서보는 나란한 막대로 발 막대를 움직임. 오른쪽 틀은 모터 4의 등이 지나가게 2.4 바깥</text>
+<text x="60.0" y="1087.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">굴림대 · 뒤 −30, 앞 40</text>
+<text x="60.0" y="1102.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">뒤 -45, 앞 45, 반지름 15. 축은 몸판에 고정한 파란 축가이드 두 개씩이 받침 (규칙 2.7)</text>
+<rect x="50" y="1110" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1125.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">거리 센서 · 뒤 굴림대 하나에 둘</text>
+<text x="60.0" y="1140.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">왼쪽 굴림대에 하나, 오른쪽 굴림대에 하나. 두 굴림대는 한 축에 눌러 끼워 함께 돎. 눈금은 검은 십자 대신 검은 굴림대의 은색 볼트 머리 네 개</text>
+<text x="60.0" y="1163.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">배우는 동작 수 · 보통 290, 가장 길게 430 (처음 배울 때)</text>
+<text x="60.0" y="1178.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">보통 290, 가장 길게 850. 한 동작에 나아가는 거리는 7.1에서 4.9 (높은 어깨 6.5)</text></svg>
