@@ -12,7 +12,7 @@ cd android && ./gradlew assembleDebug    # Android SDK 필요 (GitHub Actions가
 
 ## 구조
 - `shell/main.js`: 모바일 디자인 화면. 로봇은 `makeAdapter(id)` → `robots.js`가 로봇 파일을 불러와 `mod.makeAdapter({ view, st, onProgress })` 호출
-- `robots/index.json`의 `level`: 학습 로봇의 난이도 1 ~ 4 (메인 화면 카드에 표시, 다른 로봇은 비워 둠)
+- `robots/index.json`의 `level`: 학습 로봇의 난이도 1 ~ 5 (메인 화면 카드에 표시, 다른 로봇은 비워 둠)
 - `shell/robots.js`: 로봇 불러오기 순서 (단일 HTML 안 코드 → 휴대폰 저장본 → APK 기본본 → GitHub) · 자동 업데이트 (`index.json` 버전 비교, 바뀐 것만 받음)
 - 로봇 하나 HTML 내려받기: 그 로봇 파일 코드를 HTML 안에 넣어서 인터넷 없이도 그 로봇은 열린다 (three.js만 인터넷)
 - `web/native.js`: 뒤로 가기, 바깥 링크는 앱 안 브라우저, HTML 내려받기는 파일 저장 + 공유

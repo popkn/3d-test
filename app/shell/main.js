@@ -90,7 +90,7 @@ function renderLevels() {
   if (bar.hidden) return;
   // 폴더를 보는 동안은 난이도와 상관없이 폴더 안의 로봇이 다 나온다
   const on = store.active === "all" ? store.level : "all";
-  bar.innerHTML = '<i class="fpill"></i>' + levelTabs().map((l) => `<button type="button" class="ftab pr" role="tab" data-l="${l}" aria-selected="${l === on}"><span class="fname">${levelName(l)}</span></button>`).join("");
+  bar.innerHTML = '<i class="fpill"></i>' + levelTabs().map((l) => `<button type="button" class="ftab pr" role="tab" data-l="${l}" aria-selected="${l === on}" aria-label="${levelName(l)}"><span class="fname">${levelName(l).replace("난이도 ", '<span class="flv">난이도 </span>')}</span></button>`).join("");
   movePill(false, bar);
 }
 $("#levbar").addEventListener("click", (ev) => {

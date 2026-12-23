@@ -51,6 +51,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .fbar.levbar { grid-area: lev; }
 .fbar[hidden] { display: none; }
 .levbar .ftab { flex: 1 1 auto; justify-content: center; padding: 0 3px; font-size: 13px; letter-spacing: -0.03em; white-space: nowrap; }
+/* 휴대폰 폭에는 난이도 탭이 다 들어가지 않으므로 고른 탭만 "난이도"를 붙이고 나머지는 숫자만 보인다 */
+@media (max-width: 480px) { .levbar .ftab:not([aria-selected="true"]) .flv { display: none; } }
 .eyebrow { font-size: 11px; color: var(--soft); letter-spacing: .08em; }
 .h-title h1 { font-size: 24px; letter-spacing: -0.01em; margin-top: 4px; display: flex; align-items: baseline; gap: 8px; }
 .h-title h1 small { font-size: 12px; font-weight: 700; color: var(--accent-t); }
