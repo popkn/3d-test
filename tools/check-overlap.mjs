@@ -228,6 +228,11 @@ const ROBOTS = {
     // 움직임: 몸 세우기 3° 간격 (팔 내림), 팔 들기 5° 간격 (다 일어선 자세), 머리를 고정한 실험
     poses: 'const P=[]; const T=D.TRACK; const add=(l,b,a,x)=>P.push({label:l, set:()=>{e.setFixed(!!x); e.setBody(b); e.setArm(a);}}); for(let b=0;b<=90;b+=3) add(`몸 ${b}°`,b,T.arm[0]); for(const b of [90]) for(let a=T.arm[0];a<=T.arm[1];a+=5) add(`몸 ${b}° 팔 ${a}°`,b,a); for(let b=0;b<=90;b+=15) add(`실험 ${b}°`,b,T.arm[0],true); return P;',
   },
+  'stair-climber': {
+    mod: '/src/stair-climber/assemble.js', data: '/src/stair-climber/assembly.js', fn: 'buildStairClimber',
+    // 움직임: 앞뒤 승강을 끝에서 끝까지 (평지에서), 계단 두 칸을 오르는 차례 전부 (동작 하나를 8로 나눔)
+    poses: 'const P=[]; const S=e.SERVO; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let k=0;k<=12;k++) add(`앞 승강 ${k}/12`,()=>e.setFront(S.front.down+(S.front.up-S.front.down)*k/12)); for(let k=0;k<=12;k++) add(`뒤 승강 ${k}/12`,()=>e.setRear(S.rear.down+(S.rear.up-S.rear.down)*k/12)); for(let k=0;k<=e.STEPS.length*8;k++) add(`차례 ${k/8}`,()=>e.setClimb(k/8)); add("실험 · 배터리 가운데",()=>e.setBattery("back")); return P;',
+  },
   'feeling-hand': {
     mod: '/src/feeling-hand/assemble.js', data: '/src/feeling-hand/assembly.js', fn: 'buildFeelingHand',
     // 움직임: 캠축 한 바퀴(15° 간격, 손을 편 자리와 잡는 자리. 핀 자리 두 가지), 받침틀 전 범위, 엄지 굽히기 × 옆 돌리기, 손목 한 바퀴, 맞대기, 롤러 두 개 잡기
