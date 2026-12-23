@@ -137,7 +137,17 @@ export async function makeAdapter(ctx) {
   ad.setExplode = (x) => { apart = x; setExplode(x); };
   ad.full.expandByPoint(new V3(0, -90, 0));             // 아래쪽 조작 패널에 받침이 가리지 않게 구도를 올린다
   Object.defineProperty(ad, 'rate', { get: () => (testing === 'all' ? ALL_RATE : testing ? TEST_RATE : rate) });
-  ad.getManual = () => { testing = null; e.reset(); e.cube.visible = false; return getManual(); };
+  let manual = null;
+  ad.getManual = () => {
+    testing = null;
+    e.reset();
+    if (!manual) {
+      manual = getManual();
+      const { pose } = manual;
+      manual.pose = (...a) => { e.cube.visible = false; return pose.apply(manual, a); };      // 쪽은 볼 때마다 그리므로 그때마다 큐브를 감춘다
+    }
+    return manual;
+  };
   ad.fn = cubeFn(e);
   return ad;
 }
