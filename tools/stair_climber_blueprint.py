@@ -483,7 +483,7 @@ for i, S in enumerate(('05', '06')):
                 for dx in (30, 40): fasten_bolt(S, VS(zt, yt + T, xt - dx), UP, 3.2, '두 칸 묶음판 체결')
                 continue
             if i: add_spacer(S, VS(z, B_ - 30, x0 + x), DN, 25, f'{nm} 다리', exp=(0, -30, 0))
-            add_spacer(S, VS(z, B_, x0 + x), DN, 30 if i else 25, f'{nm} 다리', nut_face=VS(z, Y, x0 + x), exp=(0, -16, 0)); fasten_bolt(S, VS(z, 0, x0 + x), DN, 1.5, f'{nm} 다리 발', nut=False)
+            add_spacer(S, VS(z, B_, x0 + x), DN, 30 if i else 25, f'{nm} 다리', nut_face=VS(z, Y, x0 + x), exp=(0, -16, 0)); fasten_bolt(S, VS(z, 1.5, x0 + x), DN, 0, f'{nm} 다리 발', nut=False)
 
 # ═══════════════════════════════════════════════════════════════════════
 # ── 실험: 배터리를 가운데로 옮김 (장면에서 'front'와 'back'을 바꿔 보여 줌)
