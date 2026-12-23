@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 990" width="1180" height="990" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1152" height="962" fill="none" stroke="#1d2230" stroke-width="1.2"/>
 <rect x="14" y="14" width="1152" height="46" fill="#1d2230"/>
-<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">느끼는 로봇 손 · 도면 03</text>
-<text x="246.5" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">손바닥과 지렛대</text>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">만능 로봇 손 · 도면 03</text>
+<text x="230.2" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">손바닥과 지렛대</text>
 <text x="1152.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">단위 mm · 부품 54개 · 빨간 번호 = 부품표 · 회색 윤곽 = 주변 부품</text>
 <rect x="72" y="100" width="298" height="160" fill="url(#g)" stroke="#aab4c3" stroke-dasharray="4 3"/>
 <text x="72.0" y="92.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">정면도 (앞에서)</text>
 <svg x="72" y="100" width="298" height="160" viewBox="72 100 298 160" overflow="hidden">
-<rect x="204.3" y="241.1" width="13.0" height="14.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 뒤 기둥 (서포트 7) (support-spacer)</title></rect>
-<rect x="204.9" y="233.0" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 뒤 기둥 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="204.4" y="246.8" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 뒤 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="184.0" y="231.6" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 끝 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="184.6" y="241.1" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 끝 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="224.7" y="241.1" width="13.0" height="14.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 뒤 기둥 (서포트 7) (support-spacer)</title></rect>
-<rect x="225.3" y="233.0" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 뒤 기둥 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="224.8" y="246.8" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 뒤 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="245.2" y="231.6" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 끝 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="245.7" y="241.1" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 끝 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="182.3" y="237.9" width="77.4" height="3.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 뒤 받침 (소4 PCB) (frame-s4-pcb)</title></rect>
-<rect x="182.3" y="234.6" width="16.3" height="3.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 받침 막대 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
-<rect x="243.4" y="234.6" width="16.3" height="3.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 받침 막대 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
-<rect x="200.7" y="236.6" width="40.7" height="67.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 M2 (DC 130rpm) (dc-motor-130-rs)</title></rect>
-<rect x="190.5" y="211.8" width="61.1" height="16.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 크랭크 원판 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></rect>
-<rect x="213.5" y="208.1" width="15.1" height="24.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 크랭크 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
-<rect x="214.5" y="201.6" width="13.0" height="10.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 크랭크 핀 (서포트 5) (support-spacer)</title></rect>
-<rect x="214.6" y="205.7" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 크랭크 핀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="214.5" y="181.2" width="13.0" height="12.2" rx="1.4" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 크랭크 핀 (S 너트) (s-nut-blue)</title></rect>
-<rect x="204.3" y="234.6" width="13.0" height="20.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 앞 기둥 (서포트 10) (support-spacer)</title></rect>
-<rect x="204.9" y="226.5" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 앞 기둥 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="204.4" y="246.8" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 앞 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="184.0" y="228.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="184.6" y="237.9" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="224.7" y="234.6" width="13.0" height="20.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 앞 기둥 (서포트 10) (support-spacer)</title></rect>
-<rect x="225.3" y="226.5" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 앞 기둥 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="224.8" y="246.8" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 앞 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="245.2" y="228.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="245.7" y="237.9" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="204.3" y="241.1" width="13.0" height="14.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 뒤 기둥 (서포트 7) (support-spacer)</title></rect>
+<rect x="204.9" y="233.0" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 뒤 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="204.4" y="246.8" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 뒤 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="184.0" y="231.6" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 끝 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="184.6" y="241.1" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 끝 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="224.7" y="241.1" width="13.0" height="14.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 뒤 기둥 (서포트 7) (support-spacer)</title></rect>
+<rect x="225.3" y="233.0" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 뒤 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="224.8" y="246.8" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 뒤 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="245.2" y="231.6" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 끝 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="245.7" y="241.1" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 끝 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="182.3" y="237.9" width="77.4" height="3.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 뒤 받침 (소4 PCB) (frame-s4-pcb)</title></rect>
+<rect x="182.3" y="234.6" width="16.3" height="3.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 받침 막대 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
+<rect x="243.4" y="234.6" width="16.3" height="3.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 받침 막대 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
+<rect x="200.7" y="236.6" width="40.7" height="67.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 M2 (DC 130rpm) (dc-motor-130-rs)</title></rect>
+<rect x="190.5" y="211.8" width="61.1" height="16.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 크랭크 원판 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></rect>
+<rect x="213.5" y="208.1" width="15.1" height="24.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 크랭크 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
+<rect x="214.5" y="201.6" width="13.0" height="10.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 크랭크 핀 (서포트 5) (support-spacer)</title></rect>
+<rect x="214.6" y="205.7" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 크랭크 핀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="214.5" y="181.2" width="13.0" height="12.2" rx="1.4" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 크랭크 핀 (S 너트) (s-nut-blue)</title></rect>
+<rect x="204.3" y="234.6" width="13.0" height="20.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 앞 기둥 (서포트 10) (support-spacer)</title></rect>
+<rect x="204.9" y="226.5" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 앞 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="204.4" y="246.8" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 앞 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="184.0" y="228.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="184.6" y="237.9" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="224.7" y="234.6" width="13.0" height="20.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 앞 기둥 (서포트 10) (support-spacer)</title></rect>
+<rect x="225.3" y="226.5" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 앞 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="224.8" y="246.8" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 앞 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="245.2" y="228.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="245.7" y="237.9" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="263.8" y="234.6" width="57.0" height="3.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>손목 고리 끼움 막대 (소3 PCB) (frame-s3-pcb)</title></rect>
 <rect x="263.8" y="237.9" width="36.7" height="16.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>손목 고리 (L자 2×1) (l-frame-2x1)</title></rect>
 <rect x="265.5" y="228.3" width="12.8" height="23.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>손목 고리 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
@@ -43,8 +43,8 @@
 <rect x="286.4" y="239.9" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>손목 고리 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="260.5" y="237.9" width="3.3" height="240.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>손목 막대 (소12 PCB) (frame-s12-pcb)</title></rect>
 <rect x="256.7" y="239.4" width="16.3" height="13.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>손목 막대 끝 (후크 S35) (s-hook-35)</title></rect>
-<polygon points="201.0,193.5 337.2,193.5 337.2,196.7 201.0,196.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 막대 오른 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
-<polygon points="104.9,198.4 241.0,198.4 241.0,201.6 104.9,201.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 막대 왼 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="201.0,193.5 337.2,193.5 337.2,196.7 201.0,196.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 막대 오른 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="104.9,198.4 241.0,198.4 241.0,201.6 104.9,201.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 막대 왼 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <rect x="280.1" y="156.8" width="36.7" height="36.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 꼬리 고리 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="273.8" y="178.9" width="15.3" height="12.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>중지 · 검지 꼬리 고리 벽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="282.1" y="179.4" width="4.9" height="11.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>중지 · 검지 꼬리 고리 벽 체결 (M3 너트) (nut-m3)</title></rect>
@@ -55,14 +55,14 @@
 <rect x="155.0" y="179.4" width="4.9" height="11.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>약지 · 새끼 꼬리 고리 벽 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="153.0" y="158.5" width="15.3" height="12.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>약지 · 새끼 꼬리 고리 벽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="155.0" y="159.0" width="4.9" height="11.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>약지 · 새끼 꼬리 고리 벽 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="184.0" y="228.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="184.6" y="237.9" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="245.2" y="228.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="245.7" y="237.9" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="302.0" y="184.3" width="13.2" height="16.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 막대 끝 오른 (후크 S35) (s-hook-35)</title></rect>
-<rect x="127.0" y="181.2" width="12.8" height="23.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 막대 끝 축 왼 (볼트 M3×10) (bolt-m3x10)</title></rect>
-<rect x="127.5" y="185.3" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 막대 끝 축 왼 (M3 너트) (nut-m3)</title></rect>
-<rect x="127.5" y="193.5" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 막대 끝 축 왼 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="184.0" y="228.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="184.6" y="237.9" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="245.2" y="228.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="245.7" y="237.9" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="302.0" y="184.3" width="13.2" height="16.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 막대 끝 오른 (후크 S35) (s-hook-35)</title></rect>
+<rect x="127.0" y="181.2" width="12.8" height="23.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 막대 끝 축 왼 (볼트 M3×10) (bolt-m3x10)</title></rect>
+<rect x="127.5" y="185.3" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 막대 끝 축 왼 (M3 너트) (nut-m3)</title></rect>
+<rect x="127.5" y="193.5" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 막대 끝 축 왼 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="100.8" y="234.6" width="36.7" height="36.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>손목 옆판 받침 왼 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="102.6" y="221.8" width="12.8" height="23.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>손목 옆판 받침 왼 바닥 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="103.1" y="236.6" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>손목 옆판 받침 왼 바닥 체결 (M3 너트) (nut-m3)</title></rect>
@@ -638,9 +638,9 @@
 <rect x="869.4" y="236.6" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>손목 옆판 받침 왼 바닥 체결 (M3 너트) (nut-m3)</title></rect>
 <circle cx="773.4" cy="164.9" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 · 새끼 고정 판 기둥 (서포트 25) (support-spacer)</title></circle>
 <circle cx="793.8" cy="164.9" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 · 새끼 고정 판 기둥 (서포트 25) (support-spacer)</title></circle>
-<rect x="868.9" y="181.2" width="12.8" height="23.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 막대 끝 축 왼 (볼트 M3×10) (bolt-m3x10)</title></rect>
-<rect x="869.4" y="185.3" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 막대 끝 축 왼 (M3 너트) (nut-m3)</title></rect>
-<rect x="869.4" y="193.5" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 막대 끝 축 왼 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="868.9" y="181.2" width="12.8" height="23.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 막대 끝 축 왼 (볼트 M3×10) (bolt-m3x10)</title></rect>
+<rect x="869.4" y="185.3" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 막대 끝 축 왼 (M3 너트) (nut-m3)</title></rect>
+<rect x="869.4" y="193.5" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 막대 끝 축 왼 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="724.5" y="153.5" width="36.7" height="3.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 · 새끼 묶음 축 위 판 (중6 PCB) (frame-m6-pcb)</title></rect>
 <rect x="724.5" y="228.1" width="36.7" height="3.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 · 새끼 묶음 축 아래 판 (중6 PCB) (frame-m6-pcb)</title></rect>
 <rect x="867.1" y="156.8" width="16.3" height="36.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 · 새끼 꼬리 고리 (L자 2×2) (l-frame-2x2)</title></rect>
@@ -712,7 +712,7 @@
 <rect x="726.8" y="158.8" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>약지 · 새끼 묶음 축 위 판 받침 체결 (M3 너트) (nut-m3)</title></rect>
 <circle cx="651.2" cy="164.9" r="6.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 안쪽 막대 뿌리 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="574.0" cy="191.1" r="6.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 안쪽 막대 끝 (후크 S35) (s-hook-35)</title></circle>
-<polygon points="858.6,198.4 919.6,198.4 919.6,201.6 858.6,201.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 막대 왼 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="858.6,198.4 919.6,198.4 919.6,201.6 858.6,201.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 막대 왼 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <polygon points="563.7,186.0 656.3,154.6 661.5,170.0 568.9,201.4" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 엇갈린 막대 안쪽 (소7 48mm PCB) (frame-s5-pcb)</title></polygon>
 <rect x="620.6" y="256.6" width="81.5" height="40.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 · 새끼 모터 M1 (DC 130rpm) (dc-motor-130-rs)</title></rect>
 <polygon points="717.4,167.9 712.3,170.8 707.2,167.9 707.2,162.0 712.3,159.0 717.4,162.0" fill="none" stroke="#1d2230" stroke-width="0.65"><title>약지 고정 띠 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -727,25 +727,25 @@
 <circle cx="753.0" cy="101.4" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>엄지 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="854.9" cy="121.8" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>엄지 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="854.9" cy="101.4" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>엄지 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<rect x="867.1" y="234.6" width="158.9" height="3.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 받침 막대 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
-<rect x="868.9" y="228.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="869.4" y="237.9" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="889.2" y="228.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="889.7" y="237.9" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="991.1" y="231.6" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 끝 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="991.6" y="241.1" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 끝 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="867.1" y="234.6" width="158.9" height="3.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 받침 막대 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
+<rect x="868.9" y="228.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="869.4" y="237.9" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="889.2" y="228.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="889.7" y="237.9" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="991.1" y="231.6" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 끝 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="991.6" y="241.1" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 끝 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="848.5" y="141.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>엄지 서보 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="849.0" y="143.3" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>엄지 서보 받침 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="753.4" y="-16.4" width="23.4" height="12.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>엄지 센서 받침 바닥 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="764.9" y="-15.3" width="4.9" height="11.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>엄지 센서 받침 바닥 체결 (M3 너트) (nut-m3)</title></rect>
 <polygon points="757.9,-3.4 772.0,-58.7 775.1,-57.9 761.0,-2.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엄지 센서 끼움 막대 (소3 PCB) (frame-s3-pcb)</title></polygon>
 <rect x="761.0" y="-18.4" width="19.8" height="19.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엄지 센서 받침 (L자 2×1) (l-frame-2x1)</title></rect>
-<rect x="889.1" y="234.6" width="13.0" height="20.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 앞 기둥 (서포트 10) (support-spacer)</title></rect>
-<rect x="889.7" y="226.5" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 앞 기둥 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="889.2" y="246.8" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 앞 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="991.0" y="241.1" width="13.0" height="14.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 뒤 기둥 (서포트 7) (support-spacer)</title></rect>
-<rect x="991.6" y="233.0" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 뒤 기둥 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="991.1" y="246.8" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 뒤 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="889.1" y="234.6" width="13.0" height="20.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 앞 기둥 (서포트 10) (support-spacer)</title></rect>
+<rect x="889.7" y="226.5" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 앞 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="889.2" y="246.8" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 앞 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="991.0" y="241.1" width="13.0" height="14.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 뒤 기둥 (서포트 7) (support-spacer)</title></rect>
+<rect x="991.6" y="233.0" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 뒤 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="991.1" y="246.8" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 뒤 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="744.9" y="93.2" width="16.3" height="57.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엄지 서보 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="846.8" y="93.2" width="16.3" height="57.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엄지 서보 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="848.5" y="145.2" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>엄지 서보 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -758,13 +758,13 @@
 <circle cx="787.1" cy="131.6" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>엄지 허브 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <circle cx="780.1" cy="91.5" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>엄지 허브 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <circle cx="783.6" cy="111.6" r="7.5" fill="none" stroke="#1d2230" stroke-width="0.7"><title>엄지 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></circle>
-<rect x="989.4" y="237.9" width="16.3" height="3.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 뒤 받침 (소4 PCB) (frame-s4-pcb)</title></rect>
-<rect x="905.8" y="236.6" width="81.5" height="67.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 M2 (DC 130rpm) (dc-motor-130-rs)</title></rect>
-<rect x="895.7" y="211.8" width="61.1" height="16.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 크랭크 원판 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></rect>
-<rect x="918.7" y="208.1" width="15.1" height="24.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 크랭크 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
-<rect x="899.3" y="201.6" width="13.0" height="10.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 크랭크 핀 (서포트 5) (support-spacer)</title></rect>
-<rect x="899.4" y="205.7" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 크랭크 핀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="899.3" y="181.2" width="13.0" height="12.2" rx="1.4" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 크랭크 핀 (S 너트) (s-nut-blue)</title></rect>
+<rect x="989.4" y="237.9" width="16.3" height="3.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 뒤 받침 (소4 PCB) (frame-s4-pcb)</title></rect>
+<rect x="905.8" y="236.6" width="81.5" height="67.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 M2 (DC 130rpm) (dc-motor-130-rs)</title></rect>
+<rect x="895.7" y="211.8" width="61.1" height="16.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 크랭크 원판 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></rect>
+<rect x="918.7" y="208.1" width="15.1" height="24.0" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 크랭크 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
+<rect x="899.3" y="201.6" width="13.0" height="10.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 크랭크 핀 (서포트 5) (support-spacer)</title></rect>
+<rect x="899.4" y="205.7" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 크랭크 핀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="899.3" y="181.2" width="13.0" height="12.2" rx="1.4" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 크랭크 핀 (S 너트) (s-nut-blue)</title></rect>
 <rect x="806.0" y="113.6" width="16.3" height="36.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엄지 막대 축 받침 (L자 2×2) (l-frame-2x2)</title></rect>
 <polygon points="776.1,-5.5 770.9,-2.6 765.8,-5.5 765.8,-11.4 770.9,-14.4 776.1,-11.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>엄지 센서 받침 벽 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="755.9,73.4 750.8,76.4 745.7,73.4 745.7,67.5 750.8,64.6 755.9,67.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>엄지 막대 핀 고정 (M3 너트) (nut-m3)</title></polygon>
@@ -774,12 +774,12 @@
 <circle cx="755.9" cy="50.7" r="6.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엄지 누름판 축 (후크 S35) (s-hook-35)</title></circle>
 <polygon points="721.9,51.1 751.0,-63.4 754.2,-62.6 725.0,51.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엄지 누름판 (중6 PCB) (frame-m6-pcb)</title></polygon>
 <polygon points="740.9,76.4 780.1,-77.6 795.9,-73.6 756.7,80.4" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엄지 끝마디 (소7 78mm PCB) (frame-s8-pcb)</title></polygon>
-<rect x="889.1" y="234.6" width="13.0" height="20.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 앞 기둥 (서포트 10) (support-spacer)</title></rect>
-<rect x="889.7" y="226.5" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 앞 기둥 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="889.2" y="246.8" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 앞 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="991.0" y="241.1" width="13.0" height="14.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 뒤 기둥 (서포트 7) (support-spacer)</title></rect>
-<rect x="991.6" y="233.0" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 뒤 기둥 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="991.1" y="246.8" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 뒤 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="889.1" y="234.6" width="13.0" height="20.4" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 앞 기둥 (서포트 10) (support-spacer)</title></rect>
+<rect x="889.7" y="226.5" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 앞 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="889.2" y="246.8" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 앞 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="991.0" y="241.1" width="13.0" height="14.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 뒤 기둥 (서포트 7) (support-spacer)</title></rect>
+<rect x="991.6" y="233.0" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 뒤 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="991.1" y="246.8" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 뒤 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="807.7" y="141.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>엄지 막대 축 받침 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="808.3" y="143.3" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>엄지 막대 축 받침 바닥 체결 (M3 너트) (nut-m3)</title></rect>
 <polygon points="819.3,145.1 814.2,148.0 809.0,145.1 809.0,139.2 814.2,136.2 819.3,139.2" fill="none" stroke="#1d2230" stroke-width="0.65"><title>엄지 막대 축 끼움 막대 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -792,13 +792,13 @@
 <circle cx="814.2" cy="121.8" r="6.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엄지 막대 축 (후크 S35) (s-hook-35)</title></circle>
 <polygon points="739.4,71.7 749.6,59.0 825.6,120.5 815.4,133.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엄지 엇갈린 막대 (소7 48mm PCB) (frame-s5-pcb)</title></polygon>
 <rect x="726.1" y="36.4" width="39.6" height="24.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>엄지 누름판 축 (L자 2×2) (l-frame-2x2)</title></rect>
-<rect x="867.1" y="234.6" width="158.9" height="3.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 받침 막대 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
-<rect x="868.9" y="228.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="869.4" y="237.9" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="889.2" y="228.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="889.7" y="237.9" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="991.1" y="231.6" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 끝 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="991.6" y="241.1" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>벌리기 모터 받침 끝 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="867.1" y="234.6" width="158.9" height="3.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 받침 막대 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
+<rect x="868.9" y="228.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="869.4" y="237.9" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="889.2" y="228.3" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="889.7" y="237.9" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="991.1" y="231.6" width="12.8" height="15.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 끝 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="991.6" y="241.1" width="11.8" height="4.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>펼치기 모터 받침 끝 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="887.5" y="237.9" width="16.3" height="240.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>손목 막대 (소12 PCB) (frame-s12-pcb)</title></rect>
 <circle cx="895.7" cy="246.0" r="6.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>손목 막대 끝 (후크 S35) (s-hook-35)</title></circle>
 <polygon points="676.7,167.9 671.6,170.8 666.4,167.9 666.4,162.0 671.6,159.0 676.7,162.0" fill="none" stroke="#1d2230" stroke-width="0.65"><title>중지 고정 띠 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -806,7 +806,7 @@
 <polygon points="563.2,151.4 558.1,154.3 553.0,151.4 553.0,145.5 558.1,142.5 563.2,145.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>중지 둘째 마디 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="548.3,137.5 543.2,140.4 538.1,137.5 538.1,131.6 543.2,128.6 548.3,131.6" fill="none" stroke="#1d2230" stroke-width="0.65"><title>중지 둘째 마디 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="563.7,186.0 656.3,154.6 661.5,170.0 568.9,201.4" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 엇갈린 막대 안쪽 (소7 48mm PCB) (frame-s5-pcb)</title></polygon>
-<polygon points="858.6,193.5 919.6,193.5 919.6,196.7 858.6,196.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 막대 오른 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="858.6,193.5 919.6,193.5 919.6,196.7 858.6,196.7" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 막대 오른 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
 <circle cx="651.2" cy="164.9" r="6.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 안쪽 막대 뿌리 (후크 S35) (s-hook-35)</title></circle>
 <circle cx="574.0" cy="191.1" r="6.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 안쪽 막대 끝 (후크 S35) (s-hook-35)</title></circle>
 <rect x="643.0" y="156.8" width="77.4" height="16.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 고정 판 끝 띠 (소4 PCB) (frame-s4-pcb)</title></rect>
@@ -890,7 +890,7 @@
 <rect x="867.1" y="156.8" width="16.3" height="36.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 꼬리 고리 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="724.5" y="153.5" width="36.7" height="3.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 묶음 축 위 판 (중6 PCB) (frame-m6-pcb)</title></rect>
 <rect x="724.5" y="228.1" width="36.7" height="3.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 묶음 축 아래 판 (중6 PCB) (frame-m6-pcb)</title></rect>
-<rect x="868.7" y="184.3" width="13.2" height="16.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 막대 끝 오른 (후크 S35) (s-hook-35)</title></rect>
+<rect x="868.7" y="184.3" width="13.2" height="16.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 막대 끝 오른 (후크 S35) (s-hook-35)</title></rect>
 <circle cx="753.0" cy="185.3" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 고정 판 기둥 (서포트 25) (support-spacer)</title></circle>
 <circle cx="793.8" cy="185.3" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 고정 판 기둥 (서포트 25) (support-spacer)</title></circle>
 <circle cx="773.4" cy="164.9" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 고정 판 기둥 (서포트 25) (support-spacer)</title></circle>
@@ -1343,7 +1343,7 @@
 <rect x="140.3" y="492.4" width="67.2" height="81.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 · 새끼 모터 M1 (DC 130rpm) (dc-motor-130-rs)</title></rect>
 <rect x="115.5" y="523.0" width="16.3" height="61.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 · 새끼 크랭크 원판 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></rect>
 <rect x="111.8" y="546.0" width="24.0" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>약지 · 새끼 크랭크 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
-<rect x="200.7" y="777.6" width="40.7" height="81.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 M2 (DC 130rpm) (dc-motor-130-rs)</title></rect>
+<rect x="200.7" y="777.6" width="40.7" height="81.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 M2 (DC 130rpm) (dc-motor-130-rs)</title></rect>
 <rect x="283.4" y="433.3" width="3.3" height="138.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 서보 밑 막대 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
 <rect x="277.7" y="557.3" width="15.3" height="12.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>중지 · 검지 서보 밑 막대 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="278.5" y="557.8" width="4.9" height="11.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>중지 · 검지 서보 밑 막대 체결 (M3 너트) (nut-m3)</title></rect>
@@ -1360,10 +1360,10 @@
 <rect x="332.3" y="740.7" width="15.3" height="12.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>손목 옆판 받침 오른 벽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="334.3" y="741.2" width="4.9" height="11.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>손목 옆판 받침 오른 벽 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="331.6" y="520.4" width="16.3" height="13.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 서보 팔 끝 (후크 S35) (s-hook-35)</title></rect>
-<circle cx="210.8" cy="767.4" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>벌리기 모터 앞 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<circle cx="210.8" cy="869.3" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>벌리기 모터 뒤 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<circle cx="231.2" cy="767.4" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>벌리기 모터 앞 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<circle cx="231.2" cy="869.3" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>벌리기 모터 뒤 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="210.8" cy="767.4" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>펼치기 모터 앞 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="210.8" cy="869.3" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>펼치기 모터 뒤 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="231.2" cy="767.4" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>펼치기 모터 앞 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="231.2" cy="869.3" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>펼치기 모터 뒤 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <rect x="97.6" y="616.7" width="3.3" height="158.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>손목 옆판 왼 (중프레임 PCB) (frame-mid-pcb)</title></rect>
 <rect x="90.4" y="659.0" width="16.3" height="13.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>손목 축 왼 (후크 S35) (s-hook-35)</title></rect>
 <rect x="341.2" y="616.7" width="3.3" height="158.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>손목 옆판 오른 (중프레임 PCB) (frame-mid-pcb)</title></rect>
@@ -1372,8 +1372,8 @@
 <rect x="100.8" y="738.9" width="36.7" height="16.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>손목 옆판 받침 왼 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="304.5" y="698.2" width="36.7" height="16.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>손목 옆판 받침 오른 (L자 2×2) (l-frame-2x2)</title></rect>
 <rect x="304.5" y="738.9" width="36.7" height="16.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>손목 옆판 받침 오른 (L자 2×2) (l-frame-2x2)</title></rect>
-<circle cx="210.8" cy="869.3" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 뒤 기둥 (서포트 7) (support-spacer)</title></circle>
-<circle cx="231.2" cy="869.3" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 뒤 기둥 (서포트 7) (support-spacer)</title></circle>
+<circle cx="210.8" cy="869.3" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 뒤 기둥 (서포트 7) (support-spacer)</title></circle>
+<circle cx="231.2" cy="869.3" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 뒤 기둥 (서포트 7) (support-spacer)</title></circle>
 <rect x="274.4" y="536.9" width="23.4" height="12.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>중지 · 검지 서보 귀 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="281.7" y="537.4" width="4.9" height="11.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>중지 · 검지 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="274.4" y="435.1" width="23.4" height="12.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>중지 · 검지 서보 귀 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
@@ -1383,10 +1383,10 @@
 <polygon points="337.6,442.8 340.8,442.8 340.8,537.9 337.6,537.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 서보 팔 (소7 48mm PCB) (frame-s5-pcb)</title></polygon>
 <rect x="320.4" y="483.9" width="23.4" height="12.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>중지 · 검지 서보 허브 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="327.8" y="484.5" width="4.9" height="11.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>중지 · 검지 서보 허브 체결 (M3 너트) (nut-m3)</title></rect>
-<circle cx="210.8" cy="767.4" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 앞 기둥 (서포트 10) (support-spacer)</title></circle>
-<circle cx="231.2" cy="767.4" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 앞 기둥 (서포트 10) (support-spacer)</title></circle>
-<polygon points="195.6,872.3 190.5,875.2 185.3,872.3 185.3,866.4 190.5,863.4 195.6,866.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>벌리기 모터 받침 끝 체결 (M3 너트) (nut-m3)</title></polygon>
-<polygon points="256.7,872.3 251.6,875.2 246.5,872.3 246.5,866.4 251.6,863.4 256.7,866.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>벌리기 모터 받침 끝 체결 (M3 너트) (nut-m3)</title></polygon>
+<circle cx="210.8" cy="767.4" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 앞 기둥 (서포트 10) (support-spacer)</title></circle>
+<circle cx="231.2" cy="767.4" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 앞 기둥 (서포트 10) (support-spacer)</title></circle>
+<polygon points="195.6,872.3 190.5,875.2 185.3,872.3 185.3,866.4 190.5,863.4 195.6,866.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>펼치기 모터 받침 끝 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="256.7,872.3 251.6,875.2 246.5,872.3 246.5,866.4 251.6,863.4 256.7,866.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>펼치기 모터 받침 끝 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="98.0,563.8 101.2,563.8 101.2,590.6 98.0,590.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 · 새끼 미는 막대 (소7 48mm PCB) (frame-s5-pcb)</title></polygon>
 <rect x="94.5" y="699.9" width="15.3" height="12.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>손목 옆판 받침 왼 벽 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="102.9" y="700.4" width="4.9" height="11.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>손목 옆판 받침 왼 벽 체결 (M3 너트) (nut-m3)</title></rect>
@@ -1394,15 +1394,15 @@
 <rect x="334.3" y="700.4" width="4.9" height="11.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>손목 옆판 받침 오른 벽 체결 (M3 너트) (nut-m3)</title></rect>
 <polygon points="277.1,770.4 272.0,773.4 266.8,770.4 266.8,764.5 272.0,761.5 277.1,764.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>손목 고리 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="297.4,770.4 292.3,773.4 287.2,770.4 287.2,764.5 292.3,761.5 297.4,764.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>손목 고리 체결 (M3 너트) (nut-m3)</title></polygon>
-<polygon points="195.6,750.0 190.5,753.0 185.3,750.0 185.3,744.1 190.5,741.2 195.6,744.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>벌리기 모터 받침 체결 (M3 너트) (nut-m3)</title></polygon>
-<polygon points="195.6,770.4 190.5,773.4 185.3,770.4 185.3,764.5 190.5,761.5 195.6,764.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>벌리기 모터 받침 체결 (M3 너트) (nut-m3)</title></polygon>
-<polygon points="256.7,750.0 251.6,753.0 246.5,750.0 246.5,744.1 251.6,741.2 256.7,744.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>벌리기 모터 받침 체결 (M3 너트) (nut-m3)</title></polygon>
-<polygon points="256.7,770.4 251.6,773.4 246.5,770.4 246.5,764.5 251.6,761.5 256.7,764.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>벌리기 모터 받침 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="195.6,750.0 190.5,753.0 185.3,750.0 185.3,744.1 190.5,741.2 195.6,744.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>펼치기 모터 받침 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="195.6,770.4 190.5,773.4 185.3,770.4 185.3,764.5 190.5,761.5 195.6,764.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>펼치기 모터 받침 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="256.7,750.0 251.6,753.0 246.5,750.0 246.5,744.1 251.6,741.2 256.7,744.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>펼치기 모터 받침 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="256.7,770.4 251.6,773.4 246.5,770.4 246.5,764.5 251.6,761.5 256.7,764.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>펼치기 모터 받침 체결 (M3 너트) (nut-m3)</title></polygon>
 <circle cx="272.0" cy="767.4" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>손목 고리 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <circle cx="292.3" cy="767.4" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>손목 고리 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
-<rect x="182.3" y="861.2" width="77.4" height="16.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 뒤 받침 (소4 PCB) (frame-s4-pcb)</title></rect>
-<circle cx="190.5" cy="869.3" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>벌리기 모터 받침 끝 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<circle cx="251.6" cy="869.3" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>벌리기 모터 받침 끝 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<rect x="182.3" y="861.2" width="77.4" height="16.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 뒤 받침 (소4 PCB) (frame-s4-pcb)</title></rect>
+<circle cx="190.5" cy="869.3" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>펼치기 모터 받침 끝 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="251.6" cy="869.3" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>펼치기 모터 받침 끝 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <polygon points="134.5,709.3 129.3,712.2 124.2,709.3 124.2,703.4 129.3,700.4 134.5,703.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>손목 옆판 받침 왼 바닥 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="134.5,750.0 129.3,753.0 124.2,750.0 124.2,744.1 129.3,741.2 134.5,744.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>손목 옆판 받침 왼 바닥 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="317.8,709.3 312.7,712.2 307.6,709.3 307.6,703.4 312.7,700.4 317.8,703.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>손목 옆판 받침 오른 바닥 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -1414,19 +1414,19 @@
 <rect x="321.3" y="441.5" width="16.3" height="61.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 서보 허브 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
 <rect x="320.4" y="464.5" width="24.0" height="15.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>중지 · 검지 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <rect x="155.4" y="576.0" width="3.3" height="16.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 · 새끼 모터 뒤 기둥 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
-<rect x="182.3" y="738.9" width="16.3" height="158.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 받침 막대 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
-<rect x="243.4" y="738.9" width="16.3" height="158.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 모터 받침 막대 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
+<rect x="182.3" y="738.9" width="16.3" height="158.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 받침 막대 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
+<rect x="243.4" y="738.9" width="16.3" height="158.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 모터 받침 막대 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="263.8" y="759.3" width="57.0" height="16.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>손목 고리 끼움 막대 (소3 PCB) (frame-s3-pcb)</title></rect>
-<circle cx="190.5" cy="747.1" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>벌리기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<circle cx="190.5" cy="767.4" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>벌리기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<circle cx="251.6" cy="747.1" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>벌리기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<circle cx="251.6" cy="767.4" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>벌리기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="190.5" cy="747.1" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>펼치기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="190.5" cy="767.4" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>펼치기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="251.6" cy="747.1" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>펼치기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="251.6" cy="767.4" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>펼치기 모터 받침 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="129.3" cy="706.3" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>손목 옆판 받침 왼 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="129.3" cy="747.1" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>손목 옆판 받침 왼 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="312.7" cy="706.3" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>손목 옆판 받침 오른 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="312.7" cy="747.1" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>손목 옆판 받침 오른 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<polygon points="216.0,872.3 210.8,875.2 205.7,872.3 205.7,866.4 210.8,863.4 216.0,866.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>벌리기 모터 뒤 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
-<polygon points="236.3,872.3 231.2,875.2 226.1,872.3 226.1,866.4 231.2,863.4 236.3,866.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>벌리기 모터 뒤 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="216.0,872.3 210.8,875.2 205.7,872.3 205.7,866.4 210.8,863.4 216.0,866.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>펼치기 모터 뒤 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="236.3,872.3 231.2,875.2 226.1,872.3 226.1,866.4 231.2,863.4 236.3,866.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>펼치기 모터 뒤 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="317.8,607.4 312.7,610.4 307.6,607.4 307.6,601.5 312.7,598.6 317.8,601.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>중지 · 검지 묶음 축 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="358.6,607.4 353.4,610.4 348.3,607.4 348.3,601.5 353.4,598.6 358.6,601.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>중지 · 검지 묶음 축 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="134.5,607.4 129.3,610.4 124.2,607.4 124.2,601.5 129.3,598.6 134.5,601.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>약지 · 새끼 묶음 축 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
@@ -1436,36 +1436,36 @@
 <polygon points="340.8,515.5 344.1,515.5 344.1,593.1 340.8,593.1" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 미는 막대 (소7 48mm PCB) (frame-s5-pcb)</title></polygon>
 <rect x="243.4" y="596.3" width="118.2" height="36.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 묶음 축 아래 판 (중6 PCB) (frame-m6-pcb)</title></rect>
 <rect x="80.5" y="596.3" width="118.2" height="36.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 · 새끼 묶음 축 아래 판 (중6 PCB) (frame-m6-pcb)</title></rect>
-<polygon points="216.0,770.4 210.8,773.4 205.7,770.4 205.7,764.5 210.8,761.5 216.0,764.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>벌리기 모터 앞 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
-<polygon points="236.3,770.4 231.2,773.4 226.1,770.4 226.1,764.5 231.2,761.5 236.3,764.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>벌리기 모터 앞 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="216.0,770.4 210.8,773.4 205.7,770.4 205.7,764.5 210.8,761.5 216.0,764.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>펼치기 모터 앞 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="236.3,770.4 231.2,773.4 226.1,770.4 226.1,764.5 231.2,761.5 236.3,764.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>펼치기 모터 앞 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
 <rect x="320.4" y="447.3" width="23.4" height="12.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>중지 · 검지 서보 허브 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="327.8" y="447.8" width="4.9" height="11.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>중지 · 검지 서보 허브 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="274.4" y="536.9" width="23.4" height="12.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>중지 · 검지 서보 귀 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="281.7" y="537.4" width="4.9" height="11.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>중지 · 검지 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="274.4" y="435.1" width="23.4" height="12.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>중지 · 검지 서보 귀 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
 <rect x="281.7" y="435.6" width="4.9" height="11.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>중지 · 검지 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
-<circle cx="221.0" cy="798.0" r="7.5" fill="none" stroke="#1d2230" stroke-width="0.7"><title>벌리기 크랭크 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></circle>
-<circle cx="221.0" cy="798.0" r="30.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 크랭크 원판 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></circle>
+<circle cx="221.0" cy="798.0" r="7.5" fill="none" stroke="#1d2230" stroke-width="0.7"><title>펼치기 크랭크 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></circle>
+<circle cx="221.0" cy="798.0" r="30.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 크랭크 원판 (휠가이드 Ø30) (wheel-guide-30-nylon)</title></circle>
 <rect x="286.6" y="535.2" width="3.3" height="36.7" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 서보 뒤 기둥 (중6 PCB) (frame-m6-pcb)</title></rect>
-<circle cx="221.0" cy="777.6" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>벌리기 크랭크 핀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
-<circle cx="221.0" cy="777.6" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 크랭크 핀 (서포트 5) (support-spacer)</title></circle>
+<circle cx="221.0" cy="777.6" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>펼치기 크랭크 핀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="221.0" cy="777.6" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 크랭크 핀 (서포트 5) (support-spacer)</title></circle>
 <rect x="331.6" y="575.0" width="16.3" height="13.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 첫 마디 꼬리 (후크 S35) (s-hook-35)</title></rect>
 <rect x="94.1" y="575.0" width="16.3" height="13.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 · 새끼 첫 마디 꼬리 (후크 S35) (s-hook-35)</title></rect>
-<polygon points="104.9,745.7 110.2,730.4 241.0,776.0 235.7,791.4" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 막대 왼 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
-<polygon points="138.5,750.0 133.4,753.0 128.3,750.0 128.3,744.1 133.4,741.2 138.5,744.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>벌리기 막대 끝 축 왼 고정 (M3 너트) (nut-m3)</title></polygon>
-<polygon points="201.0,776.0 331.8,730.4 337.2,745.7 206.4,791.4" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 막대 오른 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
-<circle cx="133.4" cy="747.1" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>벌리기 막대 끝 축 왼 (볼트 M3×10) (bolt-m3x10)</title></circle>
+<polygon points="104.9,745.7 110.2,730.4 241.0,776.0 235.7,791.4" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 막대 왼 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
+<polygon points="138.5,750.0 133.4,753.0 128.3,750.0 128.3,744.1 133.4,741.2 138.5,744.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>펼치기 막대 끝 축 왼 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="201.0,776.0 331.8,730.4 337.2,745.7 206.4,791.4" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 막대 오른 (소7 68mm PCB) (frame-s7-pcb)</title></polygon>
+<circle cx="133.4" cy="747.1" r="6.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>펼치기 막대 끝 축 왼 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <circle cx="312.7" cy="604.5" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 묶음 축 기둥 (서포트 35) (support-spacer)</title></circle>
 <circle cx="353.4" cy="604.5" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 묶음 축 기둥 (서포트 35) (support-spacer)</title></circle>
 <circle cx="129.3" cy="604.5" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 · 새끼 묶음 축 기둥 (서포트 35) (support-spacer)</title></circle>
 <circle cx="88.6" cy="604.5" r="6.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 · 새끼 묶음 축 기둥 (서포트 35) (support-spacer)</title></circle>
-<circle cx="308.6" cy="747.1" r="6.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>벌리기 막대 끝 오른 (후크 S35) (s-hook-35)</title></circle>
+<circle cx="308.6" cy="747.1" r="6.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>펼치기 막대 끝 오른 (후크 S35) (s-hook-35)</title></circle>
 <rect x="164.6" y="439.2" width="16.3" height="13.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>약지 안쪽 막대 끝 (후크 S35) (s-hook-35)</title></rect>
 <rect x="110.4" y="439.2" width="16.3" height="13.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>새끼 안쪽 막대 끝 (후크 S35) (s-hook-35)</title></rect>
 <rect x="261.2" y="439.2" width="16.3" height="13.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 안쪽 막대 끝 (후크 S35) (s-hook-35)</title></rect>
 <rect x="315.3" y="439.2" width="16.3" height="13.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>검지 안쪽 막대 끝 (후크 S35) (s-hook-35)</title></rect>
-<polygon points="138.5,750.0 133.4,753.0 128.3,750.0 128.3,744.1 133.4,741.2 138.5,744.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>벌리기 막대 끝 축 왼 (M3 너트) (nut-m3)</title></polygon>
-<polygon points="226.7,780.9 221.0,784.2 215.4,780.9 215.4,774.4 221.0,771.1 226.7,774.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>벌리기 크랭크 핀 (S 너트) (s-nut-blue)</title></polygon>
+<polygon points="138.5,750.0 133.4,753.0 128.3,750.0 128.3,744.1 133.4,741.2 138.5,744.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>펼치기 막대 끝 축 왼 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="226.7,780.9 221.0,784.2 215.4,780.9 215.4,774.4 221.0,771.1 226.7,774.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>펼치기 크랭크 핀 (S 너트) (s-nut-blue)</title></polygon>
 <rect x="274.2" y="516.4" width="16.3" height="13.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 뿌리 축 (후크 S35) (s-hook-35)</title></rect>
 <rect x="328.4" y="516.4" width="16.3" height="13.2" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>검지 뿌리 축 (후크 S35) (s-hook-35)</title></rect>
 <rect x="283.4" y="618.3" width="50.9" height="13.0" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>중지 · 검지 고정 판 기둥 (서포트 25) (support-spacer)</title></rect>

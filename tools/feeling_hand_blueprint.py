@@ -1,4 +1,4 @@
-# 느끼는 로봇 손 설계도면 생성기 (ASSEMBLY_RULES.md 0 · 1~11장)
+# 만능 로봇 손 설계도면 생성기 (ASSEMBLY_RULES.md 0 · 1~11장)
 # 4단계 제작의 2단계(모델링). 1단계 설계서: /mnt/project-files/feeling-hand/1단계_구조설계.md
 #   배우는 것 = 막대 하나로 따라 움직이게 한다: 서보 하나가 몸을 세우면 머리는 저절로 앞을 보고, 윗팔을 들면 팔꿈치가 저절로 굽는다 (난이도 4). DC 모터 4개, 서보 2개, 센서 0개
 #   1단계 설계와 달라진 점은 BLUEPRINT.md 1장.
@@ -53,7 +53,7 @@ NAMES = {
     'nut-m3': 'M3 너트',
 }
 
-ROBOT_NAME = '느끼는 로봇 손'
+ROBOT_NAME = '만능 로봇 손'
 MIRROR_SHEETS = set()
 LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'blueprint_lib.py')
 P = []
@@ -369,7 +369,7 @@ class Pair:
         n, sh, g = f'{s.f} · {s.d}', s.sheet, s.g('ground'); P0 = K['SPREAD']['P']
         for u in (20, 30): s.post(f'{n} 이음 기둥', 'ph1', (u, 10), s.x(5, s.f), 25, 1.6, 1.6)
         for p in ((-50, 0), (-70, 0), (-60, 10)) if s.key == 'A' else ((-60, 10), (-70, 10)): s.post(f'{n} 고정 판 기둥', 'ground', p, s.x(1, s.f), 25, 3.2, 1.6)
-        s.flat('frame-mid-pcb', f'{n} 꼬리 판 (중프레임 PCB)', 'ground', (-85, 5), -1, s.f, note='뒤쪽 끝을 벌리기 막대가 당김')
+        s.flat('frame-mid-pcb', f'{n} 꼬리 판 (중프레임 PCB)', 'ground', (-85, 5), -1, s.f, note='뒤쪽 끝을 펼치기 막대가 당김')
         corner(sh, f'{n} 꼬리 고리', V(s.x(0, s.f), -4, -110), RT, UP, [], [N, F], exp=(10, -14, 10), group=g)
         panel(sh, 'frame-m6-pcb', f'{n} 묶음 축 위 판 (중6 PCB)', V(P0[1], 14, -45), RT, UP, exp=(0, 26, 0), group=g, note='손바닥 판과 후크로 이어져 좌우로 돎')
         panel(sh, 'frame-m6-pcb', f'{n} 묶음 축 아래 판 (중6 PCB)', V(P0[1], -21, -45), RT, DN, exp=(0, -26, 0), group=g, note='손바닥 판과 후크로 이어져 좌우로 돎')
@@ -451,28 +451,28 @@ for i in (0, 1): panel(S3, 'frame-s3-pcb', '지렛대 누름 판 (소3 PCB)', PL
 for x in (4, 14): fasten_bolt(S3, PL.at(80, 14 + 2 * T, LX + T + x), PL.v, 4.2, '지렛대 누름 판 체결', group='palm')
 
 # ═══════════════════════════════════════════════════════════════════════
-# ── 04 손가락 벌리기
+# ── 04 손가락 펼치기
 # ═══════════════════════════════════════════════════════════════════════
 S4 = '04'
 n0 = len(P); CU_ = K['SPREAD']['C'][0]; ER = PBB - 10     # 모터 귀 앞면
 for x in (-5, 5):
-    add_spacer(S4, V(x, PBB, CU_ + 15), DN, 10, '벌리기 모터 앞 기둥', nut_face=V(x, PB0, CU_ + 15), exp=(0, -10, 0)); fasten_bolt(S4, V(x, ER - 2, CU_ + 15), DN, 2.0, '벌리기 모터 앞 귀 체결', nut=False)
-    add_spacer(S4, V(x, PBB - 2 * T, CU_ - 35), DN, 7, '벌리기 모터 뒤 기둥', nut_face=V(x, PBB - T, CU_ - 35), exp=(0, -10, 20)); fasten_bolt(S4, V(x, ER - 2, CU_ - 35), DN, 2.0, '벌리기 모터 뒤 귀 체결', nut=False)
-    panel(S4, 'frame-s8-pcb', '벌리기 모터 받침 막대 (소7 78mm PCB)', V(3 * x, PBB - T, -145), FR, UP, exp=(x, -6, 16))
-    for u in (-110, -120): fasten_bolt(S4, V(3 * x, PB0, u), UP, 3.2, '벌리기 모터 받침 체결')
-    fasten_bolt(S4, V(3 * x, PBB, CU_ - 35), UP, 3.2, '벌리기 모터 받침 끝 체결')
-panel(S4, 'frame-s4-pcb', '벌리기 모터 뒤 받침 (소4 PCB)', V(0, PBB - 2 * T, CU_ - 35), RT, UP, exp=(0, -10, 24))
-dc130(S4, '벌리기 모터 M2', None, V(0, ER, CU_), UP, BK, 'spreadCrank', (0, -44, 20))
+    add_spacer(S4, V(x, PBB, CU_ + 15), DN, 10, '펼치기 모터 앞 기둥', nut_face=V(x, PB0, CU_ + 15), exp=(0, -10, 0)); fasten_bolt(S4, V(x, ER - 2, CU_ + 15), DN, 2.0, '펼치기 모터 앞 귀 체결', nut=False)
+    add_spacer(S4, V(x, PBB - 2 * T, CU_ - 35), DN, 7, '펼치기 모터 뒤 기둥', nut_face=V(x, PBB - T, CU_ - 35), exp=(0, -10, 20)); fasten_bolt(S4, V(x, ER - 2, CU_ - 35), DN, 2.0, '펼치기 모터 뒤 귀 체결', nut=False)
+    panel(S4, 'frame-s8-pcb', '펼치기 모터 받침 막대 (소7 78mm PCB)', V(3 * x, PBB - T, -145), FR, UP, exp=(x, -6, 16))
+    for u in (-110, -120): fasten_bolt(S4, V(3 * x, PB0, u), UP, 3.2, '펼치기 모터 받침 체결')
+    fasten_bolt(S4, V(3 * x, PBB, CU_ - 35), UP, 3.2, '펼치기 모터 받침 끝 체결')
+panel(S4, 'frame-s4-pcb', '펼치기 모터 뒤 받침 (소4 PCB)', V(0, PBB - 2 * T, CU_ - 35), RT, UP, exp=(0, -10, 24))
+dc130(S4, '펼치기 모터 M2', None, V(0, ER, CU_), UP, BK, 'spreadCrank', (0, -44, 20))
 mark(n0, group='hand')
 SK = GU('spreadCrank'); FC = ER + 21.2
-disc30(S4, '벌리기 크랭크 원판', SK.at(0, 0, FC), UP, SK.u, SK.n, (0, 8, 30)); fasten_tapping(S4, SK.at(0, 0, FC), UP, '벌리기 크랭크 축 고정', group=SK.n)
-add_spacer(S4, SK.at(10, 0, FC + 5), DN, 5, '벌리기 크랭크 핀', exp=(0, 14, 30), group=SK.n, note='막대 두 개가 함께 걸림'); fasten_bolt(S4, SK.at(10, 0, FC - 3), DN, 3.0, '벌리기 크랭크 핀 체결', nut=False, group=SK.n)
-snut(S4, '벌리기 크랭크 핀', SK.at(10, 0, -4), UP, group=SK.n)
+disc30(S4, '펼치기 크랭크 원판', SK.at(0, 0, FC), UP, SK.u, SK.n, (0, 8, 30)); fasten_tapping(S4, SK.at(0, 0, FC), UP, '펼치기 크랭크 축 고정', group=SK.n)
+add_spacer(S4, SK.at(10, 0, FC + 5), DN, 5, '펼치기 크랭크 핀', exp=(0, 14, 30), group=SK.n, note='막대 두 개가 함께 걸림'); fasten_bolt(S4, SK.at(10, 0, FC - 3), DN, 3.0, '펼치기 크랭크 핀 체결', nut=False, group=SK.n)
+snut(S4, '펼치기 크랭크 핀', SK.at(10, 0, -4), UP, group=SK.n)
 for k, sd, v in (('A', '오른', -5.6), ('B', '왼', -8.0)):
-    g = GU(f'spread{k}'); panel(S4, 'frame-s7-pcb', f'벌리기 막대 {sd} (소7 68mm PCB)', g.at(25, 0, v), g.u, UP, exp=(0, 16, 30), group=g.n)
-hook(S4, '벌리기 막대 끝 오른', V(43, -5.6, -110), DN, group='pairA')
-fasten_bolt(S4, V(-43, -8, -110), DN, 5.6, '벌리기 막대 끝 축 왼', bolt_id=M10, group='pairB')
-P.append(dict(P[-1])); P[-1].update(name='벌리기 막대 끝 축 왼 고정 (M3 너트)', c=V(-43, -5.2, -110), origin=V(-43, -4, -110), note='막대와 고리 사이. 고리에 꽉 조여 막대는 헐겁게 돎')
+    g = GU(f'spread{k}'); panel(S4, 'frame-s7-pcb', f'펼치기 막대 {sd} (소7 68mm PCB)', g.at(25, 0, v), g.u, UP, exp=(0, 16, 30), group=g.n)
+hook(S4, '펼치기 막대 끝 오른', V(43, -5.6, -110), DN, group='pairA')
+fasten_bolt(S4, V(-43, -8, -110), DN, 5.6, '펼치기 막대 끝 축 왼', bolt_id=M10, group='pairB')
+P.append(dict(P[-1])); P[-1].update(name='펼치기 막대 끝 축 왼 고정 (M3 너트)', c=V(-43, -5.2, -110), origin=V(-43, -4, -110), note='막대와 고리 사이. 고리에 꽉 조여 막대는 헐겁게 돎')
 
 # ═══════════════════════════════════════════════════════════════════════
 # ── 05 엄지
@@ -574,17 +574,17 @@ add(S8, 'bt-module', '블루투스 (블루투스 모듈)', V(-45, FL + 9.75, -14
 for x in (-55, -35): add_spacer(S8, V(x, FL, -135), UP, 5, '블루투스 기둥', nut_face=V(x, BT, -135), exp=(0, 8, 14)); fasten_bolt(S8, V(x, FL + 6.6, -135), UP, 1.6, '블루투스 체결', nut=False)
 
 # ═══════════════════════════════════════════════════════════════════════
-# ── 09 쥐어 볼 롤러 두 개 (진짜 부품으로 만듦. 하나씩 올려놓음)
+# ── 09 잡을 롤러 두 개 (진짜 부품으로 만듦. 하나씩 올려놓음)
 # ═══════════════════════════════════════════════════════════════════════
 S9 = '09'
 _n = len(P); RG = G('roller')
 RX = [-54.3, -26.3, 1.7, 29.7, 57.7]      # 가운데 원판이 지렛대의 볼트 사이에 얹힘
-for kind, r0 in (('thick', '굵은'), ('thin', '가는')):
+for kind, r0 in (('thick', '큰'), ('thin', '작은')):
     m = len(P); Y = kind == 'thick'
     for i, x in enumerate(RX):
         o = RG.at(0, 0, x + 1.5)
-        if Y: add(S9, 'wheel-guide-40-yellow', f'{r0} 롤러 원판 (휠가이드 40 노랑)', RG.at(0, 0, x), (3, 40.6, 40.6), YELLOW, 'disc', '도는 물건이 아니라 쥐어 볼 물건', axis=0, origin=RG.at(0, 0, x + 1.2), xdir=FR, up=LT, exp=(x * .3, 40, 0), h='서포트와 볼트로 이음')
-        else: add(S9, 'wheel-guide-30-nylon', f'{r0} 롤러 원판 (휠가이드 Ø30)', RG.at(0, 0, x), (3, 30, 30), BLACK, 'disc', '쥐어 볼 물건', axis=0, origin=RG.at(0, 0, x + 1.2), xdir=FR, up=LT, exp=(x * .3, 40, 0), h='서포트와 볼트로 이음')
+        if Y: add(S9, 'wheel-guide-40-yellow', f'{r0} 롤러 원판 (휠가이드 40 노랑)', RG.at(0, 0, x), (3, 40.6, 40.6), YELLOW, 'disc', '도는 물건이 아니라 잡을 물건', axis=0, origin=RG.at(0, 0, x + 1.2), xdir=FR, up=LT, exp=(x * .3, 40, 0), h='서포트와 볼트로 이음')
+        else: add(S9, 'wheel-guide-30-nylon', f'{r0} 롤러 원판 (휠가이드 Ø30)', RG.at(0, 0, x), (3, 30, 30), BLACK, 'disc', '잡을 물건', axis=0, origin=RG.at(0, 0, x + 1.2), xdir=FR, up=LT, exp=(x * .3, 40, 0), h='서포트와 볼트로 이음')
         if i < 4:
             for q in (-10, 10): add_spacer(S9, RG.at(q, 0, x + 1.5), RT, 25, f'{r0} 롤러 기둥', nut_face=RG.at(q, 0, x - 1.5) if i == 0 else None, exp=(x * .3 + 6, 40, 0))
     for q in (-10, 10): fasten_bolt(S9, RG.at(q, 0, RX[-1] + 1.5), RT, 3.0, f'{r0} 롤러 체결', nut=False)
@@ -649,7 +649,7 @@ T_THUMB = max(drive(_link('Array.from({length: 61}, (_, i) => L.poses({thumb: 80
 RINGA = _link('Array.from({length: 73}, (_, i) => L.ring(i * 5).a)'); IDXA = _link('Array.from({length: 57}, (_, i) => L.index(206 + i).a)'); SPRA = _link('Array.from({length: 37}, (_, i) => L.spread(i * 5).A.a)')
 PRESS = 0.160 * 9.0      # 엄지 센서를 누르는 힘 160 g × 엄지 길이 9 cm
 PALM_G = 160 * 10 / 80      # 지렛대 끝에서 센서를 누르는 데 드는 무게 (g)
-POSE = OrderedDict((n, cg(q, ro)) for n, q, ro in (('손 수평, 편 손', _link('L.poses()'), False), ('손 내림, 굵은 롤러', WR[0], True), ('손목 가운데, 굵은 롤러', WR[18], True), ('손목 들기, 굵은 롤러', WR[36], True)))
+POSE = OrderedDict((n, cg(q, ro)) for n, q, ro in (('손 수평, 편 손', _link('L.poses()'), False), ('손 내림, 큰 롤러', WR[0], True), ('손목 가운데, 큰 롤러', WR[18], True), ('손목 들기, 큰 롤러', WR[36], True)))
 TILT = [min(v) for v in zip(*(tilt(c) for c in POSE.values()))]
 
 SHEET_INFO = OrderedDict([
@@ -657,7 +657,7 @@ SHEET_INFO = OrderedDict([
     ('01', ('검지 · 중지 (서보 1)', S1)),
     ('02', ('약지 · 새끼 (모터 1)', S2)),
     ('03', ('손바닥과 지렛대', S3)),
-    ('04', ('손가락 벌리기 (모터 2)', S4)),
+    ('04', ('손가락 펼치기 (모터 2)', S4)),
     ('05', ('엄지 (서보 2)', S5)),
     ('06', ('손목 (모터 3 · 4)', S6)),
     ('07', ('받침과 탑', S7)),
@@ -668,10 +668,10 @@ SHEET_INFO = OrderedDict([
 
 HD = K['HOLD']
 WIRING = [
-    ('OUT1', '검지 · 중지 서보 (Digital)', 'servo-digital', f"206 (폄) ~ {HD['index']} (쥠) ~ 262° (꽉)"),
-    ('OUT2', '엄지 서보 (Digital)', 'servo-digital', f"첫 마디 80 (폄) ~ {K['THUMB']['min']}°. 엄지 센서가 눌리면 멈춤 (굵은 롤러 {HD['thick']:.0f}°, 가는 롤러 {HD['thin']:.0f}°)"),
+    ('OUT1', '검지 · 중지 서보 (Digital)', 'servo-digital', f"206 (폄) ~ {HD['index']} (잡음) ~ 262° (꽉)"),
+    ('OUT2', '엄지 서보 (Digital)', 'servo-digital', f"첫 마디 80 (폄) ~ {K['THUMB']['min']}°. 엄지 센서가 눌리면 멈춤 (큰 롤러 {HD['thick']:.0f}°, 작은 롤러 {HD['thin']:.0f}°)"),
     ('M1', '약지 · 새끼 모터 (DC 130)', 'dc-motor-130-rs', '크랭크 한 바퀴에 한 번 굽혔다 폄. 가장 굽은 자리에서 버팀'),
-    ('M2', '벌리기 모터 (DC 130)', 'dc-motor-130-rs', '크랭크 반 바퀴에 모음 ↔ 벌림. 쥐기 전에는 모음'),
+    ('M2', '펼치기 모터 (DC 130)', 'dc-motor-130-rs', '크랭크 반 바퀴에 모음 ↔ 펼침. 잡기 전에는 모음'),
     ('M3', '손목 모터 왼 (DC 130)', 'dc-motor-130-rs', 'M4와 마주 보므로 배선을 서로 반대로'),
     ('M4', '손목 모터 오른 (DC 130)', 'dc-motor-130-rs', '크랭크 반 바퀴에 내림 ↔ 듦'),
     ('IN1', '손바닥 접촉 센서', 'sensor-touch', f'지렛대 끝에 {PALM_G:.0f} g이 놓이면 눌림'),
@@ -681,18 +681,18 @@ WIRING = [
 ]
 
 CHANGES = [
-    ('높이', '손목 축 y 150', f"손목 축 y {LIFT + K['WRIST']['W'][1]:.0f}, 손가락 뿌리 y {LIFT:.0f}. 벌리기 모터가 크랭크 위로 지나갈 높이"),
+    ('높이', '손목 축 y 150', f"손목 축 y {LIFT + K['WRIST']['W'][1]:.0f}, 손가락 뿌리 y {LIFT:.0f}. 펼치기 모터가 크랭크 위로 지나갈 높이"),
     ('손가락 묶음 축', 'x ±30', f"x ±{K['SPREAD']['P'][1]}. 가운데에 엄지와 지렛대가 들어감"),
-    ('검지 · 중지 쥐는 각', '서보 242° (첫 마디 53°)', f"서보 {HD['index']}° (첫 마디 {IDXA[HD['index'] - 206]:.0f}°). 바깥 판이 넓어 롤러가 더 높이 얹힘"),
-    ('약지 · 새끼 크랭크', '모터 축 (5, −45), 16 ~ 55°', f"모터 축 ({K['RING']['V'][0]}, {K['RING']['V'][1]}), {min(RINGA):.0f} ~ {max(RINGA):.0f}°. 가장 굽은 자리가 검지 · 중지의 쥐는 각과 같음"),
+    ('검지 · 중지 잡는 각', '서보 242° (첫 마디 53°)', f"서보 {HD['index']}° (첫 마디 {IDXA[HD['index'] - 206]:.0f}°). 바깥 판이 넓어 롤러가 더 높이 얹힘"),
+    ('약지 · 새끼 크랭크', '모터 축 (5, −45), 16 ~ 55°', f"모터 축 ({K['RING']['V'][0]}, {K['RING']['V'][1]}), {min(RINGA):.0f} ~ {max(RINGA):.0f}°. 가장 굽은 자리가 검지 · 중지의 잡는 각과 같음"),
     ('새끼 고정 판', '한 장', '앞 옵션 PCB와 뒤 소4를 띠로 이음. 크랭크가 도는 동안 꼬리의 후크가 그 사이로 지나감'),
     ('엄지', '축 (−75, 25), 첫 마디 60, 막대 50', f"축 ({K['THUMB']['G'][0]}, {K['THUMB']['G'][1]}), 첫 마디 {K['THUMB']['arm']}, 막대 {K['THUMB']['rod']}, 막대 축 ({K['THUMB']['C'][0]}, {K['THUMB']['C'][1]}). 80 ~ {K['THUMB']['min']}°"),
-    ('엄지가 닿는 각', '굵은 31°, 가는 34° (굽힌 각)', f"첫 마디 각 굵은 {HD['thick']:.0f}°, 가는 {HD['thin']:.0f}° (작을수록 더 굽힘). 두 롤러의 차이가 10°로 커져 실험이 잘 보임"),
+    ('엄지가 닿는 각', '큰 31°, 작은 34° (굽힌 각)', f"첫 마디 각 큰 {HD['thick']:.0f}°, 작은 {HD['thin']:.0f}° (작을수록 더 굽힘). 두 롤러의 차이가 10°로 커져 실험이 잘 보임"),
     ('손바닥 지렛대', '소7 78mm, 물건 자리 65 : 센서 15', '소12, 물건 자리 80 : 센서 10. 끝에 누름 판을 달아 롤러 가운데 원판이 얹힘'),
-    ('벌리기', '크랭크 (−110, 0), 핀 2개, 막대 30', f"크랭크 ({K['SPREAD']['C'][0]}, 0), 핀 1개에 막대 45 두 개를 두 층으로. 0 ~ {max(SPRA):.0f}°"),
+    ('펼치기', '크랭크 (−110, 0), 핀 2개, 막대 30', f"크랭크 ({K['SPREAD']['C'][0]}, 0), 핀 1개에 막대 45 두 개를 두 층으로. 0 ~ {max(SPRA):.0f}°"),
     ('손목', '막대 70, −6 ~ 50°', f"막대 {K['WRIST']['rod']}, {min(WA):.0f} ~ {max(WA):.0f}°. 두 모터가 한 핀을 함께 돌림"),
     ('받침', '메인 PCB 4장 (156 × 236)', '빅 메인 PCB 2장 (158 × 238). 발 8개'),
-    ('굵은 · 가는 롤러', '원판 4개씩', '원판 5개씩. 가운데 원판이 엄지와 지렛대에 닿음'),
+    ('큰 · 작은 롤러', '원판 4개씩', '원판 5개씩. 가운데 원판이 엄지와 지렛대에 닿음'),
 ]
 
 spacers = Counter(int(p['length']) for p in P if p['id'] == 'support-spacer')
@@ -712,8 +712,8 @@ RULES = [
     ('3.2 경첩', '0개', bom['hinge-3x3'] == 0),
     ('5.2 관절', f"후크 {bom['s-hook-35']}개 (하나에 판 2장씩), 핀 축 {bom['s-nut-blue'] + 2}개", True),
     ('7.1 센서', '접촉 2개: 손바닥에 물건이 놓였는지, 엄지가 물건에 닿았는지', bom['sensor-touch'] == 2),
-    ('10.7 움직임', '다섯 가지 움직임의 전 범위와 롤러 두 개 쥐기: check-overlap --sweep', True),
-    ('손목 모터에 드는 힘', f'하나에 가장 클 때 {T_WRIST:.2f} kg·cm (굵은 롤러를 들고, 마찰 빼고)', T_WRIST < 0.6),
+    ('10.7 움직임', '다섯 가지 움직임의 전 범위와 롤러 두 개 잡기: check-overlap --sweep', True),
+    ('손목 모터에 드는 힘', f'하나에 가장 클 때 {T_WRIST:.2f} kg·cm (큰 롤러를 들고, 마찰 빼고)', T_WRIST < 0.6),
     ('서보에 드는 힘', f'검지 · 중지 {T_IDX:.2f}, 엄지 {T_THUMB:.2f} + 센서 누르기 {PRESS:.1f} kg·cm (서보 4, 마찰 빼고)', T_THUMB + PRESS < 2.5),
     ('약지 · 새끼 모터', f'{T_RING:.2f} kg·cm (마찰 빼고)', T_RING < 0.5),
     ('넘어짐', f'모든 자세에서 앞 {TILT[0]:.0f}° 뒤 {TILT[1]:.0f}° 옆 {TILT[2]:.0f}°까지 버팀', min(TILT) >= 15),
@@ -728,14 +728,14 @@ for no, (title, grp) in SHEET_INFO.items():
     STEPS.append((no, title.split(' (')[0], f'구조 부품 {sum(1 for p in sp if not p.get("fastener"))}개를 놓고 구멍마다 볼트 · 너트', dict(Counter(p['id'] for p in sp if p.get('fastener')))))
 
 OVERALL_NOTES = [
-    f'느끼는 로봇 손 · 뼈대 부품 {frame_count} (전자 포함 {struct_count}) + 체결 {fastener_count} = {len(P)}개',
+    f'만능 로봇 손 · 뼈대 부품 {frame_count} (전자 포함 {struct_count}) + 체결 {fastener_count} = {len(P)}개',
     f'약 {TOTAL_G:.0f} g · CG ({CG_X:+.1f}, {CG_Y:.1f}, {CG_Z:+.1f})',
-    '서보 2개와 모터 4개로 손가락 두 묶음, 엄지, 벌리기, 손목이 따로 움직임. 접촉 센서 2개',
+    '서보 2개와 모터 4개로 손가락 두 묶음, 엄지, 펼치기, 손목이 따로 움직임. 접촉 센서 2개',
 ]
 
 def make_motion():
     sv = Svg(1300, 1000)
-    title_block(sv, '09', '움직임 · 롤러 · 실험', '느끼면 멈춘다')
+    title_block(sv, '09', '움직임 · 롤러 · 실험', '닿으면 멈춘다')
     def graph(x, y, w, h, vals, col, cap, unit):
         lo, hi = min(vals), max(vals); r = (hi - lo) or 1
         sv.text(x, y - 8, cap, 11.5, '#1d2230', 700)
@@ -745,19 +745,19 @@ def make_motion():
         sv.text(x + w + 8, y + 14, f'{hi:.0f}{unit}', 9.8); sv.text(x + w + 8, y + h - 4, f'{lo:.0f}{unit}', 9.8)
     sv.text(40, 92, '① 모터가 도는 동안', 12.2, '#1d2230', 700)
     graph(40, 130, 520, 110, IDXA, '#2f6fd6', '검지 · 중지 첫 마디 (서보 206 ~ 262°)', '°')
-    graph(40, 280, 520, 110, RINGA, '#8a4fc7', '약지 · 새끼 첫 마디 (크랭크 한 바퀴): 꼭대기가 평평해 조금 지나쳐도 그대로 쥔다', '°')
-    graph(40, 430, 520, 110, SPRA, '#2fae67', '벌리기 (크랭크 반 바퀴, 한쪽)', '°')
+    graph(40, 280, 520, 110, RINGA, '#8a4fc7', '약지 · 새끼 첫 마디 (크랭크 한 바퀴): 꼭대기가 평평해 조금 지나쳐도 그대로 잡는다', '°')
+    graph(40, 430, 520, 110, SPRA, '#2fae67', '펼치기 (크랭크 반 바퀴, 한쪽)', '°')
     graph(40, 580, 520, 110, WA, '#d9542b', '손목 (크랭크 반 바퀴)', '°')
     graph(40, 730, 520, 110, [v * 100 for v in T_WR], '#c0397b', '손목 모터 하나에 드는 힘 (×0.01 kg·cm)', '')
     rb = {k: Counter(p['id'] for p in EXP if p.get('swap') == k) for k in ('thick', 'thin')}
     x, y = 690, 100
     for head, lines in (
-        ('② 느끼며 쥐는 차례', ('손가락을 모으고 편다. 롤러를 올리면 지렛대가 손바닥 센서를 누른다', f"검지 · 중지를 {HD['index']}°까지 굽히고 약지 · 새끼를 반 바퀴 돌린다", '엄지를 천천히 굽힌다. 엄지 센서가 눌리면 바로 멈춘다', '손목을 돌려 들어 올린다')),
-        ('③ 쥐어 볼 롤러 두 개', (f"굵은 롤러: 휠가이드 40 × {rb['thick']['wheel-guide-40-yellow']}, 서포트 25 × {rb['thick']['support-spacer']}, 볼트 3×6 × {rb['thick']['bolt-m3x6']}, 너트 × {rb['thick']['nut-m3']}. {ROLL_G['thick']:.0f} g", f"가는 롤러: 휠가이드 30 × {rb['thin']['wheel-guide-30-nylon']}, 서포트 25 × {rb['thin']['support-spacer']}, 볼트 3×6 × {rb['thin']['bolt-m3x6']}, 너트 × {rb['thin']['nut-m3']}. {ROLL_G['thin']:.0f} g")),
-        ('④ 실험: 엄지 느낌 끄기', (f"엄지를 늘 {HD['thick']:.0f}°까지만 굽히면: 굵은 롤러는 잡고, 가는 롤러는 닿지 않는다", f"늘 {HD['thin']:.0f}°까지 굽히면: 가는 롤러는 잡고, 굵은 롤러에는 {HD['thick'] - HD['thin']:.0f}° 더 눌러 서보가 버틴다", '느낌을 켜면 두 롤러 모두 알맞게 멈춘다')),
+        ('② 센서로 잡는 차례', ('손가락을 모으고 편다. 롤러를 올리면 지렛대가 손바닥 센서를 누른다', f"검지 · 중지를 {HD['index']}°까지 굽히고 약지 · 새끼를 반 바퀴 돌린다", '엄지를 천천히 굽힌다. 엄지 센서가 눌리면 바로 멈춘다', '손목을 돌려 들어 올린다')),
+        ('③ 잡을 롤러 두 개', (f"큰 롤러: 휠가이드 40 × {rb['thick']['wheel-guide-40-yellow']}, 서포트 25 × {rb['thick']['support-spacer']}, 볼트 3×6 × {rb['thick']['bolt-m3x6']}, 너트 × {rb['thick']['nut-m3']}. {ROLL_G['thick']:.0f} g", f"작은 롤러: 휠가이드 30 × {rb['thin']['wheel-guide-30-nylon']}, 서포트 25 × {rb['thin']['support-spacer']}, 볼트 3×6 × {rb['thin']['bolt-m3x6']}, 너트 × {rb['thin']['nut-m3']}. {ROLL_G['thin']:.0f} g")),
+        ('④ 실험: 엄지 센서 끄기', (f"엄지를 늘 {HD['thick']:.0f}°까지만 굽히면: 큰 롤러는 잡고, 작은 롤러는 닿지 않는다", f"늘 {HD['thin']:.0f}°까지 굽히면: 작은 롤러는 잡고, 큰 롤러에는 {HD['thick'] - HD['thin']:.0f}° 더 눌러 서보가 버틴다", '센서를 켜면 두 롤러 모두 알맞게 멈춘다')),
         ('⑤ 손바닥 지렛대', (f'축에서 센서까지 10, 롤러까지 80. 끝에 {PALM_G:.0f} g만 놓여도 센서가 눌린다', '롤러가 손가락에 걸리면 살짝 눌러 준다')),
         ('⑥ 무게중심', tuple(f'{n}: 높이 {c[1]:.0f}, 앞뒤 {c[0]:+.0f} mm. 앞 {tilt(c)[0]:.0f}° · 뒤 {tilt(c)[1]:.0f}°까지 버팀' for n, c in POSE.items())),
-        ('⑦ 꼭 지킬 것', ('손가락을 벌린 채로 쥐지 않는다. 롤러가 비뚤어진다', '손목 모터 두 개는 서로 반대로 배선한다', '손목에 드는 힘은 계산값이다. 실물에서 천천히 확인한다', '후크와 파란 S 너트는 꽉 조이지 않는다')),
+        ('⑦ 꼭 지킬 것', ('손가락을 펼친 채로 잡지 않는다. 롤러가 비뚤어진다', '손목 모터 두 개는 서로 반대로 배선한다', '손목에 드는 힘은 계산값이다. 실물에서 천천히 확인한다', '후크와 파란 S 너트는 꽉 조이지 않는다')),
     ):
         sv.text(x, y, head, 12.2, '#1d2230', 700); y += 23
         for s_ in lines: sv.text(x + 10, y, s_, 10.0); y += 20
@@ -802,7 +802,7 @@ def make_md(all_items):
     a('1단계 설계서(`/mnt/project-files/feeling-hand/1단계_구조설계.md`)를 실제 부품 모양으로 배치한 2단계 결과입니다. [`ASSEMBLY_RULES.md`](../ASSEMBLY_RULES.md) 0 · 1~11장을 따릅니다.')
     a(''); a('다시 만들기: `python3 tools/feeling_hand_blueprint.py` · 검사: `node tools/check-rules.mjs feeling-hand` · `node tools/check-overlap.mjs feeling-hand --sweep`'); a('')
     a('## 1. 1단계 설계에서 바뀐 점'); a('')
-    a('쥐는 차례, 모터와 센서의 수, 실험은 설계와 같습니다. 자리는 손 좌표로 적었습니다 (u = 손가락이 뻗는 앞, v = 손바닥이 보는 위).'); a('')
+    a('잡는 차례, 모터와 센서의 수, 실험은 설계와 같습니다. 자리는 손 좌표로 적었습니다 (u = 손가락이 뻗는 앞, v = 손바닥이 보는 위).'); a('')
     a('| 항목 | 1단계 | 2단계 |'); a('|---|---|---|')
     for k, b, c in CHANGES: a(f'| {k} | {b.split(": ", 1)[-1]} | {c.split(": ", 1)[-1]} |')
     a(''); a('## 2. 개요'); a('')
@@ -810,7 +810,7 @@ def make_md(all_items):
     a(f'| 크기 (조립 자세) | 폭 {W_:.0f} × 높이 {H_:.0f} × 길이 {L_:.0f} mm |')
     a(f'| 무게 · 무게중심 | 약 {TOTAL_G:.0f} g · CG ({CG_X:+.1f}, {CG_Y:.1f}, {CG_Z:+.1f}) mm |')
     a(f'| 드는 힘 (마찰 뺌) | 손목 모터 하나 {T_WRIST:.2f} · 검지와 중지 서보 {T_IDX:.2f} · 엄지 서보 {T_THUMB + PRESS:.1f} · 약지와 새끼 모터 {T_RING:.2f} kg·cm |')
-    a(f'| 롤러 (따로) | 굵은 {ROLL_G["thick"]:.0f} g · 가는 {ROLL_G["thin"]:.0f} g |')
+    a(f'| 롤러 (따로) | 큰 {ROLL_G["thick"]:.0f} g · 작은 {ROLL_G["thin"]:.0f} g |')
     a(f'| 부품 수 | 뼈대 {frame_count} + 전자 {struct_count - frame_count} + 체결 {fastener_count} = **{len(P)}개** ({len(bom)}종) |')
     a(''); a('## 3. 무게중심'); a('')
     a('| 자세 | 높이 | 앞뒤 | 넘어지는 각 (앞 / 뒤 / 옆) |'); a('|---|---|---|---|')
@@ -894,7 +894,7 @@ meta = {
         ('frame-option-pcb', 'frame-option-plastic', 'l-frame-2x1', 'l-frame-2x2', 'frame-s3-pcb', 'frame-s4-pcb', 'frame-s5-pcb', 'frame-s7-pcb', 'frame-s8-pcb', 'frame-s12-pcb', 'frame-mid-pcb', 'frame-m6-pcb', 'frame-m16-pcb', 'frame-main-pcb')]}
 os.makedirs(os.path.join(ROOT, 'src', 'feeling-hand'), exist_ok=True)
 with open(os.path.join(ROOT, 'src', 'feeling-hand', 'assembly.js'), 'w', encoding='utf-8') as f:
-    f.write('// 느끼는 로봇 손 조립 데이터 — tools/feeling_hand_blueprint.py가 자동 생성 (직접 고치지 말 것)\n')
+    f.write('// 만능 로봇 손 조립 데이터 — tools/feeling_hand_blueprint.py가 자동 생성 (직접 고치지 말 것)\n')
     f.write('export const SHEETS = ' + json.dumps({k: v[0] for k, v in SHEET_INFO.items() if v[1]}, ensure_ascii=False) + ';\n')
     f.write('export const BOM = ' + json.dumps(dict(bom), ensure_ascii=False) + ';\n')
     f.write('export const BOM_TOTAL = ' + str(sum(bom.values())) + ';\n')

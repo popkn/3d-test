@@ -6,10 +6,10 @@ import { mergeStatic } from '../assembly/merge.js';
 import ASSEMBLY, { EXPERIMENT, TRACK } from './assembly.js';
 import { FINGER, HOLD, REST, THUMB, gap, index, poses, seat, ROLLER } from './linkage.js';
 
-// 느끼는 로봇 손 조립 (도면: tools/feeling_hand_blueprint.py)
+// 만능 로봇 손 조립 (도면: tools/feeling_hand_blueprint.py)
 // - 부품은 모두 실측 origin · xdir · up으로 놓는다 (assembly.js, 생성기가 만듦). 배치는 손목 수평, 손을 편 자세 기준
 // - 움직이는 묶음의 이름 · 자리 · 붙어 있는 곳은 linkage.js의 poses()가 정한다. 손(hand) 안에 손가락 묶음(pairA 검지 · 중지, pairB 약지 · 새끼)과 엄지가 있고, 그 안에 마디가 있다
-// - 쥐어 볼 롤러 두 개(굵은 · 가는)는 setRoller로 하나씩 보인다 (부품 swap = thick · thin, 진짜 부품으로 만듦). 전선은 만들지 않는다 (규칙 10.8)
+// - 잡을 롤러 두 개(큰 · 작은)는 setRoller로 하나씩 보인다 (부품 swap = thick · thin, 진짜 부품으로 만듦). 전선은 만들지 않는다 (규칙 10.8)
 
 const DEG = Math.PI / 180;
 const TWO_PI = Math.PI * 2;
@@ -177,10 +177,10 @@ export async function buildFeelingHand(loadPart, onProgress, { merge = false } =
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const set = (k, v) => { now[k] = v; place(); return v; };
 
-  const setIndex = (deg) => set('index', clamp(deg, FINGER.open, FINGER.max));      // 검지 · 중지 서보 (°, 206 폄 ~ 225 쥠 ~ 262 꽉)
+  const setIndex = (deg) => set('index', clamp(deg, FINGER.open, FINGER.max));      // 검지 · 중지 서보 (°, 206 폄 ~ 225 잡음 ~ 262 꽉)
   const setRing = (deg) => set('ring', deg);                                        // 약지 · 새끼 크랭크 (°, 0 활짝 폄 ~ 180 굽힘)
   const setThumb = (deg) => set('thumb', clamp(deg, THUMB.min, THUMB.open));        // 엄지 서보 (°, 80 폄 ~ 0 굽힘)
-  const setSpread = (deg) => set('spread', deg);                                    // 벌리기 크랭크 (°, 0 모음 ~ 180 벌림)
+  const setSpread = (deg) => set('spread', deg);                                    // 펼치기 크랭크 (°, 0 모음 ~ 180 펼침)
   const setWrist = (deg) => set('wrist', deg);                                      // 손목 크랭크 (°, 0 내림 ~ 180 듦)
   const shown = (a) => !a.swap || a.swap === now.roller;
   // 롤러 올리기: 'thick' · 'thin' · null. 손바닥 지렛대가 눌린다. 엄지가 닿아 있는지는 get().touching
