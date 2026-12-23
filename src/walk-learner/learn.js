@@ -3,7 +3,7 @@
 import { GRID, ROLL, grip, ground, servo, stand } from './linkage.js';
 
 const N = GRID.n, CUT = 20;                     // 한 칸을 나누어 계산하는 수
-const CG = -16.7, FOOT = 0.6, ROLLING = 0.05;   // 무게중심 (앞뒤 mm), 고무발의 마찰, 굴림대의 저항 (모두 무게에 대한 비율)
+const CG = -14.7, FOOT = 0.6, ROLLING = 0.05;   // 무게중심 (앞뒤 mm), 고무발의 마찰, 굴림대의 저항 (모두 무게에 대한 비율)
 
 /** 거리 센서의 눈금 한 칸 (mm): 굴림대 한 바퀴에 16칸 */
 export const TICK = (Math.PI * 2 * ROLL.r) / 16;
