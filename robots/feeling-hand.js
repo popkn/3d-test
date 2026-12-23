@@ -5,15 +5,15 @@ import { setHighlight } from '../src/assembly/render.js';
 import { detailAdapter, ease, partBounds, V3 } from './lib.js';
 import { loadPart } from 'virtual:parts';
 
-export const meta = { id: 'feeling-hand', name: '느끼는 로봇 손', mods: 8 };
+export const meta = { id: 'feeling-hand', name: '만능 로봇 손', mods: 8 };
 
 const SPEED = { index: 40, ring: 120, thumb: 60, spread: 90, wrist: 60 };     // 서보와 크랭크 빠르기 (°/s)
-const FEEL_SPEED = 18;      // 쥘 때 엄지는 닿는 순간 멈출 수 있게 천천히 굽힌다 (°/s)
-const HALF = 180;           // 크랭크 반 바퀴: 약지와 새끼 굽힘, 벌림, 손목 듦
+const FEEL_SPEED = 18;      // 잡을 때 엄지는 닿는 순간 멈출 수 있게 천천히 굽힌다 (°/s)
+const HALF = 180;           // 크랭크 반 바퀴: 약지와 새끼 굽힘, 펼침, 손목 듦
 const BEND = FINGER.max - FINGER.open, THUMB_BEND = THUMB.open - THUMB.min;     // 검지 서보와 엄지가 움직이는 각 (°)
 const TEST_RATE = 0.2;      // 조립 중 움직임 시험 단계의 재생 속도 (단계/초)
-const ALL_RATE = 0.12;      // 마지막 "쥐고 들기" 시험은 차례가 많아 더 천천히
-// 엄지가 멈추는 때: 센서가 느낄 때, 또는 늘 같은 각
+const ALL_RATE = 0.12;      // 마지막 "잡고 들기" 시험은 차례가 많아 더 천천히
+// 엄지가 멈추는 때: 센서가 눌릴 때, 또는 늘 같은 각
 const STOPS = { feel: null, less: HOLD.thick, more: HOLD.thin };
 
 // 천천히 멈추며 목표로 간다
@@ -41,7 +41,7 @@ export async function makeAdapter(ctx) {
     // 조립도 마지막 페이지: 전선 연결 (포트 → 부품)
     wiring: [
       { port: 'M1', label: '약지 · 새끼 모터', match: /^약지 · 새끼 모터 M1/ },
-      { port: 'M2', label: '벌리기 모터', match: /^벌리기 모터 M2/ },
+      { port: 'M2', label: '펼치기 모터', match: /^펼치기 모터 M2/ },
       { port: 'M3', label: '손목 모터 1', match: /^손목 모터 M3/ },
       { port: 'M4', label: '손목 모터 2 (M3과 반대로 연결)', match: /^손목 모터 M4/ },
       { port: 'OUT1', label: '검지 · 중지 서보', match: /^중지 · 검지 서보 1 OUT1/ },
@@ -64,7 +64,7 @@ export async function makeAdapter(ctx) {
       },
       {
         id: 'spread', afterHolder: last('04'), focusPt: new V3(0, LIFT, 60),
-        name: '★ 벌리기 시험: 크랭크 핀 하나가 두 묶음을 함께 벌린다', short: '04 · ★ 벌리기 시험',
+        name: '★ 펼치기 시험: 크랭크 핀 하나가 두 묶음을 함께 펼친다', short: '04 · ★ 펼치기 시험',
       },
       {
         id: 'thumb', afterHolder: last('05'), focusPt: new V3(0, LIFT + THUMB.G[1], -THUMB.G[0]),
@@ -76,7 +76,7 @@ export async function makeAdapter(ctx) {
       },
       {
         id: 'all', afterHolder: last('08'), focusPt: new V3(0, LIFT, 0),
-        name: '★ 쥐고 들기 시험: 손가락, 엄지, 손목을 차례로 움직인다', short: '08 · ★ 쥐고 들기 시험',
+        name: '★ 잡고 들기 시험: 손가락, 엄지, 손목을 차례로 움직인다', short: '08 · ★ 잡고 들기 시험',
       },
     ],
     onTestStep(ts, phase) {
@@ -94,7 +94,7 @@ export async function makeAdapter(ctx) {
       e.setWrist(all ? span(REST.wrist, HALF, up) : REST.wrist + (id === 'wrist' ? 360 * phase : 0));
     },
   });
-  // 첫 구도에 벌린 손과 든 손까지 들어오게 하고, 아래쪽 조작 패널에 받침이 가리지 않게 구도를 올린다
+  // 첫 구도에 펼친 손과 든 손까지 들어오게 하고, 아래쪽 조작 패널에 받침이 가리지 않게 구도를 올린다
   for (const [s, w] of [[HALF, REST.wrist], [HALF, HALF], [0, 0]]) {
     e.setSpread(s);
     e.setWrist(w);
@@ -109,7 +109,7 @@ export async function makeAdapter(ctx) {
   return ad;
 }
 
-// 기능 조작: 펼침 = 느끼며 쥐기 · 손목 · 벌리기 · 롤러 · 엄지 느낌 실험 · 접힘 = 조절바
+// 기능 조작: 펼침 = 센서로 잡기 · 손목 · 펼치기 · 롤러 · 엄지 센서 실험 · 접힘 = 조절바
 function handFn(e) {
   const OPEN = { index: REST.index, ring: REST.ring, thumb: REST.thumb };       // 편 손
   const HOME = { ...OPEN, spread: 0, wrist: REST.wrist };
@@ -127,13 +127,13 @@ function handFn(e) {
   const start = { roller: 'thick', stop: 'feel', ...live };
   const v = { ...start };
   const sensors = Object.fromEntries([['palm', '03'], ['thumb', '05']].map(([k, s]) => [k, e.order[s].find((h) => h.userData.id === 'sensor-touch')]));
-  let held = false, job = null, letting = false;        // held: 롤러를 쥐었거나 쥐러 가는 중 · letting: 놓는 중
-  let raise = false;                                    // 쥐는 동안 누른 손목 들기: 다 쥔 뒤에 든다
-  let later = {}, dt = 0, dirty = true, slow = false;   // later: 놓은 다음 갈 각 · slow: 엄지가 느끼며 천천히 굽는 중
+  let held = false, job = null, letting = false;        // held: 롤러를 잡았거나 잡으러 가는 중 · letting: 놓는 중
+  let raise = false;                                    // 잡는 동안 누른 손목 들기: 다 잡은 뒤에 든다
+  let later = {}, dt = 0, dirty = true, slow = false;   // later: 놓은 다음 갈 각 · slow: 엄지가 센서를 보며 천천히 굽는 중
 
   const over = () => (STOPS[v.stop] === null ? 0 : HOLD[v.roller] - STOPS[v.stop]);      // 닿는 각보다 더 굽힌 각 (+ 더 누름, − 모자람)
   const firm = () => over() > -0.01;
-  const result = () => (Math.abs(over()) < 0.01 ? '꼭 쥠' : `${Math.round(Math.abs(over()))}° ${over() > 0 ? '더 누름' : '모자라 헐거움'}`);
+  const result = () => (Math.abs(over()) < 0.01 ? '꼭 잡음' : `${Math.round(Math.abs(over()))}° ${over() > 0 ? '더 누름' : '모자라 헐거움'}`);
 
   function* reach(goal) {
     Object.assign(want, goal);
@@ -159,12 +159,12 @@ function handFn(e) {
   function* grab() {
     yield* reach({ ...OPEN, spread: 0, wrist: REST.wrist });      // 손가락을 모으고 편다
     e.setRoller(v.roller);
-    yield* press(sensors.palm);                         // 손바닥이 롤러를 느낀다
+    yield* press(sensors.palm);                         // 손바닥 센서가 눌린다
     yield* reach({ index: HOLD.index, ring: HOLD.ring });
     slow = true;
     yield* reach({ thumb: Math.max(HOLD[v.roller], STOPS[v.stop] ?? 0) });      // 닿으면 더 굽히지 못한다
     slow = false;
-    if (v.stop === 'feel') yield* press(sensors.thumb);           // 엄지가 롤러를 느끼고 멈춘다
+    if (v.stop === 'feel') yield* press(sensors.thumb);           // 엄지 센서가 눌려 멈춘다
     if (raise) want.wrist = HALF;
   }
   function* both(...list) { for (const f of list) yield* f(); }
@@ -183,11 +183,11 @@ function handFn(e) {
       const lift = { id: 'lift', label: up ? '손목 내리기' : '손목 들기' };
       const buttons = held
         ? [{ id: 'drop', label: '놓기', hot: true }, ...(firm() ? [lift] : [])]
-        : [{ id: 'grab', label: '느끼며 쥐기', hot: true }, lift, { id: 'spread', label: want.spread > HALF / 2 ? '모으기' : '벌리기' }];
+        : [{ id: 'grab', label: '센서로 잡기', hot: true }, lift, { id: 'spread', label: want.spread > HALF / 2 ? '모으기' : '펼치기' }];
       return [
         { type: 'actions', items: buttons },
-        { type: 'seg', id: 'roller', label: '쥐어 볼 롤러', wide: true, options: Object.entries(ROLLER).map(([k, x]) => [k, `${k === 'thick' ? '굵은' : '가는'} 것 ${Math.floor(x * 2)} mm`]) },
-        { type: 'seg', id: 'stop', label: `엄지가 멈추는 때 (${result()})`, wide: true, options: [['feel', '느낄 때'], ['less', `늘 ${Math.round(THUMB.open - HOLD.thick)}°`], ['more', `늘 ${Math.round(THUMB.open - HOLD.thin)}°`]] },
+        { type: 'seg', id: 'roller', label: '잡을 롤러', wide: true, options: Object.entries(ROLLER).map(([k, x]) => [k, `${k === 'thick' ? '큰' : '작은'} 것 ${Math.floor(x * 2)} mm`]) },
+        { type: 'seg', id: 'stop', label: `엄지가 멈추는 때 (${result()})`, wide: true, options: [['feel', '닿을 때'], ['less', `늘 ${Math.round(THUMB.open - HOLD.thick)}°`], ['more', `늘 ${Math.round(THUMB.open - HOLD.thin)}°`]] },
         { type: 'bar', id: 'index', label: '검지 · 중지', col: 'ca', min: 0, max: BEND, step: 1, fmt: (x) => `${Math.round(x)}°` },
         { type: 'bar', id: 'ring', label: '약지 · 새끼', col: 'cb', min: 0, max: HALF, step: 1, fmt: (x) => `${Math.round(x)}°` },
         { type: 'bar', id: 'thumb', label: '엄지', col: 'ca', min: 0, max: THUMB_BEND, step: 1, fmt: (x) => `${Math.round(x)}°` },
@@ -210,7 +210,7 @@ function handFn(e) {
       }
       if (id === 'roller' || id === 'stop') {
         v[id] = x;
-        if (held) begin(release, grab);                 // 쥐고 있었으면 놓고 새로 쥔다
+        if (held) begin(release, grab);                 // 잡고 있었으면 놓고 새로 잡는다
       } else if (id === 'grab') {
         held = true;
         begin(...(e.get().roller ? [release, grab] : [grab]));
@@ -218,7 +218,7 @@ function handFn(e) {
         held = false;
         begin(release);
       } else if (id === 'lift') {
-        if (job && held) raise = !raise;                // 다 쥔 뒤에 든다
+        if (job && held) raise = !raise;                // 다 잡은 뒤에 든다
         else if (!job) want.wrist = want.wrist > (REST.wrist + HALF) / 2 ? REST.wrist : HALF;
       } else if (id === 'spread' && !job) {
         want.spread = want.spread > HALF / 2 ? 0 : HALF;

@@ -1,4 +1,4 @@
-// 느끼는 로봇 손의 막대 계산. 도면 생성기(tools/feeling_hand_blueprint.py)와 3D 장면이 함께 쓴다 (치수는 여기 한 곳에만 있음).
+// 만능 로봇 손의 막대 계산. 도면 생성기(tools/feeling_hand_blueprint.py)와 3D 장면이 함께 쓴다 (치수는 여기 한 곳에만 있음).
 // 손 좌표 [u, v, x] (mm): u = 손가락이 뻗는 앞, v = 손바닥이 보는 위, x = 오른쪽. 원점 = 손가락 뿌리 축. 조립 자세 = 손목 수평, 손을 폄
 //   세계 좌표는 [x, v + LIFT, −u]. 'side' 축 = 옆(x) 방향 축, 각은 앞에서 위로 +. 'up' 축 = 위(v) 방향 축, 각은 앞에서 오른쪽으로 +
 const DEG = Math.PI / 180;
@@ -20,7 +20,7 @@ export const FINGER = { V: [25, -25], arm: 30, rod: 40, tail: 30, seg: 40, open:
 export const RING = { V: [-15, -45], pin: 10, rod: 40 };
 // 엄지: G 서보 2 축, 첫 마디, 끝마디 꼬리, 엇갈린 막대, C 막대의 손바닥 쪽 축. skin = 끝마디 축 줄에서 누르는 판 겉면까지
 export const THUMB = { G: [-65, 36.2], arm: 50, tail: -30, rod: 40, C: [-80, 31.2], open: 80, min: 20, skin: 16.4, flap: -20 };
-// 벌리기: P 묶음 축 [u, x], T 꼬리 핀 (축에서), C 크랭크 축, 핀, 막대. t = 0 모음 ~ 180 벌림
+// 펼치기: P 묶음 축 [u, x], T 꼬리 핀 (축에서), C 크랭크 축, 핀, 막대. t = 0 모음 ~ 180 펼침
 export const SPREAD = { P: [-50, 40], T: [-60, 3], C: [-135, 0], pin: 10, rod: 45.54 };        // 막대 구멍 사이는 45. 0.5는 구멍 여유
 // 손목: W 축, L 손 쪽 핀, C 크랭크 축, 핀, 막대. t = 0 내림 ~ 180 듦
 export const WRIST = { W: [-70, -33.2], L: [-120, -29.8], C: [-120, -149.8], pin: 20, rod: 100 };
@@ -50,7 +50,7 @@ export function thumb(w) {
   const { G, arm, tail: tl, rod, C } = THUMB, A = at(G, w, arm), K = meet(A, -tl, C, rod, 1), e = norm(ang(K, A));
   return { th1: [G, w], th2: [A, e], cross: [C, ang(C, K)], A, K, e };
 }
-/** 벌리기. 두 묶음의 각 (바깥으로 +). 크랭크 핀 하나에 막대 두 개 */
+/** 펼치기. 두 묶음의 각 (바깥으로 +). 크랭크 핀 하나에 막대 두 개 */
 export function spread(t) {
   const { P, T, C, pin, rod } = SPREAD, p = at(C, t, pin), out = { crank: t, p };       // [u, x]
   for (const [k, s] of [['A', 1], ['B', -1]]) {
