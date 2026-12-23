@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T21:42:54.000Z",
+  "updated": "2026-12-23T22:03:19.000Z",
   "robots": [
     {
       "id": "bot",
@@ -478,6 +478,16 @@
       "version": "9defb649ca",
       "size": 217921,
       "parts": 30
+    },
+    {
+      "id": "warehouse-sorter",
+      "name": "창고 정리하는 로봇",
+      "level": 5,
+      "mods": 8,
+      "file": "warehouse-sorter.js",
+      "version": "4986665311",
+      "size": 259148,
+      "parts": 35
     },
     {
       "id": "train",
