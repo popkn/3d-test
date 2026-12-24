@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T05:33:52.000Z",
+  "updated": "2026-12-24T05:37:43.000Z",
   "robots": [
     {
       "id": "bot",
@@ -268,6 +268,16 @@
       "version": "5e7ecf5f8f",
       "size": 114150,
       "parts": 21
+    },
+    {
+      "id": "wheel-plane-launcher",
+      "name": "종이비행기 바퀴 발사대",
+      "level": 2,
+      "mods": 5,
+      "file": "wheel-plane-launcher.js",
+      "version": "9e1e3cd679",
+      "size": 100629,
+      "parts": 19
     },
     {
       "id": "wiper",
