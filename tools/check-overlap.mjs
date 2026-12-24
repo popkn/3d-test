@@ -259,6 +259,11 @@ const ROBOTS = {
     // 움직임: 팔 한 바퀴 × 고무줄 기둥 세 자리
     poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let a=0;a<360;a+=3) for(const k of [0,1,2]) add(`팔 ${a} 세기 ${k}`,()=>{e.setArm(a); e.setBand(k);}); return P;',
   },
+  'wheel-plane-robot': {
+    mod: '/src/wheel-plane-robot/assemble.js', data: '/src/wheel-plane-robot/assembly.js', fn: 'buildWheelPlaneRobot',
+    // 움직임: 벌림에서 모음까지 × 바퀴 돌리기, 승강기 오르내리기 × 벌림 · 모음, 돌림판 좌우 × 벌림 · 모음 × 승강기 끝
+    poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let i=0;i<=20;i++) for(const w of [0,8,16,24,32]) add(`모음 ${i}/20 바퀴 ${w}`,()=>e.setAll({grip:i/20,wheels:w})); for(let i=0;i<=35;i++) for(const g of [0,1]) add(`승강기 ${i}/35 모음 ${g}`,()=>e.setAll({rack:i/35,grip:g})); for(let t=-18;t<=18;t+=3) for(const r of [0,1]) for(const g of [0,1]) add(`좌우 ${t} 승강기 ${r} 모음 ${g}`,()=>e.setAll({turn:t,rack:r,grip:g})); return P;',
+  },
   'plane-launcher': {
     mod: '/src/plane-launcher/assemble.js', data: '/src/plane-launcher/assembly.js', fn: 'buildPlaneLauncher',
     // 움직임: 크랭크 한 바퀴 × 힘 조절 끝과 가운데, 힘 조절 16단계 × 막대 자리, 승강기 오르내리기 × 돌림판 끝, 돌림판 좌우
