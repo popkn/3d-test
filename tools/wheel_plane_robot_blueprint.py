@@ -517,11 +517,21 @@ for s in (5, -5): fasten_nut(S10, V(IB + 2.4, 144, s), FW, '칸 센서 띄움', 
 to = V(94, FL + 5, 0)
 add(S10, 'bt-module', '블루투스 (블루투스 모듈)', pl(to, (UP, 4.75)), (48, 9.5, 28), BLUE, note='받침 마루 앞 가운데', origin=to, xdir=RT, up=UP, exp=(0, 14, -20), use='조종: 스마트폰 블루투스', h='서포트 5 위에 너트', **tn)
 for s in (-5, 5): add_spacer(S10, V(105, FL + 5, s), DN, 5, '블루투스 기둥', nut_face=V(105, FL + 5 + T, s), exp=(0, 8, -20), **tn); fasten_bolt(S10, V(105, FB, s), DN, T, '블루투스 기둥 체결', nut=False, **tn)
-# ── 조립 차례: 도면마다 받치는 것(기둥 · 꺾쇠)을 먼저, 그 위의 판과 모터, 나사는 맨 뒤. 돌림판에 매달리는 것(02 · 09 · 10의 CPU)은 위에서 아래로
+# ── 조립 차례: 도면마다 받치는 것(기둥 · 꺾쇠)을 먼저, 그 위의 판과 모터. 나사는 묶는 부품이 다 놓인 바로 다음. 돌림판에 매달리는 것(02 · 09 · 10의 CPU)은 위에서 아래로
 def _order(p):
     lo, hi = p['c'][1] - p['s'][1] / 2 - LIFT, p['c'][1] + p['s'][1] / 2 - LIFT; hang = p['sheet'] == S10 and hi < 1
     return (p['sheet'], bool(p.get('fastener')), 0 if p.get('fastener') or p['sheet'] in (S2, S9) else (500 - hi if hang else lo + (3 if p['id'] == 's-hook-35' else 0)))
 P.sort(key=_order)
+def _with_fasteners(parts):
+    """볼트와 너트를, 닿아 있는 부품 가운데 가장 나중에 놓이는 것 바로 뒤로 옮긴다. 너트는 제 볼트보다 앞서지 않는다"""
+    touch = lambda a, b: all(abs(a['c'][i] - b['c'][i]) < (a['s'][i] + b['s'][i]) / 2 + 0.3 for i in range(3))
+    body = [p for p in parts if not p.get('fastener')]; screws = [p for p in parts if p.get('fastener')]
+    solid = [(i, p) for i, p in enumerate(body) if not p['id'].startswith('wheel-set')]      # 큰 바퀴는 상자가 커서 옆의 나사까지 닿는 것으로 보인다
+    at = {id(f): max((i for i, p in solid if touch(f, p)), default=len(body) - 1) for f in screws}
+    for f in screws:
+        if f['id'].startswith('nut'): at[id(f)] = max([at[id(f)]] + [at[id(g)] for g in screws if not g['id'].startswith('nut') and touch(f, g)])
+    return [q for i, p in enumerate(body) for q in [p] + [f for f in screws if at[id(f)] == i]]
+P[:] = [q for sh in dict.fromkeys(p['sheet'] for p in P) for q in _with_fasteners([p for p in P if p['sheet'] == sh])]
 EXP = []
 
 # ═══════════════════════════════════════════════════════════════════════
