@@ -7,8 +7,11 @@ const R1 = 3.8, R2 = 2.2, N = 10;                                // 앞 기둥, 
 export function createBand({ s, post, u0 }) {
   const mesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: 0xd9a066, roughness: 0.6 }));
   mesh.castShadow = true; mesh.name = 'rubber-band';
+  let drawn = null;
   /** pin = 고무줄 핀의 앞뒤 자리 */
   function set(pin) {
+    if (drawn !== null && Math.abs(pin - drawn) < 0.01) return;   // 그대로면 다시 만들지 않음
+    drawn = pin;
     const df = post[0] - pin, d = Math.hypot(df, post[1]), dir = Math.atan2(post[1], df), k = Math.acos((R1 - R2) / d), P = [];
     const arc = (f, u, r, from, to) => { for (let i = 0; i <= N; i++) { const a = from + (to - from) * i / N; P.push(new THREE.Vector3(-s, u0 + u + r * Math.sin(a), -(f + r * Math.cos(a)))); } };
     arc(post[0], post[1], R1, dir - k, dir + k); arc(pin, 0, R2, dir + k, dir + 2 * Math.PI - k);      // 두 원의 바깥 접선으로 이어진 고리
