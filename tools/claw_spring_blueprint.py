@@ -133,6 +133,8 @@ def add_spacer(sheet, base_pt, up_dir, length, label, nut_face=None, exp=None, g
     o = tuple(base_pt[i] + ud[i] * length for i in range(3))
     c = tuple(base_pt[i] + ud[i] * (length / 2.0) for i in range(3))
     sp_up = tuple(-d for d in ud)  # 모델 +Y = 수나사 쪽(-ud)
+    length = round(length, 3)      # 7과 6.999999999999999가 다른 부품으로 세어지지 않게
+    if length == int(length): length = int(length)
     d = add(sheet, 'support-spacer', f'{label} (서포트 {length})', c, _size_along(ax, 6.4, length), METAL, 'cyl',
             note or f'길이 {length} mm · 암나사 바깥쪽', axis=ax, length=length, origin=o, up=sp_up,
             exp=exp or tuple(d * 18 for d in ud), h=f'서포트 {length} mm 관통 후 반대면 M3 너트')
