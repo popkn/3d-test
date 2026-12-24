@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T03:25:55.000Z",
+  "updated": "2026-12-24T03:35:26.000Z",
   "robots": [
     {
       "id": "bot",
@@ -537,6 +537,16 @@
       "file": "claw-spring.js",
       "version": "9174276e50",
       "size": 202868,
+      "parts": 28
+    },
+    {
+      "id": "claw-servo",
+      "name": "밀어내는 손톱 로봇",
+      "level": 5,
+      "mods": 7,
+      "file": "claw-servo.js",
+      "version": "b7d58cac30",
+      "size": 195830,
       "parts": 28
     },
     {
