@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T01:06:00.000Z",
+  "updated": "2026-12-24T03:02:36.000Z",
   "robots": [
     {
       "id": "bot",
@@ -517,6 +517,16 @@
       "file": "rps-player.js",
       "version": "5397511332",
       "size": 242590,
+      "parts": 31
+    },
+    {
+      "id": "plane-launcher",
+      "name": "종이비행기 날리는 로봇",
+      "level": 5,
+      "mods": 10,
+      "file": "plane-launcher.js",
+      "version": "be30bd878c",
+      "size": 245923,
       "parts": 31
     },
     {
