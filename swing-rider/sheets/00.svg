@@ -830,12 +830,14 @@
 <line x1="426.3" y1="319.1" x2="426.3" y2="330.4" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="199.0" y="168.2" width="42.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 축가이드 왼 (축가이드) (axle-guide)</title></rect>
 <rect x="109.0" y="168.2" width="42.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 축가이드 왼 (축가이드) (axle-guide)</title></rect>
+<rect x="154.0" y="170.7" width="42.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 막대 축가이드 왼 (축가이드) (axle-guide)</title></rect>
 <rect x="118.8" y="174.6" width="112.5" height="4.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 축 왼 (축 75mm) (shaft-75)</title></rect>
 <rect x="94.0" y="164.0" width="117.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>윗판 왼 (하프 PCB) (frame-half-pcb)</title></rect>
 <rect x="101.5" y="170.0" width="7.5" height="9.6" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축 막이 왼 (서포트 5) (support-spacer)</title></rect>
 <rect x="95.5" y="170.4" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>축 막이 왼 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="289.0" y="168.2" width="42.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 축가이드 오른 (축가이드) (axle-guide)</title></rect>
 <rect x="379.0" y="168.2" width="42.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 축가이드 오른 (축가이드) (axle-guide)</title></rect>
+<rect x="334.0" y="170.7" width="42.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 막대 축가이드 오른 (축가이드) (axle-guide)</title></rect>
 <rect x="298.8" y="174.6" width="112.5" height="4.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 축 오른 (축 75mm) (shaft-75)</title></rect>
 <rect x="319.0" y="164.0" width="117.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>윗판 오른 (하프 PCB) (frame-half-pcb)</title></rect>
 <rect x="421.0" y="170.0" width="7.5" height="9.6" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축 막이 오른 (서포트 5) (support-spacer)</title></rect>
@@ -925,7 +927,6 @@
 <circle cx="100.0" cy="143.0" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="100.0" cy="150.5" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="100.0" cy="158.0" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
-<rect x="154.0" y="170.7" width="42.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 막대 축가이드 왼 (축가이드) (axle-guide)</title></rect>
 <rect x="181.6" y="185.0" width="2.4" height="237.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 막대 왼 안쪽 (중16 PCB) (frame-m16-pcb)</title></rect>
 <rect x="181.6" y="425.0" width="2.4" height="237.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 막대 왼 안쪽 (중16 PCB) (frame-m16-pcb)</title></rect>
 <rect x="166.0" y="185.0" width="2.4" height="237.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 막대 왼 바깥 (중16 PCB) (frame-m16-pcb)</title></rect>
@@ -959,7 +960,6 @@
 <rect x="162.4" y="561.6" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>그네 막대 서포트 왼 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="175.0" y="561.2" width="11.2" height="9.4" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>그네 막대 서포트 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="186.3" y1="560.3" x2="186.3" y2="571.6" stroke="#1d2230" stroke-width="1.3"/>
-<rect x="334.0" y="170.7" width="42.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 막대 축가이드 오른 (축가이드) (axle-guide)</title></rect>
 <rect x="346.0" y="185.0" width="2.4" height="237.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 막대 오른 안쪽 (중16 PCB) (frame-m16-pcb)</title></rect>
 <rect x="346.0" y="425.0" width="2.4" height="237.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 막대 오른 안쪽 (중16 PCB) (frame-m16-pcb)</title></rect>
 <rect x="361.6" y="185.0" width="2.4" height="237.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 막대 오른 바깥 (중16 PCB) (frame-m16-pcb)</title></rect>
@@ -2810,6 +2810,7 @@
 <circle cx="818.9" cy="483.5" r="6.8" fill="none" stroke="#1d2230" stroke-width="0.6"/>
 <polygon points="825.8,500.3 822.0,502.5 818.2,500.3 818.2,496.0 822.0,493.8 825.8,496.0" fill="#7e8694" stroke="#1d2230" stroke-width="0.65"><title>몸 올리기 크랭크 핀 왼 (M3 너트) (nut-m3)</title></polygon>
 <circle cx="822.0" cy="498.1" r="2.0" fill="#fff" stroke="#1d2230" stroke-width="0.45"/>
+<rect x="827.9" y="170.7" width="27.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 막대 축가이드 왼 (축가이드) (axle-guide)</title></rect>
 <circle cx="841.4" cy="176.9" r="2.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 축 왼 (축 75mm) (shaft-75)</title></circle>
 <rect x="874.1" y="166.4" width="9.6" height="15.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>멈춤턱 왼 (서포트 10) (support-spacer)</title></rect>
 <rect x="874.5" y="160.4" width="8.7" height="3.6" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>멈춤턱 왼 고정 (M3 너트) (nut-m3)</title></rect>
@@ -2818,7 +2819,6 @@
 <rect x="835.5" y="138.2" width="11.2" height="9.4" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>윗보 세운 판 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="835.5" y1="137.3" x2="835.5" y2="148.6" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="842.6" y="138.6" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>윗보 세운 판 이음 체결 (M3 너트) (nut-m3)</title></rect>
-<rect x="827.9" y="170.7" width="27.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 막대 축가이드 왼 (축가이드) (axle-guide)</title></rect>
 <rect x="842.9" y="635.0" width="12.0" height="27.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>센서 받침 꺾쇠 (L자 2×1) (l-frame-2x1)</title></rect>
 <rect x="844.1" y="655.4" width="9.4" height="11.2" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>센서 받침 꺾쇠 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="843.2" y1="666.6" x2="854.5" y2="666.6" stroke="#1d2230" stroke-width="1.3"/>
@@ -4202,12 +4202,12 @@
 <path d="M 802.0 643.8 H 807.2 M 804.6 641.2 V 646.4" stroke="#1d2230" stroke-width="0.6"/>
 <circle cx="823.5" cy="634.2" r="4.7" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>멈추개 팔 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <path d="M 820.9 634.2 H 826.1 M 823.5 631.6 V 636.8" stroke="#1d2230" stroke-width="0.6"/>
+<rect x="827.9" y="170.7" width="27.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 막대 축가이드 오른 (축가이드) (axle-guide)</title></rect>
 <circle cx="841.4" cy="176.9" r="2.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 축 오른 (축 75mm) (shaft-75)</title></circle>
 <rect x="874.1" y="166.4" width="9.6" height="15.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>멈춤턱 오른 (서포트 10) (support-spacer)</title></rect>
 <rect x="874.5" y="160.4" width="8.7" height="3.6" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>멈춤턱 오른 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="799.1" y="166.4" width="9.6" height="15.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>멈춤턱 오른 (서포트 10) (support-spacer)</title></rect>
 <rect x="799.5" y="160.4" width="8.7" height="3.6" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>멈춤턱 오른 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="827.9" y="170.7" width="27.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>그네 막대 축가이드 오른 (축가이드) (axle-guide)</title></rect>
 <polygon points="825.8,500.3 822.0,502.5 818.2,500.3 818.2,496.0 822.0,493.8 825.8,496.0" fill="#7e8694" stroke="#1d2230" stroke-width="0.65"><title>몸 올리기 크랭크 핀 오른 (M3 너트) (nut-m3)</title></polygon>
 <circle cx="822.0" cy="498.1" r="2.0" fill="#fff" stroke="#1d2230" stroke-width="0.45"/>
 <polygon points="808.4,646.0 804.6,648.2 800.8,646.0 800.8,641.7 804.6,639.5 808.4,641.7" fill="#7e8694" stroke="#1d2230" stroke-width="0.65"><title>멈추개 팔 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -8362,10 +8362,10 @@
 <text x="800.9" y="148.0" font-size="10" fill="#2fae67" font-weight="700" text-anchor="start">03</text>
 <rect x="74.1" y="1108.6" width="381.9" height="87.0" fill="none" stroke="#2fae67" stroke-width="1.1" stroke-dasharray="5 3"/>
 <text x="77.1" y="1119.6" font-size="10" fill="#2fae67" font-weight="700" text-anchor="start">03</text>
-<rect x="154.0" y="170.7" width="222.0" height="491.2" fill="none" stroke="#e8432a" stroke-width="1.1" stroke-dasharray="5 3"/>
-<text x="157.0" y="181.7" font-size="10" fill="#e8432a" font-weight="700" text-anchor="start">04</text>
-<rect x="827.9" y="170.7" width="27.0" height="491.2" fill="none" stroke="#e8432a" stroke-width="1.1" stroke-dasharray="5 3"/>
-<text x="830.9" y="181.7" font-size="10" fill="#e8432a" font-weight="700" text-anchor="start">04</text>
+<rect x="154.0" y="177.8" width="222.0" height="484.2" fill="none" stroke="#e8432a" stroke-width="1.1" stroke-dasharray="5 3"/>
+<text x="157.0" y="188.8" font-size="10" fill="#e8432a" font-weight="700" text-anchor="start">04</text>
+<rect x="827.9" y="177.8" width="27.0" height="484.2" fill="none" stroke="#e8432a" stroke-width="1.1" stroke-dasharray="5 3"/>
+<text x="830.9" y="188.8" font-size="10" fill="#e8432a" font-weight="700" text-anchor="start">04</text>
 <rect x="154.0" y="1138.6" width="222.0" height="27.0" fill="none" stroke="#e8432a" stroke-width="1.1" stroke-dasharray="5 3"/>
 <text x="157.0" y="1149.6" font-size="10" fill="#e8432a" font-weight="700" text-anchor="start">04</text>
 <rect x="112.6" y="453.4" width="304.8" height="104.4" fill="none" stroke="#f08a24" stroke-width="1.1" stroke-dasharray="5 3"/>
@@ -8410,10 +8410,10 @@
 <text x="560.0" y="924.1" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">기둥과 버팀대  · 부품 234개</text>
 <rect x="526.02" y="933.144" width="26" height="15" fill="#2fae67"/>
 <text x="539.0" y="944.1" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">03</text>
-<text x="560.0" y="944.1" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">그네 축과 윗보  · 부품 116개</text>
+<text x="560.0" y="944.1" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">그네 축과 윗보  · 부품 118개</text>
 <rect x="526.02" y="953.144" width="26" height="15" fill="#e8432a"/>
 <text x="539.0" y="964.1" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">04</text>
-<text x="560.0" y="964.1" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">그네 막대  · 부품 120개</text>
+<text x="560.0" y="964.1" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">그네 막대  · 부품 118개</text>
 <rect x="526.02" y="973.144" width="26" height="15" fill="#f08a24"/>
 <text x="539.0" y="984.1" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">05</text>
 <text x="560.0" y="984.1" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">몸 올리기 (모터 1 · 2)  · 부품 42개</text>
