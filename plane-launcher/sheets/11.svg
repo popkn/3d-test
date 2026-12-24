@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 640" width="1300" height="640" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1272" height="612" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1272" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">종이비행기 날리는 로봇 · 도면 11</text>
+<text x="311.5" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">움직임 · 프로그램 · 실험</text>
+<text x="1272.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">쏘고, 듣고, 짐작을 고친다</text>
+<text x="40.0" y="92.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 크랭크가 한 바퀴 도는 동안</text>
+<text x="40.0" y="122.0" font-size="11.5" fill="#1d2230" font-weight="700" text-anchor="start">막대의 각 (모터 1 · 2, 도. + = 앞). 뒤로 24.2°보다 더 가면 고무줄이 놓임</text>
+<rect x="40" y="130" width="520" height="110" fill="#f7f9fc" stroke="#d5dde8"/>
+<polyline points="40.0,187.6 47.2,191.5 54.4,195.3 61.7,199.2 68.9,202.9 76.1,206.6 83.3,210.1 90.6,213.6 97.8,216.8 105.0,219.8 112.2,222.6 119.4,225.1 126.7,227.3 133.9,229.1 141.1,230.6 148.3,231.5 155.6,232.0 162.8,231.9 170.0,231.3 177.2,230.1 184.4,228.3 191.7,226.0 198.9,223.1 206.1,219.7 213.3,215.9 220.6,211.7 227.8,207.3 235.0,202.8 242.2,198.2 249.4,193.5 256.7,188.9 263.9,184.4 271.1,180.1 278.3,175.9 285.6,172.0 292.8,168.2 300.0,164.7 307.2,161.4 314.4,158.3 321.7,155.4 328.9,152.7 336.1,150.3 343.3,148.1 350.6,146.1 357.8,144.3 365.0,142.7 372.2,141.4 379.4,140.2 386.7,139.3 393.9,138.7 401.1,138.2 408.3,138.0 415.6,138.0 422.8,138.3 430.0,138.9 437.2,139.7 444.4,140.8 451.7,142.2 458.9,143.8 466.1,145.7 473.3,147.8 480.6,150.2 487.8,152.8 495.0,155.7 502.2,158.7 509.4,161.9 516.7,165.3 523.9,168.8 531.1,172.4 538.3,176.1 545.6,179.9 552.8,183.7 560.0,187.6" fill="none" stroke="#0aa5a5" stroke-width="2.4"/>
+<text x="566.0" y="144.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">32.0</text>
+<text x="566.0" y="236.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">-28.7</text>
+<text x="40.0" y="290.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② 힘 단계와 비행기 빠르기 (계산)</text>
+<text x="40.0" y="318.0" font-size="11.5" fill="#1d2230" font-weight="700" text-anchor="start">힘 0 ~ 15에서 나가는 빠르기 (m/s)</text>
+<rect x="40" y="326" width="520" height="90" fill="#f7f9fc" stroke="#d5dde8"/>
+<polyline points="40.0,408.0 74.7,402.8 109.3,397.6 144.0,392.3 178.7,387.1 213.3,381.9 248.0,376.9 282.7,371.7 317.3,367.0 352.0,362.0 386.7,357.2 421.3,352.5 456.0,347.8 490.7,343.2 525.3,338.7 560.0,334.0" fill="none" stroke="#f08a24" stroke-width="2.4"/>
+<text x="566.0" y="340.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">7.8</text>
+<text x="566.0" y="412.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">4.7</text>
+<text x="40.0" y="466.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 실험: 과녁 ±0.5 m 안에 든 비율 (계산, 2000번씩, %)</text>
+<text x="40.0" y="492.0" font-size="10.2" fill="#1d2230" font-weight="700" text-anchor="start">쏜 횟수</text>
+<text x="230.0" y="492.0" font-size="10.2" fill="#1d2230" font-weight="700" text-anchor="start">1</text>
+<text x="286.0" y="492.0" font-size="10.2" fill="#1d2230" font-weight="700" text-anchor="start">2</text>
+<text x="342.0" y="492.0" font-size="10.2" fill="#1d2230" font-weight="700" text-anchor="start">3</text>
+<text x="398.0" y="492.0" font-size="10.2" fill="#1d2230" font-weight="700" text-anchor="start">5</text>
+<text x="454.0" y="492.0" font-size="10.2" fill="#1d2230" font-weight="700" text-anchor="start">8</text>
+<text x="510.0" y="492.0" font-size="10.2" fill="#1d2230" font-weight="700" text-anchor="start">12</text>
+<text x="40.0" y="516.0" font-size="10.2" fill="#1d2230" font-weight="400" text-anchor="start">확률로 배우기</text>
+<text x="230.0" y="516.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">14</text>
+<text x="286.0" y="516.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">55</text>
+<text x="342.0" y="516.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">65</text>
+<text x="398.0" y="516.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">79</text>
+<text x="454.0" y="516.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">83</text>
+<text x="510.0" y="516.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">84</text>
+<text x="40.0" y="538.0" font-size="10.2" fill="#1d2230" font-weight="400" text-anchor="start">그냥 반씩 나누기</text>
+<text x="230.0" y="538.0" font-size="10.2" fill="#1d2230" font-weight="400" text-anchor="start">14</text>
+<text x="286.0" y="538.0" font-size="10.2" fill="#1d2230" font-weight="400" text-anchor="start">55</text>
+<text x="342.0" y="538.0" font-size="10.2" fill="#1d2230" font-weight="400" text-anchor="start">61</text>
+<text x="398.0" y="538.0" font-size="10.2" fill="#1d2230" font-weight="400" text-anchor="start">64</text>
+<text x="454.0" y="538.0" font-size="10.2" fill="#1d2230" font-weight="400" text-anchor="start">64</text>
+<text x="510.0" y="538.0" font-size="10.2" fill="#1d2230" font-weight="400" text-anchor="start">63</text>
+<text x="40.0" y="560.0" font-size="10.2" fill="#1d2230" font-weight="400" text-anchor="start">확률로 배우기, 바람이 두 배</text>
+<text x="230.0" y="560.0" font-size="10.2" fill="#1d2230" font-weight="400" text-anchor="start">14</text>
+<text x="286.0" y="560.0" font-size="10.2" fill="#1d2230" font-weight="400" text-anchor="start">31</text>
+<text x="342.0" y="560.0" font-size="10.2" fill="#1d2230" font-weight="400" text-anchor="start">36</text>
+<text x="398.0" y="560.0" font-size="10.2" fill="#1d2230" font-weight="400" text-anchor="start">43</text>
+<text x="454.0" y="560.0" font-size="10.2" fill="#1d2230" font-weight="400" text-anchor="start">47</text>
+<text x="510.0" y="560.0" font-size="10.2" fill="#1d2230" font-weight="400" text-anchor="start">47</text>
+<text x="690.0" y="100.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">④ 배우는 방법</text>
+<text x="700.0" y="123.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">칸 16개마다 "여기가 답일 것 같은 정도"를 숫자로 들고 있다. 힘과 방향에 하나씩</text>
+<text x="700.0" y="143.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">양쪽 무게가 같아지는 칸을 쏜다</text>
+<text x="700.0" y="163.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">짧다 · 길다를 들으면 답 쪽 칸은 크게, 반대쪽 칸은 작게 고친다</text>
+<text x="700.0" y="183.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">반대쪽도 0으로 만들지 않아, 한 번 잘못 들어도 다시 돌아온다</text>
+<text x="690.0" y="217.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">⑤ 한 발의 차례</text>
+<text x="700.0" y="240.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">당기기: 크랭크를 돌리다 당김 센서가 눌리면 멈춘다. 모터는 약하게 켜 둔다</text>
+<text x="700.0" y="260.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">싣기: 칸 센서가 다음 흰 서포트를 볼 때까지 승강기를 내린다</text>
+<text x="700.0" y="280.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">겨누기: 힘과 방향으로 서보 두 개를 돌린다</text>
+<text x="700.0" y="300.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">쏘기: 크랭크를 조금 더 돌리면 막대 끝이 판 밑으로 숨으며 고무줄이 놓인다</text>
+<text x="700.0" y="320.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">듣기: 아이의 답 두 가지로 표를 고치고 다시 당긴다</text>
+<text x="690.0" y="354.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">⑥ 비행기</text>
+<text x="700.0" y="377.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">A5 화살 비행기. 뒤끝에서 81 앞, 몸통 밑에 폭 8, 깊이 5의 홈</text>
+<text x="700.0" y="397.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">받침이 날개 밑을 받치고, 꼬리 누름판이 앞으로 숙는 것을 막는다</text>
+<text x="700.0" y="417.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">판에 앉으면 받침에서 2 뜬다</text>
+<text x="690.0" y="451.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">⑦ 꼭 지킬 것</text>
+<text x="700.0" y="474.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">사람 얼굴 쪽으로 쏘지 않는다</text>
+<text x="700.0" y="494.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">막대가 앞으로 돌아오기 전에는 비행기를 내리지 않는다</text>
+<text x="700.0" y="514.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">조립하면 가장 먼저 고무줄이 저절로 놓이는지 본다. 안 놓이면 판 기둥의 서포트 15를 10과 7로 바꿔 판을 높인다</text>
+<text x="700.0" y="534.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">승강기 바퀴는 기둥을 양옆에서 0.5씩 눌러 문다</text></svg>

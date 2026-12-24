@@ -239,6 +239,11 @@ const ROBOTS = {
     // 움직임: 그네 -50 ~ 50°, 그네 끝과 가운데에서 다리 × 윗몸 × 몸 올리기, 몸 올리기와 멈추개를 끝에서 끝까지, 멈추개를 누른 채 흔들기
     poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let a=-50;a<=50;a+=5) add(`그네 ${a}`,()=>e.setSwing(a)); for(let k=0;k<=12;k++) for(const a of [-1,0,1]) add(`올리기 ${k}/12 다리 ${a} 윗몸 ${-a}`,()=>{e.setLift(k/12); e.setLeg(34*a); e.setTorso(-29*a);}); for(const w of [-50,-20,0,20,50]) for(const k of [0,0.5,1]) for(const a of [-34,-17,0,17,34]) for(const b of [-29,-15,0,15,29]) add(`그네 ${w} 올리기 ${k} 다리 ${a} 윗몸 ${b}`,()=>{e.setSwing(w); e.setLift(k); e.setLeg(a); e.setTorso(b);}); for(let k=0;k<=12;k++) for(const a of [-34,0,34]) add(`멈추개 ${k}/12 다리 ${a}`,()=>{e.setBrake(k/12); e.setLeg(a);}); for(let a=-50;a<=50;a+=5) add(`멈추개 누르고 그네 ${a}`,()=>{e.setSwing(a); e.setBrake(1);}); return P;',
   },
+  'plane-launcher': {
+    mod: '/src/plane-launcher/assemble.js', data: '/src/plane-launcher/assembly.js', fn: 'buildPlaneLauncher',
+    // 움직임: 크랭크 한 바퀴 × 힘 조절 끝과 가운데, 힘 조절 16단계 × 막대 자리, 승강기 오르내리기 × 돌림판 끝, 돌림판 좌우
+    poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let m=0;m<360;m+=6) for(const k of [0,7.5,15]) add(`크랭크 ${m} 힘 ${k}`,()=>{e.setCrank(m); e.setForce(k);}); for(let k=0;k<=15;k++) for(const m of [0,90,180,270]) add(`힘 ${k} 크랭크 ${m}`,()=>{e.setForce(k); e.setCrank(m);}); for(let i=0;i<=35;i++) for(const m of [0,100]) add(`승강기 ${i}/35 크랭크 ${m}`,()=>{e.setRack(i/35); e.setCrank(m);}); for(let t=-18;t<=18;t+=3) for(const r of [0,1]) add(`좌우 ${t} 승강기 ${r}`,()=>{e.setTurn(t); e.setRack(r);}); return P;',
+  },
   'rps-player': {
     mod: '/src/rps-player/assemble.js', data: '/src/rps-player/assembly.js', fn: 'buildRpsPlayer',
     // 움직임: 두 손가락 묶음 × 엄지 모든 섞임, 팔 한 바퀴 × 손 모양, 깃발 끝에서 끝까지 × 팔, 단추 누르기
