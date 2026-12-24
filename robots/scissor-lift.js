@@ -22,7 +22,7 @@ const RISE = [1, 2].map((n) => Math.round(rise(LIFT.maxDeg, n)));  // 끝까지 
 
 // 드는 힘(kg·cm). 막대가 누울수록 크다. 건전지는 그리지 않고 셈에만 쓴다
 const SERVO_MAX = 4;                                               // 서보가 낼 수 있는 힘
-const EMPTY_FORCE = 2.56;                                          // 막대가 수평일 때 빈 발판과 링크를 드는 힘 (도면 생성기의 계산값)
+const EMPTY_FORCE = 2.75;                                          // 막대가 수평일 때 빈 발판과 링크를 드는 힘 (도면 생성기의 계산값)
 const CELL_G = 23;                                                 // AA 건전지 하나 (g)
 const force = (deg, heavy) => (EMPTY_FORCE + (heavy ? CELL_G * 2 * LIFT.len / 10000 : 0)) * Math.cos(deg * DEG);
 const percent = (x) => Math.round(x / SERVO_MAX * 100);
