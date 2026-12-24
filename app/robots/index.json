@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T00:35:13.000Z",
+  "updated": "2026-12-24T01:06:00.000Z",
   "robots": [
     {
       "id": "bot",
@@ -185,7 +185,7 @@
       "level": 2,
       "mods": 6,
       "file": "scissor-lift.js",
-      "version": "13cbbace71",
+      "version": "414eabb7ab",
       "size": 182406,
       "parts": 35
     },
@@ -508,6 +508,16 @@
       "version": "1f0e0cc133",
       "size": 242071,
       "parts": 34
+    },
+    {
+      "id": "rps-player",
+      "name": "가위바위보 배우는 로봇",
+      "level": 5,
+      "mods": 11,
+      "file": "rps-player.js",
+      "version": "5397511332",
+      "size": 242590,
+      "parts": 31
     },
     {
       "id": "train",
