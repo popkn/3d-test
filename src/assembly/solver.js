@@ -207,7 +207,7 @@ export class Assembly {
   }
 
   // ── 붙이기. mate: [[내 연결점, 부모 연결점(또는 {part, sel}), 내 면, 부모 면], ...]
-  // opt: { parent, kind: 'bolt' | 'stack' | 'insert' | 'pin', angle, offset, length, fasten, sub, name, allowOne }
+  // opt: { parent, kind: 'bolt' | 'stack' | 'insert' | 'pin' | 'clamp', angle, offset, length, fasten, sub, name, allowOne }
   attach(id, pid, opt) {
     const parent = typeof opt.parent === 'string' ? this.byId[opt.parent] : opt.parent;
     const part = { id, pid, name: opt.name || id, sub: opt.sub ?? parent.sub, m: new THREE.Matrix4(), parent, children: [], length: opt.length, kind: opt.kind || 'bolt' };
@@ -296,7 +296,7 @@ export class Assembly {
     const a = pr.cc.t, b = pr.pc.t;
     let item;
     if (part.kind === 'insert') item = (a.includes('HUB') || b.includes('HUB')) && (a === 'DCUT' || b === 'DCUT' || a === 'SERVO' || b === 'SERVO') ? 'bolt-m26x10' : null;
-    else if (part.kind === 'pin') item = null;
+    else if (part.kind === 'pin' || part.kind === 'clamp') item = null;   // clamp: 볼트는 다음에 놓는 부품이 함께 조인다
     else if (CAP_NUTS.has(part.pid)) item = null;              // 캡너트 자체가 암나사 체결 부품
     else if (a === 'MALE' || b === 'MALE') item = 'nut-m3';
     else {

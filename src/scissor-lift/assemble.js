@@ -7,7 +7,7 @@ import ASSEMBLY, { TRACK } from './assembly.js';
 
 // 고소작업차 조립 (도면: tools/scissor_lift_blueprint.py)
 // - 부품은 모두 실측 origin · xdir · up으로 놓는다 (assembly.js, 생성기가 만듦). 배치는 모두 기본 자세 기준
-// - 움직이는 묶음: up1 · dn1 (1층 막대), up2 · dn2 (2층 막대), roll1 · roll2 (아래 · 위 굴림), lift (발판, 늘 수평). 핀 자리는 pins()가 계산
+// - 움직이는 묶음: up1 · dn1 (1층 막대), up2 · dn2 (2층 막대), lift (발판, 늘 수평). 핀 자리는 pins()가 계산
 // - 전선은 만들지 않는다 (규칙 10.8)
 
 const DEG = Math.PI / 180;
@@ -89,7 +89,7 @@ function placePart(a, mods, shared) {
 }
 
 // 서보 deg°일 때 X자 핀 자리 [y, z]
-const PIN = { up1: 'A', dn1: 'R0', up2: 'F1', dn2: 'R1', roll1: 'R0', roll2: 'R2', lift: 'F2' };
+const PIN = { up1: 'A', dn1: 'R0', up2: 'F1', dn2: 'R1', lift: 'F2' };
 function pins(deg) {
   const [z, y] = LIFT.axis, h = LIFT.len * Math.sin(deg * DEG), w = LIFT.len * Math.cos(deg * DEG);
   const q = (k, m) => [y + h * k, z + w * m];
@@ -180,9 +180,6 @@ export async function buildScissorLift(loadPart, onProgress, { merge = false } =
     for (const [k, pin] of Object.entries(PIN)) pivots[k].position.set(0, ...p[pin]);
     for (const k of ['up1', 'up2']) pivots[k].rotation.x = -a;
     for (const k of ['dn1', 'dn2']) pivots[k].rotation.x = a;
-    const roll = p.R0[1] - rest.R0[1];                  // 굴림이 앞뒤로 간 거리 (+ = 뒤)
-    pivots.roll1.rotation.x = roll / LIFT.r1;           // 갑판 위
-    pivots.roll2.rotation.x = -roll / LIFT.r2;          // 발판 밑
     spin(0, -(liftDeg - LIFT.rest));
     moved();
     return liftDeg;

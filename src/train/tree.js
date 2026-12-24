@@ -4,7 +4,7 @@ import { Assembly } from '../assembly/solver.js';
 // 협동 기차 "하나로 열차" 조립 트리 (ASSEMBLY_GUIDE.md 규칙)
 // 좌표로 놓는 부품은 칸마다 바닥판 하나뿐. 나머지는 모두 "내 연결점 ↔ 부모 연결점" 짝으로 붙인다.
 // 칸 좌표: X 좌우, Z 앞뒤 (앞 = −Z). 바닥판 윗면 y = 11.
-// 앞바퀴 Ø50 (축 높이 25 = 바닥판 + L자 14), 뒤 구동 바퀴 Ø80 버기 (세운 모터 축 높이 40 = 바닥판 + L자 14 + 귀↔축 15).
+// 앞바퀴 Ø50 (축 높이 25 = 바닥판 + 서포트 7 + 받침판 + 축가이드), 뒤 구동 바퀴 Ø80 버기 (세운 모터 축 높이 40 = 바닥판 + L자 14 + 귀↔축 15).
 
 const PLATE_Y = 9.4, TOP = PLATE_Y + 1.6;
 const H = (x, z, t = ['M3', 'TAP']) => ({ t, near: [x, undefined, z] });   // 부품 표준 좌표 (x, z) 근처 구멍
@@ -54,6 +54,16 @@ function overlay(A, id, pid, wall, pairs, name, sub, ok = () => true, faces = ['
   return A.either(mk(1, 1), mk(-1, 1), mk(1, -1), mk(-1, -1));
 }
 
+// 서포트 위에 1.6 받침판을 얹고 볼트가 그것까지 지나 서포트에 박히는 자리 (서포트의 암나사에서 1.6 위)
+const THROUGH_SHELF = { t: 'FEM', p: [0, -1.6, 0], a: [0, -1, 0], n: '받침판을 지난 서포트 암나사' };
+
+// 배터리 귀 구멍은 ±35.3으로 격자(±35)보다 0.3 바깥이다. 볼트 여유 안이므로 귀 구멍 자리를 기준으로 조인다
+function earHole(A, plate, x, z) {
+  const c = A.near(plate, [x, TOP, z]).conn, p = new THREE.Vector3(...c.p).applyMatrix4(plate.m);
+  p.x += 0.3 * Math.sign(x);
+  return { ...c, p: p.applyMatrix4(plate.m.clone().invert()).toArray() };
+}
+
 // ── 공통 차대 (3칸 같음). 모듈: 구동 모듈 2 · 앞바퀴 모듈 2 · 위층 판 모듈 (CPU · 블루투스)
 function chassis(A, k, label, elec) {
   const P = (n) => `${k}_${n}`, S = '01';
@@ -70,15 +80,25 @@ function chassis(A, k, label, elec) {
   }
   for (const s of [-1, 1]) {
     const side = s > 0 ? '오른' : '왼';
-    A.begin(`${side} 앞바퀴 모듈 (L자 6×6 2개 + 바퀴 축 세트)`);
-    const lo = standL(A, P(`axleLo${s}`), 'l-frame-6x6', plate, 'x', 59 * s, -60, s, TOP, `${side} 앞 축 받침 바깥 (L자 6×6)`, S);
-    const li = standL(A, P(`axleLi${s}`), 'l-frame-6x6', plate, 'x', 49 * s, -60, s, TOP, `${side} 앞 축 받침 안쪽 (L자 6×6)`, S);
-    A.attach(P(`axle${s}`), 'axle-wheel-50-set', { parent: lo, kind: 'insert', offset: 54, cfg: { wheels: 1 }, approach: [80 * s, 0, 0], name: `${side} 앞바퀴 (바퀴 축 세트 · 한쪽 바퀴, 헛돎)`, sub: S,
-      mate: [[{ t: 'SHAFT3', near: [-37.5, 25, 0] }, '세운 다리 2-2'], [{ t: 'SHAFT3', near: [-37.5, 25, 0] }, { part: li, sel: '세운 다리 2-2' }]], joint: { type: 'free', side: s, r: 25 } });
+    A.begin(`${side} 앞바퀴 모듈 (축가이드 2개 + 바퀴 축 세트)`);
+    // 축 높이 25 = 바닥판 윗면 11 + 서포트 7 + 받침판 1.6 + 축가이드 바닥에서 구멍까지 5.4 (규칙 2.7: 축은 축가이드에만)
+    const at4 = (x, z) => post(A, P(`axlePost${s}${x}${z}`), plate, [x * s, TOP, z], 7, `${side} 앞 축 받침 기둥 (서포트 7)`, S);
+    const legs = [[25, -65], [25, -55], [55, -65], [55, -55]].map(([x, z]) => ({ x, z, part: at4(x, z) }));
+    const shelf = A.attach(P(`axleShelf${s}`), 'frame-m6-pcb', { parent: legs[0].part, kind: 'clamp', name: `${side} 앞 축 받침판 (중6 PCB)`, sub: S,
+      mate: legs.map(({ x, z, part }) => [H((x - 30) * s, z + 60), { part, sel: 'FEM' }, 'bottom']) });
+    // 축가이드: 안쪽 구멍은 받침판에 볼트 + 너트, 바깥쪽 구멍은 볼트가 받침판을 지나 서포트까지
+    const guides = [15, 45].map((gx) => {
+      const g = (x, z) => ({ t: 'M3', near: [(x - gx) * s, undefined, z + 60] }), out = gx + 10, inn = gx - 10;
+      return A.attach(P(`axleGuide${s}${gx}`), 'axle-guide', { parent: shelf, name: `${side} 앞 ${gx < 30 ? '안쪽' : '바깥쪽'} 축가이드`, sub: S,
+        mate: [...[-65, -55].map((z) => [g(inn, z), A.near(shelf, [inn * s, TOP + 8.6, z]), 'bottom', 'top']),
+          ...legs.filter((l) => l.x === out).map((l) => [g(out, l.z), { part: l.part, sel: { conn: THROUGH_SHELF } }, 'bottom'])] });
+    });
+    A.attach(P(`axle${s}`), 'axle-wheel-50-set', { parent: guides[0], kind: 'insert', offset: s > 0 ? 65 : 10, cfg: { wheels: 1 }, approach: [80 * s, 0, 0], name: `${side} 앞바퀴 (바퀴 축 세트 · 한쪽 바퀴, 헛돎)`, sub: S,
+      mate: guides.map((g) => [{ t: 'SHAFT3', near: [37.5 * s, 25, 0] }, { part: g, sel: 'BORE3' }]), joint: { type: 'free', side: s, r: 25 } });
     A.end();
   }
   A.attach(P('battery'), 'battery-case-4aa', { parent: plate, name: `${label} 배터리 (AA 4개)`, sub: S,
-    mate: [[{ t: 'M3', near: [35, 1, 20] }, A.near(plate, [35, TOP, 15]), 'bottom', 'top'], [{ t: 'M3', near: [-35, 1, -20] }, A.near(plate, [-35, TOP, -25]), 'bottom', 'top']] });
+    mate: [35, -35].map((x) => [{ t: 'M3', near: [x, 1, -5] }, { sel: { conn: earHole(A, plate, x, 15) } }, 'bottom', 'top']) });
   const tops = [];
   for (const [x, z] of [[55, 45], [-55, -45], [55, -45], [-55, 45]]) {
     const a = post(A, P(`post${x}${z}a`), plate, [x, TOP, z], 40, '위층 기둥 아래 (서포트 40)', S);

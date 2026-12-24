@@ -110,7 +110,7 @@ const ROBOTS = {
   },
   'scissor-lift': {
     mod: '/src/scissor-lift/assemble.js', data: '/src/scissor-lift/assembly.js', fn: 'buildScissorLift',
-    // 움직임: 올리기 서보 12 ~ 55° (약 5° 간격, 바퀴도 함께 돌림)
+    // 움직임: 올리기 서보 12 ~ 52° (약 4° 간격, 바퀴도 함께 돌림)
     poses: 'const P=[], T=D.TRACK.lift, n=9; for(let i=0; i<=n; i++){ const a=T.minDeg+(T.maxDeg-T.minDeg)*i/n; P.push({label:`서보 ${Math.round(a)}°`, set:()=>{ e.setLift(a); e.setWheels(i*9, -i*9); }}); } return P;',
   },
   'mantis': {

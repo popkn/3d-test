@@ -43,7 +43,7 @@ NAMES = {
     'motor-frame-3x3': '모터프레임 [3×3]',
     's-hook-35': '후크 S35 [노랑]',
     'servo-digital': 'Servo Motor [Digital]',
-    'shaft-75': '축 75mm [Ø3]',
+    'frame-m-pcb': '프레임 ㅁ자 [PCB]',
     'support-spacer': '서포트',
     'wheel-80-buggy-set': '바퀴 Ø80 버기 세트',
     'wheel-guide-30-nylon': '휠가이드 [Ø30/나일론]',
@@ -235,11 +235,11 @@ AY, AZ = DT + 20.6, -50.0   # 77.6 · -50 고정 축 = 서보 축
 XI, XO = 29.0, 30.6         # X자 막대 안쪽 면 · 바깥쪽 면이 시작하는 x (좌우 대칭, 두께 1.6씩)
 GF = XI - 1.6               # 27.4 서보 휠가이드 면
 BL = 100.0                  # 막대의 핀 간격 (가운데 핀은 50)
-SV_MIN, SV_MAX, REST = 12.0, 55.0, 12.0     # 서보 = 돌리는 막대 각도 (0° = 수평). 조립 자세 = 내린 자세
+SV_MIN, SV_MAX, REST = 12.0, 52.0, 12.0     # 서보 = 돌리는 막대 각도 (0° = 수평). 조립 자세 = 내린 자세
 HANG = 15.6                 # 위쪽 핀에서 발판 아랫면까지
 VC = DB - 9                 # 46.4 앞판 · 뒤판 가운데 y
 def link(a):
-    """각도 a°일 때 핀 자리 (y, z). A = 고정 축, M1 · M2 = 가운데 핀, F1 · R1 = 1층 위 앞 · 뒤, F2 · R2 = 2층 위 앞 · 뒤, R0 = 아래 굴림"""
+    """각도 a°일 때 핀 자리 (y, z). A = 고정 축, M1 · M2 = 가운데 핀, F1 · R1 = 1층 위 앞 · 뒤, F2 · R2 = 2층 위 앞 · 뒤, R0 = 아래 원판"""
     h, w = BL * math.sin(a * DEG), BL * math.cos(a * DEG)
     q = lambda k, z: (AY + h * k, AZ + w * z)
     return dict(A=q(0, 0), R0=q(0, 1), M1=q(0.5, 0.5), F1=q(1, 0), R1=q(1, 1), M2=q(1.5, 0.5), F2=q(2, 0), R2=q(2, 1))
@@ -337,8 +337,8 @@ for bz, tag in ((-40.0, '앞'), (40.0, '뒤')):
 # ── 03 갑판 · 서보 · 고정 축
 # ═══════════════════════════════════════════════════════════════════════
 S3 = '03'
-U1, D1, U2, D2, R1, R2, PL = 'up1', 'dn1', 'up2', 'dn2', 'roll1', 'roll2', 'lift'
-panel(S3, 'frame-main-pcb', '갑판 뒤 (메인 PCB 8×12)', (0, DB, 20), BK, UP, exp=(0, 30, 14), note='긴 쪽이 앞뒤. 아래 굴림이 이 위를 굴러감')
+U1, D1, U2, D2, PL = 'up1', 'dn1', 'up2', 'dn2', 'lift'
+panel(S3, 'frame-main-pcb', '갑판 뒤 (메인 PCB 8×12)', (0, DB, 20), BK, UP, exp=(0, 30, 14), note='긴 쪽이 앞뒤. 아래 원판이 이 위를 미끄러짐')
 panel(S3, 'frame-half-pcb', '갑판 앞 (반판 PCB 6×8)', (0, DB, -70), BK, UP, exp=(0, 30, -14))
 panel(S3, 'frame-mid-pcb', '갑판 이음 판 (중프레임 PCB)', (0, DB - 1.6, -40), RT, UP, exp=(0, 20, 0))
 for x in (-35.0, 35.0):
@@ -346,11 +346,11 @@ for x in (-35.0, 35.0):
     for z in (-75.0, -25.0, 25.0, 75.0):
         add_spacer(S3, (x, MF_T, z), UP, 25, '갑판 기둥', nut_face=(x, BOT, z), exp=(0, 14, 0), note='수나사가 모터 받침 · 차체를 지나 아래 너트')
         fasten_bolt(S3, (x, DT, z), UP, 1.6, '갑판 체결', nut=False)
-add(S3, 'bt-module', '블루투스 (블루투스 모듈)', (0, DB - 4.75, 44), (48, 9.5, 28), BLUE, note='갑판 뒤쪽 밑 · 구멍 (±15, 55)',
+add(S3, 'bt-module', '블루투스 (블루투스 모듈)', (0, DB - 4.75, 44), (48, 9.5, 28), BLUE, note='갑판 뒤쪽 밑 · 구멍 (±5, 55). 아래 원판이 지나는 길을 비움',
     origin=(0, DB, 44.0), xdir=RT, up=DN, exp=(0, -16, 0), use='조종: 스마트폰 블루투스로 주행 · 발판 올리기', h='구멍 2곳에 볼트 3×6 + 너트')
-for bx in (-15.0, 15.0): fasten_bolt(S3, (bx, DB - 1.6, 55.0), DN, 3.2, '블루투스 체결')
+for bx in (-5.0, 5.0): fasten_bolt(S3, (bx, DB - 1.6, 55.0), DN, 3.2, '블루투스 체결')
 for z in (AZ - 15, AZ + 35):
-    panel(S3, 'frame-s4-pcb', '서보 받침 띠 (소4 PCB)', (0, DT, z), RT, UP, exp=(0, 40, 0), note='서보 축을 굴림 축과 같은 높이로')
+    panel(S3, 'frame-s4-pcb', '서보 받침 띠 (소4 PCB)', (0, DT, z), RT, UP, exp=(0, 40, 0), note='서보 축을 아래 원판 가운데와 같은 높이로')
     bracket(S3, 'l-frame-2x6', '서보 기둥 (L자 2×6)', (9, DT + 1.6, z), LT, UP, exp=(14, 48, 0))
     fasten_bolt(S3, (-5, DT + 2.6, z), UP, 4.2, '서보 기둥 발 체결')
     panel(S3, 'frame-s3-pcb', '서보 귀 받침 띠 (소3 PCB)', (GF - 21, AY + 5, z), UP, RT, exp=(8, 48, 0))
@@ -365,7 +365,7 @@ corner(S3, '고정 축 받침', (-XI, DT + 6.6, AZ), RT, UP, [N, F], [], exp=(-1
 hook(S3, '고정 축 핀 (후크 S35)', (-XI + 1, AY, AZ), RT)
 
 # ═══════════════════════════════════════════════════════════════════════
-# ── 04 X자 링크 (막대 8 · 좌우 묶음 · 굴림 4)
+# ── 04 X자 링크 (막대 8 · 좌우 묶음 · 미끄럼 원판 4)
 # ═══════════════════════════════════════════════════════════════════════
 S4 = '04'
 def bar(name, sx, outer, p4, p14, group, note=''):
@@ -374,35 +374,47 @@ def bar(name, sx, outer, p4, p14, group, note=''):
     c = tuple(p4[i] + xd[i + 1] * 55 for i in (0, 1))
     panel(S4, 'frame-s12-pcb', f'{name} (소12 PCB)', ((XO if outer else XI) * sx, *c), xd, (sx, 0, 0), exp=(20 * sx if outer else 8 * sx, 80, 0), group=group, note=note)
 SU, CU = math.sin(REST * DEG), math.cos(REST * DEG)
+neg = lambda v: tuple(-q for q in v)
 UX, UN = (0.0, SU, CU), (0.0, CU, -SU)      # 돌리는 막대 방향 · 막대에 수직(위)
 def ub(x, r, v=0.0): return (x, AY + r * SU + v * CU, AZ + r * CU - v * SU)     # 돌리는 막대 좌표: r = 축에서 뒤로, v = 위로
 for sx, sd in SIDES:
     O, I = (sx, 0, 0), (-sx, 0, 0)
     panel(S4, 'frame-m16-pcb', f'돌리는 막대 {sd} (중16 PCB)', ub(XI * sx, 65), UX, O, exp=(8 * sx, 70, 0), group=U1, note='셋째 구멍 −65가 축, −15가 가운데 핀, 35가 끝 핀')
-    bar(f'1층 막대 {sd}', sx, True, K['R0'], K['F1'], D1, '아래 끝에 굴림')
-    bar(f'2층 안쪽 막대 {sd}', sx, False, K['R2'], K['F1'], U2)
+    bar(f'1층 막대 {sd}', sx, True, K['F1'], K['R0'], D1, '아래 끝에 미끄럼 원판')
+    bar(f'2층 안쪽 막대 {sd}', sx, False, K['F1'], K['R2'], U2, '위 끝에 미끄럼 원판')
     bar(f'2층 바깥 막대 {sd}', sx, True, K['F2'], K['R1'], D2)
     for pn, g, nm in (('M1', U1, '1층 가운데'), ('R1', U1, '1층 뒤 위'), ('F1', D1, '1층 앞 위'), ('M2', U2, '2층 가운데'), ('F2', PL, '발판 앞')):
         hook(S4, f'{nm} 핀 {sd} (후크 S35)', (XI * sx, *K[pn]), I, g)
     # 좌우 묶음 L자
-    for rr in (60, 70): corner(S4, f'좌우 묶음 받침 {sd}', ub(XI * sx, rr, -9), I, UN, [F], [F], exp=(0, 74, 0), group=U1)
-panel(S4, 'frame-m6-pcb', '좌우 묶음 판 (중6 PCB)', ub(0, 65, -10.6), RT, UN, exp=(0, 60, 0), group=U1, note='좌우 돌리는 막대를 한 몸으로 묶음')
+    for rr in (130, 140): corner(S4, f'좌우 묶음 받침 {sd}', ub(XI * sx, rr, 9), I, neg(UN), [F], [F], exp=(0, 74, 0), group=U1)
+panel(S4, 'frame-m6-pcb', '좌우 묶음 판 (중6 PCB)', ub(0, 135, 9), RT, UN, exp=(0, 60, 0), group=U1, note='좌우 돌리는 막대를 한 몸으로 묶음')
 add(S4, 'wheel-guide-30-servo', '올리기 허브 (휠가이드 서보)', (GF - 4, AY, AZ), (8, 30, 30), WHITE, 'disc', '서보 출력축에 끼움', axis=0,
     origin=(GF, AY, AZ), xdir=UX, up=LT, exp=(0, 70, 0), group=U1, h='서보 출력축에 끼움')
 panel(S4, 'frame-s3-pcb', '허브 받침 띠 (소3 PCB)', ub(GF, 0), UX, RT, exp=(4, 70, 0), group=U1)
 for r in (-10.0, 10.0): fasten_bolt(S4, ub(XO, r), RT, 5.6, '올리기 허브 체결', bolt_id='bolt-m3x10', group=U1)
 fasten_tapping(S4, ub(XO, 0), RT, '올리기 서보 축 고정', group=U1)
-for pn, g, tag in (('R0', R1, '아래'), ('R2', R2, '위')):
-    y, z = K[pn]
-    add(S4, 'shaft-75', f'{tag} 굴림 축 (축 75)', (0, y, z), (75, 3, 3), METAL, 'cyl', '좌우 막대 끝 구멍을 지나는 축', axis=0,
-        origin=(0, y, z), xdir=RT, up=UP, exp=(0, 60 if g == R1 else 100, 20), group=g, h='휠가이드 2개를 끼운 뒤 막대 구멍에 꿰기')
-    for sx, sd in SIDES:
-        if g == R1:
-            add(S4, 'wheel-guide-40-yellow', f'아래 굴림 {sd} (휠가이드 Ø40)', (26 * sx, y, z), (8.3, 40, 40), YELLOW, 'disc', '갑판 위를 굴러감', axis=0,
-                origin=(24.5 * sx, y, z), xdir=UP, up=(-sx, 0, 0), exp=(-6 * sx, 60, 20), group=g, h='축 75에 눌러 끼움')
-        else:
-            add(S4, 'wheel-guide-30-nylon', f'위 굴림 {sd} (휠가이드 Ø30)', (24.9 * sx, y, z), (8, 30, 30), BLACK, 'disc', '발판 밑을 굴러감', axis=0,
-                origin=(20.9 * sx, y, z), xdir=UP, up=(sx, 0, 0), exp=(-6 * sx, 100, 20), group=g, h='축 75에 눌러 끼움')
+# 미끄럼 원판: 휠가이드를 막대 끝에 볼트 두 개로 고정한다. 돌지 않고 둥근 테두리가 미끄러진다 (축 없음, 규칙 2.7).
+#   원판 가운데 = 핀 자리라서 막대가 기울어도 바닥까지 늘 반지름이고, 발판 높이가 그대로다
+def along(p, q): return (0.0, (q[0] - p[0]) / BL, (q[1] - p[1]) / BL)
+D1X, U2X = along(K['F1'], K['R0']), along(K['F1'], K['R2'])
+for sx, sd in SIDES:
+    O, I = (sx, 0, 0), (-sx, 0, 0)
+    pt = lambda x, pn, d, r: (x * sx, K[pn][0] + d[1] * r, K[pn][1] + d[2] * r)
+    add(S4, 'wheel-guide-40-yellow', f'아래 원판 {sd} (휠가이드 Ø40)', pt(16.75, 'R0', D1X, 0), (8.3, 40, 40), YELLOW, 'disc', '갑판 위를 미끄러짐', axis=0,
+        origin=pt(15.3, 'R0', D1X, 0), xdir=D1X, up=I, exp=(-6 * sx, 60, 20), group=D1, h='서포트 두 개에 너트로 고정. 돌지 않음')
+    for r in (-10.0, 10.0):
+        add_spacer(S4, pt(15.6, 'R0', D1X, r), O, 15, f'아래 원판 기둥 {sd}', nut_face=pt(12.6, 'R0', D1X, r), exp=(4 * sx, 60, 20), group=D1)
+        fasten_bolt(S4, pt(XO + 1.6, 'R0', D1X, r), O, 1.6, f'아래 원판 기둥 {sd} 체결', nut=False, group=D1)
+    add(S4, 'wheel-guide-30-nylon', f'위 원판 {sd} (휠가이드 Ø30)', pt(24.85, 'R2', U2X, 0), (8.3, 30, 30), BLACK, 'disc', '발판 밑을 미끄러짐', axis=0,
+        origin=pt(XI - 0.3, 'R2', U2X, 0), xdir=U2X, up=I, exp=(-6 * sx, 100, 20), group=U2, h='막대 안쪽 면에 볼트 3×10 두 개와 너트로 고정. 돌지 않음')
+    for r in (-10.0, 10.0): fasten_bolt(S4, pt(XO, 'R2', U2X, r), O, 4.6, f'위 원판 {sd} 체결', bolt_id='bolt-m3x10', group=U2)
+# 누름판: 서보가 뒤쪽 막대를 들 때 앞쪽 무게가 아래 원판을 위로 민다(약 160 ~ 190 g). 원판 위 1.4에서 막는다
+for x in (-5.0, 5.0):
+    for z in (-5.0, 65.0):
+        add_spacer(S3, (x, DT, z), UP, 35, '누름판 기둥 아래', nut_face=(x, DB, z), exp=(0, 40, 0))
+        add_spacer(S3, (x, DT + 35, z), UP, 7, '누름판 기둥 위', exp=(0, 50, 0))
+        fasten_bolt(S3, (x, DT + 43.6, z), UP, 1.6, '누름판 체결', nut=False)
+panel(S3, 'frame-m-pcb', '누름판 (중판 PCB 4×8)', (0, DT + 42, 30), BK, UP, exp=(0, 60, 0), note='아래 원판이 위로 들리지 않게 막음')
 
 # ═══════════════════════════════════════════════════════════════════════
 # ── 05 발판 (바닥 · 난간 · 앞 고정)
@@ -503,17 +515,17 @@ assert bom['cpu-board-8m'] == 1 and bom['dc-motor-130-rs'] == 4 and bom['servo-d
 
 MASS = {
     'battery-case-4aa': 125, 'battle-g': 5, 'battle-i': 5, 'battle-j': 5, 'bolt-m26x10': 0.7, 'bolt-m3x10': 0.8, 'bolt-m3x6': 0.6,
-    'bt-module': 10, 'cpu-board-8m': 35, 'dc-motor-130-rs': 42, 'frame-half-pcb': 18, 'frame-m16-pcb': 10, 'frame-m6-pcb': 3.3, 'frame-main-pcb': 28,
+    'bt-module': 10, 'cpu-board-8m': 35, 'dc-motor-130-rs': 42, 'frame-half-pcb': 18, 'frame-m-pcb': 9, 'frame-m16-pcb': 10, 'frame-m6-pcb': 3.3, 'frame-main-pcb': 28,
     'frame-main-plastic': 24, 'frame-mid-pcb': 5, 'frame-mid-plastic': 6, 'frame-option-pcb': 2.2, 'frame-s12-pcb': 3, 'frame-s3-pcb': 0.7, 'frame-s4-pcb': 1,
     'frame-s8-pcb': 2, 'l-frame-120-2x2': 2.0, 'l-frame-2x1': 1.4, 'l-frame-2x2': 2.0, 'l-frame-2x6': 4.0, 'motor-frame-3x3': 4.5, 'nut-m3': 0.4,
-    's-hook-35': 0.5, 'servo-digital': 44, 'shaft-75': 4.5, 'wheel-80-buggy-set': 45, 'wheel-guide-30-nylon': 2, 'wheel-guide-30-servo': 2.5, 'wheel-guide-40-yellow': 4,
+    's-hook-35': 0.5, 'servo-digital': 44, 'wheel-80-buggy-set': 45, 'wheel-guide-30-nylon': 2, 'wheel-guide-30-servo': 2.5, 'wheel-guide-40-yellow': 4,
 }
 def part_mass(p): return p['length'] * 0.14 if p['id'] == 'support-spacer' else MASS[p['id']]
 TOTAL_G = sum(part_mass(p) for p in P)
 CG_X, CG_Y, CG_Z = (sum(p['c'][i] * part_mass(p) for p in P) / TOTAL_G for i in range(3))
 CG_X, CG_Y, CG_Z = (sum(p['c'][i] * part_mass(p) for p in P) / TOTAL_G for i in range(3))
 PM = [(part_mass(p), p.get('group'), *p['c']) for p in P]      # 배터리케이스 125 g는 건전지 4개를 넣은 무게
-PIN = dict(up1='A', dn1='R0', up2='F1', dn2='R1', roll1='R0', roll2='R2', lift='F2')     # 묶음마다 기준 핀
+PIN = dict(up1='A', dn1='R0', up2='F1', dn2='R1', lift='F2')     # 묶음마다 기준 핀
 def move(g, y, z, a, load=False):
     """조립 자세의 점 (y, z)가 서보 a°일 때 가는 자리"""
     if g not in PIN: return y, z
@@ -532,10 +544,11 @@ def work(a, load, one):     # 위치 에너지 (g·mm). one = 1층만 쌓고 발
     for w, g, _, y, z in PM + [(load, 'lift', 0.0, PT, PZ)]:
         if g not in PIN or (one and g in ('up2', 'dn2')): continue
         dy = move(g, y, z, a)[0]
-        e += w * (dy - (BL * math.sin(a * DEG) if one and g in ('lift', 'roll2') else 0))
+        e += w * (dy - (BL * math.sin(a * DEG) if one and g == 'lift' else 0))
     return e
 def servo_load(a, load=0.0, one=False): return (work(a + 0.05, load, one) - work(a - 0.05, load, one)) / (0.1 * DEG) / 10000
-SERVO_LOAD = servo_load(SV_MIN)
+FRICTION = 0.05                # 원판이 미끄러지는 데 더 드는 힘 (마찰 계수 0.3, 12°일 때. 1단계 계산 calc/force.py)
+SERVO_LOAD = servo_load(SV_MIN) + FRICTION
 LIFT_G = sum(part_mass(p) for p in P if p.get('group') == 'lift'); LINK_G = sum(part_mass(p) for p in P if p.get('group') in PIN) - LIFT_G
 RISE = link(SV_MAX)['F2'][0] - link(SV_MIN)['F2'][0]
 def top_y(a, one=False): return link(a)['F1' if one else 'F2'][0] + HANG + 1.6
@@ -548,7 +561,7 @@ SHEET_INFO = OrderedDict([
     ('01', ('차체 (메인 PCB 2장 · 배터리 2)', S1)),
     ('02', ('구동 (모터 4 · 바퀴 4)', S2)),
     ('03', ('갑판 · 서보 · 고정 축', S3)),
-    ('04', ('X자 링크 (막대 8 · 굴림 4)', S4)),
+    ('04', ('X자 링크 (막대 8 · 미끄럼 원판 4)', S4)),
     ('05', ('발판 (바닥 · 난간 · 고리)', S5)),
     ('06', ('앞 상자 · 발디딤 · 바퀴 덮개', S6)),
     ('07', ('뒤 제어함 (CPU)', S7)),
@@ -559,18 +572,19 @@ SHEET_INFO = OrderedDict([
 WIRING = [
     ('M1', '왼쪽 바퀴 모터 × 2', 'dc-motor-130-rs', '앞 · 뒤 모터를 한 포트에'),
     ('M2', '오른쪽 바퀴 모터 × 2', 'dc-motor-130-rs', '앞 · 뒤 모터를 한 포트에'),
-    ('OUT1', '올리기 서보 (Digital)', 'servo-digital', '12° (내림) ~ 55° (올림), 조립 자세 12°'),
+    ('OUT1', '올리기 서보 (Digital)', 'servo-digital', '12° (내림) ~ 52° (올림), 조립 자세 12°'),
     ('UART', '블루투스 모듈', 'bt-module', '갑판 뒤쪽 밑 · 스마트폰 조종'),
     ('BATT', 'AA 배터리케이스 × 2', 'battery-case-4aa', '차체 밑 앞 · 뒤'),
 ]
 
 CHANGES = [
-    ('고정 축', 'y 76, z −45', 'y 77.6, z −50. 서보 귀와 아래 굴림 축이 갑판 구멍에 맞는 자리'),
+    ('고정 축', 'y 76, z −45', 'y 77.6, z −50. 서보 귀와 아래 원판이 갑판에 맞는 자리'),
     ('갑판', '메인 플라스틱 2장', '메인 PCB와 반판 PCB를 긴 쪽이 앞뒤로. 폭 78이라 모터 받침 안쪽에 들어감'),
-    ('X자 폭', 'x 30.0부터', 'x 29.0부터. 좌우 묶음 L자가 구멍에 맞음'),
+    ('X자 폭', 'x 30.0부터', 'x 29.0부터. 좌우 묶음 L자가 구멍에 맞음. 좌우 묶음은 돌리는 막대 뒤 끝 위쪽'),
     ('돌리는 막대 구멍', '−55 · −5 · 45', '−65 · −15 · 35. 올렸을 때 앞 꼬리가 갑판에 닿지 않게. 왼쪽 막대도 중16'),
-    ('굴림', '막대 바깥', '막대 안쪽. 갑판 기둥 볼트를 피함'),
-    ('발판 고정', 'L자 2×2에 후크', '옵션 PCB에 후크, 그 판을 L자 2×1로 매닮. 뒤 굴림과 높이가 같음'),
+    ('굴림', '축에 끼운 휠가이드', '축 없이 막대 끝에 볼트로 고정한 원판이 미끄러짐 (규칙 2.7). 아래 원판은 갑판 위 누름판이 들리지 않게 막음'),
+    ('서보 범위', '12 ~ 55°', '12 ~ 52°. 아래 원판이 서보 귀 볼트에 닿지 않게'),
+    ('발판 고정', 'L자 2×2에 후크', '옵션 PCB에 후크, 그 판을 L자 2×1로 매닮. 뒤 원판과 높이가 같음'),
     ('난간', '서포트와 소12 · 소7 78mm', '배틀무기 G 2장과 소7 78mm 2장. 가볍게'),
     ('CPU', '세로로 세움', '가로로 세워 뒤판과 뚜껑 사이에. 돌리는 막대 뒤 끝이 위로 지나감'),
     ('옆판', '갑판 옆 배틀무기', '바퀴 덮개 4장과 바퀴 사이 발디딤으로 바꿈. 갑판 옆은 X자 핀이 지나감'),
@@ -592,8 +606,9 @@ RULES = [
     ('3.1 5×13 프레임', '0개', bom['frame-5x13-pcb'] == 0),
     ('3.2 경첩', '0개', bom['hinge-3x3'] == 0),
     ('7.1 센서', '센서 0개', True),
-    ('10.7 움직임', '서보 12° ~ 55° (약 5° 간격): check-overlap --sweep', True),
+    ('10.7 움직임', '서보 12° ~ 52° (약 5° 간격): check-overlap --sweep', True),
     ('넘어짐', f'가장 나쁜 자세에서 앞 {TILT[0]:.0f}° 뒤 {TILT[1]:.0f}° 옆 {TILT[2]:.0f}°까지 기울어도 버팀', min(TILT) >= 20),
+    ('2.7 축', '축 0개. 움직이는 끝은 막대에 고정한 원판이 미끄러짐', bom['shaft-75'] == 0),
     ('5.2 후크 S35', '11개. 모두 맞닿은 2장', bom['s-hook-35'] == 11),
     ('올리기 서보 힘', f'발판 {LIFT_G:.0f} g · 링크 {LINK_G:.0f} g을 내린 자세에서 드는 데 {SERVO_LOAD:.2f} kg·cm (서보 4)', SERVO_LOAD < 2.8),
     ('오르는 높이', f'발판이 {RISE:.0f} mm 올라감. 핀 간격 100이 모두 같아 늘 수평', True),
@@ -609,13 +624,13 @@ for no, (title, grp) in SHEET_INFO.items():
 OVERALL_NOTES = [
     f'고소작업차 로봇 · 뼈대 부품 {frame_count} (전자 포함 {struct_count}) + 체결 {fastener_count} = {len(P)}개',
     f'약 {TOTAL_G:.0f} g · CG ({CG_X:+.1f}, {CG_Y:.1f}, {CG_Z:+.1f})',
-    f'발판 {RISE:.0f} mm 오르내림 (서보 12° ~ 55°) · 바퀴 4 · 센서 0개',
+    f'발판 {RISE:.0f} mm 오르내림 (서보 12° ~ 52°) · 바퀴 4 · 센서 0개',
 ]
 
 def make_motion():
     W_px, H_px = 1300, 900
     sv = Svg(W_px, H_px)
-    title_block(sv, '08', 'X자 한 층 더 쌓기 실험', '서보 12° (내림) ~ 55° (올림)')
+    title_block(sv, '08', 'X자 한 층 더 쌓기 실험', '서보 12° (내림) ~ 52° (올림)')
     S, gy = 1.25, 600
     sv.text(40, 96, '① 옆에서 본 X자 (왼쪽 = 앞). 왼쪽 그림은 1층, 오른쪽 그림은 2층', 12, '#1d2230', 700)
     for cx, one in ((190, True), (500, False)):
@@ -642,13 +657,13 @@ def make_motion():
     cols = (10, 90, 170, 250, 330, 420)
     for q, s_ in zip(cols, ('각도', '1층 높이', '1층 힘', '2층 높이', '2층 힘', '2층 + AA 1개')): sv.text(x + q, y, s_, 10.5, '#6b7280')
     y += 20
-    for a in (12, 25, 40, 55):
+    for a in (12, 25, 40, 52):
         for q, s_ in zip(cols, (f'{a}°', f'{top_y(a, True):.0f}', f'{servo_load(a, 0, True):.1f}', f'{top_y(a):.0f}', f'{servo_load(a):.1f}', f'{servo_load(a, 23):.1f}')): sv.text(x + q, y, s_, 10.5)
         y += 20
     y += 14
     for head, lines in (
         ('③ 놀이와 실험', ('X자를 한 층 더 쌓으면 얼마나 더 높이 올라갈까?', '서보를 끝까지 올리며 1층 위 핀이 올라간 높이를 자로 잰다', '2층 위 핀이 올라간 높이도 잰다. 두 배가 된다', '힘도 두 배쯤 든다. 그래서 3층은 만들지 않는다', '짐은 AA 건전지 1개까지. 부품 무게로 셈한 값이라 실물에서 다시 확인한다')),
-        ('④ 꼭 지킬 것', ('서보를 12°에 맞추고 X자를 내린 채 휠가이드 끼우기', '서보는 12° 아래로 내리지 않는다 (막대가 거의 누우면 다시 올리기 힘들다)', '축 75는 노란 휠가이드 2개를 안쪽에 끼운 뒤 막대 구멍에 꿴다', '발판을 올린 채로는 천천히 달린다')),
+        ('④ 꼭 지킬 것', ('서보를 12°에 맞추고 X자를 내린 채 휠가이드 끼우기', '서보는 12° 아래로 내리지 않는다 (막대가 거의 누우면 다시 올리기 힘들다)', '원판이 닿는 갑판 위와 발판 밑, 원판 테두리를 깨끗하게 닦아 잘 미끄러지게 한다', '발판을 올린 채로는 천천히 달린다')),
         ('⑤ 넘어짐', (f'앞 {TILT[0]:.0f}° · 뒤 {TILT[1]:.0f}° · 옆 {TILT[2]:.0f}°까지 기울어도 넘어지지 않음 (가장 나쁜 자세)',)),
     ):
         sv.text(x, y, head, 12, '#1d2230', 700); y += 24
@@ -702,7 +717,7 @@ def make_md(all_items):
     a(f'| 크기 (조립 자세) | 폭 {W_:.0f} × 높이 {H_:.0f} × 길이 {L_:.0f} mm |')
     a(f'| 무게 · 무게중심 | 약 {TOTAL_G:.0f} g · CG ({CG_X:+.1f}, {CG_Y:.1f}, {CG_Z:+.1f}) mm |')
     a(f'| 주행 (M1 · M2) | DC 130rpm × 4 · 버기 바퀴 Ø80 |')
-    a(f'| 발판 올리기 (OUT1) | 서보 12° ~ 55° · 발판 윗면 {top_y(SV_MIN):.0f} ~ {top_y(SV_MAX):.0f} mm |')
+    a(f'| 발판 올리기 (OUT1) | 서보 12° ~ 52° · 발판 윗면 {top_y(SV_MIN):.0f} ~ {top_y(SV_MAX):.0f} mm |')
     a(f'| 부품 수 | 뼈대 {frame_count} + 전자 {struct_count - frame_count} + 체결 {fastener_count} = **{len(P)}개** ({len(bom)}종) |')
     a(''); a('## 3. 무게중심'); a('')
     a(f'앞으로 {TILT[0]:.0f}°, 뒤로 {TILT[1]:.0f}°, 옆으로 {TILT[2]:.0f}°까지 기울어도 넘어지지 않습니다. 건전지 8개를 넣고 가장 나쁜 자세일 때 값입니다. 서보를 12°에 맞추고 X자를 내린 채 휠가이드를 끼웁니다.')
@@ -774,7 +789,7 @@ for p in P:
 
 meta = {
     'version': 1,
-    'lift': {'axis': [AZ, AY], 'len': BL, 'rest': REST, 'minDeg': SV_MIN, 'maxDeg': SV_MAX, 'r1': 20.3, 'r2': 15.3},
+    'lift': {'axis': [AZ, AY], 'len': BL, 'rest': REST, 'minDeg': SV_MIN, 'maxDeg': SV_MAX},
     'wheelR': AXLE,
     'wheels': {g: {'pivot': [84.5 * sx, AXLE, WZ_R if sz > 0 else WZ_F], 'side': sx} for sx, sz, _, _, g in DRIVE},
     'frameCount': frame_count, 'structCount': struct_count, 'fastenerCount': fastener_count,
@@ -783,7 +798,6 @@ meta = {
     'allowedPairs': [
         ['dc-motor-130-rs', 'wheel-80-buggy-set'], ['servo-digital', 'wheel-guide-30-servo'],
         ['s-hook-35', 'frame-m16-pcb'], ['s-hook-35', 'frame-s12-pcb'], ['s-hook-35', 'frame-option-pcb'], ['s-hook-35', 'l-frame-2x2'],
-        ['shaft-75', 'frame-s12-pcb'], ['shaft-75', 'wheel-guide-40-yellow'], ['shaft-75', 'wheel-guide-30-nylon'],
     ],
 }
 os.makedirs(os.path.join(ROOT, 'src', 'scissor-lift'), exist_ok=True)

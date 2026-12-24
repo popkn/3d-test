@@ -43,7 +43,7 @@ MANUAL = {
     'bolt-m26x10': [C('SCREW', (0, 0, 0), (0, -1, 0), '태핑 2.6 × 10 (플라스틱에 직접)')],
     's-hook-35': [C('PIN35', (0, 3.8, 0), (0, 1, 0), 'Ø3.5 핀, 판 두 장 (합 3.2 이하)을 눌러 끼움')],
     'shaft-75': [C('SHAFT3', (-37.5, 1.5, 0), (-1, 0, 0), '축 끝'), C('SHAFT3', (37.5, 1.5, 0), (1, 0, 0), '축 끝 (전체 길이 75)')],
-    'axle-guide': [C('M3', (sx * 10, 5, sz * 5), (0, 1, 0), '받침 구멍') for sx in (-1, 1) for sz in (-1, 1)] + [C('BORE3', (0, 7, 0), (1, 0, 0), 'Ø3 축 구멍 (좌우 방향, 근사)')],
+    'axle-guide': [C('M3', (sx * 10, 3.3, sz * 5), (0, 1, 0), '받침 구멍') for sx in (-1, 1) for sz in (-1, 1)] + [C('BORE3', (0, 5.4, 0), (1, 0, 0), 'Ø3 축 구멍 (좌우 방향)')],
     'wheel-axle': [C('HEX', (0, 3.5, -10), (0, 0, -1), '육각 끝'), C('ROUND7', (0, 3.5, 10), (0, 0, 1), '둥근 끝 Ø7')],
     'wheel-50-v2': [C('DCUT_HUB', (0, 24, 0), (0, 0, 1), '모터 D컷 축 · 75 mm 축 (헛돎)'), C('RIM', (0, 24, 0), (0, 0, 1), '타이어 Ø50[V2] 안쪽 홈 (돌기 Ø48)')],
     'wheel-buggy-80': [C('DCUT_HUB', (0, 30, 0), (0, 0, 1), '모터 D컷 축'), C('RIM', (0, 30, 0), (0, 0, 1), '인너 + 타이어 Ø80 버기')],
@@ -142,7 +142,7 @@ for pid, a in AUTO.items():
                  'originOffset': [R1(a['off'][k] + off[k]) for k in range(3)] if pid in MOTORS else a['off'],
                  'connectors': connectors(pid)})
 json.dump(data, open(os.path.join(ROOT, 'src', 'catalog', 'connectors.json'), 'w'), ensure_ascii=False)
-THICK = {'motor': 2.4, 'l-frame': 1.0, 'motor-frame': 1.0, 'wheel-guide': 2.4, 'nut-frame': 3.5, 'battery': 2.0, 'axle-guide': 5.0, 'hinge': 1.0}
+THICK = {'motor': 2.4, 'l-frame': 1.0, 'motor-frame': 1.0, 'wheel-guide': 2.4, 'nut-frame': 3.5, 'battery': 2.0, 'axle-guide': 3.3, 'hinge': 1.0}
 with open(os.path.join(ROOT, 'src', 'catalog', 'connectors.js'), 'w') as f:
     f.write('// 부품별 연결점 (ASSEMBLY_GUIDE.md 부록 B) — tools/assembly_guide.py가 만든다\n')
     f.write('export default ' + json.dumps({d['id']: {'off': d['originOffset'], 'size': d['size'], 'thick': next((v for k, v in THICK.items() if d['id'].startswith(k) or (k == 'motor' and d['id'] in MOTORS)), 1.6), 'c': d['connectors']} for d in data}, ensure_ascii=False) + ';\n')
