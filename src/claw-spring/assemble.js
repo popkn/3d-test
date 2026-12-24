@@ -192,6 +192,11 @@ export async function buildClawSpring(loadPart, onProgress, { merge = false } = 
   const setFist = (k) => { now.fist = clamp(k, 0, 1); place(); };
   /** 팔꿈치 (서보 2): -5 ~ 25° */
   const setElbow = (a) => { now.elbow = clamp(a, ELBOW.min, ELBOW.max); place(); };
+  /** 모두 한꺼번에. 값은 위 함수들과 같다. 앱은 화면마다 이것을 한 번만 부른다 (고무줄을 한 번만 다시 그림) */
+  const setAll = ({ crank, claws, slide, fist, elbow }) => {
+    now.crank = CRANK0 + crank; now.claws = [...claws]; now.slide = LATCH.slide * clamp(slide, 0, 1);
+    now.fist = clamp(fist, 0, 1); now.elbow = clamp(elbow, ELBOW.min, ELBOW.max); place();
+  };
   /** 지금 밀대 자리에서 손톱이 더 나와 있을 수 없으면 뒤로 밀어 줌 */
   const rewind = () => { const x = pushed(now.crank); now.claws = now.claws.map((c) => Math.min(c, x)); place(); };
   const showProps = (on) => { propsOn = !!on; props.visible = propsOn; };
@@ -239,7 +244,7 @@ export async function buildClawSpring(loadPart, onProgress, { merge = false } = 
   reset();
   return {
     root, groups, order, extra, pivots,
-    setCrank, setClaws, setSlide, setFist, setElbow, rewind, showProps, setExplode, showBolts, setGuides, setHidden, reset,
+    setCrank, setClaws, setSlide, setFist, setElbow, setAll, rewind, showProps, setExplode, showBolts, setGuides, setHidden, reset,
     CLAW, ELBOW, LATCH, PITCH, ROCK, WAIT: FRONT - CRANK0, BACK: BACK - CRANK0, bands, props, pushed: () => pushed(now.crank), releaseAt, rocker: () => rocker(now.crank),
     get: () => ({ ...now }),
     count: ASSEMBLY.length,
