@@ -38,7 +38,11 @@ export function createBand({ side, finger, height }) {
   const mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat);
   mesh.castShadow = true; mesh.name = 'rubber-band';
   const R = 3.9;                                                // 기둥을 감는 반지름
+  let drawn = '';
   function set(post, tip) {
+    const key = `${post.toFixed(2)}|${tip.toFixed(2)}`;
+    if (key === drawn) return;                                  // 그대로면 다시 만들지 않음
+    drawn = key;
     const pts = [], pulled = Math.abs(tip - post) > 0.01;
     for (const k of [1, -1]) {                                    // k = 1: 오른쪽 기둥을 돌아 뒤 가닥, -1: 왼쪽 기둥을 돌아 앞 가닥
       for (let i = 0; i <= 8; i++) { const a = Math.PI * i / 8; pts.push([k * (side + R * Math.sin(a)), post - k * R * Math.cos(a)]); }

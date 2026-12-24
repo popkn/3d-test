@@ -207,6 +207,11 @@ export async function buildPlaneLauncher(loadPart, onProgress, { merge = false }
   const setRack = (k) => { now.rack = clamp(k, 0, 1); place(); };
   /** 좌우 (서보 2): 돌림판의 각 (°), + = 왼쪽 */
   const setTurn = (a) => { now.turn = clamp(a, -TURN.max, TURN.max); place(); };
+  /** 넷을 한꺼번에. 값은 위 함수들과 같다. 앱은 화면마다 이것을 한 번만 부른다 (고무줄을 한 번만 다시 그림) */
+  const setAll = ({ crank, force, rack, turn: t }) => {
+    now.crank = CRANK0 + crank; now.force = -18 + 36 * clamp(force, 0, FORCES - 1) / (FORCES - 1);
+    now.rack = clamp(rack, 0, 1); now.turn = clamp(t, -TURN.max, TURN.max); place();
+  };
   /** 비행기 i의 자리. 'shelf' · { f, h, s, pitch, yaw, roll } · null */
   const setPlane = (i, q) => { plane[i] = q; putPlane(planes[i], i); };
   /** 비행기 i를 판에 앉히는 승강기 자리 (setRack 값). i = -1: 기다리는 자리 */
@@ -256,7 +261,7 @@ export async function buildPlaneLauncher(loadPart, onProgress, { merge = false }
   reset();
   return {
     root, groups, order, extra, pivots,
-    setCrank, setForce, setRack, setTurn, setPlane, rackFor, showProps, setExplode, showBolts, setGuides, setHidden, reset,
+    setCrank, setForce, setRack, setTurn, setAll, setPlane, rackFor, showProps, setExplode, showBolts, setGuides, setHidden, reset,
     AIMS, BAND, DECK, FORCE, FORCES, LIFT, PLANE, RACK, ROCK, TILT, TURN, props, planes, rocker: () => rocker(now.crank),
     get: () => ({ ...now }),
     count: ASSEMBLY.length,
