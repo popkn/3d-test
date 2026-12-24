@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T03:12:22.000Z",
+  "updated": "2026-12-24T03:25:55.000Z",
   "robots": [
     {
       "id": "bot",
@@ -528,6 +528,16 @@
       "version": "6bfe4d1f8a",
       "size": 240222,
       "parts": 31
+    },
+    {
+      "id": "claw-spring",
+      "name": "튀어나오는 손톱 로봇",
+      "level": 5,
+      "mods": 7,
+      "file": "claw-spring.js",
+      "version": "9174276e50",
+      "size": 202868,
+      "parts": 28
     },
     {
       "id": "train",
