@@ -239,6 +239,11 @@ const ROBOTS = {
     // 움직임: 그네 -50 ~ 50°, 그네 끝과 가운데에서 다리 × 윗몸 × 몸 올리기, 몸 올리기와 멈추개를 끝에서 끝까지, 멈추개를 누른 채 흔들기
     poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let a=-50;a<=50;a+=5) add(`그네 ${a}`,()=>e.setSwing(a)); for(let k=0;k<=12;k++) for(const a of [-1,0,1]) add(`올리기 ${k}/12 다리 ${a} 윗몸 ${-a}`,()=>{e.setLift(k/12); e.setLeg(34*a); e.setTorso(-29*a);}); for(const w of [-50,-20,0,20,50]) for(const k of [0,0.5,1]) for(const a of [-34,-17,0,17,34]) for(const b of [-29,-15,0,15,29]) add(`그네 ${w} 올리기 ${k} 다리 ${a} 윗몸 ${b}`,()=>{e.setSwing(w); e.setLift(k); e.setLeg(a); e.setTorso(b);}); for(let k=0;k<=12;k++) for(const a of [-34,0,34]) add(`멈추개 ${k}/12 다리 ${a}`,()=>{e.setBrake(k/12); e.setLeg(a);}); for(let a=-50;a<=50;a+=5) add(`멈추개 누르고 그네 ${a}`,()=>{e.setSwing(a); e.setBrake(1);}); return P;',
   },
+  'rps-player': {
+    mod: '/src/rps-player/assemble.js', data: '/src/rps-player/assembly.js', fn: 'buildRpsPlayer',
+    // 움직임: 두 손가락 묶음 × 엄지 모든 섞임, 팔 한 바퀴 × 손 모양, 깃발 끝에서 끝까지 × 팔, 단추 누르기
+    poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let i=0;i<=17;i++) for(const b of [0,1]) for(const t of [0,1]) { add(`검지 중지 ${i}/17 약지 새끼 ${b} 엄지 ${t}`,()=>e.setHand(i/17,b,t)); add(`검지 중지 ${b} 약지 새끼 ${i}/17 엄지 ${t}`,()=>e.setHand(b,i/17,t)); } for(let i=0;i<=20;i++) for(const k of [0,0.5,1]) add(`엄지 ${i}/20 손가락 ${k}`,()=>e.setHand(k,k,i/20)); for(let m=0;m<360;m+=15) for(const h of [[0,0,0],[1,0,0],[1,1,1],[0.5,0.5,0.5]]) add(`팔 ${m} 손 ${h}`,()=>{e.setShake(m); e.setHand(...h);}); for(let k=-10;k<=10;k++) for(const m of [0,90,180,270]) add(`깃발 ${k/10} 팔 ${m}`,()=>{e.setFlag(k/10); e.setShake(m); e.setHand(0,0,0);}); for(const i of [1,2,3]) add(`단추 ${i}`,()=>e.setButton(i,1)); return P;',
+  },
   'walk-learner': {
     mod: '/src/walk-learner/assemble.js', data: '/src/walk-learner/assembly.js', fn: 'buildWalkLearner',
     // 움직임: 자세 25가지와 그 사이(반 칸) × 어깨 높이 낮게 · 가운데 · 높게, 자세마다 어깨 높이 바꾸기, 팔을 들고 바퀴 내리기, 바퀴와 굴림대 돌리기
