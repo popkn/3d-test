@@ -1,13 +1,11 @@
 import { buildPlaneLauncher, EXPLODE } from '../src/plane-launcher/assemble.js';
 import { SHEETS } from '../src/plane-launcher/assembly.js';
 import { CRANK0, rocker } from '../src/plane-launcher/linkage.js';
-import { CELLS, NEAR, STEP, TABLE, aimAngle, fresh, hear, newTarget, pick, shoot } from '../src/plane-launcher/learn.js';
 import { detailAdapter, ease, V3 } from './lib.js';
 import { loadPart } from 'virtual:parts';
 
 export const meta = { id: 'plane-launcher', name: '종이비행기 날리는 로봇', mods: 10 };
 
-const DEG = Math.PI / 180;
 const TEST_RATE = 0.2;      // 조립 중 움직임 시험 단계의 재생 속도 (단계/초)
 const ALL_RATE = 0.12;      // 마지막 "쏘기" 시험은 차례가 많아 더 천천히
 
@@ -15,11 +13,13 @@ const PLANES = 4;           // 한 번에 싣는 비행기
 const HOLD = 48;            // 접촉 센서가 눌려 멈추는 크랭크 각 (조립 자세에서 돈 각)
 const FRONT = 260;          // 쏜 다음 막대가 앞에서 기다리는 크랭크 각
 const REACH = 150;          // 비행기의 홈이 여기까지 오면 판을 떠난다 (판의 앞 끝, mm)
-const AWAY = 2500;          // 이만큼 멀어지면 로봇 화면에서 감춘다 (mm)
+const AWAY = 2500;          // 이만큼 멀어지면 감춘다 (mm)
 const PULL_SPEED = 150, SHOT_SPEED = 190;       // 크랭크 (°/초)
 const LIFT_SPEED = 90;                          // 승강기 (mm/초)
-const T_AIM = 0.6, T_LOOK = 0.8;                // 겨누기, 떨어진 자리 보기 (초)
-const SLOW = 0.12, FAST = 0.8;                  // 비행은 로봇 옆에서는 천천히, 멀어지면 빠르게 보인다 (실제 = 1)
+const T_AIM = 0.6;                              // 힘과 방향 바꾸기 (초)
+const FLY = [700, 1150];                        // 가장 약할 때와 셀 때 비행기의 빠르기 (화면 속 mm/초. 잘 보이게 실제보다 느리다)
+const POWER = [['0', '약하게'], ['7.5', '중간'], ['15', '세게']];
+const AIM = [['18', '왼쪽'], ['0', '앞'], ['-18', '오른쪽']];
 
 const mix = (a, b, k) => a + (b - a) * k;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -109,7 +109,7 @@ export async function makeAdapter(ctx) {
   });
   const { rate, getManual, setExplode } = ad;
   ad.setExplode = (x) => { apart = x; setExplode(x); };
-  ad.full.expandByPoint(new V3(0, -290, 0));            // 아래쪽 조작 패널에 바닥이 가리지 않게 구도를 올린다
+  ad.full.expandByPoint(new V3(0, -150, 0));            // 아래쪽 조작 패널에 바닥이 가리지 않게 구도를 올린다
   Object.defineProperty(ad, 'rate', { get: () => (testing === 'all' ? ALL_RATE : testing ? TEST_RATE : rate) });
   let manual = null;
   ad.getManual = () => {
@@ -126,197 +126,93 @@ export async function makeAdapter(ctx) {
   return ad;
 }
 
-// 기능 조작: 펼침 = 과녁과 짐작 · 쏘기 · 저절로 쏘기 · 새 과녁 · 거리의 답 · 방향의 답, 접힘 = 조절바
-// 로봇은 과녁이 어디 있는지 모른다. 사람의 답만 듣고 힘과 방향의 짐작을 고친다
+// 기능 조작: 펼침 = 쏘기 · 다시 싣기 · 힘 · 방향, 접힘 = 조절바
+// 로봇은 늘 다음 한 대를 당겨 놓고 기다린다. 네 대를 다 쏘면 "다시 싣기"나 "쏘기"를 누를 때 새로 싣는다
 function shootFn(e) {
   const zero = { rate: 1, pull: 0, force: 7.5, turn: 0 };
-  const v = { ...zero };
+  const start = { power: '7.5', aim: '0' };
+  const v = { ...zero, ...start };
   const live = { ...zero };
-  const WORDS = [['짧다', '맞다', '길다'], ['왼쪽', '맞다', '오른쪽']];
-  let target = newTarget(), guess = [fresh(), fresh()];      // 과녁(로봇은 모름), 힘과 방향의 짐작
-  let shots = [], day = 0;                                   // 이 과녁에 쏜 자리들, 몇 번째 과녁인가
   let crank = 0, rack = 1, force = 7.5, turn = 0;            // 지금 자세
-  let loaded = 0, flight = null, answer = [null, null];      // 다음에 쏠 칸, 날아가는 비행기, 들은 답
-  let program = null, task = null, state = 'ready', wish = false, auto = false, on = false;
+  let next = 0;                                              // 다음에 쏠 비행기
+  let program = null, task = null, state = 'pull', wish = null, on = false;
 
   // ── 한 동작: 남은 시간을 받아 움직이고, 끝나면 true
   const during = (time, f = () => {}) => { let t = 0; return (dt) => { t = t + dt > time - 1e-6 ? time : t + dt; f(t / time); return t === time; }; };
-  const toCrank = (to, speed) => { const from = crank; return during((to - from) / speed, (k) => { crank = mix(from, to, k); }); };
+  const toCrank = (to) => { const from = crank; return during((to - from) / PULL_SPEED, (k) => { crank = mix(from, to, k); }); };
   const toRack = (to) => { const from = rack; return during(Math.max(0.05, (Math.abs(to - from) * e.RACK.travel) / LIFT_SPEED), (k) => { rack = mix(from, to, ease(k)); }); };
-  const aimed = () => force === pick(guess[0]) && turn === aimAngle(pick(guess[1]));
-  const toAim = () => { const a = [force, turn], b = [pick(guess[0]), aimAngle(pick(guess[1]))]; return during(T_AIM, (k) => { force = mix(a[0], b[0], ease(k)); turn = mix(a[1], b[1], ease(k)); if (k === 1) [force, turn] = b; }); };
+  const aimed = () => force === +v.power && turn === +v.aim;
+  const toAim = () => { const a = [force, turn], b = [+v.power, +v.aim]; return during(T_AIM, (k) => { force = mix(a[0], b[0], ease(k)); turn = mix(a[1], b[1], ease(k)); }); };
 
-  // ── 쏘기: 막대가 판 밑으로 숨어 고무줄이 놓이면 비행기가 나간다. 그동안 크랭크는 앞까지 돈다
+  /** 쏘기: 막대가 판 밑으로 숨어 고무줄이 놓이면 비행기가 나간다. 그동안 크랭크는 앞까지 돈다 */
   function fire() {
-    const cells = [pick(guess[0]), pick(guess[1])], from = day;
-    const shot = shoot(target, ...cells);
-    let push = 0, t = 0;
-    const end = (shot.path.length - 1) * STEP, tilt = e.TILT * DEG, wall = e.BAND.wall;
-    flight = null;
+    const speed = mix(...FLY, force / 15), wall = e.BAND.wall;
+    let far = 0, gone = false;
     return (dt) => {
       crank = Math.min(FRONT, crank + SHOT_SPEED * dt);
-      if (!flight) {
-        if (rocker(CRANK0 + crank).a > -e.BAND.release) return false;      // 아직 손가락에 걸려 있다
-        flight = { shot, day: from, u: 0 };
-      }
-      const f = wall + push;
-      if (f < REACH) {                                         // 판 위: 고무줄 기둥까지 빨라진다
-        const k = clamp((push + 4) / (e.FORCE.post - wall), 0, 1);
-        push += shot.v * 1000 * Math.sqrt(k) * SLOW * dt;
-        e.setPlane(loaded, { f: wall + push, h: e.DECK });
-        return false;
-      }
-      const [x0] = at(shot.path, t);
-      t = Math.min(end, t + mix(SLOW, FAST, clamp((x0 - 0.5) / 0.6, 0, 1)) * dt);
-      const [x, y, up] = at(shot.path, t), u = x / shot.land0, side = shot.bend * u * DEG;
-      flight.u = u;
-      // 비행 길은 땅에서 잰 것이므로, 기울어진 로봇에서 본 자리로 바꾼다
-      const fwd = REACH + (x * Math.cos(tilt) + (y - TABLE) * Math.sin(tilt)) * 1000, high = e.DECK + ((y - TABLE) * Math.cos(tilt) - x * Math.sin(tilt)) * 1000;
-      e.setPlane(loaded, fwd > AWAY ? null : { f: fwd * Math.cos(side), s: x * 1000 * Math.sin(side), h: high, pitch: up - e.TILT, yaw: 2 * shot.bend * u });
-      if (t < end || crank < FRONT) return false;
-      e.setPlane(loaded, null);
-      if (from === day) shots.push({ land: shot.land, truth: shot.truth, cells });
-      flight = null;
-      return true;
+      gone ||= rocker(CRANK0 + crank).a < -e.BAND.release;     // 그전에는 손가락에 걸려 있다
+      if (!gone) return false;
+      far += speed * dt;
+      const f = wall + far, out = Math.max(0, f - REACH) / 1000;      // 판을 떠난 거리 (m)
+      const away = f > AWAY;
+      e.setPlane(next, away ? null : { f, h: e.DECK - 60 * out * out, pitch: -7 * out });
+      return away && crank === FRONT;
     };
-  }
-  /** 비행 길에서 t초의 [앞, 높이, 위로 본 각] */
-  function at(path, t) {
-    const i = Math.min(path.length - 2, Math.floor(t / STEP)), k = clamp(t / STEP - i, 0, 1), [a, b] = [path[i], path[i + 1]];
-    return [mix(a[0], b[0], k), mix(a[1], b[1], k), Math.atan2(b[1] - a[1], b[0] - a[0]) / DEG];
   }
 
   function* run() {
     for (;;) {
-      state = 'pull';
-      if (loaded === PLANES) {                                // 네 대를 다 쏘면 끝까지 올려 새로 싣는다
+      if (next === PLANES || wish === 'refill') {             // 끝까지 올려 새로 싣는다
+        state = 'refill';
+        wish = wish === 'refill' ? null : wish;
         yield toRack(1);
-        for (loaded = 0; loaded < PLANES; loaded++) e.setPlane(loaded, 'shelf');
-        loaded = 0;
+        for (next = 0; next < PLANES; next++) e.setPlane(next, 'shelf');
+        next = 0;
         yield during(0.4);
       }
+      state = 'pull';
       if (crank >= FRONT) crank -= 360;
-      yield toCrank(HOLD, PULL_SPEED);                        // 접촉 센서가 눌릴 때까지
-      state = 'load';
-      yield toRack(e.rackFor(loaded));                        // 적외선 센서가 다음 칸을 볼 때까지
-      state = 'aim';
-      yield toAim();
+      if (crank < HOLD) yield toCrank(HOLD);                  // 접촉 센서가 눌릴 때까지
+      yield toRack(e.rackFor(next));                          // 적외선 센서가 다음 칸을 볼 때까지
       state = 'ready';
-      while (!wish && !auto) yield aimed() ? null : toAim();
-      if (!aimed()) yield toAim();
-      wish = false;
+      while (!wish || !aimed()) yield aimed() ? null : toAim();
+      if (wish === 'refill') continue;
+      wish = null;
       state = 'shoot';
-      const from = day;
       yield fire();
-      loaded++;
-      if (from !== day) continue;                             // 나는 사이에 과녁이 바뀌었다
-      state = 'ask';
-      answer = [null, null];
-      for (let look = 0; answer.includes(null) && from === day;) {
-        if (auto && look) answer = [...shots[shots.length - 1].truth];
-        else if (auto) { look = 1; yield during(T_LOOK); } else yield null;
-      }
-      if (from !== day) continue;
-      const { cells } = shots[shots.length - 1];
-      guess = guess.map((w, i) => hear(w, cells[i], answer[i]));
-      state = 'learn';
-      yield during(0.5);
+      next++;
+      state = 'empty';
+      while (next === PLANES && !wish) yield aimed() ? null : toAim();
     }
   }
-  function clear() {
-    target = newTarget();
-    guess = [fresh(), fresh()];
-    shots = [];
-    answer = [null, null];
-    day++;
-  }
-
-  // ── 버튼 판: 앱은 버튼을 누를 때만 다시 그리므로, 그림과 글은 여기서 바로 바꾼다
-  const ID = 'plane-shoot';
-  const BLUE = '#2f6fe0', RED = '#e5482d';
-  const MW = 92, MH = 140, M = 15.2;                          // 과녁 그림의 크기와 1 m의 길이 (로봇은 아래 가운데, 앞이 위)
-  const mx = (left) => MW / 2 - left * M, my = (ahead) => MH - 12 - ahead * M;
-  function field() {
-    const spot = ([a, s], r, more) => `<circle cx="${mx(s).toFixed(1)}" cy="${my(a).toFixed(1)}" r="${r}" ${more}/>`;
-    let out = `<clipPath id="${ID}-clip"><rect width="${MW}" height="${MH}" rx="8"/></clipPath><g clip-path="url(#${ID}-clip)"><rect width="${MW}" height="${MH}" fill="rgba(0,0,0,.05)"/>`;
-    const g = [target.goal, 0], hit = shots.some((s) => !s.truth[0] && !s.truth[1]);
-    out += `<rect x="${mx(NEAR)}" y="${my(g[0] + NEAR)}" width="${2 * NEAR * M}" height="${2 * NEAR * M}" rx="3" fill="${hit ? 'rgba(229,72,45,.3)' : '#fff'}" stroke="${RED}" stroke-width="1.6"/>` + spot(g, 1.8, `fill="${RED}"`);
-    out += `<path d="M${mx(0) - 6} ${MH - 4}L${mx(0)} ${MH - 14}L${mx(0) + 6} ${MH - 4}Z" fill="#2b2b2e" transform="rotate(${-turn.toFixed(1)} ${mx(0)} ${MH - 8})"/>`;
-    shots.slice(-12).forEach((s, i, all) => { const now = i === all.length - 1 && !flight; out += spot(s.land, now ? 3.6 : 2.4, now ? `fill="${BLUE}" stroke="#fff" stroke-width="1.2"` : `fill="${BLUE}" opacity=".35"`); });
-    if (flight && flight.day === day) {
-      const line = [], { shot, u } = flight, to = (k) => { const a = (turn + shot.bend * k) * DEG; return [shot.land0 * k * Math.cos(a), shot.land0 * k * Math.sin(a)]; };
-      for (let i = 0; i <= 12; i++) line.push(to((u * i) / 12));
-      out += `<path d="M${line.map(([a, s]) => `${mx(s).toFixed(1)} ${my(a).toFixed(1)}`).join('L')}" fill="none" stroke="${BLUE}" stroke-width="1.6" stroke-dasharray="3 2"/>` + spot(to(u), 3, `fill="${BLUE}"`);
-    }
-    return out + '</g>';
-  }
-  function board() {
-    const text = (x, y, s, size = 10, anchor = 'middle') => `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="${anchor}" fill="currentColor">${s}</text>`;
-    const hits = shots.filter((s) => !s.truth[0] && !s.truth[1]).length;
-    let out = field() + text(104, 12, `${shots.length}발`, 12, 'start') + text(258, 12, `맞힘 ${hits}`, 12, 'end');
-    // 16칸의 짐작. 진한 칸이 다음에 쏠 칸. 방향은 왼쪽 칸이 그림에서도 왼쪽에 오게 뒤집는다
-    [['약', '힘', '강'], ['왼', '방향', '오른']].forEach(([a, name, b], n) => {
-      const top = 18 + n * 62, w = guess[n], most = Math.max(...w), now = pick(w);
-      w.forEach((q, i) => {
-        const x = 104 + (n ? CELLS - 1 - i : i) * 9.7, h = 2 + (40 * q) / Math.max(most, 16);
-        out += `<rect x="${x.toFixed(1)}" y="${(top + 44 - h).toFixed(1)}" width="8.2" height="${h.toFixed(1)}" rx="1.5" fill="${i === now ? BLUE : 'rgba(47,111,224,.3)'}"/>`;
-      });
-      out += text(104, top + 56, a, 10, 'start') + text(181, top + 56, name) + text(258, top + 56, b, 10, 'end');
-    });
-    return `<svg width="260" height="${MH}" viewBox="0 0 260 ${MH}" role="img" aria-label="과녁과 떨어진 자리, 힘과 방향의 짐작">${out}</svg>${tint()}`;
-  }
-  // 답 단추: 답을 기다릴 때만 또렷하게, 고른 답에는 테두리
-  const KEY = (n, i) => `[data-act="${n ? 'd' : 'p'}${i}"]`;
-  const button = (n, a) => KEY(n, n ? 1 - a : a + 1);          // 답 -1 = 오른쪽에 떨어짐(왼쪽으로 모자람)
-  function tint() {
-    let css = '';
-    if (state !== 'ask') css += `${[0, 1].flatMap((n) => [0, 1, 2].map((i) => KEY(n, i)))}{opacity:.45}`;
-    else answer.forEach((a, n) => { if (a !== null) css += `${button(n, a)}{outline:2.5px solid ${BLUE};outline-offset:-2.5px}`; });
-    if (state === 'ask' || state === 'shoot' || auto) css += '[data-act="shoot"]{opacity:.45}';
-    return `<style>${css}</style>`;
-  }
-  const drawn = {};
-  function paint() {
-    if (typeof document === 'undefined') return;
-    const now = auto ? '멈추기' : '저절로 쏘기';
-    const map = [day, shots.length, state, auto, answer, turn.toFixed(1), flight ? flight.u.toFixed(3) : '', guess[0], guess[1]].join('|');
-    if (drawn.say !== now) { const el = document.getElementById(`${ID}-say`); if (el) { el.innerHTML = now; drawn.say = now; } }
-    if (drawn.map !== map) { const el = document.getElementById(`${ID}-map`); if (el) { el.innerHTML = board(); drawn.map = map; } }
-  }
-  const STYLE = `<style>[data-act="map"]{height:156px!important}[data-act="auto"]{padding:0 2px!important}[id^="${ID}-"]{display:block;line-height:1.3;text-align:center}[id^="${ID}-"] svg{display:block;margin:auto;max-width:100%}</style>`;
 
   function show() {
     e.setAll({ crank, force, rack, turn });
     live.pull = v.pull = e.rocker().a;
     live.force = v.force = force;
     live.turn = v.turn = -turn;                               // 조절바에서도 왼쪽이 왼쪽
-    paint();
   }
 
   const side = (x) => (Math.abs(x) < 0.5 ? '0°' : `${x < 0 ? '왼' : '오른'} ${Math.round(Math.abs(x))}°`);
   return {
     title: '',
     get items() {
-      drawn.map = drawn.say = null;
       return [
-        { type: 'actions', items: [{ id: 'map', label: `${STYLE}<span id="${ID}-map">${board()}</span>` }] },
-        { type: 'actions', items: [{ id: 'shoot', label: '쏘기', hot: true }, { id: 'auto', label: `<span id="${ID}-say">${auto ? '멈추기' : '저절로 쏘기'}</span>` }, { id: 'clear', label: '새 과녁' }] },
-        ...WORDS.map((w, n) => ({ type: 'actions', items: w.map((label, i) => ({ id: `${n ? 'd' : 'p'}${i}`, label })) })),
+        { type: 'actions', items: [{ id: 'shoot', label: '쏘기', hot: true }, { id: 'refill', label: '다시 싣기' }] },
+        { type: 'seg', id: 'power', label: '고무줄 힘', wide: true, options: POWER },
+        { type: 'seg', id: 'aim', label: '방향', wide: true, options: AIM },
         { type: 'bar', id: 'rate', label: '빠르기', col: 'ca', min: 0.5, max: 4, step: 0.5, fmt: (x) => `${(Math.round(x * 2) / 2).toFixed(1)}배` },
         { type: 'bar', id: 'pull', label: '당기는 막대', col: 'cb', min: -30, max: 33, step: 0.5, fmt: (x) => `${Math.round(x) || 0}°` },
-        { type: 'bar', id: 'force', label: '고무줄 힘', col: 'ca', min: 0, max: CELLS - 1, step: 0.1, fmt: (x) => `${Math.round(x) + 1}단계` },
+        { type: 'bar', id: 'force', label: '고무줄 힘', col: 'ca', min: 0, max: 15, step: 0.1, fmt: (x) => `${Math.round((x / 15) * 100)}%` },
         { type: 'bar', id: 'turn', label: '방향', col: 'cb', min: -18, max: 18, step: 0.1, fmt: side },
       ];
     },
     v,
     set(id, x) {
-      if (id === 'rate') { live.rate = x; return; }
-      if (id === 'auto') { auto = !auto; wish = false; return; }
-      if (id === 'clear') { clear(); wish = false; return; }
-      if (id === 'shoot') { if (!auto && state !== 'ask' && state !== 'shoot') wish = true; return; }
-      if (!/^[pd][0-2]$/.test(id) || state !== 'ask' || auto) return;      // 그림과 나머지 조절바는 보여 주기만 한다
-      const n = id[0] === 'd' ? 1 : 0;
-      answer[n] = n ? 1 - id[1] : id[1] - 1;
+      if (id === 'rate') live.rate = x;
+      if (id === 'power' || id === 'aim') { v[id] = String(x); return 'rebuild'; }
+      if (id === 'refill' && !(next === 0 && state !== 'shoot')) wish = 'refill';      // 이미 네 대가 다 있으면 할 일이 없다
+      if (id === 'shoot' && state !== 'shoot' && wish !== 'refill') wish = 'shoot';
     },
     update(dt) {
       let rest = Math.min(dt, 0.1) * live.rate, moved = !on;
@@ -329,28 +225,21 @@ function shootFn(e) {
         moved = true;
         if (task(step)) task = null;
       }
-      if (moved) show(); else paint();
+      if (moved) show();
       return moved;
     },
     live,
-    stats: () => [
-      ['상태', state],
-      ['발', `${shots.length}`],
-      ['맞힘', `${shots.filter((s) => !s.truth[0] && !s.truth[1]).length}`],
-      ['다음 칸', `${pick(guess[0])} ${pick(guess[1])}`],
-      ['바른 답', shots.length ? shots[shots.length - 1].truth.join(' ') : ''],
-    ],
-    busy: () => !!task || wish || auto,
+    stats: () => [['상태', state], ['남은 비행기', `${PLANES - next}`]],
+    busy: () => !!task || !!wish,
     exit() {
-      Object.assign(v, zero);
+      Object.assign(v, zero, start);
       Object.assign(live, zero);
-      clear();
-      crank = turn = loaded = 0;
+      crank = turn = next = 0;
       rack = 1;
       force = 7.5;
-      program = task = flight = null;
-      wish = auto = on = false;
-      state = 'ready';
+      program = task = wish = null;
+      on = false;
+      state = 'pull';
       e.reset();
     },
   };
