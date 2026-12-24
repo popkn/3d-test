@@ -234,6 +234,11 @@ const ROBOTS = {
     poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let a=0;a<360;a+=10) add(`걷기 ${a}°`,()=>e.setWalk(a)); for(const d of [1,-1]) for(let k=0;k<=40;k++) add(`${d>0?"오른쪽":"왼쪽"} 돌기 ${k/8}`,()=>e.setTurn(k/8,d)); for(let a=0;a<360;a+=30) add(`실험 · 걷기 ${a}°`,()=>{e.setBar("short"); e.setWalk(a);}); return P;',
   },
   bigbot: { mod: '/src/bigbot/assemble.js', data: '/src/bigbot/assembly.js', fn: 'buildBigbot' },      // 볼트와 겹침까지 맞추기 전의 옛 도면. 축 중심만 본다
+  'swing-rider': {
+    mod: '/src/swing-rider/assemble.js', data: '/src/swing-rider/assembly.js', fn: 'buildSwingRider',
+    // 움직임: 그네 -50 ~ 50°, 그네 끝과 가운데에서 다리 × 윗몸 × 몸 올리기, 몸 올리기와 멈추개를 끝에서 끝까지, 멈추개를 누른 채 흔들기
+    poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let a=-50;a<=50;a+=5) add(`그네 ${a}`,()=>e.setSwing(a)); for(let k=0;k<=12;k++) for(const a of [-1,0,1]) add(`올리기 ${k}/12 다리 ${a} 윗몸 ${-a}`,()=>{e.setLift(k/12); e.setLeg(34*a); e.setTorso(-29*a);}); for(const w of [-50,-20,0,20,50]) for(const k of [0,0.5,1]) for(const a of [-34,-17,0,17,34]) for(const b of [-29,-15,0,15,29]) add(`그네 ${w} 올리기 ${k} 다리 ${a} 윗몸 ${b}`,()=>{e.setSwing(w); e.setLift(k); e.setLeg(a); e.setTorso(b);}); for(let k=0;k<=12;k++) for(const a of [-34,0,34]) add(`멈추개 ${k}/12 다리 ${a}`,()=>{e.setBrake(k/12); e.setLeg(a);}); for(let a=-50;a<=50;a+=5) add(`멈추개 누르고 그네 ${a}`,()=>{e.setSwing(a); e.setBrake(1);}); return P;',
+  },
   'walk-learner': {
     mod: '/src/walk-learner/assemble.js', data: '/src/walk-learner/assembly.js', fn: 'buildWalkLearner',
     // 움직임: 자세 25가지와 그 사이(반 칸) × 어깨 높이 낮게 · 가운데 · 높게, 자세마다 어깨 높이 바꾸기, 팔을 들고 바퀴 내리기, 바퀴와 굴림대 돌리기
