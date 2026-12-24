@@ -88,7 +88,7 @@ function buildBelt(mods, opts) {
   const drive = R.pivot([xs, ay, z]), idle = R.pivot([xi, ay, z]);
   sprocket(R, drive, '모터 쪽', xs, ay);
   sprocket(R, idle, '먼 쪽', xi, ay);
-  R.put(R.root, 'shaft-75', '먼 쪽 축 (75mm, 톱니 휠만 헛돎)', [xi, ay - 1.5, z - 17.5], { x: Z });
+  R.put(R.root, 'shaft-75', '먼 쪽 축 (75mm, 톱니 휠만 헛돎)', [xi, ay, z - 17.5], { x: Z });
   bearing(R, T, [xi, ay], [7, 7], guides);
 
   // 궤도 고리: 마디 38 + 러버 38 (한 부품으로 다룬다)
@@ -140,7 +140,7 @@ function buildFriction(mods, opts) {
   R.wheel(small, 'wheel-50-set', '작은 바퀴 Ø50 (모터)', [xs, ys, 76], Z);
   R.bolt(small, 'bolt-m26x10', '바퀴 가운데 볼트', [xs, ys, 83], Z);
   R.wheel(big, 'wheel-80-buggy-set', '큰 바퀴 Ø80', [xd, yd, 84.5], Z);
-  R.put(R.root, 'shaft-75', '큰 바퀴 축 (75mm, 헛돎)', [xd, yd - 1.5, 61.5], { x: Z });
+  R.put(R.root, 'shaft-75', '큰 바퀴 축 (75mm, 헛돎)', [xd, yd, 61.5], { x: Z });
   bearing(R, T, [xd, yd], [40, 15], guides);
 
   R.paint(small, 'spin');
@@ -199,7 +199,7 @@ function buildDisc(mods, opts) {
     R.wheel(g, 'wheel-50-set', i ? '바깥 바퀴 Ø50' : '안쪽 바퀴 Ø50', c, X);
     return g;
   });
-  R.put(R.root, 'shaft-75', '바퀴 축 (75mm, 헛돎)', [35.5, h - 1.5, az], { x: X });
+  R.put(R.root, 'shaft-75', '바퀴 축 (75mm, 헛돎)', [35.5, h, az], { x: X });
   guides.push(R.put(R.root, 'axle-guide', '축가이드', [65, h - 5, az], { x: X }));
   for (const z of [az - 5, az + 5]) {
     guides.push(R.post(R.root, '축가이드 기둥 (서포트 40)', 75, T + 40, z, 40));

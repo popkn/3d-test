@@ -434,7 +434,7 @@ for k, nm in (('F', '앞'), ('R', '뒤')):
         add(S3, 'axle-guide', f'{nm} 축가이드 {sd} (축가이드)', V(15 * sx, AP - 4.55, x0), (28, 9.9, 18), BLUE, note='굴림대 축을 받치는 베어링. 배 밑 판 두 장을 잇는 일도 함', origin=V(15 * sx, AP - .4, x0), xdir=RT, up=DN, exp=(0, -34, 0), h='구멍 4곳을 배 밑 판에 볼트로 고정', group='body')
         for x in (x0 - 5, x0 + 5):
             for z in (5, 25): fasten_bolt(S3, V(z * sx, AP - 3.3, x), DN, 3.3 + T, f'{nm} 축가이드 체결', bolt_id=M10, group='body')
-    add(S3, 'shaft-75', f'{nm} 굴림대 축 (축 75mm)', g.at(0, 0, 0), (75, 3, 3), METAL, 'cyl', '축가이드 두 개가 받침', axis=0, origin=g.at(0, -1.5, 0), xdir=RT, up=UP, exp=(0, -30, 0), group=g.n, h='두 축가이드의 구멍에 꿰고 양 끝에 굴림대를 눌러 끼움')
+    add(S3, 'shaft-75', f'{nm} 굴림대 축 (축 75mm)', g.at(0, 0, 0), (75, 3, 3), METAL, 'cyl', '축가이드 두 개가 받침', axis=0, origin=g.at(0, 0, 0), xdir=RT, up=UP, exp=(0, -30, 0), group=g.n, h='두 축가이드의 구멍에 꿰고 양 끝에 굴림대를 눌러 끼움')
     for sx, sd in SIDES:
         O = (sx, 0.0, 0.0); o = g.at(0, 0, 31.2 * sx)
         add(S3, 'wheel-guide-30-nylon', f'{nm} 굴림대 {sd} (휠가이드 Ø30)', pl(o, (O, 4)), (8, 30, 30), BLACK, 'disc', '배 밑에서 몸을 받치며 구름', axis=0, origin=pl(o, (O, .3)), xdir=FR, up=O, exp=(20 * sx, -24, 0), group=g.n, h='축 끝의 오톨도톨한 곳에 눌러 끼움')
