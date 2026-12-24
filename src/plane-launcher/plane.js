@@ -32,21 +32,21 @@ export function createPlane(color = 0xffffff) {
   return mesh;
 }
 
-/** 고무줄 하나: 두 기둥에 걸고, 두 손가락이 두 가닥을 함께 당김. set(기둥 z, 손가락 z) */
-export function createBand({ side, finger, height }) {
+/** 고무줄 하나: 두 기둥에 걸고, 두 손가락이 두 가닥을 함께 당김. set(기둥 z, 손가락 z, 손가락 사이의 반). wrap = 기둥을 감는 반지름 */
+export function createBand({ side, finger, height, wrap = 3.9 }) {
   const mat = new THREE.MeshStandardMaterial({ color: 0xd9a066, roughness: 0.6 });
   const mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat);
   mesh.castShadow = true; mesh.name = 'rubber-band';
-  const R = 3.9;                                                // 기둥을 감는 반지름
+  const R = wrap;
   let drawn = '';
-  function set(post, tip) {
-    const key = `${post.toFixed(2)}|${tip.toFixed(2)}`;
+  function set(post, tip, half = finger) {
+    const key = `${post.toFixed(2)}|${tip.toFixed(2)}|${half.toFixed(2)}`;
     if (key === drawn) return;                                  // 그대로면 다시 만들지 않음
     drawn = key;
     const pts = [], pulled = Math.abs(tip - post) > 0.01;
     for (const k of [1, -1]) {                                    // k = 1: 오른쪽 기둥을 돌아 뒤 가닥, -1: 왼쪽 기둥을 돌아 앞 가닥
       for (let i = 0; i <= 8; i++) { const a = Math.PI * i / 8; pts.push([k * (side + R * Math.sin(a)), post - k * R * Math.cos(a)]); }
-      if (pulled) for (const x of [k * finger, -k * finger]) pts.push([x, tip + k * 0.8]);
+      if (pulled) for (const x of [k * half, -k * half]) pts.push([x, tip + k * 0.8]);
     }
     const P = pts.map(([x, z]) => new THREE.Vector3(x, height, z)), path = new THREE.CurvePath();
     P.forEach((q, i) => path.add(new THREE.LineCurve3(q, P[(i + 1) % P.length])));
