@@ -128,8 +128,8 @@ export async function buildBattlebot(loadPart, onProgress) {
   const sprPivots = {
     spr_L_rear:  { g: new THREE.Group(), side: -1, pos: [-TRACK.x, TRACK.yc, TRACK.zr] },
     spr_R_rear:  { g: new THREE.Group(), side: +1, pos: [+TRACK.x, TRACK.yc, TRACK.zr] },
-    spr_L_front: { g: new THREE.Group(), side: -1, pos: [-TRACK.x, TRACK.yc, TRACK.zf] },
-    spr_R_front: { g: new THREE.Group(), side: +1, pos: [+TRACK.x, TRACK.yc, TRACK.zf] },
+    spr_L_front: { g: new THREE.Group(), side: -1, pos: [-TRACK.x, TRACK.yc + 0.4, TRACK.zf] },
+    spr_R_front: { g: new THREE.Group(), side: +1, pos: [+TRACK.x, TRACK.yc + 0.4, TRACK.zf] },
   };
   for (const sp of Object.values(sprPivots)) sp.g.position.set(...sp.pos);
 

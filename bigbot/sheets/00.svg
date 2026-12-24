@@ -2,7 +2,7 @@
 <rect x="14" y="14" width="1127" height="46" fill="#1d2230"/>
 <text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">배틀로봇 썬더 타이탄 (6륜) · 도면 00</text>
 <text x="343.7" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">전체 조립도</text>
-<text x="1127.2" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">폭 198 × 높이 111 × 길이 420 mm · 부품 414개 · 색 점선 = 파트 도면 번호</text>
+<text x="1127.2" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">폭 198 × 높이 111 × 길이 420 mm · 부품 446개 · 색 점선 = 파트 도면 번호</text>
 <rect x="44" y="100" width="314" height="187" fill="url(#g)" stroke="#aab4c3" stroke-dasharray="4 3"/>
 <text x="44.0" y="92.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">정면도 (앞에서)</text>
 <svg x="44" y="100" width="314" height="187" viewBox="44 100 314 187" overflow="hidden">
@@ -41,16 +41,24 @@
 <rect x="204.8" y="136.0" width="67.5" height="2.4" rx="1.2" fill="#cfe6f5" fill-opacity="0.55" stroke="#1d2230" stroke-width="0.5"><title>투명 윗덮개 (PC 프레임) (pc-frame-45x60)</title></rect>
 <rect x="138.8" y="139.9" width="124.5" height="21.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>CPU 보드 8M (로봇 1대에 1개) (cpu-board-8m)</title></rect>
 <rect x="112.6" y="175.9" width="177.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>상판 (빅 메인 PCB) (frame-big-main)</title></rect>
+<rect x="188.8" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="158.8" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="143.8" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="113.8" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="203.8" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="233.8" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="248.8" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="278.8" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
 <rect x="120.1" y="233.2" width="27.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>이음판 (중16 PCB, 두 바닥판 아래) (frame-m16-pcb)</title></rect>
 <rect x="255.1" y="233.2" width="27.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>이음판 (중16 PCB, 두 바닥판 아래) (frame-m16-pcb)</title></rect>
-<rect x="135.1" y="215.8" width="42.0" height="15.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
-<rect x="105.1" y="215.8" width="42.0" height="15.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
-<rect x="54.8" y="213.5" width="112.5" height="4.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 가운데 축 (75 mm) (shaft-75)</title></rect>
-<rect x="56.3" y="155.8" width="49.5" height="120.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 가운데 지지 바퀴 (Ø80 버기 세트, 헛돎) (wheel-80-buggy-set)</title></rect>
-<rect x="225.1" y="215.8" width="42.0" height="15.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
-<rect x="255.1" y="215.8" width="42.0" height="15.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
-<rect x="234.8" y="213.5" width="112.5" height="4.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 가운데 축 (75 mm) (shaft-75)</title></rect>
-<rect x="296.3" y="155.8" width="49.5" height="120.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 가운데 지지 바퀴 (Ø80 버기 세트, 헛돎) (wheel-80-buggy-set)</title></rect>
+<rect x="157.6" y="208.4" width="42.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
+<rect x="112.6" y="208.4" width="42.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
+<rect x="66.8" y="212.9" width="112.5" height="4.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 가운데 축 (75 mm) (shaft-75)</title></rect>
+<rect x="56.3" y="155.2" width="49.5" height="120.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 가운데 지지 바퀴 (Ø80 버기 세트, 헛돎) (wheel-80-buggy-set)</title></rect>
+<rect x="202.6" y="208.4" width="42.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
+<rect x="247.6" y="208.4" width="42.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
+<rect x="222.8" y="212.9" width="112.5" height="4.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 가운데 축 (75 mm) (shaft-75)</title></rect>
+<rect x="296.3" y="155.2" width="49.5" height="120.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 가운데 지지 바퀴 (Ø80 버기 세트, 헛돎) (wheel-80-buggy-set)</title></rect>
 <rect x="158.8" y="160.9" width="9.6" height="15.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></rect>
 <rect x="233.8" y="160.9" width="9.6" height="15.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></rect>
 <rect x="178.3" y="138.4" width="9.6" height="37.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>덮개 기둥 (서포트 25) (support-spacer)</title></rect>
@@ -59,6 +67,14 @@
 <rect x="52.9" y="142.3" width="2.4" height="45.0" rx="1.2" fill="#f4f3ee" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 불꽃 장갑 (배틀무기 J) (battle-j)</title></rect>
 <rect x="307.6" y="141.4" width="27.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 바퀴 가드 (중16 PCB) (frame-m16-pcb)</title></rect>
 <rect x="346.9" y="142.3" width="2.4" height="45.0" rx="1.2" fill="#f4f3ee" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 불꽃 장갑 (배틀무기 I) (battle-i)</title></rect>
+<rect x="188.8" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="158.8" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="143.8" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="113.8" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="203.8" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="233.8" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="248.8" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="278.8" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
 <rect x="145.6" y="203.8" width="111.0" height="27.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>배터리케이스 (AA 4개, 6V) (battery-case-4aa)</title></rect>
 <rect x="99.1" y="143.8" width="15.0" height="87.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>바퀴 가드 기둥 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="288.1" y="143.8" width="15.0" height="87.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>바퀴 가드 기둥 (L자 2×6) (l-frame-2x6)</title></rect>
@@ -138,14 +154,14 @@
 <circle cx="958.2" cy="202.8" r="2.4" fill="#6b7280"/>
 <circle cx="973.2" cy="202.8" r="2.4" fill="#6b7280"/>
 <circle cx="965.7" cy="215.8" r="6.8" fill="none" stroke="#1d2230" stroke-width="0.6"/>
-<circle cx="800.7" cy="215.8" r="60.0" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 가운데 지지 바퀴 (Ø80 버기 세트, 헛돎) (wheel-80-buggy-set)</title></circle>
-<circle cx="815.7" cy="215.8" r="2.4" fill="#6b7280"/>
-<circle cx="808.2" cy="228.8" r="2.4" fill="#6b7280"/>
-<circle cx="793.2" cy="228.8" r="2.4" fill="#6b7280"/>
-<circle cx="785.7" cy="215.8" r="2.4" fill="#6b7280"/>
-<circle cx="793.2" cy="202.8" r="2.4" fill="#6b7280"/>
-<circle cx="808.2" cy="202.8" r="2.4" fill="#6b7280"/>
-<circle cx="800.7" cy="215.8" r="6.8" fill="none" stroke="#1d2230" stroke-width="0.6"/>
+<circle cx="800.7" cy="215.2" r="60.0" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 가운데 지지 바퀴 (Ø80 버기 세트, 헛돎) (wheel-80-buggy-set)</title></circle>
+<circle cx="815.7" cy="215.2" r="2.4" fill="#6b7280"/>
+<circle cx="808.2" cy="228.2" r="2.4" fill="#6b7280"/>
+<circle cx="793.2" cy="228.2" r="2.4" fill="#6b7280"/>
+<circle cx="785.7" cy="215.2" r="2.4" fill="#6b7280"/>
+<circle cx="793.2" cy="202.2" r="2.4" fill="#6b7280"/>
+<circle cx="808.2" cy="202.2" r="2.4" fill="#6b7280"/>
+<circle cx="800.7" cy="215.2" r="6.8" fill="none" stroke="#1d2230" stroke-width="0.6"/>
 <rect x="682.2" y="141.4" width="237.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 바퀴 가드 (중16 PCB) (frame-m16-pcb)</title></rect>
 <polygon points="606.4,171.8 614.5,147.3 626.0,130.4 639.0,120.1 648.6,118.6 650.9,124.7 654.7,120.8 660.1,112.8 666.2,109.7 679.2,111.7 694.9,115.1 694.9,157.6 665.8,157.8 642.8,159.2 621.8,164.5" fill="#f4f3ee" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.8"><title>왼 앞 갈고리 날 (배틀무기 T) (battle-t)</title></polygon>
 <polygon points="623.2,160.0 628.2,144.8 635.4,134.3 643.4,127.9 649.4,127.0 650.8,130.8 653.2,128.4 656.5,123.4 660.3,121.5 668.4,122.7 678.1,124.9 678.1,151.2 660.1,151.3 645.8,152.2 632.8,155.5" fill="none" stroke="#c8202b" stroke-width="2.1" stroke-opacity="0.8"/>
@@ -153,13 +169,14 @@
 <rect x="900.9" y="132.4" width="9.6" height="9.0" rx="0" fill="#9a9ca0" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가드 끝 캡너트 (cap-nut-m3)</title></rect>
 <rect x="719.7" y="143.8" width="12.0" height="87.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>바퀴 가드 기둥 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="869.7" y="143.8" width="12.0" height="87.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>바퀴 가드 기둥 (L자 2×6) (l-frame-2x6)</title></rect>
-<circle cx="800.7" cy="215.8" r="2.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 가운데 축 (75 mm) (shaft-75)</title></circle>
+<rect x="788.4" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="803.4" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
 <rect x="713.4" y="178.3" width="9.6" height="52.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>상판 기둥 (서포트 35) (support-spacer)</title></rect>
 <rect x="923.4" y="178.3" width="9.6" height="52.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>상판 기둥 (서포트 35) (support-spacer)</title></rect>
 <rect x="1025.7" y="215.8" width="15.0" height="15.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 범퍼 L자 2×2 (l-frame-2x2)</title></rect>
 <rect x="1035.4" y="188.8" width="13.5" height="42.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼쪽 뒤 범퍼 (접촉 센서, IN2) (sensor-touch)</title></rect>
 <circle cx="566.7" cy="235.3" r="4.9" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>웨지 회전 핀 (후크 S35) (s-hook-35)</title></circle>
-<rect x="787.2" y="215.8" width="27.0" height="15.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
+<circle cx="800.7" cy="215.2" r="2.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 가운데 축 (75 mm) (shaft-75)</title></circle>
 <rect x="562.2" y="230.8" width="12.0" height="15.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>웨지 경첩 L자 2×1 (l-frame-2x1)</title></rect>
 <rect x="682.2" y="233.2" width="237.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>이음판 (중16 PCB, 두 바닥판 아래) (frame-m16-pcb)</title></rect>
 <rect x="592.2" y="200.8" width="12.0" height="30.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>구동 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
@@ -168,17 +185,22 @@
 <rect x="922.2" y="200.8" width="12.0" height="30.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>구동 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="952.2" y="200.8" width="12.0" height="30.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>구동 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="920.7" y="200.8" width="60.0" height="30.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 뒤 구동 모터 (DC 130rpm) (dc-motor-130-rs)</title></rect>
+<rect x="787.2" y="208.4" width="27.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
 <rect x="911.7" y="142.9" width="18.0" height="48.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>부저 (OUT4, 경고음) (buzzer-board-s)</title></rect>
 <rect x="703.2" y="160.9" width="15.0" height="15.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>눈 L자 2×2 (l-frame-2x2)</title></rect>
 <rect x="697.2" y="130.9" width="9.0" height="48.0" rx="1.2" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼눈 (LED 빨강, OUT2) (led-board-red-s)</title></rect>
+<rect x="788.4" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="803.4" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
 <rect x="703.2" y="160.9" width="15.0" height="15.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 센서 L자 2×2 (l-frame-2x2)</title></rect>
 <rect x="694.9" y="133.9" width="13.5" height="42.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 적외선 센서 (IN1, 상대 감지) (sensor-ir-tr)</title></rect>
-<rect x="787.2" y="215.8" width="27.0" height="15.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
 <rect x="1003.2" y="127.3" width="30.0" height="90.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 드럼 모터 (DC 400rpm) (dc-motor-400-rs)</title></rect>
+<rect x="788.4" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="803.4" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
 <rect x="592.2" y="200.8" width="12.0" height="30.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>스피너 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="795.9" y="160.9" width="9.6" height="15.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></rect>
 <rect x="878.4" y="160.9" width="9.6" height="15.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></rect>
 <rect x="800.7" y="136.0" width="90.0" height="2.4" rx="1.2" fill="#cfe6f5" fill-opacity="0.55" stroke="#1d2230" stroke-width="0.5"><title>투명 윗덮개 (PC 프레임) (pc-frame-45x60)</title></rect>
+<rect x="787.2" y="208.4" width="27.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
 <rect x="795.9" y="138.4" width="9.6" height="37.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>덮개 기둥 (서포트 25) (support-spacer)</title></rect>
 <rect x="593.4" y="147.4" width="9.6" height="9.0" rx="0" fill="#9a9ca0" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>날 고정 캡너트 (cap-nut-m3)</title></rect>
 <rect x="911.7" y="142.9" width="18.0" height="48.0" rx="1.2" fill="#2fae67" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>상태 LED 초록 (OUT5, 준비 · 조종 중) (led-board-green-s)</title></rect>
@@ -186,6 +208,8 @@
 <rect x="1024.2" y="200.8" width="12.0" height="30.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>드럼 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="606.4" y="147.4" width="9.6" height="9.0" rx="0" fill="#9a9ca0" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>날 고정 캡너트 (cap-nut-m3)</title></rect>
 <rect x="580.4" y="147.4" width="9.6" height="9.0" rx="0" fill="#9a9ca0" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>날 고정 캡너트 (cap-nut-m3)</title></rect>
+<rect x="788.4" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="803.4" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
 <rect x="563.7" y="230.8" width="237.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>차체 바닥판 앞 (빅 메인 PCB) (frame-big-main)</title></rect>
 <rect x="800.7" y="230.8" width="237.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>차체 바닥판 뒤 (빅 메인 PCB) (frame-big-main)</title></rect>
 <rect x="679.2" y="203.8" width="93.0" height="27.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>배터리케이스 (AA 4개, 6V) (battery-case-4aa)</title></rect>
@@ -197,6 +221,8 @@
 <rect x="796.2" y="139.9" width="91.5" height="21.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>CPU 보드 8M (로봇 1대에 1개) (cpu-board-8m)</title></rect>
 <rect x="606.4" y="147.4" width="9.6" height="9.0" rx="0" fill="#9a9ca0" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>날 고정 캡너트 (cap-nut-m3)</title></rect>
 <rect x="580.4" y="147.4" width="9.6" height="9.0" rx="0" fill="#9a9ca0" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>날 고정 캡너트 (cap-nut-m3)</title></rect>
+<rect x="788.4" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="803.4" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
 <rect x="583.2" y="170.8" width="30.0" height="60.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>앞 스피너 모터 (DC 400rpm) (dc-motor-400-rs)</title></rect>
 <circle cx="598.2" cy="170.8" r="3.9" fill="#ffffff" stroke="#1d2230" stroke-width="0.6"/>
 <rect x="593.4" y="147.4" width="9.6" height="9.0" rx="0" fill="#9a9ca0" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>날 고정 캡너트 (cap-nut-m3)</title></rect>
@@ -208,15 +234,19 @@
 <circle cx="1010.7" cy="174.3" r="2.4" fill="#6b7280"/>
 <circle cx="1025.7" cy="174.3" r="2.4" fill="#6b7280"/>
 <circle cx="1018.2" cy="187.3" r="6.8" fill="none" stroke="#1d2230" stroke-width="0.6"/>
+<rect x="787.2" y="208.4" width="27.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
 <polygon points="1000.2,114.5 1036.2,114.5 1057.2,125.0 1079.7,246.5 1075.2,252.5 961.2,252.5 956.7,246.5 979.2,125.0" fill="#f4f3ee" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.8"><title>드럼 날 (배틀무기 S, 세로로 돎) (battle-s)</title></polygon>
 <polygon points="1007.0,140.7 1029.3,140.7 1042.4,147.2 1056.3,222.6 1053.5,226.3 982.8,226.3 980.1,222.6 994.0,147.2" fill="none" stroke="#c8202b" stroke-width="2.1" stroke-opacity="0.8"/>
 <circle cx="998.7" cy="187.3" r="4.8" fill="#9a9ca0" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>드럼 날 캡너트 (cap-nut-m3)</title></circle>
 <circle cx="1037.7" cy="187.3" r="4.8" fill="#9a9ca0" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>드럼 날 캡너트 (cap-nut-m3)</title></circle>
 <rect x="795.9" y="138.4" width="9.6" height="37.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>덮개 기둥 (서포트 25) (support-spacer)</title></rect>
+<rect x="788.4" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="803.4" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
 <rect x="795.9" y="160.9" width="9.6" height="15.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></rect>
 <rect x="878.4" y="160.9" width="9.6" height="15.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>CPU 받침 (서포트 10) (support-spacer)</title></rect>
 <rect x="800.7" y="136.0" width="90.0" height="2.4" rx="1.2" fill="#cfe6f5" fill-opacity="0.55" stroke="#1d2230" stroke-width="0.5"><title>투명 윗덮개 (PC 프레임) (pc-frame-45x60)</title></rect>
-<rect x="787.2" y="215.8" width="27.0" height="15.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
+<rect x="788.4" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="803.4" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
 <rect x="892.2" y="161.9" width="42.0" height="13.5" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>블루투스 모듈 (조종) (bt-module)</title></rect>
 <rect x="703.2" y="160.9" width="15.0" height="15.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>눈 L자 2×2 (l-frame-2x2)</title></rect>
 <rect x="697.2" y="130.9" width="9.0" height="48.0" rx="1.2" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른눈 (LED 빨강, OUT3) (led-board-red-s)</title></rect>
@@ -227,17 +257,19 @@
 <rect x="922.2" y="200.8" width="12.0" height="30.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>구동 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="952.2" y="200.8" width="12.0" height="30.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>구동 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="920.7" y="200.8" width="60.0" height="30.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 뒤 구동 모터 (DC 130rpm) (dc-motor-130-rs)</title></rect>
+<rect x="787.2" y="208.4" width="27.0" height="14.9" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
 <rect x="592.2" y="200.8" width="12.0" height="30.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>스피너 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="658.2" y="200.8" width="60.0" height="30.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>웨지 서보 (OUT1) (servo-digital)</title></rect>
 <circle cx="673.2" cy="215.8" r="3.9" fill="#ffffff" stroke="#1d2230" stroke-width="0.6"/>
-<rect x="787.2" y="215.8" width="27.0" height="15.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
 <rect x="562.2" y="230.8" width="12.0" height="15.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>웨지 경첩 L자 2×1 (l-frame-2x1)</title></rect>
+<circle cx="800.7" cy="215.2" r="2.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 가운데 축 (75 mm) (shaft-75)</title></circle>
 <circle cx="566.7" cy="235.3" r="4.9" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>웨지 회전 핀 (후크 S35) (s-hook-35)</title></circle>
+<rect x="788.4" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
+<rect x="803.4" y="223.3" width="9.6" height="7.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></rect>
 <rect x="713.4" y="178.3" width="9.6" height="52.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>상판 기둥 (서포트 35) (support-spacer)</title></rect>
 <rect x="923.4" y="178.3" width="9.6" height="52.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>상판 기둥 (서포트 35) (support-spacer)</title></rect>
 <rect x="1025.7" y="215.8" width="15.0" height="15.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 범퍼 L자 2×2 (l-frame-2x2)</title></rect>
 <rect x="1035.4" y="188.8" width="13.5" height="42.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른쪽 뒤 범퍼 (접촉 센서, IN3) (sensor-touch)</title></rect>
-<circle cx="800.7" cy="215.8" r="2.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 가운데 축 (75 mm) (shaft-75)</title></circle>
 <rect x="502.2" y="248.8" width="12.0" height="15.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>웨지 링크 탭 L자 2×2 (l-frame-2x2)</title></rect>
 <rect x="719.7" y="143.8" width="12.0" height="87.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>바퀴 가드 기둥 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="869.7" y="143.8" width="12.0" height="87.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>바퀴 가드 기둥 (L자 2×6) (l-frame-2x6)</title></rect>
@@ -268,14 +300,14 @@
 <circle cx="958.2" cy="202.8" r="2.4" fill="#6b7280"/>
 <circle cx="973.2" cy="202.8" r="2.4" fill="#6b7280"/>
 <circle cx="965.7" cy="215.8" r="6.8" fill="none" stroke="#1d2230" stroke-width="0.6"/>
-<circle cx="800.7" cy="215.8" r="60.0" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 가운데 지지 바퀴 (Ø80 버기 세트, 헛돎) (wheel-80-buggy-set)</title></circle>
-<circle cx="815.7" cy="215.8" r="2.4" fill="#6b7280"/>
-<circle cx="808.2" cy="228.8" r="2.4" fill="#6b7280"/>
-<circle cx="793.2" cy="228.8" r="2.4" fill="#6b7280"/>
-<circle cx="785.7" cy="215.8" r="2.4" fill="#6b7280"/>
-<circle cx="793.2" cy="202.8" r="2.4" fill="#6b7280"/>
-<circle cx="808.2" cy="202.8" r="2.4" fill="#6b7280"/>
-<circle cx="800.7" cy="215.8" r="6.8" fill="none" stroke="#1d2230" stroke-width="0.6"/>
+<circle cx="800.7" cy="215.2" r="60.0" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 가운데 지지 바퀴 (Ø80 버기 세트, 헛돎) (wheel-80-buggy-set)</title></circle>
+<circle cx="815.7" cy="215.2" r="2.4" fill="#6b7280"/>
+<circle cx="808.2" cy="228.2" r="2.4" fill="#6b7280"/>
+<circle cx="793.2" cy="228.2" r="2.4" fill="#6b7280"/>
+<circle cx="785.7" cy="215.2" r="2.4" fill="#6b7280"/>
+<circle cx="793.2" cy="202.2" r="2.4" fill="#6b7280"/>
+<circle cx="808.2" cy="202.2" r="2.4" fill="#6b7280"/>
+<circle cx="800.7" cy="215.2" r="6.8" fill="none" stroke="#1d2230" stroke-width="0.6"/>
 <rect x="682.2" y="141.4" width="237.0" height="2.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 바퀴 가드 (중16 PCB) (frame-m16-pcb)</title></rect>
 <polygon points="606.4,171.8 614.5,147.3 626.0,130.4 639.0,120.1 648.6,118.6 650.9,124.7 654.7,120.8 660.1,112.8 666.2,109.7 679.2,111.7 694.9,115.1 694.9,157.6 665.8,157.8 642.8,159.2 621.8,164.5" fill="#f4f3ee" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.8"><title>오른 앞 갈고리 날 (배틀무기 T) (battle-t)</title></polygon>
 <polygon points="623.2,160.0 628.2,144.8 635.4,134.3 643.4,127.9 649.4,127.0 650.8,130.8 653.2,128.4 656.5,123.4 660.3,121.5 668.4,122.7 678.1,124.9 678.1,151.2 660.1,151.3 645.8,152.2 632.8,155.5" fill="none" stroke="#c8202b" stroke-width="2.1" stroke-opacity="0.8"/>
@@ -982,13 +1014,29 @@
 <circle cx="268.6" cy="966.2" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="283.6" cy="966.2" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <rect x="299.7" y="602.0" width="9.8" height="11.4" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>링크 위 핀 (후크 S35) (s-hook-35)</title></rect>
-<rect x="135.1" y="721.7" width="42.0" height="27.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
-<rect x="105.1" y="721.7" width="42.0" height="27.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
-<rect x="225.1" y="721.7" width="42.0" height="27.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
-<rect x="255.1" y="721.7" width="42.0" height="27.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
+<circle cx="193.6" cy="727.7" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></circle>
+<circle cx="193.6" cy="742.7" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></circle>
+<circle cx="163.6" cy="727.7" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></circle>
+<circle cx="163.6" cy="742.7" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></circle>
+<circle cx="148.6" cy="727.7" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></circle>
+<circle cx="148.6" cy="742.7" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></circle>
+<circle cx="118.6" cy="727.7" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></circle>
+<circle cx="118.6" cy="742.7" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></circle>
+<circle cx="208.6" cy="727.7" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></circle>
+<circle cx="208.6" cy="742.7" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></circle>
+<circle cx="238.6" cy="727.7" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></circle>
+<circle cx="238.6" cy="742.7" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></circle>
+<circle cx="253.6" cy="727.7" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></circle>
+<circle cx="253.6" cy="742.7" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></circle>
+<circle cx="283.6" cy="727.7" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></circle>
+<circle cx="283.6" cy="742.7" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>축가이드 받침 (서포트 5) (support-spacer)</title></circle>
 <rect x="112.6" y="960.2" width="12.0" height="15.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 범퍼 L자 2×2 (l-frame-2x2)</title></rect>
 <rect x="277.6" y="960.2" width="12.0" height="15.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 범퍼 L자 2×2 (l-frame-2x2)</title></rect>
 <rect x="145.6" y="613.7" width="111.0" height="93.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>배터리케이스 (AA 4개, 6V) (battery-case-4aa)</title></rect>
+<rect x="157.6" y="721.7" width="42.0" height="27.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
+<rect x="112.6" y="721.7" width="42.0" height="27.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
+<rect x="202.6" y="721.7" width="42.0" height="27.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
+<rect x="247.6" y="721.7" width="42.0" height="27.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>가운데 축가이드 (axle-guide)</title></rect>
 <rect x="127.6" y="526.7" width="12.0" height="12.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>구동 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="127.6" y="556.7" width="12.0" height="12.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>구동 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="108.8" y="525.2" width="49.5" height="60.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 앞 구동 모터 (DC 130rpm) (dc-motor-130-rs)</title></rect>
@@ -997,8 +1045,6 @@
 <rect x="127.6" y="886.7" width="12.0" height="12.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>구동 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="108.8" y="855.2" width="49.5" height="60.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 뒤 구동 모터 (DC 130rpm) (dc-motor-130-rs)</title></rect>
 <rect x="56.3" y="840.2" width="49.5" height="120.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 뒤 구동 바퀴 (Ø80 버기 세트) (wheel-80-buggy-set)</title></rect>
-<rect x="54.8" y="732.9" width="112.5" height="4.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 가운데 축 (75 mm) (shaft-75)</title></rect>
-<rect x="56.3" y="675.2" width="49.5" height="120.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 가운데 지지 바퀴 (Ø80 버기 세트, 헛돎) (wheel-80-buggy-set)</title></rect>
 <rect x="262.6" y="526.7" width="12.0" height="12.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>구동 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="262.6" y="556.7" width="12.0" height="12.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>구동 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="243.8" y="525.2" width="49.5" height="60.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 앞 구동 모터 (DC 130rpm) (dc-motor-130-rs)</title></rect>
@@ -1007,8 +1053,6 @@
 <rect x="262.6" y="886.7" width="12.0" height="12.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>구동 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="243.8" y="855.2" width="49.5" height="60.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 뒤 구동 모터 (DC 130rpm) (dc-motor-130-rs)</title></rect>
 <rect x="296.3" y="840.2" width="49.5" height="120.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 뒤 구동 바퀴 (Ø80 버기 세트) (wheel-80-buggy-set)</title></rect>
-<rect x="234.8" y="732.9" width="112.5" height="4.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 가운데 축 (75 mm) (shaft-75)</title></rect>
-<rect x="296.3" y="675.2" width="49.5" height="120.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 가운데 지지 바퀴 (Ø80 버기 세트, 헛돎) (wheel-80-buggy-set)</title></rect>
 <rect x="157.6" y="526.7" width="12.0" height="12.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>스피너 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="262.6" y="526.7" width="12.0" height="12.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>스피너 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="246.8" y="592.7" width="49.5" height="60.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>웨지 서보 (OUT1) (servo-digital)</title></rect>
@@ -1016,6 +1060,10 @@
 <rect x="296.3" y="585.2" width="12.0" height="45.0" rx="1.2" fill="#f4f3ee" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>웨지 크랭크 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
 <rect x="186.1" y="934.7" width="12.0" height="12.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>드럼 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
 <rect x="186.1" y="958.7" width="12.0" height="12.0" rx="1.2" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>드럼 모터 받침 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
+<rect x="66.8" y="732.9" width="112.5" height="4.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 가운데 축 (75 mm) (shaft-75)</title></rect>
+<rect x="56.3" y="675.2" width="49.5" height="120.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼 가운데 지지 바퀴 (Ø80 버기 세트, 헛돎) (wheel-80-buggy-set)</title></rect>
+<rect x="222.8" y="732.9" width="112.5" height="4.5" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 가운데 축 (75 mm) (shaft-75)</title></rect>
+<rect x="296.3" y="675.2" width="49.5" height="120.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른 가운데 지지 바퀴 (Ø80 버기 세트, 헛돎) (wheel-80-buggy-set)</title></rect>
 <rect x="82.6" y="969.9" width="72.0" height="13.5" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>왼쪽 뒤 범퍼 (접촉 센서, IN2) (sensor-touch)</title></rect>
 <rect x="247.6" y="969.9" width="72.0" height="13.5" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>오른쪽 뒤 범퍼 (접촉 센서, IN3) (sensor-touch)</title></rect>
 <circle cx="118.6" cy="652.7" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>상판 기둥 (서포트 35) (support-spacer)</title></circle>
@@ -1480,12 +1528,12 @@
 <text x="566.7" y="214.8" font-size="10" fill="#2f6fe0" font-weight="700" text-anchor="start">01</text>
 <rect x="112.6" y="498.2" width="177.0" height="474.0" fill="none" stroke="#2f6fe0" stroke-width="1.1" stroke-dasharray="5 3"/>
 <text x="115.6" y="509.2" font-size="10" fill="#2f6fe0" font-weight="700" text-anchor="start">01</text>
-<rect x="54.8" y="155.8" width="292.5" height="120.0" fill="none" stroke="#2fae67" stroke-width="1.1" stroke-dasharray="5 3"/>
-<text x="57.8" y="166.8" font-size="10" fill="#2fae67" font-weight="700" text-anchor="start">02</text>
-<rect x="575.7" y="155.8" width="450.0" height="120.0" fill="none" stroke="#2fae67" stroke-width="1.1" stroke-dasharray="5 3"/>
-<text x="578.7" y="166.8" font-size="10" fill="#2fae67" font-weight="700" text-anchor="start">02</text>
-<rect x="54.8" y="510.2" width="292.5" height="450.0" fill="none" stroke="#2fae67" stroke-width="1.1" stroke-dasharray="5 3"/>
-<text x="57.8" y="521.2" font-size="10" fill="#2fae67" font-weight="700" text-anchor="start">02</text>
+<rect x="56.3" y="155.2" width="289.5" height="120.6" fill="none" stroke="#2fae67" stroke-width="1.1" stroke-dasharray="5 3"/>
+<text x="59.3" y="166.2" font-size="10" fill="#2fae67" font-weight="700" text-anchor="start">02</text>
+<rect x="575.7" y="155.2" width="450.0" height="120.6" fill="none" stroke="#2fae67" stroke-width="1.1" stroke-dasharray="5 3"/>
+<text x="578.7" y="166.2" font-size="10" fill="#2fae67" font-weight="700" text-anchor="start">02</text>
+<rect x="56.3" y="510.2" width="289.5" height="450.0" fill="none" stroke="#2fae67" stroke-width="1.1" stroke-dasharray="5 3"/>
+<text x="59.3" y="521.2" font-size="10" fill="#2fae67" font-weight="700" text-anchor="start">02</text>
 <rect x="128.3" y="147.4" width="146.2" height="83.4" fill="none" stroke="#e8432a" stroke-width="1.1" stroke-dasharray="5 3"/>
 <text x="131.3" y="158.4" font-size="10" fill="#e8432a" font-weight="700" text-anchor="start">03</text>
 <rect x="525.4" y="147.4" width="145.5" height="83.4" fill="none" stroke="#e8432a" stroke-width="1.1" stroke-dasharray="5 3"/>
@@ -1525,7 +1573,7 @@
 <text x="432.2" y="401.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">섀시 (빅 메인 PCB 2장 · 이음판 · 배터리)  · 부품 5개</text>
 <rect x="398.18399999999997" y="409.98400000000004" width="26" height="15" fill="#2fae67"/>
 <text x="411.2" y="421.0" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">02</text>
-<text x="432.2" y="421.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">6륜 구동부 (구동 모터 4 · 버기 바퀴 6 · 가운데 축)  · 부품 24개</text>
+<text x="432.2" y="421.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">6륜 구동부 (구동 모터 4 · 버기 바퀴 6 · 가운데 축)  · 부품 40개</text>
 <rect x="398.18399999999997" y="429.98400000000004" width="26" height="15" fill="#e8432a"/>
 <text x="411.2" y="441.0" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">03</text>
 <text x="432.2" y="441.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">앞 수평 스피너 (DC 400rpm · 별 날 U 세트)  · 부품 11개</text>
@@ -1547,7 +1595,7 @@
 <rect x="398.18399999999997" y="549.984" width="26" height="15" fill="#1d2230"/>
 <text x="411.2" y="561.0" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">09</text>
 <text x="432.2" y="561.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">배선도</text>
-<text x="398.2" y="593.0" font-size="10" fill="#3a4050" font-weight="400" text-anchor="start">• 무게 약 1.40 kg (추정) · 지면 높이 28 mm</text>
+<text x="398.2" y="593.0" font-size="10" fill="#3a4050" font-weight="400" text-anchor="start">• 무게 약 1.45 kg (추정) · 지면 높이 28 mm</text>
 <text x="398.2" y="608.0" font-size="10" fill="#3a4050" font-weight="400" text-anchor="start">• 6륜 (구동 4 + 지지 2) · 속도 약 0.54 m/s</text>
 <text x="398.2" y="623.0" font-size="10" fill="#3a4050" font-weight="400" text-anchor="start">• 앞 스피너 400 rpm · 날 끝 2.03 m/s · 뒤 드럼 날 끝 2.01 m/s</text>
 <text x="398.2" y="638.0" font-size="10" fill="#3a4050" font-weight="400" text-anchor="start">• 웨지 23° → 45° · CPU 1 · DC 모터 6 (130 × 4 + 400 × 2)</text></svg>
