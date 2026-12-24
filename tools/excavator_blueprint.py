@@ -357,26 +357,27 @@ for sx, mport, side in ((-1, 'M1', '왼'), (1, 'M2', '오른')):
             add_spacer(S2, (ax_x * sx, TOP + 7.0, ax_z), (0, 1, 0), 7, f'{side} 앞 축 받침 위 기둥',
                        nut_face=None, exp=(20 * sx, 18, -10), note='7+7=14 mm → y=30.5 (축가이드 축=35.5=YC!)')
     add(S2, 'axle-guide', f'{side} 앞 아이들러 축가이드', (50.0 * sx, TOP + 14.4 + 4.75, ZF), (28, 9.5, 18), BLUE,
-        note=f'서포트 14 mm 위(하부 베벨 y=30.5 밀착) · Ø3 축 구멍 y=35.9 (축 35.5±0.4 공차 내) · 4볼트 체결',
+        note=f'서포트 14 mm 위(하부 베벨 y=30.5 밀착) · Ø3 축 구멍 y=35.9 · 4볼트 체결',
         origin=(50.0 * sx, TOP + 14.4, ZF), xdir=(1, 0, 0), up=(0, 1, 0), exp=(24 * sx, 24, -14),
         h='4개 구멍(±45/±55, z=-65/-55)을 서포트 7+7 암나사에 볼트 3×6')
     for ax_x in (45, 55):
         for ax_z in (ZF - 5, ZF + 5):
             fasten_bolt(S2, (ax_x * sx, TOP + 14.4 + 2.9, ax_z), (0, 1, 0), 3.3, f'{side} 앞 축가이드 체결', nut=False)
 
-    # ⑤ 앞 아이들러 축(shaft-75: x=[±24, ±99]) + 휠가이드[육각] + 톱니 휠(Ø60) (규칙 2.5 궤도 종동륜)
-    add(S2, 'shaft-75', f'{side} 앞 아이들러 축 (75mm Ø3)', (61.5 * sx, YC, ZF), (75, 3, 3), METAL, 'cyl',
-        f'x=[{24*sx:+.0f},{99*sx:+.0f}] · 축가이드 보어(±44..±56) 관통 · y=35.5=YC 동축', axis=0,
-        origin=(61.5 * sx, YC, ZF), xdir=(1, 0, 0), up=(0, 1, 0), exp=(44 * sx, 0, -18),
+    # ⑤ 앞 아이들러 축(shaft-75: x=[±24, ±99]) + 휠가이드[육각] + 톱니 휠(Ø60) (규칙 2.5 궤도 종동륜). 축은 축가이드 구멍의 한가운데 (규칙 2.7.5)
+    YF = YC + 0.4
+    add(S2, 'shaft-75', f'{side} 앞 아이들러 축 (75mm Ø3)', (61.5 * sx, YF, ZF), (75, 3, 3), METAL, 'cyl',
+        f'x=[{24*sx:+.0f},{99*sx:+.0f}] · 축가이드 보어(±44..±56) 관통 · y={YF:.1f} 구멍 한가운데', axis=0,
+        origin=(61.5 * sx, YF, ZF), xdir=(1, 0, 0), up=(0, 1, 0), exp=(44 * sx, 0, -18),
         h='축가이드 Ø3 구멍을 관통해 바깥으로 끼움')
     grp_f = f'spr_{stag}_front'
-    add(S2, 'caterpillar-wheel-guide', f'{side} 앞 아이들러 휠가이드 [육각]', (80.0 * sx, YC, ZF), (26, 30, 30), WHITE, 'disc',
+    add(S2, 'caterpillar-wheel-guide', f'{side} 앞 아이들러 휠가이드 [육각]', (80.0 * sx, YF, ZF), (26, 30, 30), WHITE, 'disc',
         f'x=[{67*sx:+.0f},{93*sx:+.0f}] · 앞 축 동축 장착 · Ø30 플랜지 궤도 이탈 방지', axis=0,
-        origin=(93.0 * sx, YC, ZF), xdir=(0, 0, sx), up=(-sx, 0, 0), exp=(54 * sx, 0, -18), group=grp_f,
+        origin=(93.0 * sx, YF, ZF), xdir=(0, 0, sx), up=(-sx, 0, 0), exp=(54 * sx, 0, -18), group=grp_f,
         h='앞 아이들러 축에 끼움')
-    add(S2, 'caterpillar-sprocket', f'{side} 앞 아이들러 휠 (캐터필러 톱니 휠)', (TRACK_X * sx, YC, ZF), (10, 60, 60), WHITE, 'disc',
+    add(S2, 'caterpillar-sprocket', f'{side} 앞 아이들러 휠 (캐터필러 톱니 휠)', (TRACK_X * sx, YF, ZF), (10, 60, 60), WHITE, 'disc',
         f'x=[{(TRACK_X-5)*sx:+.0f},{(TRACK_X+5)*sx:+.0f}] · 궤도 순환용 종동륜 (규칙 2.5 예외)', axis=0,
-        origin=(TRACK_X * sx, YC - 30.0, ZF), xdir=(0, 0, -sx), up=(0, 1, 0), exp=(64 * sx, 0, -18), group=grp_f,
+        origin=(TRACK_X * sx, YF - 30.0, ZF), xdir=(0, 0, -sx), up=(0, 1, 0), exp=(64 * sx, 0, -18), group=grp_f,
         h='앞 휠가이드에 동축 장착')
 
     # ⑥ 무한궤도 마디 + 러버 36개 (실측 원점·접선·외향 법선 명시 → 최하단 러버 y=0.00 mm!)

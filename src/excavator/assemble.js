@@ -124,7 +124,7 @@ export async function buildExcavator(loadPart, onProgress, { merge = false } = {
   };
   const sprockets = [];
   for (const [end, z] of [['rear', TRACK.zr], ['front', TRACK.zf]]) {
-    for (const [sd, side] of [['L', -1], ['R', 1]]) sprockets.push({ g: pivot(`spr_${sd}_${end}`, [side * TRACK.x, TRACK.yc, z]), side });
+    for (const [sd, side] of [['L', -1], ['R', 1]]) sprockets.push({ g: pivot(`spr_${sd}_${end}`, [side * TRACK.x, TRACK.yc + (end === "front" ? 0.4 : 0), z]), side });
   }
   const P = ARM_CFG.pivot;
   pivot('armhub', P);

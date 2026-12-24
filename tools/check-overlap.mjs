@@ -233,6 +233,7 @@ const ROBOTS = {
     // 움직임: 크랭크 한 바퀴(10° 간격), 양쪽으로 제자리 돌기 한 차례 전부 (동작 하나를 8로 나눔)
     poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let a=0;a<360;a+=10) add(`걷기 ${a}°`,()=>e.setWalk(a)); for(const d of [1,-1]) for(let k=0;k<=40;k++) add(`${d>0?"오른쪽":"왼쪽"} 돌기 ${k/8}`,()=>e.setTurn(k/8,d)); for(let a=0;a<360;a+=30) add(`실험 · 걷기 ${a}°`,()=>{e.setBar("short"); e.setWalk(a);}); return P;',
   },
+  bigbot: { mod: '/src/bigbot/assemble.js', data: '/src/bigbot/assembly.js', fn: 'buildBigbot' },      // 볼트와 겹침까지 맞추기 전의 옛 도면. 축 중심만 본다
   'walk-learner': {
     mod: '/src/walk-learner/assemble.js', data: '/src/walk-learner/assembly.js', fn: 'buildWalkLearner',
     // 움직임: 자세 25가지와 그 사이(반 칸) × 어깨 높이 낮게 · 가운데 · 높게, 자세마다 어깨 높이 바꾸기, 팔을 들고 바퀴 내리기, 바퀴와 굴림대 돌리기
@@ -332,7 +333,7 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
   const FAST = new Set(['bolt-m3x6', 'bolt-m3x10', 'bolt-m26x10', 'nut-m3', 'cap-nut-m3', 's-nut-blue']);
   const allowed = new Set((D.TRACK?.allowedPairs || []).flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
   // 부품 = order에 든 홀더 하나 (궤도 고리는 마디 전체를 한 부품으로)
-  const holders = [...Object.values(e.order).flat(), ...(e.extra || [])].filter((h) => !h.userData.fastener && !FAST.has(h.userData.id));
+  const holders = [...Object.values(e.order).flat().map((q) => q.h || q), ...(e.extra || [])].filter((h) => !h.userData.fastener && !FAST.has(h.userData.id));
   // 자세마다 다시 모은다: 실험 모드에서 부품을 바꿔 끼우면(막대 길이 등) 메시도 바뀐다. 모양 재기는 메시마다 한 번만
   const measured = new Map();
   const meshesOf = (h) => {
@@ -498,8 +499,8 @@ if (logs.length) console.error(logs.join('\n'));
 const fmt = (h) => `  ${h.a} ↔ ${h.b} (${h.depth} mm${h.label !== '정지 자세' ? ` · ${h.label}` : ''})${process.env.WHY ? '\n      ' + h.why : ''}`;
 console.log(`${robot}: 부품 ${result.parts}개 검사 (볼트 · 너트 제외, 접촉 허용 ${tol} mm)`);
 if (result.empty.length) console.log(`메시 없는 부품 ${result.empty.length}개: ${result.empty.join(', ')}`);
-// 규칙 2.7: 축은 축가이드와 바퀴 구멍의 한가운데에 있어야 한다 (0.5 mm까지는 접촉 허용과 같이 봄)
-const crooked = result.axles.flatMap((s) => s.parts.filter((p) => p.off > 0.5).map((p) => `  ${s.name} ↔ ${p.name} (중심이 ${p.off} mm 어긋남)`));
+// 규칙 2.7: 축은 축가이드와 바퀴 구멍의 한가운데에 있어야 한다 (0.15 mm까지 봄. 구멍은 축보다 지름이 0.2 큼)
+const crooked = result.axles.flatMap((s) => s.parts.filter((p) => p.off > 0.15).map((p) => `  ${s.name} ↔ ${p.name} (중심이 ${p.off} mm 어긋남)`));
 if (result.axles.length) console.log(`축 중심 어긋남 ${crooked.length}곳 (축 ${result.axles.length}개, 축이 지나는 부품 ${result.axles.reduce((t, s) => t + s.parts.length, 0)}개)${crooked.length ? ':\n' + crooked.join('\n') : ''}`);
 console.log(`정지 자세 겹침 ${result.static.length}곳${result.static.length ? ':' : ''}`);
 result.static.sort((a, b) => b.depth - a.depth).forEach((h) => console.log(fmt(h)));
