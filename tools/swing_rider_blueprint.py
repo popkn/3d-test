@@ -357,6 +357,7 @@ for sx, sd in SIDES:
         guide(S3, f'그네 축가이드 {sd}', s * sx, False, (0, 8, 0))
         for f in (-5, 5):      # 볼트 하나가 축가이드, 윗보, 윗판(과 세운 판의 꺾쇠)을 함께 조임
             for a in (-10, 10): fasten_bolt(S3, V(f, HT - 3.3, (s + a) * sx), DN, 3.3 + (T if s + a == 20 else 2 * T) + (1 if s + a == 40 and (sx < 0 or f < 0) else 0), '그네 축가이드 체결', bolt_id=M10)
+    guide(S3, f'그네 막대 축가이드 {sd}', Z0 * sx, True, (0, -14, 0), 'swing')      # 축을 꿸 때 함께 끼워야 함. 막대는 04에서 여기에 매닮
     add(S3, 'shaft-75', f'그네 축 {sd} (축 75mm)', V(0, HA, Z0 * sx), (75, 3, 3), METAL, 'cyl', '축가이드 세 개에만 끼움. 프레임 구멍에는 넣지 않음', axis=0, origin=V(0, HA, Z0 * sx), xdir=RT, up=UP, exp=(-30 * sx, 0, 0), h='축가이드 세 개의 구멍에 꿰기')
     for f in (-5, 5):
         bracket(S3, 'l-frame-2x1', f'윗보 받침 {sd} (L자 2×1)', V(f, HT, PO * sx), DN, I, exp=(-12 * sx, 10, 0), note='윗보를 기둥에 고정')
@@ -395,7 +396,6 @@ HS = HA - 5.4                                            # 막대 윗끝의 꺾�
 J4 = 219.8; HL0 = 60.8                                   # 막대를 잇는 높이, 막대의 아래 끝
 for sx, sd in SIDES:
     O = tuple(v * sx for v in LT); I = neg(O)
-    guide(S4, f'그네 막대 축가이드 {sd}', Z0 * sx, True, (0, 10, 0), 'swing')
     for d in (-1, 1):
         W = tuple(v * d * sx for v in LT)      # 가운데에서 바깥으로
         for f in (-5, 5):
