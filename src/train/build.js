@@ -15,6 +15,7 @@ const KIND_LABEL = {
   insert: '축 끼움',
   pin: '핀 삽입',
   stack: '서포트 세움',
+  clamp: '받침판 얹기 (다음 부품과 함께 조임)',
 };
 
 export async function buildTrainSteps(loadPart, onProgress) {

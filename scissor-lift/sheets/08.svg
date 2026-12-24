@@ -2,7 +2,7 @@
 <rect x="14" y="14" width="1272" height="46" fill="#1d2230"/>
 <text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">고소작업차 로봇 · 도면 08</text>
 <text x="254.7" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">X자 한 층 더 쌓기 실험</text>
-<text x="1272.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">서보 12° (내림) ~ 55° (올림)</text>
+<text x="1272.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">서보 12° (내림) ~ 52° (올림)</text>
 <text x="40.0" y="96.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">① 옆에서 본 X자 (왼쪽 = 앞). 왼쪽 그림은 1층, 오른쪽 그림은 2층</text>
 <rect x="91.2" y="563.2" width="197.5" height="2.0" fill="#e3e7ee" stroke="#9aa3b0"/>
 <rect x="66.2" y="528.8" width="222.5" height="2.0" fill="#e3e7ee" stroke="#9aa3b0"/>
@@ -22,20 +22,20 @@
 <circle cx="127.5" cy="477.0" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
 <circle cx="249.8" cy="477.0" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
 <text x="262.5" y="461.5" font-size="10.5" fill="#1d2230" font-weight="700" text-anchor="start">12°: 116 mm</text>
-<circle cx="199.2" cy="503.0" r="25.0" fill="#f2b705" fill-opacity="0.9" stroke="#1d2230"/>
-<line x1="127.5" y1="503.0" x2="199.2" y2="400.6" stroke="#e07b00" stroke-width="9" stroke-linecap="round"/>
-<line x1="199.2" y1="503.0" x2="127.5" y2="400.6" stroke="#2f6fd6" stroke-width="7" stroke-linecap="round"/>
-<circle cx="199.2" cy="400.6" r="18.8" fill="#3a3f4a" fill-opacity="1"/>
-<line x1="127.5" y1="381.1" x2="127.5" y2="400.6" stroke="#6b7280" stroke-width="4" stroke-linecap="round"/>
-<line x1="108.8" y1="379.9" x2="258.8" y2="379.9" stroke="#1d2230" stroke-width="4" stroke-linecap="round"/>
+<circle cx="204.5" cy="503.0" r="25.0" fill="#f2b705" fill-opacity="0.9" stroke="#1d2230"/>
+<line x1="127.5" y1="503.0" x2="204.5" y2="404.5" stroke="#e07b00" stroke-width="9" stroke-linecap="round"/>
+<line x1="204.5" y1="503.0" x2="127.5" y2="404.5" stroke="#2f6fd6" stroke-width="7" stroke-linecap="round"/>
+<circle cx="204.5" cy="404.5" r="18.8" fill="#3a3f4a" fill-opacity="1"/>
+<line x1="127.5" y1="385.0" x2="127.5" y2="404.5" stroke="#6b7280" stroke-width="4" stroke-linecap="round"/>
+<line x1="108.8" y1="383.7" x2="258.8" y2="383.7" stroke="#1d2230" stroke-width="4" stroke-linecap="round"/>
 <circle cx="127.5" cy="503.0" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
-<circle cx="199.2" cy="503.0" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
-<circle cx="163.3" cy="451.8" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
-<circle cx="127.5" cy="400.6" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
-<circle cx="199.2" cy="400.6" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
-<text x="108.8" y="373.1" font-size="10.5" fill="#1d2230" font-weight="700" text-anchor="start">55°: 땅에서 177 mm</text>
+<circle cx="204.5" cy="503.0" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
+<circle cx="166.0" cy="453.7" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
+<circle cx="127.5" cy="404.5" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
+<circle cx="204.5" cy="404.5" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
+<text x="108.8" y="377.0" font-size="10.5" fill="#1d2230" font-weight="700" text-anchor="start">52°: 땅에서 174 mm</text>
 <line x1="45" y1="600" x2="345" y2="600" stroke="#6b7280"/>
-<text x="130.0" y="626.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">1층: 61 mm 올라감</text>
+<text x="130.0" y="626.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">1층: 58 mm 올라감</text>
 <rect x="401.2" y="563.2" width="197.5" height="2.0" fill="#e3e7ee" stroke="#9aa3b0"/>
 <rect x="376.2" y="528.8" width="222.5" height="2.0" fill="#e3e7ee" stroke="#9aa3b0"/>
 <rect x="600.8" y="493.2" width="41.2" height="97.5" fill="#e3e7ee" stroke="#9aa3b0"/>
@@ -59,25 +59,25 @@
 <circle cx="437.5" cy="451.0" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
 <circle cx="559.8" cy="451.0" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
 <text x="572.5" y="435.5" font-size="10.5" fill="#1d2230" font-weight="700" text-anchor="start">12°: 136 mm</text>
-<circle cx="509.2" cy="503.0" r="25.0" fill="#f2b705" fill-opacity="0.9" stroke="#1d2230"/>
-<line x1="437.5" y1="503.0" x2="509.2" y2="400.6" stroke="#e07b00" stroke-width="9" stroke-linecap="round"/>
-<line x1="509.2" y1="503.0" x2="437.5" y2="400.6" stroke="#2f6fd6" stroke-width="7" stroke-linecap="round"/>
-<line x1="437.5" y1="400.6" x2="509.2" y2="298.2" stroke="#2f6fd6" stroke-width="7" stroke-linecap="round"/>
-<line x1="509.2" y1="400.6" x2="437.5" y2="298.2" stroke="#2f6fd6" stroke-width="7" stroke-linecap="round"/>
-<circle cx="509.2" cy="298.2" r="18.8" fill="#3a3f4a" fill-opacity="1"/>
-<line x1="437.5" y1="278.7" x2="437.5" y2="298.2" stroke="#6b7280" stroke-width="4" stroke-linecap="round"/>
-<line x1="418.8" y1="277.5" x2="568.8" y2="277.5" stroke="#1d2230" stroke-width="4" stroke-linecap="round"/>
+<circle cx="514.5" cy="503.0" r="25.0" fill="#f2b705" fill-opacity="0.9" stroke="#1d2230"/>
+<line x1="437.5" y1="503.0" x2="514.5" y2="404.5" stroke="#e07b00" stroke-width="9" stroke-linecap="round"/>
+<line x1="514.5" y1="503.0" x2="437.5" y2="404.5" stroke="#2f6fd6" stroke-width="7" stroke-linecap="round"/>
+<line x1="437.5" y1="404.5" x2="514.5" y2="306.0" stroke="#2f6fd6" stroke-width="7" stroke-linecap="round"/>
+<line x1="514.5" y1="404.5" x2="437.5" y2="306.0" stroke="#2f6fd6" stroke-width="7" stroke-linecap="round"/>
+<circle cx="514.5" cy="306.0" r="18.8" fill="#3a3f4a" fill-opacity="1"/>
+<line x1="437.5" y1="286.5" x2="437.5" y2="306.0" stroke="#6b7280" stroke-width="4" stroke-linecap="round"/>
+<line x1="418.8" y1="285.2" x2="568.8" y2="285.2" stroke="#1d2230" stroke-width="4" stroke-linecap="round"/>
 <circle cx="437.5" cy="503.0" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
-<circle cx="509.2" cy="503.0" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
-<circle cx="473.3" cy="451.8" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
-<circle cx="437.5" cy="400.6" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
-<circle cx="509.2" cy="400.6" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
-<circle cx="473.3" cy="349.4" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
-<circle cx="437.5" cy="298.2" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
-<circle cx="509.2" cy="298.2" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
-<text x="418.8" y="270.7" font-size="10.5" fill="#1d2230" font-weight="700" text-anchor="start">55°: 땅에서 259 mm</text>
+<circle cx="514.5" cy="503.0" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
+<circle cx="476.0" cy="453.7" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
+<circle cx="437.5" cy="404.5" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
+<circle cx="514.5" cy="404.5" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
+<circle cx="476.0" cy="355.2" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
+<circle cx="437.5" cy="306.0" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
+<circle cx="514.5" cy="306.0" r="3" fill="#ffffff" stroke="#1d2230" stroke-width="1.6"/>
+<text x="418.8" y="278.5" font-size="10.5" fill="#1d2230" font-weight="700" text-anchor="start">52°: 땅에서 252 mm</text>
 <line x1="355" y1="600" x2="655" y2="600" stroke="#6b7280"/>
-<text x="440.0" y="626.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">2층: 122 mm 올라감</text>
+<text x="440.0" y="626.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">2층: 116 mm 올라감</text>
 <text x="730.0" y="110.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">② 서보 각도에 따른 높이(mm)와 힘(kg·cm, 서보 4)</text>
 <text x="740.0" y="134.0" font-size="10.5" fill="#6b7280" font-weight="400" text-anchor="start">각도</text>
 <text x="820.0" y="134.0" font-size="10.5" fill="#6b7280" font-weight="400" text-anchor="start">1층 높이</text>
@@ -87,28 +87,28 @@
 <text x="1150.0" y="134.0" font-size="10.5" fill="#6b7280" font-weight="400" text-anchor="start">2층 + AA 1개</text>
 <text x="740.0" y="154.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">12°</text>
 <text x="820.0" y="154.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">116</text>
-<text x="900.0" y="154.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">1.3</text>
+<text x="900.0" y="154.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">1.4</text>
 <text x="980.0" y="154.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">136</text>
-<text x="1060.0" y="154.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">2.5</text>
-<text x="1150.0" y="154.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">3.0</text>
+<text x="1060.0" y="154.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">2.6</text>
+<text x="1150.0" y="154.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">3.1</text>
 <text x="740.0" y="174.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">25°</text>
 <text x="820.0" y="174.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">137</text>
-<text x="900.0" y="174.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">1.2</text>
+<text x="900.0" y="174.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">1.3</text>
 <text x="980.0" y="174.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">179</text>
-<text x="1060.0" y="174.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">2.3</text>
-<text x="1150.0" y="174.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">2.7</text>
+<text x="1060.0" y="174.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">2.4</text>
+<text x="1150.0" y="174.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">2.9</text>
 <text x="740.0" y="194.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">40°</text>
 <text x="820.0" y="194.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">159</text>
-<text x="900.0" y="194.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">1.0</text>
+<text x="900.0" y="194.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">1.1</text>
 <text x="980.0" y="194.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">223</text>
-<text x="1060.0" y="194.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">2.0</text>
-<text x="1150.0" y="194.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">2.3</text>
-<text x="740.0" y="214.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">55°</text>
-<text x="820.0" y="214.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">177</text>
+<text x="1060.0" y="194.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">2.1</text>
+<text x="1150.0" y="194.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">2.4</text>
+<text x="740.0" y="214.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">52°</text>
+<text x="820.0" y="214.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">174</text>
 <text x="900.0" y="214.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">0.8</text>
-<text x="980.0" y="214.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">259</text>
-<text x="1060.0" y="214.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">1.5</text>
-<text x="1150.0" y="214.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">1.7</text>
+<text x="980.0" y="214.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">252</text>
+<text x="1060.0" y="214.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">1.7</text>
+<text x="1150.0" y="214.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">1.9</text>
 <text x="730.0" y="248.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">③ 놀이와 실험</text>
 <text x="740.0" y="272.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">X자를 한 층 더 쌓으면 얼마나 더 높이 올라갈까?</text>
 <text x="740.0" y="292.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">서보를 끝까지 올리며 1층 위 핀이 올라간 높이를 자로 잰다</text>
@@ -118,7 +118,7 @@
 <text x="730.0" y="386.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">④ 꼭 지킬 것</text>
 <text x="740.0" y="410.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">서보를 12°에 맞추고 X자를 내린 채 휠가이드 끼우기</text>
 <text x="740.0" y="430.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">서보는 12° 아래로 내리지 않는다 (막대가 거의 누우면 다시 올리기 힘들다)</text>
-<text x="740.0" y="450.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">축 75는 노란 휠가이드 2개를 안쪽에 끼운 뒤 막대 구멍에 꿴다</text>
+<text x="740.0" y="450.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">원판이 닿는 갑판 위와 발판 밑, 원판 테두리를 깨끗하게 닦아 잘 미끄러지게 한다</text>
 <text x="740.0" y="470.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">발판을 올린 채로는 천천히 달린다</text>
 <text x="730.0" y="504.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">⑤ 넘어짐</text>
-<text x="740.0" y="528.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">앞 43° · 뒤 42° · 옆 52°까지 기울어도 넘어지지 않음 (가장 나쁜 자세)</text></svg>
+<text x="740.0" y="528.0" font-size="10.5" fill="#1d2230" font-weight="400" text-anchor="start">앞 44° · 뒤 41° · 옆 52°까지 기울어도 넘어지지 않음 (가장 나쁜 자세)</text></svg>
