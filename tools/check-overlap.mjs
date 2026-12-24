@@ -249,6 +249,11 @@ const ROBOTS = {
     // 움직임: 크랭크 한 바퀴 × 손톱, 손톱이 차례로 나오기, 걸쇠, 주먹 × 밀대, 팔꿈치 × 주먹 × 손톱
     poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let m=0;m<360;m+=6) for(const o of [0,1]) add(`크랭크 ${m} 손톱 ${o}`,()=>{e.setSlide(o); e.setClaws(o*90.4,o*90.4,o*90.4); e.setCrank(m); e.rewind();}); for(let k=0;k<=12;k++) for(const w of [[0,0,1],[0,1,1],[1,1,1]]) add(`손톱 ${k}/12 ${w}`,()=>{e.setSlide([0.4,0.7,1][w[0]+w[1]]); e.setClaws(...w.map((q,i)=>q*(w[i-1]?1:k/12)*90.4)); e.setCrank(e.WAIT);}); for(let k=0;k<=12;k++) for(const m of [0,e.WAIT,e.BACK]) add(`주먹 ${k}/12 크랭크 ${m|0}`,()=>{e.setSlide(1); e.setClaws(90.4,90.4,90.4); e.setCrank(m); e.rewind(); e.setFist(k/12);}); for(let k=0;k<=10;k++) add(`걸쇠 ${k}/10`,()=>{e.setSlide(k/10); e.setClaws(90.4,90.4,90.4); e.setCrank(e.WAIT);}); for(let a=-5;a<=25;a+=2.5) for(const h of [0,0.5,1]) for(const m of [e.WAIT,e.BACK,120,300]) add(`팔꿈치 ${a} 주먹 ${h} 크랭크 ${m|0}`,()=>{e.setElbow(a); e.setFist(h); e.setSlide(1); e.setClaws(90.4,90.4,90.4); e.setCrank(m); e.rewind();}); return P;',
   },
+  'wheel-plane-launcher': {
+    mod: '/src/wheel-plane-launcher/assemble.js', data: '/src/wheel-plane-launcher/assembly.js', fn: 'buildWheelPlaneLauncher',
+    // 움직임: 바퀴 돌기 한 칸(10°)과 살 한 칸(72°), 미는 팔 끝에서 끝까지
+    poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let a=0;a<72;a+=2) add(`바퀴 ${a}`,()=>e.setWheels(a)); for(let k=0;k<=20;k++) add(`밀기 ${k}/20`,()=>e.setPush(k/20)); return P;',
+  },
   'easy-plane-launcher': {
     mod: '/src/easy-plane-launcher/assemble.js', data: '/src/easy-plane-launcher/assembly.js', fn: 'buildEasyPlaneLauncher',
     // 움직임: 팔 한 바퀴 × 고무줄 기둥 세 자리

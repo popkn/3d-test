@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1120" width="1260" height="1120" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="1092" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">종이비행기 바퀴 발사대 · 도면 07</text>
+<text x="311.5" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 2 · 서보 1 · 964 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0장 기본 차체</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">큰 메인 프레임 2장을 이은 바닥판 (메인 2장보다 큼)</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2 모터</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">DC 400 2개 · 서보 1개. CPU에 바로 꽂음</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.5 바퀴</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">바퀴 두 개 모두 모터에 바로 끼움</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.7 축</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">축 75 없음</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임 · 3.2 경첩</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개 · 0개</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">없음. 단추를 누른 순서로만 움직임</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">바퀴 한 살(72°), 미는 팔 끝에서 끝까지: check-overlap --sweep</text>
+<rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 바퀴와 비행기 길</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">바퀴 윗면과 판 밑면 사이 4.1, 바퀴가 몸통을 무는 높이 23</text>
+<rect x="50" y="355" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 넘어지지 않기</text>
+<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">무게중심은 바닥에서 앞뒤 -44, 좌우 +2. 발은 앞뒤 -154 ~ +76, 좌우 ±75</text>
+<rect x="50" y="382" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="399.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게</text>
+<text x="350.0" y="399.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">964 g (건전지 8개 포함, 바퀴 무게는 어림)</text>
+<rect x="50" y="409" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="426.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 구조 부품</text>
+<text x="350.0" y="426.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">58개</text>
+<rect x="50" y="436" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="453.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
+<text x="350.0" y="453.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선 없음. 비행기는 소모품으로 그리고 부품표에 넣지 않음 (10.9.6)</text>
+<text x="50.0" y="485.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="499" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="514.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="514.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="514.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="521" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="525" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="536.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="536.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">미는 서보 (Digital)</text>
+<text x="520.0" y="536.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">비행기를 50 밀어 바퀴 사이에 넣음 (-33° ~ +45°, 곧게 위 = 0)</text>
+<rect x="58" y="549" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="560.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
+<text x="160.0" y="560.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">왼 바퀴 모터 (DC 400)</text>
+<text x="520.0" y="560.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">위에서 볼 때 오른쪽과 반대로 돎</text>
+<rect x="50" y="569" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="573" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="584.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M2</text>
+<text x="160.0" y="584.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">오른 바퀴 모터 (DC 400)</text>
+<text x="520.0" y="584.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">맞닿는 자리가 앞으로 가는 쪽</text>
+<rect x="58" y="597" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="608.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="608.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="608.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">두 모터 사이 · 스마트폰 조종</text>
+<rect x="50" y="617" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="621" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="632.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="632.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 2</text>
+<text x="520.0" y="632.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">뒤 바닥판의 왼쪽과 오른쪽</text>
+<text x="50.0" y="665.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="681" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="696.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">바퀴 자리 · ±63.8 (돌기가 0.4 겹침)</text>
+<text x="60.0" y="711.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">±64.5. 부품 모형의 돌기는 반지름 64라 가운데 틈이 0.7. 실물은 지름 130이라 0.5씩 눌림</text>
+<text x="60.0" y="734.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">바퀴 높이 · 45.4 ~ 95.4</text>
+<text x="60.0" y="749.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">40.9 ~ 90.9. 모터 허브에 끼운 실제 자리</text>
+<rect x="50" y="757" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="772.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">모터 받침 · 바깥쪽에 중판 두 장을 겹침</text>
+<text x="60.0" y="787.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">안쪽에 중프레임 한 장. 구멍 40에 맞춰 바퀴가 바로 제자리에 옴</text>
+<text x="60.0" y="810.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">바닥 · 큰 메인 둘을 옆으로, 뒤에 메인 하나</text>
+<text x="60.0" y="825.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">큰 메인 둘을 앞뒤로. 판 하나가 줄고 전체가 한 덩어리</text>
+<rect x="50" y="833" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="848.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">비행기 길 · 앞 97, 뒤 98.6, 길이 298</text>
+<text x="60.0" y="863.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">앞 96.6, 뒤 98.2 (윗면), 길이 218. 뒤는 중프레임</text>
+<text x="60.0" y="886.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">기둥 · 앞뒤 −195 · −75 · 75</text>
+<text x="60.0" y="901.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">−155 · −95 · 55</text>
+<rect x="50" y="909" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="924.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">뒤 기둥 높이기 · 판 한 장</text>
+<text x="60.0" y="939.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">뒤 기둥 둘을 묶는 소4 판이 그 한 장을 겸함</text>
+<text x="60.0" y="962.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">미는 서보 · 축 (−135, 28), 팔 50</text>
+<text x="60.0" y="977.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">축 (-140, 49), 팔 40. 몸을 세워 L자 둘로 바닥에 고정. 미는 거리 50은 같음</text>
+<rect x="50" y="985" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1000.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">발 · 앞 25, 뒤 5</text>
+<text x="60.0" y="1015.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">앞 35, 뒤 15. 기울기 5°는 같고, 앞 바닥 밑에 CPU가 들어감</text>
+<text x="60.0" y="1038.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">배터리 · 바퀴 밑과 뒤판</text>
+<text x="60.0" y="1053.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">뒤 바닥판 왼쪽과 오른쪽. 앞의 바퀴와 무게를 맞춤</text></svg>
