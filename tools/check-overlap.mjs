@@ -239,6 +239,11 @@ const ROBOTS = {
     // 움직임: 그네 -50 ~ 50°, 그네 끝과 가운데에서 다리 × 윗몸 × 몸 올리기, 몸 올리기와 멈추개를 끝에서 끝까지, 멈추개를 누른 채 흔들기
     poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let a=-50;a<=50;a+=5) add(`그네 ${a}`,()=>e.setSwing(a)); for(let k=0;k<=12;k++) for(const a of [-1,0,1]) add(`올리기 ${k}/12 다리 ${a} 윗몸 ${-a}`,()=>{e.setLift(k/12); e.setLeg(34*a); e.setTorso(-29*a);}); for(const w of [-50,-20,0,20,50]) for(const k of [0,0.5,1]) for(const a of [-34,-17,0,17,34]) for(const b of [-29,-15,0,15,29]) add(`그네 ${w} 올리기 ${k} 다리 ${a} 윗몸 ${b}`,()=>{e.setSwing(w); e.setLift(k); e.setLeg(a); e.setTorso(b);}); for(let k=0;k<=12;k++) for(const a of [-34,0,34]) add(`멈추개 ${k}/12 다리 ${a}`,()=>{e.setBrake(k/12); e.setLeg(a);}); for(let a=-50;a<=50;a+=5) add(`멈추개 누르고 그네 ${a}`,()=>{e.setSwing(a); e.setBrake(1);}); return P;',
   },
+  'claw-servo': {
+    mod: '/src/claw-servo/assemble.js', data: '/src/claw-servo/assembly.js', fn: 'buildClawServo',
+    // 움직임: 손톱이 나오고 들어가기 × 주먹, 손목 한 바퀴 × 팔꿈치 × 손톱 × 주먹
+    poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let k=0;k<=38;k++) add(`손톱 ${k*2.5}`,()=>{e.setClaws(k*2.5);}); for(let k=0;k<=12;k++) for(const c of [0,45,95]) add(`주먹 ${k}/12 손톱 ${c}`,()=>{e.setFist(k/12); e.setClaws(c);}); for(let m=0;m<360;m+=15) for(const a of [-5,0,10,20,30]) for(const h of [0,1]) add(`손목 ${m} 팔꿈치 ${a} 주먹 ${h}`,()=>{e.setWrist(m); e.setElbow(a); e.setFist(h); e.setClaws(m*95/345);}); return P;',
+  },
   'claw-spring': {
     mod: '/src/claw-spring/assemble.js', data: '/src/claw-spring/assembly.js', fn: 'buildClawSpring',
     // 움직임: 크랭크 한 바퀴 × 손톱, 손톱이 차례로 나오기, 걸쇠, 주먹 × 밀대, 팔꿈치 × 주먹 × 손톱
