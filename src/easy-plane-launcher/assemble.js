@@ -151,7 +151,7 @@ export async function buildEasyPlaneLauncher(loadPart, onProgress, { merge = fal
 
   // 소모품: 고무줄과 비행기 (부품표와 개수에 넣지 않음, 규칙 10.9.6). 화면에 보이는 물건일 뿐이라 겹침 검사도 하지 않는다
   const props = new THREE.Group(), rubber = createBand({ side: BAND.side, finger: 6, height: BAND.h + LIFT, wrap: 2.4 });
-  const plane = createPlane();
+  const plane = createPlane(0x8fcbff);          // 흰 배경에서도 잘 보이는 하늘색 종이
   props.add(rubber.mesh, plane); tilt.add(props);
 
   const guide = createGuideLines(items.length, 0xef4444, 0.55);

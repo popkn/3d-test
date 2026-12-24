@@ -150,7 +150,7 @@ export async function buildWheelPlaneLauncher(loadPart, onProgress, { merge = fa
   for (const k of names) if (!P0[k].in) tilt.add(pivots[k]);
 
   // 소모품: 비행기 (부품표와 개수에 넣지 않음, 규칙 10.9.6). 화면에 보이는 물건일 뿐이라 겹침 검사도 하지 않는다
-  const props = new THREE.Group(), plane = createGlider();
+  const props = new THREE.Group(), plane = createGlider(0x8fcbff);          // 흰 배경에서도 잘 보이는 하늘색 종이
   props.add(plane); tilt.add(props);
 
   const guide = createGuideLines(items.length, 0xef4444, 0.55);
