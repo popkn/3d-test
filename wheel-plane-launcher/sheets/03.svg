@@ -1,0 +1,912 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 949" width="1180" height="949" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1152" height="921" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1152" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">종이비행기 바퀴 발사대 · 도면 03</text>
+<text x="311.5" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">비행기 길</text>
+<text x="1152.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">단위 mm · 부품 35개 · 빨간 번호 = 부품표 · 회색 윤곽 = 주변 부품</text>
+<rect x="72" y="100" width="125" height="243" fill="url(#g)" stroke="#aab4c3" stroke-dasharray="4 3"/>
+<text x="72.0" y="92.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">정면도 (앞에서)</text>
+<svg x="72" y="100" width="125" height="243" viewBox="72 100 125 243" overflow="hidden">
+<rect x="8.4" y="312.9" width="11.8" height="27.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤발 왼 (서포트 15) (support-spacer)</title></rect>
+<rect x="9.0" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤발 왼 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="-10.1" y="312.9" width="11.8" height="27.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤발 왼 (서포트 15) (support-spacer)</title></rect>
+<rect x="-9.5" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤발 왼 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="249.0" y="312.9" width="11.8" height="27.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤발 오른 (서포트 15) (support-spacer)</title></rect>
+<rect x="249.6" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤발 오른 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="267.5" y="312.9" width="11.8" height="27.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤발 오른 (서포트 15) (support-spacer)</title></rect>
+<rect x="268.1" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤발 오른 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="43.9" y="276.7" width="33.3" height="33.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 서보 꺾쇠 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="64.0" y="301.8" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 꺾쇠 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="64.5" y="303.7" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 꺾쇠 바닥 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="70.6" y="278.2" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="71.0" y="278.7" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="37.3" y="200.8" width="61.1" height="74.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 서보 (서보 모터) (servo-digital)</title></rect>
+<rect x="106.1" y="191.5" width="14.8" height="55.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 서보 허브 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
+<rect x="120.9" y="137.8" width="3.0" height="125.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 팔 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
+<rect x="112.8" y="232.0" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 허브 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="111.5" y="232.4" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 허브 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="112.8" y="194.9" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 허브 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="111.5" y="195.4" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 허브 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="105.4" y="212.4" width="21.8" height="13.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
+<rect x="118.2" y="139.4" width="21.3" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 볼트 (볼트 M3×10) (bolt-m3x10)</title></rect>
+<rect x="123.9" y="139.9" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 볼트 (M3 너트) (nut-m3)</title></rect>
+<rect x="43.9" y="276.7" width="33.3" height="33.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 서보 꺾쇠 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="64.0" y="301.8" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 꺾쇠 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="64.5" y="303.7" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 꺾쇠 바닥 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="70.6" y="278.2" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="71.0" y="278.7" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="64.5" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 띄움 (M3 너트) (nut-m3)</title></rect>
+<rect x="64.0" y="294.4" width="11.7" height="21.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
+<rect x="64.5" y="296.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="249.6" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 띄움 (M3 너트) (nut-m3)</title></rect>
+<rect x="249.1" y="294.4" width="11.7" height="21.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
+<rect x="249.6" y="296.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="-11.6" y="310.0" width="292.5" height="3.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥판 뒤 (12×16 Main PCB) (frame-big-main)</title></rect>
+<rect x="-11.6" y="270.7" width="107.4" height="34.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배터리 왼 (배터리케이스 AA 4개) (battery-case-4aa)</title></rect>
+<rect x="173.5" y="270.7" width="107.4" height="34.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배터리 오른 (배터리케이스 AA 4개) (battery-case-4aa)</title></rect>
+<rect x="249.1" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="249.6" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="128.8" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="129.3" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="8.5" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="9.0" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="249.1" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="249.6" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="128.8" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="129.3" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="8.5" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="9.0" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="9.0" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 띄움 (M3 너트) (nut-m3)</title></rect>
+<rect x="8.5" y="294.4" width="11.7" height="21.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
+<rect x="9.0" y="296.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="194.1" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 띄움 (M3 너트) (nut-m3)</title></rect>
+<rect x="193.6" y="294.4" width="11.7" height="21.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
+<rect x="194.1" y="296.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="238.3" y="312.9" width="33.3" height="3.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥 이음판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<rect x="118.0" y="312.9" width="33.3" height="3.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥 이음판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<rect x="-2.3" y="312.9" width="33.3" height="3.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥 이음판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<rect x="249.1" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="249.6" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="128.8" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="129.3" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="8.5" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="9.0" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="249.1" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="249.6" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="128.8" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="129.3" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="8.5" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="9.0" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="53.4" y="276.7" width="33.3" height="33.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침 바닥 꺾쇠 왼 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="55.0" y="301.8" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 받침 바닥 체결 왼 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="55.4" y="303.7" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 받침 바닥 체결 왼 (M3 너트) (nut-m3)</title></rect>
+<rect x="-1.4" y="258.1" width="51.8" height="51.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 꺾쇠 왼 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
+<rect x="44.1" y="278.2" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 왼 아래 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="44.1" y="278.7" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 왼 아래 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="42.3" y="259.7" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 왼 위 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="44.1" y="260.2" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 왼 위 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="18.7" y="250.9" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="19.1" y="260.0" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 왼 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="0.2" y="250.9" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="0.6" y="260.0" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 왼 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="182.6" y="276.7" width="33.3" height="33.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침 바닥 꺾쇠 오른 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="202.7" y="301.8" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 받침 바닥 체결 오른 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="203.1" y="303.7" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 받침 바닥 체결 오른 (M3 너트) (nut-m3)</title></rect>
+<rect x="218.9" y="258.1" width="51.8" height="51.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 꺾쇠 오른 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
+<rect x="211.3" y="278.2" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 오른 아래 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="220.7" y="278.7" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 오른 아래 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="213.1" y="259.7" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 오른 위 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="220.7" y="260.2" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 오른 위 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="238.9" y="250.9" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="239.4" y="260.0" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 오른 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="257.5" y="250.9" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="257.9" y="260.0" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 오른 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="138.0" y="300.7" width="11.8" height="9.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>블루투스 기둥 (서포트 5) (support-spacer)</title></rect>
+<rect x="138.5" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>블루투스 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="138.1" y="295.0" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>블루투스 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="119.5" y="300.7" width="11.8" height="9.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>블루투스 기둥 (서포트 5) (support-spacer)</title></rect>
+<rect x="120.0" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>블루투스 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="119.6" y="295.0" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>블루투스 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="-105.1" y="141.7" width="240.6" height="92.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>쏘는 바퀴 왼 (Ø130 자이언트) (wheel-set-130)</title></rect>
+<rect x="133.7" y="141.7" width="240.6" height="92.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>쏘는 바퀴 오른 (Ø130 자이언트) (wheel-set-130)</title></rect>
+<rect x="90.2" y="283.1" width="88.8" height="17.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>블루투스 (블루투스 모듈) (bt-module)</title></rect>
+<rect x="50.4" y="258.1" width="3.0" height="33.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침판 왼 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<rect x="-3.3" y="237.0" width="37.0" height="61.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바퀴 모터 왼 M1 (DC 400rpm) (dc-motor-400-rs)</title></rect>
+<rect x="215.9" y="258.1" width="3.0" height="33.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침판 오른 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<rect x="235.5" y="237.0" width="37.0" height="61.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바퀴 모터 오른 M2 (DC 400rpm) (dc-motor-400-rs)</title></rect>
+<rect x="-11.6" y="310.0" width="292.5" height="3.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥판 앞 (12×16 Main PCB) (frame-big-main)</title></rect>
+<rect x="54.7" y="312.9" width="11.8" height="18.5" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 기둥 (서포트 10) (support-spacer)</title></rect>
+<rect x="55.2" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="54.8" y="323.3" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="193.5" y="312.9" width="11.8" height="18.5" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 기둥 (서포트 10) (support-spacer)</title></rect>
+<rect x="194.1" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="193.6" y="323.3" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="53.4" y="276.7" width="33.3" height="33.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침 바닥 꺾쇠 왼 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="55.0" y="301.8" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 받침 바닥 체결 왼 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="55.4" y="303.7" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 받침 바닥 체결 왼 (M3 너트) (nut-m3)</title></rect>
+<rect x="-1.4" y="258.1" width="51.8" height="51.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 꺾쇠 왼 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
+<rect x="44.1" y="278.2" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 왼 아래 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="44.1" y="278.7" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 왼 아래 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="42.3" y="259.7" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 왼 위 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="44.1" y="260.2" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 왼 위 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="18.7" y="250.9" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="19.1" y="260.0" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 왼 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="0.2" y="250.9" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="0.6" y="260.0" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 왼 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="182.6" y="276.7" width="33.3" height="33.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침 바닥 꺾쇠 오른 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="202.7" y="301.8" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 받침 바닥 체결 오른 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="203.1" y="303.7" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 받침 바닥 체결 오른 (M3 너트) (nut-m3)</title></rect>
+<rect x="218.9" y="258.1" width="51.8" height="51.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 꺾쇠 오른 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
+<rect x="211.3" y="278.2" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 오른 아래 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="220.7" y="278.7" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 오른 아래 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="213.1" y="259.7" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 오른 위 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="220.7" y="260.2" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 오른 위 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="238.9" y="250.9" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="239.4" y="260.0" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 오른 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="257.5" y="250.9" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="257.9" y="260.0" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 오른 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="55.1" y="331.4" width="149.9" height="25.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 보드 (CPU보드 8M) (cpu-board-8m)</title></rect>
+<rect x="54.7" y="312.9" width="11.8" height="18.5" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 기둥 (서포트 10) (support-spacer)</title></rect>
+<rect x="55.2" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="54.8" y="323.3" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="193.5" y="312.9" width="11.8" height="18.5" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 기둥 (서포트 10) (support-spacer)</title></rect>
+<rect x="194.1" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="193.6" y="323.3" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="8.4" y="312.9" width="11.8" height="64.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 왼 (서포트 35) (support-spacer)</title></rect>
+<rect x="9.0" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞발 왼 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="-10.1" y="312.9" width="11.8" height="64.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 왼 (서포트 35) (support-spacer)</title></rect>
+<rect x="-9.5" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞발 왼 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="249.0" y="312.9" width="11.8" height="64.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 오른 (서포트 35) (support-spacer)</title></rect>
+<rect x="249.6" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞발 오른 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="267.5" y="312.9" width="11.8" height="64.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 오른 (서포트 35) (support-spacer)</title></rect>
+<rect x="268.1" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞발 오른 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="101.0" y="282.2" width="11.8" height="27.8" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 왼 (서포트 15) (support-spacer)</title></rect>
+<rect x="101.5" y="312.9" width="10.7" height="4.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>길 기둥 뒤 왼 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="101.0" y="205.2" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 왼 (서포트 40) (support-spacer)</title></rect>
+<rect x="101.0" y="131.2" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 왼 (서포트 40) (support-spacer)</title></rect>
+<rect x="101.0" y="125.4" width="11.7" height="13.9" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>비행기 길 뒤 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<line x1="99.9" y1="125.4" x2="113.9" y2="125.4" stroke="#1d2230" stroke-width="1.3"/>
+<rect x="156.5" y="282.2" width="11.8" height="27.8" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 오른 (서포트 15) (support-spacer)</title></rect>
+<rect x="157.0" y="312.9" width="10.7" height="4.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>길 기둥 뒤 오른 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="156.5" y="205.2" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 오른 (서포트 40) (support-spacer)</title></rect>
+<rect x="156.5" y="131.2" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 오른 (서포트 40) (support-spacer)</title></rect>
+<rect x="156.6" y="125.4" width="11.7" height="13.9" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>비행기 길 뒤 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<line x1="155.4" y1="125.4" x2="169.4" y2="125.4" stroke="#1d2230" stroke-width="1.3"/>
+<rect x="99.5" y="279.3" width="70.3" height="3.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 기둥 묶음판 (소4 PCB) (frame-s4-pcb)</title></rect>
+<rect x="90.2" y="128.2" width="33.3" height="3.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>비행기 길 뒤 왼 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<rect x="145.7" y="128.2" width="33.3" height="3.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>비행기 길 뒤 오른 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<rect x="101.0" y="235.9" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 왼 (서포트 40) (support-spacer)</title></rect>
+<rect x="101.5" y="312.9" width="10.7" height="4.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>길 기둥 가운데 왼 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="101.0" y="161.9" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 왼 (서포트 40) (support-spacer)</title></rect>
+<rect x="101.0" y="134.1" width="11.8" height="27.8" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 왼 (서포트 15) (support-spacer)</title></rect>
+<rect x="101.0" y="125.4" width="11.7" height="21.3" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>비행기 길 가운데 왼 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
+<line x1="99.9" y1="125.4" x2="113.9" y2="125.4" stroke="#1d2230" stroke-width="1.3"/>
+<rect x="156.5" y="235.9" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 오른 (서포트 40) (support-spacer)</title></rect>
+<rect x="157.0" y="312.9" width="10.7" height="4.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>길 기둥 가운데 오른 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="156.5" y="161.9" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 오른 (서포트 40) (support-spacer)</title></rect>
+<rect x="156.5" y="134.1" width="11.8" height="27.8" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 오른 (서포트 15) (support-spacer)</title></rect>
+<rect x="156.6" y="125.4" width="11.7" height="21.3" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>비행기 길 가운데 오른 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
+<line x1="155.4" y1="125.4" x2="169.4" y2="125.4" stroke="#1d2230" stroke-width="1.3"/>
+<rect x="90.2" y="131.2" width="33.3" height="3.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>비행기 길 앞 왼 (중16 PCB) (frame-m16-pcb)</title></rect>
+<rect x="145.7" y="131.2" width="33.3" height="3.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>비행기 길 앞 오른 (중16 PCB) (frame-m16-pcb)</title></rect>
+<rect x="101.0" y="235.9" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 왼 (서포트 40) (support-spacer)</title></rect>
+<rect x="101.5" y="312.9" width="10.7" height="4.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>길 기둥 앞 왼 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="101.0" y="161.9" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 왼 (서포트 40) (support-spacer)</title></rect>
+<rect x="101.0" y="134.1" width="11.8" height="27.8" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 왼 (서포트 15) (support-spacer)</title></rect>
+<rect x="101.0" y="128.4" width="11.7" height="13.9" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>비행기 길 앞 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<line x1="99.9" y1="128.4" x2="113.9" y2="128.4" stroke="#1d2230" stroke-width="1.3"/>
+<rect x="156.5" y="235.9" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 오른 (서포트 40) (support-spacer)</title></rect>
+<rect x="157.0" y="312.9" width="10.7" height="4.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>길 기둥 앞 오른 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="156.5" y="161.9" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 오른 (서포트 40) (support-spacer)</title></rect>
+<rect x="156.5" y="134.1" width="11.8" height="27.8" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 오른 (서포트 15) (support-spacer)</title></rect>
+<rect x="156.6" y="128.4" width="11.7" height="13.9" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>비행기 길 앞 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<line x1="155.4" y1="128.4" x2="169.4" y2="128.4" stroke="#1d2230" stroke-width="1.3"/>
+</svg>
+<polyline points="106.9,132.4 66.0,151.4 63.0,151.4" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="106.9" cy="132.4" r="1.7" fill="#e8432a"/>
+<circle cx="54.0" cy="151.4" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="54.0" y="155.0" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">11</text>
+<polyline points="106.9,135.3 66.0,179.4 63.0,179.4" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="106.9" cy="135.3" r="1.7" fill="#e8432a"/>
+<circle cx="54.0" cy="179.4" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="54.0" y="183.0" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">5</text>
+<polyline points="106.9,136.1 66.0,207.4 63.0,207.4" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="106.9" cy="136.1" r="1.7" fill="#e8432a"/>
+<circle cx="54.0" cy="207.4" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="54.0" y="211.0" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">8</text>
+<polyline points="106.9,273.0 66.0,235.4 63.0,235.4" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="106.9" cy="273.0" r="1.7" fill="#e8432a"/>
+<circle cx="54.0" cy="235.4" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="54.0" y="239.0" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">3</text>
+<polyline points="106.9,273.0 66.0,263.4 63.0,263.4" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="106.9" cy="273.0" r="1.7" fill="#e8432a"/>
+<circle cx="54.0" cy="263.4" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="54.0" y="267.0" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">6</text>
+<polyline points="106.9,296.1 66.0,291.4 63.0,291.4" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="106.9" cy="296.1" r="1.7" fill="#e8432a"/>
+<circle cx="54.0" cy="291.4" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="54.0" y="295.0" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">9</text>
+<line x1="90.2" y1="334.8" x2="179.1" y2="334.8" stroke="#3a7bd5" stroke-width="0.8"/>
+<line x1="90.2" y1="330.8" x2="90.2" y2="338.8" stroke="#3a7bd5"/>
+<line x1="179.1" y1="330.8" x2="179.1" y2="338.8" stroke="#3a7bd5"/>
+<text x="134.6" y="330.8" font-size="10" fill="#3a7bd5" font-weight="700" text-anchor="middle">48</text>
+<line x1="80.0" y1="125.4" x2="80.0" y2="317.4" stroke="#3a7bd5" stroke-width="0.8"/>
+<line x1="76.0" y1="125.4" x2="84.0" y2="125.4" stroke="#3a7bd5"/>
+<line x1="76.0" y1="317.4" x2="84.0" y2="317.4" stroke="#3a7bd5"/>
+<text x="92.0" y="221.4" font-size="10" fill="#3a7bd5" font-weight="700" transform="rotate(-90 92.0 221.4)" text-anchor="middle">104</text>
+<rect x="287" y="100" width="484" height="243" fill="url(#g)" stroke="#aab4c3" stroke-dasharray="4 3"/>
+<text x="287.3" y="92.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">측면도 (오른쪽에서 · 왼쪽 = 앞)</text>
+<svg x="287" y="100" width="484" height="243" viewBox="287 100 484 243" overflow="hidden">
+<rect x="292.0" y="312.9" width="11.8" height="64.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 왼 (서포트 35) (support-spacer)</title></rect>
+<rect x="292.5" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞발 왼 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="717.7" y="312.9" width="11.8" height="27.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤발 왼 (서포트 15) (support-spacer)</title></rect>
+<rect x="718.3" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤발 왼 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="458.7" y="250.9" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="459.1" y="260.0" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 왼 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="366.1" y="250.9" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="366.6" y="260.0" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 왼 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="438.6" y="312.9" width="144.4" height="3.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥 이음판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<rect x="551.2" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="551.7" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="514.2" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="514.7" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="495.7" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="496.2" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="458.7" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="459.1" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="292.0" y="312.9" width="11.8" height="64.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 왼 (서포트 35) (support-spacer)</title></rect>
+<rect x="292.5" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞발 왼 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="717.7" y="312.9" width="11.8" height="27.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤발 왼 (서포트 15) (support-spacer)</title></rect>
+<rect x="718.3" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤발 왼 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="514.7" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 띄움 (M3 너트) (nut-m3)</title></rect>
+<rect x="514.2" y="294.4" width="11.7" height="21.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
+<rect x="514.7" y="296.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="381.2" y="237.0" width="74.0" height="61.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바퀴 모터 왼 M1 (DC 400rpm) (dc-motor-400-rs)</title></rect>
+<rect x="316.4" y="141.7" width="240.6" height="92.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>쏘는 바퀴 왼 (Ø130 자이언트) (wheel-set-130)</title></rect>
+<rect x="457.1" y="258.1" width="14.8" height="51.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 꺾쇠 왼 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
+<rect x="458.7" y="250.9" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="459.1" y="260.0" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 왼 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="364.5" y="258.1" width="14.8" height="51.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 꺾쇠 왼 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
+<rect x="366.1" y="250.9" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="366.6" y="260.0" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 왼 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="511.1" y="270.7" width="147.3" height="34.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배터리 왼 (배터리케이스 AA 4개) (battery-case-4aa)</title></rect>
+<polygon points="469.1,286.7 464.5,289.4 459.9,286.7 459.9,281.4 464.5,278.7 469.1,281.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 꺾쇠 왼 아래 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="469.1,268.2 464.5,270.9 459.9,268.2 459.9,262.9 464.5,260.2 469.1,262.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 꺾쇠 왼 위 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="376.6,286.7 372.0,289.4 367.3,286.7 367.3,281.4 372.0,278.7 376.6,281.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 꺾쇠 왼 아래 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="376.6,268.2 372.0,270.9 367.3,268.2 367.3,262.9 372.0,260.2 376.6,262.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 꺾쇠 왼 위 체결 (M3 너트) (nut-m3)</title></polygon>
+<circle cx="464.5" cy="265.6" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 꺾쇠 왼 위 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="372.0" cy="265.6" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 꺾쇠 왼 위 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="464.5" cy="284.1" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 꺾쇠 왼 아래 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="372.0" cy="284.1" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 꺾쇠 왼 아래 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<rect x="346.0" y="258.1" width="144.4" height="33.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침판 왼 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<rect x="697.7" y="276.7" width="14.8" height="33.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 서보 꺾쇠 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="679.2" y="276.7" width="14.8" height="33.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 서보 꺾쇠 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="384.5" y="312.9" width="11.8" height="18.5" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 기둥 (서포트 10) (support-spacer)</title></rect>
+<rect x="385.1" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="384.6" y="323.3" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="329.0" y="312.9" width="11.8" height="18.5" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 기둥 (서포트 10) (support-spacer)</title></rect>
+<rect x="329.6" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="329.1" y="323.3" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="458.7" y="301.8" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 받침 바닥 체결 왼 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="459.1" y="303.7" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 받침 바닥 체결 왼 (M3 너트) (nut-m3)</title></rect>
+<rect x="366.1" y="301.8" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 받침 바닥 체결 왼 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="366.6" y="303.7" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 받침 바닥 체결 왼 (M3 너트) (nut-m3)</title></rect>
+<rect x="677.4" y="200.8" width="37.0" height="74.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 서보 (서보 모터) (servo-digital)</title></rect>
+<rect x="699.3" y="301.8" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 꺾쇠 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="699.8" y="303.7" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 꺾쇠 바닥 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="680.8" y="301.8" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 꺾쇠 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="681.2" y="303.7" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 꺾쇠 바닥 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="644.2" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 띄움 (M3 너트) (nut-m3)</title></rect>
+<rect x="643.8" y="294.4" width="11.7" height="21.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
+<rect x="644.2" y="296.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="457.1" y="276.7" width="14.8" height="33.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침 바닥 꺾쇠 왼 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="364.5" y="276.7" width="14.8" height="33.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침 바닥 꺾쇠 왼 (L자 2×2) (l-frame-2x2)</title></rect>
+<polygon points="709.8,286.7 705.1,289.4 700.5,286.7 700.5,281.4 705.1,278.7 709.8,281.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>미는 서보 귀 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="691.3,286.7 686.6,289.4 682.0,286.7 682.0,281.4 686.6,278.7 691.3,281.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>미는 서보 귀 체결 (M3 너트) (nut-m3)</title></polygon>
+<circle cx="705.1" cy="284.1" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>미는 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="686.6" cy="284.1" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>미는 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="695.9" cy="219.3" r="27.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 서보 허브 (휠가이드 서보) (wheel-guide-30-servo)</title></circle>
+<polygon points="700.5,240.5 695.9,243.2 691.2,240.5 691.2,235.1 695.9,232.4 700.5,235.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>미는 서보 허브 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="700.5,203.5 695.9,206.1 691.2,203.5 691.2,198.1 695.9,195.4 700.5,198.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>미는 서보 허브 체결 (M3 너트) (nut-m3)</title></polygon>
+<circle cx="695.9" cy="219.3" r="6.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>미는 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></circle>
+<circle cx="695.9" cy="237.8" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>미는 서보 허브 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="695.9" cy="200.8" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>미는 서보 허브 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<rect x="688.5" y="137.8" width="14.8" height="125.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 팔 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
+<rect x="440.1" y="300.7" width="11.8" height="9.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>블루투스 기둥 (서포트 5) (support-spacer)</title></rect>
+<rect x="440.6" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>블루투스 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="440.2" y="295.0" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>블루투스 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<polygon points="700.5,147.9 695.9,150.6 691.2,147.9 691.2,142.6 695.9,139.9 700.5,142.6" fill="none" stroke="#1d2230" stroke-width="0.65"><title>미는 볼트 (M3 너트) (nut-m3)</title></polygon>
+<circle cx="695.9" cy="145.2" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>미는 볼트 (볼트 M3×10) (bolt-m3x10)</title></circle>
+<rect x="310.9" y="331.4" width="112.9" height="25.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 보드 (CPU보드 8M) (cpu-board-8m)</title></rect>
+<rect x="290.5" y="310.0" width="218.4" height="3.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥판 앞 (12×16 Main PCB) (frame-big-main)</title></rect>
+<rect x="512.6" y="310.0" width="218.4" height="3.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥판 뒤 (12×16 Main PCB) (frame-big-main)</title></rect>
+<rect x="438.6" y="312.9" width="144.4" height="3.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥 이음판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<rect x="551.2" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="551.7" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="514.2" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="514.7" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="495.7" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="496.2" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="458.7" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="459.1" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="399.7" y="283.1" width="51.8" height="17.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>블루투스 (블루투스 모듈) (bt-module)</title></rect>
+<rect x="440.1" y="300.7" width="11.8" height="9.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>블루투스 기둥 (서포트 5) (support-spacer)</title></rect>
+<rect x="440.6" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>블루투스 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="440.2" y="295.0" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>블루투스 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="457.1" y="276.7" width="14.8" height="33.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침 바닥 꺾쇠 오른 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="364.5" y="276.7" width="14.8" height="33.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침 바닥 꺾쇠 오른 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="514.7" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 띄움 (M3 너트) (nut-m3)</title></rect>
+<rect x="514.2" y="294.4" width="11.7" height="21.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
+<rect x="514.7" y="296.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="384.5" y="312.9" width="11.8" height="18.5" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 기둥 (서포트 10) (support-spacer)</title></rect>
+<rect x="385.1" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="384.6" y="323.3" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="329.0" y="312.9" width="11.8" height="18.5" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 기둥 (서포트 10) (support-spacer)</title></rect>
+<rect x="329.6" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 기둥 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="329.1" y="323.3" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="458.7" y="301.8" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 받침 바닥 체결 오른 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="459.1" y="303.7" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 받침 바닥 체결 오른 (M3 너트) (nut-m3)</title></rect>
+<rect x="366.1" y="301.8" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 받침 바닥 체결 오른 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="366.6" y="303.7" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 받침 바닥 체결 오른 (M3 너트) (nut-m3)</title></rect>
+<rect x="346.0" y="258.1" width="144.4" height="33.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침판 오른 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<circle cx="464.5" cy="284.1" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 꺾쇠 오른 아래 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="372.0" cy="284.1" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 꺾쇠 오른 아래 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="464.5" cy="265.6" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 꺾쇠 오른 위 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="372.0" cy="265.6" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 꺾쇠 오른 위 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<polygon points="469.1,286.7 464.5,289.4 459.9,286.7 459.9,281.4 464.5,278.7 469.1,281.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 꺾쇠 오른 아래 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="469.1,268.2 464.5,270.9 459.9,268.2 459.9,262.9 464.5,260.2 469.1,262.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 꺾쇠 오른 위 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="376.6,286.7 372.0,289.4 367.3,286.7 367.3,281.4 372.0,278.7 376.6,281.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 꺾쇠 오른 아래 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="376.6,268.2 372.0,270.9 367.3,268.2 367.3,262.9 372.0,260.2 376.6,262.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 꺾쇠 오른 위 체결 (M3 너트) (nut-m3)</title></polygon>
+<rect x="511.1" y="270.7" width="147.3" height="34.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배터리 오른 (배터리케이스 AA 4개) (battery-case-4aa)</title></rect>
+<rect x="457.1" y="258.1" width="14.8" height="51.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 꺾쇠 오른 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
+<rect x="458.7" y="250.9" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="459.1" y="260.0" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 오른 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="364.5" y="258.1" width="14.8" height="51.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 꺾쇠 오른 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
+<rect x="366.1" y="250.9" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="366.6" y="260.0" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 오른 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="381.2" y="237.0" width="74.0" height="61.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바퀴 모터 오른 M2 (DC 400rpm) (dc-motor-400-rs)</title></rect>
+<rect x="316.4" y="141.7" width="240.6" height="92.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>쏘는 바퀴 오른 (Ø130 자이언트) (wheel-set-130)</title></rect>
+<rect x="438.6" y="312.9" width="144.4" height="3.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥 이음판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<rect x="551.2" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="551.7" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="514.2" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="514.7" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="495.7" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="496.2" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="458.7" y="307.2" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="459.1" y="315.9" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="292.0" y="312.9" width="11.8" height="64.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 오른 (서포트 35) (support-spacer)</title></rect>
+<rect x="292.5" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞발 오른 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="717.7" y="312.9" width="11.8" height="27.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤발 오른 (서포트 15) (support-spacer)</title></rect>
+<rect x="718.3" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤발 오른 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="644.2" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 띄움 (M3 너트) (nut-m3)</title></rect>
+<rect x="643.8" y="294.4" width="11.7" height="21.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
+<rect x="644.2" y="296.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>배터리 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="458.7" y="250.9" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="459.1" y="260.0" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 오른 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="366.1" y="250.9" width="11.7" height="13.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="366.6" y="260.0" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 귀 오른 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="292.0" y="312.9" width="11.8" height="64.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 오른 (서포트 35) (support-spacer)</title></rect>
+<rect x="292.5" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞발 오른 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="717.7" y="312.9" width="11.8" height="27.8" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤발 오른 (서포트 15) (support-spacer)</title></rect>
+<rect x="718.3" y="305.5" width="10.7" height="4.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤발 오른 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="327.5" y="131.2" width="292.5" height="3.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>비행기 길 앞 왼 (중16 PCB) (frame-m16-pcb)</title></rect>
+<rect x="586.7" y="128.2" width="144.4" height="3.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>비행기 길 뒤 왼 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<rect x="329.0" y="235.9" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 왼 (서포트 40) (support-spacer)</title></rect>
+<rect x="329.6" y="312.9" width="10.7" height="4.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>길 기둥 앞 왼 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="329.0" y="161.9" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 왼 (서포트 40) (support-spacer)</title></rect>
+<rect x="329.0" y="134.1" width="11.8" height="27.8" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 왼 (서포트 15) (support-spacer)</title></rect>
+<rect x="329.1" y="128.4" width="11.7" height="13.9" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>비행기 길 앞 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<line x1="327.9" y1="128.4" x2="341.9" y2="128.4" stroke="#1d2230" stroke-width="1.3"/>
+<rect x="606.7" y="235.9" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 왼 (서포트 40) (support-spacer)</title></rect>
+<rect x="607.2" y="312.9" width="10.7" height="4.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>길 기둥 가운데 왼 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="606.7" y="161.9" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 왼 (서포트 40) (support-spacer)</title></rect>
+<rect x="606.7" y="134.1" width="11.8" height="27.8" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 왼 (서포트 15) (support-spacer)</title></rect>
+<rect x="606.7" y="125.4" width="11.7" height="21.3" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>비행기 길 가운데 왼 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
+<line x1="605.6" y1="125.4" x2="619.6" y2="125.4" stroke="#1d2230" stroke-width="1.3"/>
+<rect x="717.7" y="282.2" width="11.8" height="27.8" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 왼 (서포트 15) (support-spacer)</title></rect>
+<rect x="718.3" y="312.9" width="10.7" height="4.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>길 기둥 뒤 왼 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="717.7" y="205.2" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 왼 (서포트 40) (support-spacer)</title></rect>
+<rect x="717.7" y="131.2" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 왼 (서포트 40) (support-spacer)</title></rect>
+<rect x="717.8" y="125.4" width="11.7" height="13.9" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>비행기 길 뒤 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<line x1="716.6" y1="125.4" x2="730.6" y2="125.4" stroke="#1d2230" stroke-width="1.3"/>
+<rect x="716.2" y="279.3" width="14.8" height="3.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 기둥 묶음판 (소4 PCB) (frame-s4-pcb)</title></rect>
+<rect x="327.5" y="131.2" width="292.5" height="3.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>비행기 길 앞 오른 (중16 PCB) (frame-m16-pcb)</title></rect>
+<rect x="586.7" y="128.2" width="144.4" height="3.0" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>비행기 길 뒤 오른 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<rect x="329.0" y="235.9" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 오른 (서포트 40) (support-spacer)</title></rect>
+<rect x="329.6" y="312.9" width="10.7" height="4.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>길 기둥 앞 오른 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="329.0" y="161.9" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 오른 (서포트 40) (support-spacer)</title></rect>
+<rect x="329.0" y="134.1" width="11.8" height="27.8" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 오른 (서포트 15) (support-spacer)</title></rect>
+<rect x="329.1" y="128.4" width="11.7" height="13.9" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>비행기 길 앞 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<line x1="327.9" y1="128.4" x2="341.9" y2="128.4" stroke="#1d2230" stroke-width="1.3"/>
+<rect x="606.7" y="235.9" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 오른 (서포트 40) (support-spacer)</title></rect>
+<rect x="607.2" y="312.9" width="10.7" height="4.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>길 기둥 가운데 오른 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="606.7" y="161.9" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 오른 (서포트 40) (support-spacer)</title></rect>
+<rect x="606.7" y="134.1" width="11.8" height="27.8" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 오른 (서포트 15) (support-spacer)</title></rect>
+<rect x="606.7" y="125.4" width="11.7" height="21.3" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>비행기 길 가운데 오른 체결 (볼트 M3×10) (bolt-m3x10)</title></rect>
+<line x1="605.6" y1="125.4" x2="619.6" y2="125.4" stroke="#1d2230" stroke-width="1.3"/>
+<rect x="717.7" y="282.2" width="11.8" height="27.8" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 오른 (서포트 15) (support-spacer)</title></rect>
+<rect x="718.3" y="312.9" width="10.7" height="4.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>길 기둥 뒤 오른 고정 (M3 너트) (nut-m3)</title></rect>
+<rect x="717.7" y="205.2" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 오른 (서포트 40) (support-spacer)</title></rect>
+<rect x="717.7" y="131.2" width="11.8" height="74.0" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 오른 (서포트 40) (support-spacer)</title></rect>
+<rect x="717.8" y="125.4" width="11.7" height="13.9" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>비행기 길 뒤 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<line x1="716.6" y1="125.4" x2="730.6" y2="125.4" stroke="#1d2230" stroke-width="1.3"/>
+</svg>
+<line x1="327.5" y1="334.8" x2="731.0" y2="334.8" stroke="#3a7bd5" stroke-width="0.8"/>
+<line x1="327.5" y1="330.8" x2="327.5" y2="338.8" stroke="#3a7bd5"/>
+<line x1="731.0" y1="330.8" x2="731.0" y2="338.8" stroke="#3a7bd5"/>
+<text x="529.3" y="330.8" font-size="10" fill="#3a7bd5" font-weight="700" text-anchor="middle">218</text>
+<line x1="295.3" y1="125.4" x2="295.3" y2="317.4" stroke="#3a7bd5" stroke-width="0.8"/>
+<line x1="291.3" y1="125.4" x2="299.3" y2="125.4" stroke="#3a7bd5"/>
+<line x1="291.3" y1="317.4" x2="299.3" y2="317.4" stroke="#3a7bd5"/>
+<text x="307.3" y="221.4" font-size="10" fill="#3a7bd5" font-weight="700" transform="rotate(-90 307.3 221.4)" text-anchor="middle">104</text>
+<rect x="72" y="415" width="125" height="484" fill="url(#g)" stroke="#aab4c3" stroke-dasharray="4 3"/>
+<text x="72.0" y="406.8" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">윗면도 (위에서 · 위 = 앞)</text>
+<svg x="72" y="415" width="125" height="484" viewBox="72 415 125 484" overflow="hidden">
+<circle cx="14.3" cy="425.4" r="5.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 왼 (서포트 35) (support-spacer)</title></circle>
+<circle cx="-4.2" cy="425.4" r="5.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 왼 (서포트 35) (support-spacer)</title></circle>
+<circle cx="255.0" cy="425.4" r="5.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 오른 (서포트 35) (support-spacer)</title></circle>
+<circle cx="273.5" cy="425.4" r="5.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞발 오른 (서포트 35) (support-spacer)</title></circle>
+<rect x="55.1" y="438.4" width="149.9" height="112.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 보드 (CPU보드 8M) (cpu-board-8m)</title></rect>
+<circle cx="60.6" cy="518.0" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="199.4" cy="518.0" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="60.6" cy="462.5" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="199.4" cy="462.5" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="14.3" cy="851.2" r="5.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤발 왼 (서포트 15) (support-spacer)</title></circle>
+<circle cx="-4.2" cy="851.2" r="5.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤발 왼 (서포트 15) (support-spacer)</title></circle>
+<circle cx="255.0" cy="851.2" r="5.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤발 오른 (서포트 15) (support-spacer)</title></circle>
+<circle cx="273.5" cy="851.2" r="5.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤발 오른 (서포트 15) (support-spacer)</title></circle>
+<circle cx="60.6" cy="518.0" r="5.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 기둥 (서포트 10) (support-spacer)</title></circle>
+<circle cx="199.4" cy="518.0" r="5.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 기둥 (서포트 10) (support-spacer)</title></circle>
+<circle cx="60.6" cy="462.5" r="5.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 기둥 (서포트 10) (support-spacer)</title></circle>
+<circle cx="199.4" cy="462.5" r="5.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 기둥 (서포트 10) (support-spacer)</title></circle>
+<polygon points="259.6,687.3 255.0,689.9 250.3,687.3 250.3,681.9 255.0,679.2 259.6,681.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="259.6,650.2 255.0,652.9 250.3,650.2 250.3,644.9 255.0,642.2 259.6,644.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="259.6,631.7 255.0,634.4 250.3,631.7 250.3,626.4 255.0,623.7 259.6,626.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="259.6,594.7 255.0,597.4 250.3,594.7 250.3,589.3 255.0,586.7 259.6,589.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="139.3,687.3 134.6,689.9 130.0,687.3 130.0,681.9 134.6,679.2 139.3,681.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="139.3,650.2 134.6,652.9 130.0,650.2 130.0,644.9 134.6,642.2 139.3,644.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="139.3,631.7 134.6,634.4 130.0,631.7 130.0,626.4 134.6,623.7 139.3,626.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="139.3,594.7 134.6,597.4 130.0,594.7 130.0,589.3 134.6,586.7 139.3,589.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="19.0,687.3 14.3,689.9 9.7,687.3 9.7,681.9 14.3,679.2 19.0,681.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="19.0,650.2 14.3,652.9 9.7,650.2 9.7,644.9 14.3,642.2 19.0,644.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="19.0,631.7 14.3,634.4 9.7,631.7 9.7,626.4 14.3,623.7 19.0,626.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="19.0,594.7 14.3,597.4 9.7,594.7 9.7,589.3 14.3,586.7 19.0,589.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>바닥 이음 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="148.5,576.2 143.9,578.9 139.2,576.2 139.2,570.8 143.9,568.2 148.5,570.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>블루투스 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="130.0,576.2 125.4,578.9 120.7,576.2 120.7,570.8 125.4,568.2 130.0,570.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>블루투스 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
+<rect x="238.3" y="566.1" width="33.3" height="144.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥 이음판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<rect x="118.0" y="566.1" width="33.3" height="144.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥 이음판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<rect x="-2.3" y="566.1" width="33.3" height="144.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥 이음판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<circle cx="255.0" cy="684.6" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="255.0" cy="647.6" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="255.0" cy="629.1" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="255.0" cy="592.0" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="134.6" cy="684.6" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="134.6" cy="647.6" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="134.6" cy="629.1" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="134.6" cy="592.0" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="14.3" cy="684.6" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="14.3" cy="647.6" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="14.3" cy="629.1" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="14.3" cy="592.0" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>바닥 이음 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<rect x="-11.6" y="418.0" width="292.5" height="218.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥판 앞 (12×16 Main PCB) (frame-big-main)</title></rect>
+<rect x="-11.6" y="640.2" width="292.5" height="218.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바닥판 뒤 (12×16 Main PCB) (frame-big-main)</title></rect>
+<circle cx="60.8" cy="592.0" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 받침 바닥 체결 왼 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="60.8" cy="499.5" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 받침 바닥 체결 왼 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="208.5" cy="592.0" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 받침 바닥 체결 오른 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="208.5" cy="499.5" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 받침 바닥 체결 오른 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="69.9" cy="832.7" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>미는 서보 꺾쇠 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="69.9" cy="814.1" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>미는 서보 꺾쇠 바닥 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<polygon points="19.0,428.1 14.3,430.8 9.7,428.1 9.7,422.8 14.3,420.1 19.0,422.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>앞발 왼 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="0.5,428.1 -4.2,430.8 -8.8,428.1 -8.8,422.8 -4.2,420.1 0.5,422.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>앞발 왼 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="19.0,853.9 14.3,856.5 9.7,853.9 9.7,848.5 14.3,845.8 19.0,848.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>뒤발 왼 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="0.5,853.9 -4.2,856.5 -8.8,853.9 -8.8,848.5 -4.2,845.8 0.5,848.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>뒤발 왼 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="259.6,428.1 255.0,430.8 250.3,428.1 250.3,422.8 255.0,420.1 259.6,422.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>앞발 오른 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="278.1,428.1 273.5,430.8 268.8,428.1 268.8,422.8 273.5,420.1 278.1,422.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>앞발 오른 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="259.6,853.9 255.0,856.5 250.3,853.9 250.3,848.5 255.0,845.8 259.6,848.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>뒤발 오른 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="278.1,853.9 273.5,856.5 268.8,853.9 268.8,848.5 273.5,845.8 278.1,848.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>뒤발 오른 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="19.0,650.2 14.3,652.9 9.7,650.2 9.7,644.9 14.3,642.2 19.0,644.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>배터리 띄움 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="74.5,779.8 69.9,782.5 65.2,779.8 65.2,774.4 69.9,771.8 74.5,774.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>배터리 띄움 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="204.1,650.2 199.4,652.9 194.8,650.2 194.8,644.9 199.4,642.2 204.1,644.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>배터리 띄움 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="259.6,779.8 255.0,782.5 250.3,779.8 250.3,774.4 255.0,771.8 259.6,774.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>배터리 띄움 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="65.3,520.7 60.6,523.4 56.0,520.7 56.0,515.3 60.6,512.6 65.3,515.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>CPU 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="204.1,520.7 199.4,523.4 194.8,520.7 194.8,515.3 199.4,512.6 204.1,515.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>CPU 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="65.3,465.1 60.6,467.8 56.0,465.1 56.0,459.8 60.6,457.1 65.3,459.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>CPU 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="204.1,465.1 199.4,467.8 194.8,465.1 194.8,459.8 199.4,457.1 204.1,459.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>CPU 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="65.4,594.7 60.8,597.4 56.1,594.7 56.1,589.3 60.8,586.7 65.4,589.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 받침 바닥 체결 왼 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="65.4,502.2 60.8,504.9 56.1,502.2 56.1,496.8 60.8,494.1 65.4,496.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 받침 바닥 체결 왼 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="213.1,594.7 208.5,597.4 203.8,594.7 203.8,589.3 208.5,586.7 213.1,589.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 받침 바닥 체결 오른 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="213.1,502.2 208.5,504.9 203.8,502.2 203.8,496.8 208.5,494.1 213.1,496.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 받침 바닥 체결 오른 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="74.5,835.3 69.9,838.0 65.2,835.3 65.2,830.0 69.9,827.3 74.5,830.0" fill="none" stroke="#1d2230" stroke-width="0.65"><title>미는 서보 꺾쇠 바닥 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="74.5,816.8 69.9,819.5 65.2,816.8 65.2,811.5 69.9,808.8 74.5,811.5" fill="none" stroke="#1d2230" stroke-width="0.65"><title>미는 서보 꺾쇠 바닥 체결 (M3 너트) (nut-m3)</title></polygon>
+<circle cx="143.9" cy="573.5" r="5.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>블루투스 기둥 (서포트 5) (support-spacer)</title></circle>
+<circle cx="125.4" cy="573.5" r="5.9" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>블루투스 기둥 (서포트 5) (support-spacer)</title></circle>
+<circle cx="14.3" cy="647.6" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>배터리 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
+<circle cx="69.9" cy="777.1" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>배터리 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
+<circle cx="199.4" cy="647.6" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>배터리 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
+<circle cx="255.0" cy="777.1" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>배터리 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
+<circle cx="143.9" cy="573.5" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>블루투스 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="125.4" cy="573.5" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>블루투스 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<polygon points="19.0,650.2 14.3,652.9 9.7,650.2 9.7,644.9 14.3,642.2 19.0,644.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>배터리 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="74.5,779.8 69.9,782.5 65.2,779.8 65.2,774.4 69.9,771.8 74.5,774.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>배터리 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="204.1,650.2 199.4,652.9 194.8,650.2 194.8,644.9 199.4,642.2 204.1,644.9" fill="none" stroke="#1d2230" stroke-width="0.65"><title>배터리 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="259.6,779.8 255.0,782.5 250.3,779.8 250.3,774.4 255.0,771.8 259.6,774.4" fill="none" stroke="#1d2230" stroke-width="0.65"><title>배터리 체결 (M3 너트) (nut-m3)</title></polygon>
+<rect x="53.4" y="584.6" width="33.3" height="14.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침 바닥 꺾쇠 왼 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="53.4" y="492.1" width="33.3" height="14.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침 바닥 꺾쇠 왼 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="182.6" y="584.6" width="33.3" height="14.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침 바닥 꺾쇠 오른 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="182.6" y="492.1" width="33.3" height="14.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침 바닥 꺾쇠 오른 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="43.9" y="825.3" width="33.3" height="14.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 서보 꺾쇠 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="43.9" y="806.7" width="33.3" height="14.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 서보 꺾쇠 (L자 2×2) (l-frame-2x2)</title></rect>
+<rect x="90.2" y="527.2" width="88.8" height="51.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>블루투스 (블루투스 모듈) (bt-module)</title></rect>
+<rect x="-11.6" y="638.7" width="107.4" height="147.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배터리 왼 (배터리케이스 AA 4개) (battery-case-4aa)</title></rect>
+<rect x="173.5" y="638.7" width="107.4" height="147.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>배터리 오른 (배터리케이스 AA 4개) (battery-case-4aa)</title></rect>
+<rect x="-1.4" y="584.6" width="51.8" height="14.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 꺾쇠 왼 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
+<rect x="44.1" y="586.2" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 왼 아래 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="44.1" y="586.7" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 왼 아래 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="-1.4" y="492.1" width="51.8" height="14.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 꺾쇠 왼 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
+<rect x="44.1" y="493.7" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 왼 아래 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="44.1" y="494.1" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 왼 아래 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="218.9" y="584.6" width="51.8" height="14.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 꺾쇠 오른 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
+<rect x="211.3" y="586.2" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 오른 아래 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="220.7" y="586.7" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 오른 아래 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="218.9" y="492.1" width="51.8" height="14.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 꺾쇠 오른 (모터프레임 3×3) (motor-frame-3x3)</title></rect>
+<rect x="211.3" y="493.7" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 오른 아래 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="220.7" y="494.1" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 오른 아래 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="70.6" y="826.8" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="71.0" y="827.3" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="70.6" y="808.3" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 귀 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="71.0" y="808.8" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 귀 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="50.4" y="473.6" width="3.0" height="144.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침판 왼 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<rect x="215.9" y="473.6" width="3.0" height="144.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>모터 받침판 오른 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<rect x="-3.3" y="508.7" width="37.0" height="74.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바퀴 모터 왼 M1 (DC 400rpm) (dc-motor-400-rs)</title></rect>
+<rect x="235.5" y="508.7" width="37.0" height="74.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>바퀴 모터 오른 M2 (DC 400rpm) (dc-motor-400-rs)</title></rect>
+<rect x="42.3" y="586.2" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 왼 위 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="44.1" y="586.7" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 왼 위 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="42.3" y="493.7" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 왼 위 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="44.1" y="494.1" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 왼 위 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="213.1" y="586.2" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 오른 위 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="220.7" y="586.7" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 오른 위 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="213.1" y="493.7" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 오른 위 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="220.7" y="494.1" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>모터 꺾쇠 오른 위 체결 (M3 너트) (nut-m3)</title></rect>
+<polygon points="29.2,594.7 24.5,597.4 19.9,594.7 19.9,589.3 24.5,586.7 29.2,589.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 귀 왼 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="10.6,594.7 6.0,597.4 1.4,594.7 1.4,589.3 6.0,586.7 10.6,589.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 귀 왼 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="29.2,502.2 24.5,504.9 19.9,502.2 19.9,496.8 24.5,494.1 29.2,496.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 귀 왼 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="10.6,502.2 6.0,504.9 1.4,502.2 1.4,496.8 6.0,494.1 10.6,496.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 귀 왼 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="249.4,594.7 244.8,597.4 240.1,594.7 240.1,589.3 244.8,586.7 249.4,589.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 귀 오른 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="267.9,594.7 263.3,597.4 258.6,594.7 258.6,589.3 263.3,586.7 267.9,589.3" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 귀 오른 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="249.4,502.2 244.8,504.9 240.1,502.2 240.1,496.8 244.8,494.1 249.4,496.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 귀 오른 체결 (M3 너트) (nut-m3)</title></polygon>
+<polygon points="267.9,502.2 263.3,504.9 258.6,502.2 258.6,496.8 263.3,494.1 267.9,496.8" fill="none" stroke="#1d2230" stroke-width="0.65"><title>모터 귀 오른 체결 (M3 너트) (nut-m3)</title></polygon>
+<circle cx="24.5" cy="592.0" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 귀 왼 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="6.0" cy="592.0" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 귀 왼 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="24.5" cy="499.5" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 귀 왼 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="6.0" cy="499.5" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 귀 왼 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="244.8" cy="592.0" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 귀 오른 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="263.3" cy="592.0" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 귀 오른 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="244.8" cy="499.5" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 귀 오른 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="263.3" cy="499.5" r="5.8" fill="none" stroke="#1d2230" stroke-width="0.7"><title>모터 귀 오른 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<rect x="37.3" y="804.9" width="61.1" height="37.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 서보 (서보 모터) (servo-digital)</title></rect>
+<rect x="112.8" y="817.6" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 허브 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="111.5" y="818.0" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 허브 체결 (M3 너트) (nut-m3)</title></rect>
+<rect x="106.1" y="795.6" width="14.8" height="55.5" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 서보 허브 (휠가이드 서보) (wheel-guide-30-servo)</title></rect>
+<rect x="105.4" y="816.6" width="21.8" height="13.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
+<rect x="120.9" y="816.0" width="3.0" height="14.8" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>미는 팔 (소7 68mm PCB) (frame-s7-pcb)</title></rect>
+<rect x="112.8" y="817.6" width="13.9" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 허브 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="111.5" y="818.0" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 서보 허브 체결 (M3 너트) (nut-m3)</title></rect>
+<circle cx="15.3" cy="564.3" r="120.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>쏘는 바퀴 왼 (Ø130 자이언트) (wheel-set-130)</title></circle>
+<circle cx="254.0" cy="564.3" r="120.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>쏘는 바퀴 오른 (Ø130 자이언트) (wheel-set-130)</title></circle>
+<rect x="118.2" y="817.6" width="21.3" height="11.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 볼트 (볼트 M3×10) (bolt-m3x10)</title></rect>
+<rect x="123.9" y="818.0" width="4.4" height="10.7" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>미는 볼트 (M3 너트) (nut-m3)</title></rect>
+<polygon points="111.5,465.1 106.9,467.8 102.2,465.1 102.2,459.8 106.9,457.1 111.5,459.8" fill="#7e8694" stroke="#1d2230" stroke-width="0.65"><title>길 기둥 앞 왼 고정 (M3 너트) (nut-m3)</title></polygon>
+<circle cx="106.9" cy="462.5" r="2.4" fill="#fff" stroke="#1d2230" stroke-width="0.45"/>
+<polygon points="111.5,742.8 106.9,745.5 102.2,742.8 102.2,737.4 106.9,734.7 111.5,737.4" fill="#7e8694" stroke="#1d2230" stroke-width="0.65"><title>길 기둥 가운데 왼 고정 (M3 너트) (nut-m3)</title></polygon>
+<circle cx="106.9" cy="740.1" r="2.4" fill="#fff" stroke="#1d2230" stroke-width="0.45"/>
+<polygon points="111.5,853.9 106.9,856.5 102.2,853.9 102.2,848.5 106.9,845.8 111.5,848.5" fill="#7e8694" stroke="#1d2230" stroke-width="0.65"><title>길 기둥 뒤 왼 고정 (M3 너트) (nut-m3)</title></polygon>
+<circle cx="106.9" cy="851.2" r="2.4" fill="#fff" stroke="#1d2230" stroke-width="0.45"/>
+<polygon points="167.1,465.1 162.4,467.8 157.8,465.1 157.8,459.8 162.4,457.1 167.1,459.8" fill="#7e8694" stroke="#1d2230" stroke-width="0.65"><title>길 기둥 앞 오른 고정 (M3 너트) (nut-m3)</title></polygon>
+<circle cx="162.4" cy="462.5" r="2.4" fill="#fff" stroke="#1d2230" stroke-width="0.45"/>
+<polygon points="167.1,742.8 162.4,745.5 157.8,742.8 157.8,737.4 162.4,734.7 167.1,737.4" fill="#7e8694" stroke="#1d2230" stroke-width="0.65"><title>길 기둥 가운데 오른 고정 (M3 너트) (nut-m3)</title></polygon>
+<circle cx="162.4" cy="740.1" r="2.4" fill="#fff" stroke="#1d2230" stroke-width="0.45"/>
+<polygon points="167.1,853.9 162.4,856.5 157.8,853.9 157.8,848.5 162.4,845.8 167.1,848.5" fill="#7e8694" stroke="#1d2230" stroke-width="0.65"><title>길 기둥 뒤 오른 고정 (M3 너트) (nut-m3)</title></polygon>
+<circle cx="162.4" cy="851.2" r="2.4" fill="#fff" stroke="#1d2230" stroke-width="0.45"/>
+<circle cx="106.9" cy="851.2" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 왼 (서포트 15) (support-spacer)</title></circle>
+<circle cx="162.4" cy="851.2" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 오른 (서포트 15) (support-spacer)</title></circle>
+<rect x="99.5" y="843.8" width="70.3" height="14.8" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 기둥 묶음판 (소4 PCB) (frame-s4-pcb)</title></rect>
+<circle cx="162.4" cy="851.2" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="143.9" cy="851.2" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="125.4" cy="851.2" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="851.2" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="462.5" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 왼 (서포트 40) (support-spacer)</title></circle>
+<circle cx="106.9" cy="740.1" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 왼 (서포트 40) (support-spacer)</title></circle>
+<circle cx="162.4" cy="462.5" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 오른 (서포트 40) (support-spacer)</title></circle>
+<circle cx="162.4" cy="740.1" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 오른 (서포트 40) (support-spacer)</title></circle>
+<circle cx="106.9" cy="851.2" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 왼 (서포트 40) (support-spacer)</title></circle>
+<circle cx="162.4" cy="851.2" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 오른 (서포트 40) (support-spacer)</title></circle>
+<circle cx="106.9" cy="462.5" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 왼 (서포트 40) (support-spacer)</title></circle>
+<circle cx="106.9" cy="740.1" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 왼 (서포트 40) (support-spacer)</title></circle>
+<circle cx="162.4" cy="462.5" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 오른 (서포트 40) (support-spacer)</title></circle>
+<circle cx="162.4" cy="740.1" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 오른 (서포트 40) (support-spacer)</title></circle>
+<circle cx="106.9" cy="851.2" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 왼 (서포트 40) (support-spacer)</title></circle>
+<circle cx="162.4" cy="851.2" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 뒤 오른 (서포트 40) (support-spacer)</title></circle>
+<circle cx="106.9" cy="462.5" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 왼 (서포트 15) (support-spacer)</title></circle>
+<circle cx="106.9" cy="740.1" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 왼 (서포트 15) (support-spacer)</title></circle>
+<circle cx="162.4" cy="462.5" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 앞 오른 (서포트 15) (support-spacer)</title></circle>
+<circle cx="162.4" cy="740.1" r="5.9" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>길 기둥 가운데 오른 (서포트 15) (support-spacer)</title></circle>
+<circle cx="106.9" cy="740.1" r="5.8" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>비행기 길 가운데 왼 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
+<path d="M 103.7 740.1 H 110.1 M 106.9 736.9 V 743.3" stroke="#1d2230" stroke-width="0.6"/>
+<circle cx="162.4" cy="740.1" r="5.8" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>비행기 길 가운데 오른 체결 (볼트 M3×10) (bolt-m3x10)</title></circle>
+<path d="M 159.2 740.1 H 165.6 M 162.4 736.9 V 743.3" stroke="#1d2230" stroke-width="0.6"/>
+<circle cx="106.9" cy="462.5" r="5.8" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>비행기 길 앞 왼 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<path d="M 103.7 462.5 H 110.1 M 106.9 459.3 V 465.7" stroke="#1d2230" stroke-width="0.6"/>
+<circle cx="162.4" cy="462.5" r="5.8" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>비행기 길 앞 오른 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<path d="M 159.2 462.5 H 165.6 M 162.4 459.3 V 465.7" stroke="#1d2230" stroke-width="0.6"/>
+<rect x="90.2" y="455.1" width="33.3" height="292.5" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>비행기 길 앞 왼 (중16 PCB) (frame-m16-pcb)</title></rect>
+<circle cx="97.6" cy="740.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="740.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="740.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="721.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="721.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="721.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="703.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="703.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="703.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="684.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="684.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="684.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="666.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="666.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="666.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="647.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="647.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="647.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="629.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="629.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="629.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="610.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="610.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="610.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="601.3" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="601.3" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="601.3" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="592.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="592.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="592.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="573.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="573.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="573.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="555.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="555.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="555.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="536.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="536.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="536.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="518.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="518.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="518.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="499.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="499.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="499.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="481.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="481.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="481.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="462.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="462.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="462.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<rect x="145.7" y="455.1" width="33.3" height="292.5" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>비행기 길 앞 오른 (중16 PCB) (frame-m16-pcb)</title></rect>
+<circle cx="153.2" cy="740.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="740.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="740.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="721.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="721.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="721.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="703.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="703.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="703.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="684.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="684.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="684.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="666.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="666.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="666.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="647.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="647.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="647.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="629.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="629.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="629.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="610.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="610.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="610.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="601.3" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="601.3" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="601.3" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="592.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="592.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="592.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="573.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="573.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="573.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="555.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="555.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="555.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="536.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="536.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="536.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="518.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="518.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="518.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="499.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="499.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="499.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="481.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="481.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="481.0" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="462.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="462.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="462.5" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="851.2" r="5.8" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>비행기 길 뒤 왼 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<path d="M 103.7 851.2 H 110.1 M 106.9 848.0 V 854.4" stroke="#1d2230" stroke-width="0.6"/>
+<circle cx="162.4" cy="851.2" r="5.8" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>비행기 길 뒤 오른 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<path d="M 159.2 851.2 H 165.6 M 162.4 848.0 V 854.4" stroke="#1d2230" stroke-width="0.6"/>
+<rect x="90.2" y="714.2" width="33.3" height="144.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>비행기 길 뒤 왼 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<circle cx="97.6" cy="851.2" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="851.2" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="851.2" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="832.7" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="832.7" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="832.7" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="814.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="814.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="814.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="795.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="795.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="795.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="786.4" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="786.4" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="786.4" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="777.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="777.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="777.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="758.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="758.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="758.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="740.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="740.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="740.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="97.6" cy="721.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="106.9" cy="721.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="116.1" cy="721.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<rect x="145.7" y="714.2" width="33.3" height="144.4" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>비행기 길 뒤 오른 (중프레임 PCB) (frame-mid-pcb)</title></rect>
+<circle cx="153.2" cy="851.2" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="851.2" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="851.2" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="832.7" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="832.7" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="832.7" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="814.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="814.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="814.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="795.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="795.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="795.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="786.4" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="786.4" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="786.4" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="777.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="777.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="777.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="758.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="758.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="758.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="740.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="740.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="740.1" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="153.2" cy="721.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="162.4" cy="721.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+<circle cx="171.7" cy="721.6" r="3.0" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
+</svg>
+<polyline points="106.9,462.5 66.0,600.8 63.0,600.8" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="106.9" cy="462.5" r="1.7" fill="#e8432a"/>
+<circle cx="54.0" cy="600.8" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="54.0" y="604.4" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">4</text>
+<polyline points="106.9,601.3 66.0,628.8 63.0,628.8" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="106.9" cy="601.3" r="1.7" fill="#e8432a"/>
+<circle cx="54.0" cy="628.8" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="54.0" y="632.4" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">1</text>
+<polyline points="106.9,740.1 66.0,656.8 63.0,656.8" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="106.9" cy="740.1" r="1.7" fill="#e8432a"/>
+<circle cx="54.0" cy="656.8" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="54.0" y="660.4" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">7</text>
+<polyline points="106.9,786.4 66.0,684.8 63.0,684.8" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="106.9" cy="786.4" r="1.7" fill="#e8432a"/>
+<circle cx="54.0" cy="684.8" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="54.0" y="688.4" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">2</text>
+<polyline points="106.9,851.2 66.0,712.8 63.0,712.8" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="106.9" cy="851.2" r="1.7" fill="#e8432a"/>
+<circle cx="54.0" cy="712.8" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="54.0" y="716.4" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">10</text>
+<polyline points="134.6,851.2 203.3,656.8 206.3,656.8" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="134.6" cy="851.2" r="1.7" fill="#e8432a"/>
+<circle cx="215.3" cy="656.8" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="215.3" y="660.4" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">12</text>
+<line x1="90.2" y1="890.8" x2="179.1" y2="890.8" stroke="#3a7bd5" stroke-width="0.8"/>
+<line x1="90.2" y1="886.8" x2="90.2" y2="894.8" stroke="#3a7bd5"/>
+<line x1="179.1" y1="886.8" x2="179.1" y2="894.8" stroke="#3a7bd5"/>
+<text x="134.6" y="886.8" font-size="10" fill="#3a7bd5" font-weight="700" text-anchor="middle">48</text>
+<line x1="80.0" y1="455.1" x2="80.0" y2="858.6" stroke="#3a7bd5" stroke-width="0.8"/>
+<line x1="76.0" y1="455.1" x2="84.0" y2="455.1" stroke="#3a7bd5"/>
+<line x1="76.0" y1="858.6" x2="84.0" y2="858.6" stroke="#3a7bd5"/>
+<text x="92.0" y="656.8" font-size="10" fill="#3a7bd5" font-weight="700" transform="rotate(-90 92.0 656.8)" text-anchor="middle">218</text>
+<text x="267.3" y="414.8" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">부품표</text>
+<rect x="267.2844036697248" y="422.8165137614679" width="882.7155963302753" height="18" fill="#1d2230"/>
+<text x="273.3" y="435.3" font-size="9.5" fill="#fff" font-weight="700" text-anchor="start">번호</text>
+<text x="307.3" y="435.3" font-size="9.5" fill="#fff" font-weight="700" text-anchor="start">부품 이름</text>
+<text x="796.9" y="435.3" font-size="9.5" fill="#fff" font-weight="700" text-anchor="start">id</text>
+<text x="1142.0" y="435.3" font-size="9.5" fill="#fff" font-weight="700" text-anchor="end">수량</text>
+<circle cx="281.2844036697248" cy="448.8165137614679" r="6.5" fill="#fff" stroke="#e8432a"/>
+<text x="281.3" y="451.8" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">1</text>
+<text x="297.3" y="452.3" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">비행기 길 앞</text>
+<text x="796.9" y="452.3" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">frame-m16-pcb</text>
+<text x="1142.0" y="452.3" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">2</text>
+<rect x="267.2844036697248" y="456.8165137614679" width="882.7155963302753" height="16" fill="#eef2f7"/>
+<circle cx="281.2844036697248" cy="464.8165137614679" r="6.5" fill="#fff" stroke="#e8432a"/>
+<text x="281.3" y="467.8" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">2</text>
+<text x="297.3" y="468.3" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">비행기 길 뒤</text>
+<text x="796.9" y="468.3" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">frame-mid-pcb</text>
+<text x="1142.0" y="468.3" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">2</text>
+<circle cx="281.2844036697248" cy="480.8165137614679" r="6.5" fill="#fff" stroke="#e8432a"/>
+<text x="281.3" y="483.8" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">3</text>
+<text x="297.3" y="484.3" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">길 기둥 앞</text>
+<text x="796.9" y="484.3" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">support-spacer</text>
+<text x="1142.0" y="484.3" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">6</text>
+<rect x="267.2844036697248" y="488.8165137614679" width="882.7155963302753" height="16" fill="#eef2f7"/>
+<circle cx="281.2844036697248" cy="496.8165137614679" r="6.5" fill="#fff" stroke="#e8432a"/>
+<text x="281.3" y="499.8" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">4</text>
+<text x="297.3" y="500.3" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">길 기둥 앞  고정</text>
+<text x="796.9" y="500.3" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">nut-m3</text>
+<text x="1142.0" y="500.3" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">2</text>
+<circle cx="281.2844036697248" cy="512.8165137614678" r="6.5" fill="#fff" stroke="#e8432a"/>
+<text x="281.3" y="515.8" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">5</text>
+<text x="297.3" y="516.3" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">비행기 길 앞  체결</text>
+<text x="796.9" y="516.3" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">bolt-m3x6</text>
+<text x="1142.0" y="516.3" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">2</text>
+<rect x="267.2844036697248" y="520.8165137614678" width="882.7155963302753" height="16" fill="#eef2f7"/>
+<circle cx="281.2844036697248" cy="528.8165137614678" r="6.5" fill="#fff" stroke="#e8432a"/>
+<text x="281.3" y="531.8" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">6</text>
+<text x="297.3" y="532.3" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">길 기둥 가운데</text>
+<text x="796.9" y="532.3" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">support-spacer</text>
+<text x="1142.0" y="532.3" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">6</text>
+<circle cx="281.2844036697248" cy="544.8165137614678" r="6.5" fill="#fff" stroke="#e8432a"/>
+<text x="281.3" y="547.8" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">7</text>
+<text x="297.3" y="548.3" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">길 기둥 가운데  고정</text>
+<text x="796.9" y="548.3" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">nut-m3</text>
+<text x="1142.0" y="548.3" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">2</text>
+<rect x="267.2844036697248" y="552.8165137614678" width="882.7155963302753" height="16" fill="#eef2f7"/>
+<circle cx="281.2844036697248" cy="560.8165137614678" r="6.5" fill="#fff" stroke="#e8432a"/>
+<text x="281.3" y="563.8" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">8</text>
+<text x="297.3" y="564.3" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">비행기 길 가운데  체결</text>
+<text x="796.9" y="564.3" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">bolt-m3x10</text>
+<text x="1142.0" y="564.3" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">2</text>
+<circle cx="281.2844036697248" cy="576.8165137614678" r="6.5" fill="#fff" stroke="#e8432a"/>
+<text x="281.3" y="579.8" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">9</text>
+<text x="297.3" y="580.3" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">길 기둥 뒤</text>
+<text x="796.9" y="580.3" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">support-spacer</text>
+<text x="1142.0" y="580.3" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">6</text>
+<rect x="267.2844036697248" y="584.8165137614678" width="882.7155963302753" height="16" fill="#eef2f7"/>
+<circle cx="281.2844036697248" cy="592.8165137614678" r="6.5" fill="#fff" stroke="#e8432a"/>
+<text x="281.3" y="595.8" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">10</text>
+<text x="297.3" y="596.3" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">길 기둥 뒤  고정</text>
+<text x="796.9" y="596.3" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">nut-m3</text>
+<text x="1142.0" y="596.3" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">2</text>
+<circle cx="281.2844036697248" cy="608.8165137614678" r="6.5" fill="#fff" stroke="#e8432a"/>
+<text x="281.3" y="611.8" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">11</text>
+<text x="297.3" y="612.3" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">비행기 길 뒤  체결</text>
+<text x="796.9" y="612.3" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">bolt-m3x6</text>
+<text x="1142.0" y="612.3" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">2</text>
+<rect x="267.2844036697248" y="616.8165137614678" width="882.7155963302753" height="16" fill="#eef2f7"/>
+<circle cx="281.2844036697248" cy="624.8165137614678" r="6.5" fill="#fff" stroke="#e8432a"/>
+<text x="281.3" y="627.8" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">12</text>
+<text x="297.3" y="628.3" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 기둥 묶음판</text>
+<text x="796.9" y="628.3" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">frame-s4-pcb</text>
+<text x="1142.0" y="628.3" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
+<text x="267.3" y="658.8" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">조립 순서</text>
+<text x="267.3" y="675.8" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">• 비행기 길: 구조 부품 23개를 놓고 구멍마다 볼트 · 너트</text>
+<text x="267.3" y="692.8" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">• 이 도면의 볼트 · 너트: M3 너트 × 6, 볼트 3×6 × 4, 볼트 M3×10 × 2</text></svg>
