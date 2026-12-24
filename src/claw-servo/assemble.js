@@ -183,6 +183,10 @@ export async function buildClawServo(loadPart, onProgress, { merge = false } = {
   const setFist = (k) => { now.fist = clamp(k, 0, 1); place(); };
   /** 팔꿈치 (서보 2): -5 ~ 30° */
   const setElbow = (a) => { now.elbow = clamp(a, ELBOW.min, ELBOW.max); place(); };
+  /** 모두 한꺼번에. 값은 위 함수들과 같다. 앱은 화면마다 이것을 한 번만 부른다 */
+  const setAll = ({ claws, wrist: a, fist, elbow }) => {
+    now.claws = clamp(claws, 0, PUSH.max); now.crank = CRANK0 + a; now.fist = clamp(fist, 0, 1); now.elbow = clamp(elbow, ELBOW.min, ELBOW.max); place();
+  };
   const shown = () => true;
 
   function applyPose() {
@@ -226,7 +230,7 @@ export async function buildClawServo(loadPart, onProgress, { merge = false } = {
   reset();
   return {
     root, groups, order, extra, pivots,
-    setClaws, setWrist, setFist, setElbow, setExplode, showBolts, setGuides, setHidden, reset,
+    setClaws, setWrist, setFist, setElbow, setAll, setExplode, showBolts, setGuides, setHidden, reset,
     ELBOW, HAND, PITCH, PUSH, SWING, WRIST, arm: () => push(now.claws).u, tilt: () => wrist(now.crank).a,
     get: () => ({ ...now }),
     count: ASSEMBLY.length,
