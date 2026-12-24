@@ -160,7 +160,10 @@ function outsideRealShape(b, s, connMap) {
     const at = (v) => v[0] * (b.c[0] - s.o[0]) + v[1] * (b.c[1] - s.o[1]) + v[2] * (b.c[2] - s.o[2]);
     if (Math.abs(at(xd)) > half - 1e-6 && Math.abs(at(up)) > half - 1e-6) return true;
   }
-  if (WHEELS.has(s.id)) return Math.hypot(b.c[1] - s.c[1], b.c[2] - s.c[2]) > Math.max(s.z[1], s.z[2]) / 2 + 1;   // 바퀴는 둥글다 (축 X)
+  if (WHEELS.has(s.id)) {   // 바퀴는 둥글다 (축은 데이터의 axis, 없으면 X)
+    const r = [0, 1, 2].filter((i) => i !== (s.axis ?? 0));
+    return Math.hypot(...r.map((i) => b.c[i] - s.c[i])) > Math.max(...r.map((i) => s.z[i])) / 2 + 1;
+  }
   if (s.id === 'tire-50') {   // 타이어 안은 비어 있다 (입구 Ø45). 축 = 가장 얇은 쪽
     const k = s.z.indexOf(Math.min(...s.z)), r = Math.hypot(...[0, 1, 2].filter((i) => i !== k).map((i) => b.c[i] - s.c[i]));
     if (r < 22.5 - 3.5) return true;
