@@ -239,6 +239,11 @@ const ROBOTS = {
     // 움직임: 그네 -50 ~ 50°, 그네 끝과 가운데에서 다리 × 윗몸 × 몸 올리기, 몸 올리기와 멈추개를 끝에서 끝까지, 멈추개를 누른 채 흔들기
     poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let a=-50;a<=50;a+=5) add(`그네 ${a}`,()=>e.setSwing(a)); for(let k=0;k<=12;k++) for(const a of [-1,0,1]) add(`올리기 ${k}/12 다리 ${a} 윗몸 ${-a}`,()=>{e.setLift(k/12); e.setLeg(34*a); e.setTorso(-29*a);}); for(const w of [-50,-20,0,20,50]) for(const k of [0,0.5,1]) for(const a of [-34,-17,0,17,34]) for(const b of [-29,-15,0,15,29]) add(`그네 ${w} 올리기 ${k} 다리 ${a} 윗몸 ${b}`,()=>{e.setSwing(w); e.setLift(k); e.setLeg(a); e.setTorso(b);}); for(let k=0;k<=12;k++) for(const a of [-34,0,34]) add(`멈추개 ${k}/12 다리 ${a}`,()=>{e.setBrake(k/12); e.setLeg(a);}); for(let a=-50;a<=50;a+=5) add(`멈추개 누르고 그네 ${a}`,()=>{e.setSwing(a); e.setBrake(1);}); return P;',
   },
+  'claw-spring': {
+    mod: '/src/claw-spring/assemble.js', data: '/src/claw-spring/assembly.js', fn: 'buildClawSpring',
+    // 움직임: 크랭크 한 바퀴 × 손톱, 손톱이 차례로 나오기, 걸쇠, 주먹 × 밀대, 팔꿈치 × 주먹 × 손톱
+    poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let m=0;m<360;m+=6) for(const o of [0,1]) add(`크랭크 ${m} 손톱 ${o}`,()=>{e.setSlide(o); e.setClaws(o*90.4,o*90.4,o*90.4); e.setCrank(m); e.rewind();}); for(let k=0;k<=12;k++) for(const w of [[0,0,1],[0,1,1],[1,1,1]]) add(`손톱 ${k}/12 ${w}`,()=>{e.setSlide([0.4,0.7,1][w[0]+w[1]]); e.setClaws(...w.map((q,i)=>q*(w[i-1]?1:k/12)*90.4)); e.setCrank(e.WAIT);}); for(let k=0;k<=12;k++) for(const m of [0,e.WAIT,e.BACK]) add(`주먹 ${k}/12 크랭크 ${m|0}`,()=>{e.setSlide(1); e.setClaws(90.4,90.4,90.4); e.setCrank(m); e.rewind(); e.setFist(k/12);}); for(let k=0;k<=10;k++) add(`걸쇠 ${k}/10`,()=>{e.setSlide(k/10); e.setClaws(90.4,90.4,90.4); e.setCrank(e.WAIT);}); for(let a=-5;a<=25;a+=2.5) for(const h of [0,0.5,1]) for(const m of [e.WAIT,e.BACK,120,300]) add(`팔꿈치 ${a} 주먹 ${h} 크랭크 ${m|0}`,()=>{e.setElbow(a); e.setFist(h); e.setSlide(1); e.setClaws(90.4,90.4,90.4); e.setCrank(m); e.rewind();}); return P;',
+  },
   'plane-launcher': {
     mod: '/src/plane-launcher/assemble.js', data: '/src/plane-launcher/assembly.js', fn: 'buildPlaneLauncher',
     // 움직임: 크랭크 한 바퀴 × 힘 조절 끝과 가운데, 힘 조절 16단계 × 막대 자리, 승강기 오르내리기 × 돌림판 끝, 돌림판 좌우
