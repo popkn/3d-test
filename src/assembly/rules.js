@@ -175,7 +175,7 @@ function outsideRealShape(b, s, connMap) {
   if (s.id.startsWith('wheel-guide-30') && s.o && s.up) {
     const d = [0, 1, 2].map((i) => b.c[i] - s.o[i]);
     const h = d[0] * s.up[0] + d[1] * s.up[1] + d[2] * s.up[2];
-    if (h > 2.7 + 4 && Math.sqrt(Math.max(0, d[0] ** 2 + d[1] ** 2 + d[2] ** 2 - h * h)) > 5 + 4) return true;
+    if (h > 2.7 + (b.id === 'nut-m3' ? 2.4 : 4) && Math.sqrt(Math.max(0, d[0] ** 2 + d[1] ** 2 + d[2] ** 2 - h * h)) > 5 + 4) return true;
   }
   if ((!tilted(s.up) && !tilted(s.xdir)) || s.bend || !size || !s.o) return false;
   const { xd, up, zd } = partBasis(s), off = connMap[s.id].off || [0, 0, 0];
