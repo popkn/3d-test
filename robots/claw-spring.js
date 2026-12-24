@@ -119,7 +119,7 @@ export async function makeAdapter(ctx) {
   return ad;
 }
 
-// 기능 조작: 펼침 = 손톱 내밀기 · 하나씩 · 넣기 · 주먹 · 팔 들기, 접힘 = 조절바
+// 기능 조작: 펼침 = 손톱 모두 · 손톱 하나 · 손톱 넣기 · 주먹 · 팔 들기, 접힘 = 조절바
 // 손톱은 주먹일 때, 밀대가 앞에서 기다릴 때만 나온다. 손을 펴면 손톱부터 넣는다
 function clawFn(e) {
   const zero = { rate: 1, claw: 0, pusher: 0, elbow: 0 };
@@ -177,7 +177,7 @@ function clawFn(e) {
     title: '',
     get items() {
       return [
-        { type: 'actions', items: [{ id: 'out', label: '내밀기', hot: true }, { id: 'one', label: '하나씩' }, { id: 'in', label: '넣기' }] },
+        { type: 'actions', items: [{ id: 'out', label: '손톱 모두', hot: true }, { id: 'one', label: '손톱 하나' }, { id: 'in', label: '손톱 넣기' }] },
         { type: 'toggles', items: [{ id: 'fist', label: '주먹' }, { id: 'up', label: '팔 들기' }] },
         { type: 'bar', id: 'rate', label: '빠르기', col: 'ca', min: 0.5, max: 4, step: 0.5, fmt: (x) => `${(Math.round(x * 2) / 2).toFixed(1)}배` },
         { type: 'bar', id: 'claw', label: '손톱', col: 'cb', min: 0, max: far, step: 0.5, fmt: (x) => `${Math.round(x)} mm` },

@@ -163,10 +163,10 @@
 <rect x="120.0" y="270.8" width="11.2" height="9.4" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>칼집 옆 기둥 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="120.0" y1="269.9" x2="120.0" y2="281.2" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="238.4" y="252.6" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>걸쇠 핀 오른 띄움 (M3 너트) (nut-m3)</title></rect>
-<rect x="227.9" y="252.2" width="10.5" height="9.6" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>걸쇠 핀 오른 (서포트 6.999999999999999) (support-spacer)</title></rect>
+<rect x="227.9" y="252.2" width="10.5" height="9.6" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>걸쇠 핀 오른 (서포트 7) (support-spacer)</title></rect>
 <rect x="244.4" y="252.6" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>걸쇠 핀 오른 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="192.5" y="252.6" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>걸쇠 핀 가운데 띄움 (M3 너트) (nut-m3)</title></rect>
-<rect x="185.0" y="252.2" width="7.5" height="9.6" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>걸쇠 핀 가운데 (서포트 4.999999999999999) (support-spacer)</title></rect>
+<rect x="185.0" y="252.2" width="7.5" height="9.6" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>걸쇠 핀 가운데 (서포트 5) (support-spacer)</title></rect>
 <rect x="198.5" y="252.6" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>걸쇠 핀 가운데 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="143.6" y="252.2" width="11.2" height="9.4" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>걸쇠 핀 왼 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="154.8" y1="251.3" x2="154.8" y2="262.6" stroke="#1d2230" stroke-width="1.3"/>
@@ -2283,7 +2283,7 @@
 <circle cx="626.8" cy="230.9" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="698.3" cy="257.0" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>밀대 핀 가운데 (서포트 7) (support-spacer)</title></circle>
 <rect x="575.9" y="335.9" width="13.5" height="42.0" rx="1.2" fill="#2fae67" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>밀대 센서 IN1 (접촉 센서 보드) (sensor-touch)</title></rect>
-<circle cx="728.3" cy="257.0" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>걸쇠 핀 가운데 (서포트 4.999999999999999) (support-spacer)</title></circle>
+<circle cx="728.3" cy="257.0" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>걸쇠 핀 가운데 (서포트 5) (support-spacer)</title></circle>
 <polygon points="630.6,353.0 626.9,355.2 623.1,353.0 623.1,348.7 626.9,346.5 630.6,348.7" fill="#7e8694" stroke="#1d2230" stroke-width="0.65"><title>밀대 묶음 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
 <circle cx="626.9" cy="350.9" r="2.0" fill="#fff" stroke="#1d2230" stroke-width="0.45"/>
 <polygon points="630.6,338.0 626.9,340.2 623.1,338.0 623.1,333.7 626.9,331.5 630.6,333.7" fill="#7e8694" stroke="#1d2230" stroke-width="0.65"><title>밀대 묶음 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
@@ -2755,7 +2755,7 @@
 <circle cx="626.8" cy="245.9" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="626.8" cy="230.9" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="698.3" cy="257.0" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>밀대 핀 오른 (서포트 7) (support-spacer)</title></circle>
-<circle cx="728.3" cy="257.0" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>걸쇠 핀 오른 (서포트 6.999999999999999) (support-spacer)</title></circle>
+<circle cx="728.3" cy="257.0" r="4.8" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>걸쇠 핀 오른 (서포트 7) (support-spacer)</title></circle>
 <rect x="545.9" y="224.7" width="12.0" height="57.0" rx="1.2" fill="#c8202b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>멈춤판 오른 (소4 PCB) (frame-s4-pcb)</title></rect>
 <circle cx="551.9" cy="275.7" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
 <circle cx="551.9" cy="260.7" r="2.4" fill="#d9dde3" stroke="#8a919c" stroke-width="0.3"/>
@@ -5065,7 +5065,7 @@
 <rect x="227.9" y="940.6" width="10.5" height="9.6" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>밀대 핀 오른 (서포트 7) (support-spacer)</title></rect>
 <rect x="244.4" y="941.0" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>밀대 핀 오른 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="238.4" y="971.0" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>걸쇠 핀 오른 띄움 (M3 너트) (nut-m3)</title></rect>
-<rect x="227.9" y="970.6" width="10.5" height="9.6" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>걸쇠 핀 오른 (서포트 6.999999999999999) (support-spacer)</title></rect>
+<rect x="227.9" y="970.6" width="10.5" height="9.6" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>걸쇠 핀 오른 (서포트 7) (support-spacer)</title></rect>
 <rect x="244.4" y="971.0" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>걸쇠 핀 오른 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="196.1" y="759.4" width="2.4" height="237.0" rx="1.2" fill="#d9dde3" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>손톱 가운데 (중16 PCB) (frame-m16-pcb)</title></rect>
 <rect x="192.5" y="986.0" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고무줄 핀 가운데 (M3 너트) (nut-m3)</title></rect>
@@ -5076,7 +5076,7 @@
 <rect x="182.0" y="940.6" width="10.5" height="9.6" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>밀대 핀 가운데 (서포트 7) (support-spacer)</title></rect>
 <rect x="198.5" y="941.0" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>밀대 핀 가운데 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="192.5" y="971.0" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>걸쇠 핀 가운데 띄움 (M3 너트) (nut-m3)</title></rect>
-<rect x="185.0" y="970.6" width="7.5" height="9.6" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>걸쇠 핀 가운데 (서포트 4.999999999999999) (support-spacer)</title></rect>
+<rect x="185.0" y="970.6" width="7.5" height="9.6" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>걸쇠 핀 가운데 (서포트 5) (support-spacer)</title></rect>
 <rect x="198.5" y="971.0" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>걸쇠 핀 가운데 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="150.2" y="759.4" width="2.4" height="237.0" rx="1.2" fill="#d9dde3" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>손톱 왼 (중16 PCB) (frame-m16-pcb)</title></rect>
 <rect x="146.6" y="986.0" width="3.6" height="8.7" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>고무줄 핀 왼 (M3 너트) (nut-m3)</title></rect>
