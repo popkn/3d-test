@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T05:37:43.000Z",
+  "updated": "2026-12-24T05:55:48.000Z",
   "robots": [
     {
       "id": "bot",
@@ -568,6 +568,16 @@
       "version": "b7d58cac30",
       "size": 195830,
       "parts": 28
+    },
+    {
+      "id": "wheel-plane-robot",
+      "name": "모이는 바퀴 종이비행기 로봇",
+      "level": 5,
+      "mods": 11,
+      "file": "wheel-plane-robot.js",
+      "version": "445d585c0a",
+      "size": 227109,
+      "parts": 27
     },
     {
       "id": "train",
