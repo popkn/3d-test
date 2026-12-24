@@ -1,11 +1,10 @@
 import * as THREE from 'three';
 import { M, mesh } from '../../../kit/materials.js';
 
-// 축 = X 방향. 은색 스테인리스 몸통 + 양 끝 널링(오톨도톨한 홈, 사진 기준)
+// 축 = X 방향, 원점 = 축의 한가운데 (구멍 중심에 그대로 놓으면 맞음). 은색 스테인리스 몸통 + 양 끝 널링(오톨도톨한 홈, 사진 기준)
 export function build() {
   const root = new THREE.Group();
   const spin = new THREE.Group();
-  spin.position.y = 1.5;
   root.add(spin);
   const rod = mesh(new THREE.CylinderGeometry(1.5, 1.5, 69, 20), M.metal);
   rod.rotation.z = Math.PI / 2;
@@ -19,6 +18,7 @@ export function build() {
   }
   const mark = mesh(new THREE.BoxGeometry(6, 0.3, 0.5), new THREE.MeshStandardMaterial({ color: 0xe8432a }), { cast: false });
   mark.position.y = 1.45; // 회전 확인용 작은 표시
+  mark.userData.noBounds = true;      // 부품 화면에만 보임 (로봇에서는 숨김)
   spin.add(mark);
   return {
     object3d: root,

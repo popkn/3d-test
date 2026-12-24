@@ -450,7 +450,31 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
     }
     return hits;
   }
-  const out = { parts: parts.length, empty: parts.filter((p) => !p.meshes.length).map((p) => p.name), static: check('정지 자세') };
+  // 축 75의 중심선과, 축이 지나는 둥근 부품(축가이드 구멍 · 휠가이드 · 바퀴)의 중심선이 한 줄인지 잰다 (실제 메시로)
+  const axles = () => {
+    e.root.updateMatrixWorld(true);
+    const line = ({ o, bb }, k) => {
+      const m = o.matrixWorld;
+      return { c: bb.getCenter(new THREE.Vector3()).applyMatrix4(m), u: new THREE.Vector3().setFromMatrixColumn(m, k).normalize() };
+    };
+    const bore = (o) => ({ c: new THREE.Vector3().setFromMatrixPosition(o.matrixWorld), u: new THREE.Vector3().setFromMatrixColumn(o.matrixWorld, 0).normalize() });      // 축가이드의 구멍: 원점이 구멍 중심, 축이 x
+    const rounds = parts.filter((p) => p.id !== 'shaft-75').flatMap((p) => meshesOf(p.h).filter((q) => q.round >= 0 || q.o.name === 'bore').map((q) => ({ p, ...(q.o.name === 'bore' ? bore(q.o) : line(q, q.round)) })));
+    const res = [];
+    for (const h of holders.filter((q) => q.userData.id === 'shaft-75')) {
+      let rod = null;
+      h.traverse((o) => { if (o.isMesh && (!rod || o.geometry.boundingSphere?.radius > rod.geometry.boundingSphere.radius)) { o.geometry.computeBoundingSphere(); rod = o; } });
+      rod.geometry.computeBoundingBox();
+      const L = line({ o: rod, bb: rod.geometry.boundingBox }, 1), off = new Map();      // 봉은 원기둥이라 길이 방향이 y
+      for (const r of rounds) {
+        if (Math.abs(r.u.dot(L.u)) < 0.99) continue;
+        const d = r.c.clone().sub(L.c), t = d.dot(L.u), away = d.addScaledVector(L.u, -t).length();
+        if (Math.abs(t) < 40 && away < 4) off.set(r.p, Math.max(off.get(r.p) || 0, away));      // 볼트 구멍(반지름 10)에 붙은 부품은 빼고
+      }
+      res.push({ name: h.userData.name, parts: [...off].map(([p, d]) => ({ name: p.name, off: Math.round(d * 100) / 100 })) });
+    }
+    return res;
+  };
+  const out = { axles: axles(), parts: parts.length, empty: parts.filter((p) => !p.meshes.length).map((p) => p.name), static: check('정지 자세') };
   if (sweep && cfg.poses) {
     const poses = new Function('e', 'D', cfg.poses)(e, D);
     const seen = new Map();
@@ -474,10 +498,13 @@ if (logs.length) console.error(logs.join('\n'));
 const fmt = (h) => `  ${h.a} ↔ ${h.b} (${h.depth} mm${h.label !== '정지 자세' ? ` · ${h.label}` : ''})${process.env.WHY ? '\n      ' + h.why : ''}`;
 console.log(`${robot}: 부품 ${result.parts}개 검사 (볼트 · 너트 제외, 접촉 허용 ${tol} mm)`);
 if (result.empty.length) console.log(`메시 없는 부품 ${result.empty.length}개: ${result.empty.join(', ')}`);
+// 규칙 2.7: 축은 축가이드와 바퀴 구멍의 한가운데에 있어야 한다 (0.5 mm까지는 접촉 허용과 같이 봄)
+const crooked = result.axles.flatMap((s) => s.parts.filter((p) => p.off > 0.5).map((p) => `  ${s.name} ↔ ${p.name} (중심이 ${p.off} mm 어긋남)`));
+if (result.axles.length) console.log(`축 중심 어긋남 ${crooked.length}곳 (축 ${result.axles.length}개, 축이 지나는 부품 ${result.axles.reduce((t, s) => t + s.parts.length, 0)}개)${crooked.length ? ':\n' + crooked.join('\n') : ''}`);
 console.log(`정지 자세 겹침 ${result.static.length}곳${result.static.length ? ':' : ''}`);
 result.static.sort((a, b) => b.depth - a.depth).forEach((h) => console.log(fmt(h)));
 if (result.sweep) {
   console.log(`동작 중 겹침 ${result.sweep.length}곳${result.sweep.length ? ':' : ''}`);
   result.sweep.sort((a, b) => b.depth - a.depth).forEach((h) => console.log(fmt(h)));
 }
-process.exit(result.static.length || result.sweep?.length ? 1 : 0);
+process.exit(result.static.length || result.sweep?.length || crooked.length ? 1 : 0);

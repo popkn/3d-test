@@ -9,7 +9,6 @@ export function build() {
   spin.position.y = 25;
   root.add(spin);
   const shaft = buildShaft().object3d;
-  shaft.position.y = -1.5;
   spin.add(shaft);
   const wheels = [-1, 1].map((s) => {
     const w = buildWheelSet().object3d;
@@ -21,7 +20,7 @@ export function build() {
   return {
     object3d: root,
     labels: [
-      { name: 'AXLE SET', sub: '축 75 + 바퀴 Ø50 ×2', object: shaft, anchor: [0, 1.5, 0], off: [60, -60] },
+      { name: 'AXLE SET', sub: '축 75 + 바퀴 Ø50 ×2', object: shaft, anchor: [0, 0, 0], off: [60, -60] },
       { name: 'FREE WHEEL', sub: '축에서 헛돎', object: wheels[1], anchor: [0, 25, 0], off: [60, 40] },
     ],
     handles: {

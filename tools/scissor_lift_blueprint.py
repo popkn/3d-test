@@ -395,7 +395,7 @@ fasten_tapping(S4, ub(XO, 0), RT, '올리기 서보 축 고정', group=U1)
 for pn, g, tag in (('R0', R1, '아래'), ('R2', R2, '위')):
     y, z = K[pn]
     add(S4, 'shaft-75', f'{tag} 굴림 축 (축 75)', (0, y, z), (75, 3, 3), METAL, 'cyl', '좌우 막대 끝 구멍을 지나는 축', axis=0,
-        origin=(0, y - 1.5, z), xdir=RT, up=UP, exp=(0, 60 if g == R1 else 100, 20), group=g, h='휠가이드 2개를 끼운 뒤 막대 구멍에 꿰기')
+        origin=(0, y, z), xdir=RT, up=UP, exp=(0, 60 if g == R1 else 100, 20), group=g, h='휠가이드 2개를 끼운 뒤 막대 구멍에 꿰기')
     for sx, sd in SIDES:
         if g == R1:
             add(S4, 'wheel-guide-40-yellow', f'아래 굴림 {sd} (휠가이드 Ø40)', (26 * sx, y, z), (8.3, 40, 40), YELLOW, 'disc', '갑판 위를 굴러감', axis=0,

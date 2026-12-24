@@ -367,7 +367,7 @@ for sx, mport, side in ((-1, 'M1', '왼'), (1, 'M2', '오른')):
     # ⑤ 앞 아이들러 축(shaft-75: x=[±24, ±99]) + 휠가이드[육각] + 톱니 휠(Ø60) (규칙 2.5 궤도 종동륜)
     add(S2, 'shaft-75', f'{side} 앞 아이들러 축 (75mm Ø3)', (61.5 * sx, YC, ZF), (75, 3, 3), METAL, 'cyl',
         f'x=[{24*sx:+.0f},{99*sx:+.0f}] · 축가이드 보어(±44..±56) 관통 · y=35.5=YC 동축', axis=0,
-        origin=(61.5 * sx, YC - 1.5, ZF), xdir=(1, 0, 0), up=(0, 1, 0), exp=(44 * sx, 0, -18),
+        origin=(61.5 * sx, YC, ZF), xdir=(1, 0, 0), up=(0, 1, 0), exp=(44 * sx, 0, -18),
         h='축가이드 Ø3 구멍을 관통해 바깥으로 끼움')
     grp_f = f'spr_{stag}_front'
     add(S2, 'caterpillar-wheel-guide', f'{side} 앞 아이들러 휠가이드 [육각]', (80.0 * sx, YC, ZF), (26, 30, 30), WHITE, 'disc',
