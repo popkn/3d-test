@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T05:55:48.000Z",
+  "updated": "2027-01-01T06:15:20.000Z",
   "robots": [
     {
       "id": "bot",
@@ -577,6 +577,16 @@
       "file": "wheel-plane-robot.js",
       "version": "445d585c0a",
       "size": 227109,
+      "parts": 27
+    },
+    {
+      "id": "robot-glove",
+      "name": "손에 끼는 로봇 장갑",
+      "level": 6,
+      "mods": 7,
+      "file": "robot-glove.js",
+      "version": "08e38aba9e",
+      "size": 230059,
       "parts": 27
     },
     {
