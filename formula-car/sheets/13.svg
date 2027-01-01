@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1480" width="1260" height="1480" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="1452" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">날개가 움직이는 포뮬러카 · 도면 13</text>
+<text x="327.7" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 6 · 서보 2 · 센서 0 · 2493 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0장 기본 차체</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">메인 프레임 2장을 앞뒤로 이음</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개 · 모터 확장 보드 1개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2 모터</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">DC 6개(바퀴 4, 날개 2) · 서보 2개. 보통은 6개까지지만 여러 모터로 날개를 움직이는 것이 이 차의 목표</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.5 · 2.6 바퀴</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">바퀴 넷 모두 모터 축에 바로 끼움. 모터 넷이 무게를 나눔</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.7 축</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">축 75 없음. 도는 곳은 모두 후크</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.8.3 DC 모터가 멈추는 곳</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">날개 모터 둘은 크랭크의 죽은점. 조금 지난 곳에 서포트 멈춤턱</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임 · 3.2 경첩</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">2개(옆구리 지붕) · 0개</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">없음 (기능에 필요하지 않음)</text>
+<rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">조향, 앞 · 옆 · 뒤 날개, 바퀴와 피스톤, 섞은 자세 120가지: check-overlap --sweep 겹침 0</text>
+<rect x="50" y="355" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 앞바퀴</text>
+<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">왼쪽 −24 ~ 20°일 때 오른쪽 -19.7 ~ 24.4°. 안쪽 바퀴가 더 꺾임</text>
+<rect x="50" y="382" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="399.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 움직이는 날개</text>
+<text x="350.0" y="399.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">19장. 앞 4장 5 ~ 42°, 옆 12장 -1 ~ 36°, 뒤 3장 0 ~ 45°</text>
+<rect x="50" y="409" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="426.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 넘어지지 않기</text>
+<text x="350.0" y="426.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">무게중심 높이 70, 좌우 -0, 앞뒤 -23 (+ = 뒤). 옆 56°, 앞 61°, 뒤 67°까지 안 넘어짐</text>
+<rect x="50" y="436" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="453.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 바닥과의 틈</text>
+<text x="350.0" y="453.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">12.8 (앞 날개 기둥 오른 (중6 PCB))</text>
+<rect x="50" y="463" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="480.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게</text>
+<text x="350.0" y="480.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">2493 g (건전지 8개 포함)</text>
+<rect x="50" y="490" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="507.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 구조 부품</text>
+<text x="350.0" y="507.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">521개</text>
+<rect x="50" y="517" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="534.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
+<text x="350.0" y="534.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선 없음. 로봇 부품만</text>
+<text x="50.0" y="566.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="580" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="595.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="595.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="595.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="602" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="606" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="617.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
+<text x="160.0" y="617.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">왼쪽 바퀴 모터 둘 (DC 130)</text>
+<text x="520.0" y="617.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">CPU. 왼 앞과 왼 뒤(양축). 한 포트에 함께 이어 늘 같이 돎</text>
+<rect x="58" y="630" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="641.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M2</text>
+<text x="160.0" y="641.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">오른쪽 바퀴 모터 둘 (DC 130)</text>
+<text x="520.0" y="641.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">CPU. 왼쪽과 마주 보므로 앞으로 갈 때 도는 쪽은 반대</text>
+<rect x="50" y="650" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="654" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="665.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M3</text>
+<text x="160.0" y="665.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">앞 날개 모터 (DC 400)</text>
+<text x="520.0" y="665.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">모터 확장 보드. 반 바퀴씩 오가며 네 장을 눕히고 세움</text>
+<rect x="58" y="678" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="689.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M4</text>
+<text x="160.0" y="689.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">옆 날개 모터 (DC 400)</text>
+<text x="520.0" y="689.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">모터 확장 보드. 반 바퀴씩 오가며 열두 장을 여닫음</text>
+<rect x="50" y="698" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="702" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="713.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">S1</text>
+<text x="160.0" y="713.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">조향 서보</text>
+<text x="520.0" y="713.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">앞바퀴 꺾기. 왼쪽 바퀴 −24 ~ 20°</text>
+<rect x="58" y="726" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="737.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">S2</text>
+<text x="160.0" y="737.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">뒤 날개 서보</text>
+<text x="520.0" y="737.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">세 장을 0 ~ 45°로 세움. 서보의 각이 곧 날개의 각</text>
+<rect x="50" y="746" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="750" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="761.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="761.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">뒤 등 (LED 보드 빨강)</text>
+<text x="520.0" y="761.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">속도를 줄이거나 멈출 때 켜짐</text>
+<rect x="58" y="774" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="785.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="785.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="785.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">코와 운전석 사이 · 스마트폰 조종</text>
+<rect x="50" y="794" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="798" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="809.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="809.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 2</text>
+<text x="520.0" y="809.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">차대 밑 가운데와 엔진 덮개 밑</text>
+<text x="50.0" y="842.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="858" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="873.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">옆 날개판을 여닫는 길 · 가운데 시소와 이음 막대</text>
+<text x="60.0" y="888.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">시소 없음. 크랭크 핀 하나에 밀대 둘(구멍 사이 100)을 두 층으로 걸어 좌우를 함께 밂. 시소는 막대가 위아래 세 층이 되어 차대에 닿음</text>
+<text x="60.0" y="911.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">옆 날개판이 도는 각 · 92°</text>
+<text x="60.0" y="926.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">오른쪽 -1 ~ 36°, 왼쪽 -4 ~ 34°. 더 열면 레일 기둥과 너트에 닿음. 첫 날개판만 레버가 30이라 밀대를 받음</text>
+<rect x="50" y="934" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="949.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">앞 날개 · 두 판의 높이가 다름, 축 y 31과 46</text>
+<text x="60.0" y="964.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">같은 높이 35.2에서 나란히 5 ~ 42°. 안쪽 축은 코 바닥에서 내린 막대, 바깥쪽 축은 끝판에 걸림</text>
+<text x="60.0" y="987.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">앞 날개 밀대 · 96.4</text>
+<text x="60.0" y="1002.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">70 (소7 78mm). 모터 축을 (82.2, −190)으로 옮겨 구멍에 맞춤</text>
+<rect x="50" y="1010" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1025.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">뒤 날개가 서는 각 · 0 ~ 75°</text>
+<text x="60.0" y="1040.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">0 ~ 45°. 더 세우면 갈비의 볼트가 기둥에 닿음</text>
+<text x="60.0" y="1063.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">뒤 날개 서보 · 막대가 꼬리와 나란함</text>
+<text x="60.0" y="1078.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">밀대(구멍 사이 50)를 비스듬히. 서보를 엔진 덮개 뒤로 낮춤</text>
+<rect x="50" y="1086" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1101.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">뒤 날개 끝판 · 배틀무기 S</text>
+<text x="60.0" y="1116.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">배틀무기 I와 J. S는 구멍이 기둥과 맞지 않음</text>
+<text x="60.0" y="1139.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">피스톤 · V자, 막대 40</text>
+<text x="60.0" y="1154.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">둘 다 곧게 섬. 막대 60, 나란한 두 팔이 잡음. 위아래로 앞 20.0, 뒤 21.8. 왼쪽 옆구리 뒤라 밖에서 보임</text>
+<rect x="50" y="1162" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1177.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">엔진 덮개 · 배틀무기 S 한 장과 지느러미 V</text>
+<text x="60.0" y="1192.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">배틀무기 I와 J를 나란히. S는 넓어 피스톤과 닿고, V는 구멍 둘이 받침과 맞지 않아 뺌</text>
+<text x="60.0" y="1215.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">건전지 · 둘 다 차대 밑</text>
+<text x="60.0" y="1230.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">하나는 차대 밑 가운데, 하나는 엔진 덮개 밑. 차대 밑은 CPU 자리</text>
+<rect x="50" y="1238" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1253.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">CPU · 하프 PCB 위</text>
+<text x="60.0" y="1268.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">차대 밑 뒤쪽. 옆에서 스위치에 손이 닿음</text>
+<text x="60.0" y="1291.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">옆구리 지붕 · 메인 플라스틱</text>
+<text x="60.0" y="1306.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">5×13 PCB 두 장. 레일의 구멍과 바로 맞음</text>
+<rect x="50" y="1314" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1329.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">머리 보호 틀 · 막대 둘</text>
+<text x="60.0" y="1344.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">가운데 앞기둥 하나에서 좌우로 갈라짐. 구멍 사이 60</text>
+<text x="60.0" y="1367.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">멈춤턱 · 크랭크의 0°와 180°</text>
+<text x="60.0" y="1382.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">앞 날개는 밀대 끝이 서포트 7과 10에, 옆 날개는 두 밀대가 서포트 7 하나에 닿음. 앞은 죽은점을 10°, 옆은 열 때 8°, 닫을 때 12 ~ 19°(서포트의 모서리가 보는 쪽에 따라) 지나 섬. 그때 왼쪽 판은 1 ~ 3° </text></svg>

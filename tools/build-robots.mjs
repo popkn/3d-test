@@ -80,6 +80,7 @@ const ROBOTS = {
   'easy-formula-car': async () => (await imp('src/easy-formula-car/assembly.js')).default.map((a) => a.id),
   'cube-solver-v2': async () => (await imp('src/cube-solver-v2/assembly.js')).default.map((a) => a.id),
   'engine-v2': async () => (await imp('src/engine-v2/assembly.js')).default.map((a) => a.id),
+  'formula-car': async () => (await imp('src/formula-car/assembly.js')).default.map((a) => a.id),
   train: async () => {
     const { A } = (await imp('src/train/tree.js')).buildTrainTree();
     return [...A.parts.map((p) => p.pid), ...A.fastens.flatMap((f) => [f.item, f.nut]).filter(Boolean)];
