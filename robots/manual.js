@@ -30,8 +30,8 @@ const ID_NAMES = {
   'wheel-guide-30-servo': '휠가이드 (서보)', 'wheel-guide-30-nylon': '휠가이드 Ø30', 'wheel-guide-40-yellow': '휠가이드 Ø40',
 };
 export function partLabel(name = '', id = '') {
-  const track = name.match(/마디\s*(\d+)/);
-  if (track) return `궤도 한 줄 (마디 ${track[1]} + 러버 ${track[1]})`;
+  const track = name.match(/마디\s*(\d+)(?:\s*\+\s*[^\d+)]*(\d+))?/);
+  if (track) return `궤도 한 줄 (마디 ${track[1]} + 러버 ${track[2] || track[1]})`;
   if (ID_NAMES[id]) return ID_NAMES[id];
   const m = name.match(/\(([^()]*)\)\s*$/);
   let s = (m ? m[1] : name).split(/[,·]/)[0].trim();
