@@ -10,6 +10,7 @@ const only = process.argv.slice(2);
 // press = 누를 버튼 (없으면 기능 조작의 첫 자세 그대로), barMax = 끝까지 올릴 조절바 (keys를 주면 그 칸 수만큼만), wait = 움직임이 끝날 때까지(ms)
 // near = 전체를 넣지 않고 기능 조작의 구도 그대로 찍을 때 카메라 거리의 배수 (계단처럼 로봇보다 큰 것이 딸린 로봇)
 const POSE = {
+  'toy-chainsaw': { wait: 2500 },
   'hero-mask': { wait: 2500 },
   'robot-glove': { press: '잡기', wait: 4000 },
   elephant: { press: '코 말기', wait: 8000 },

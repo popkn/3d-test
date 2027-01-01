@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T06:28:53.000Z",
+  "updated": "2027-01-01T06:40:02.000Z",
   "robots": [
     {
       "id": "bot",
@@ -598,6 +598,16 @@
       "version": "7d9fcc9e9b",
       "size": 262642,
       "parts": 32
+    },
+    {
+      "id": "toy-chainsaw",
+      "name": "장난감 전기톱",
+      "level": 6,
+      "mods": 8,
+      "file": "toy-chainsaw.js",
+      "version": "25bf2062f0",
+      "size": 196527,
+      "parts": 36
     },
     {
       "id": "train",
