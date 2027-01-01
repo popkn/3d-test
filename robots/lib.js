@@ -13,6 +13,29 @@ export const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 export const DRIVE5 = [['back', '후진'], ['left', '왼쪽'], ['stop', '정지'], ['right', '오른쪽'], ['fwd', '전진']];
 export { partBounds };
 
+/**
+ * 똑같이 생긴 부분(왼쪽과 오른쪽, 손가락 넷 …)을 하나씩 끝내지 않고 같은 부품끼리 나란히 조립하는 차례로 바꾼다.
+ * 그러면 조립도에서 "같은 방법으로 2개"가 한 쪽에 모여 쪽수가 준다. list = 부품(holder)들, names = 이름의 앞부분.
+ * 묶음 = 구조 부품들 + 그 부품을 거는 볼트와 너트. 바로 이어진 짝끼리 n번째 묶음을 모으고, 짝이 아닌 부품의 자리는 그대로 둔다
+ */
+export function sideBySide(list, names) {
+  const out = [];
+  let sets = [], at = -1, wasFastener = false;
+  const flush = () => {
+    for (let n = Math.max(0, ...sets.map((s) => s.length)); n > 0; n--) for (const s of sets) out.push(...(s[s.length - n] || []));      // 묶음이 적은 짝은 뒤에서부터 맞춘다
+    sets = []; at = -1;
+  };
+  for (const h of list) {
+    const k = names.findIndex((n) => h.userData.name.startsWith(n)), { fastener } = h.userData;
+    if (k < 0) { flush(); out.push(h); continue; }
+    if (k !== at) { if (k < at) flush(); sets.push([[]]); at = k; } else if (wasFastener && !fastener) sets[sets.length - 1].push([]);
+    sets[sets.length - 1].at(-1).push(h);
+    wasFastener = !!fastener;
+  }
+  flush();
+  return out;
+}
+
 export function groupAdapter(root, groups, keys, names, explode, extra, frameOpts, count) {
   root.updateMatrixWorld(true);
   const full = partBounds(root);

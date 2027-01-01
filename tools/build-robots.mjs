@@ -75,6 +75,7 @@ const ROBOTS = {
   'wheel-plane-launcher': async () => (await imp('src/wheel-plane-launcher/assembly.js')).default.map((a) => a.id),
   'wheel-plane-robot': async () => (await imp('src/wheel-plane-robot/assembly.js')).default.map((a) => a.id),
   'robot-glove': async () => (await imp('src/robot-glove/assembly.js')).default.map((a) => a.id),
+  'hero-mask': async () => (await imp('src/hero-mask/assembly.js')).default.map((a) => a.id),
   train: async () => {
     const { A } = (await imp('src/train/tree.js')).buildTrainTree();
     return [...A.parts.map((p) => p.pid), ...A.fastens.flatMap((f) => [f.item, f.nut]).filter(Boolean)];
@@ -94,13 +95,15 @@ const ROBOTS = {
 // 로봇 파일 한도 (main 브랜치 docs/stage4-optimization.md). 넘는 로봇만 줄여서 다른 로봇의 버전은 바뀌지 않는다
 const MAX_BYTES = 300 * 1024;
 // 조립 데이터에서 되풀이되는 부품 번호(id) · 이름(n) · 체결 설명(h) 글을 변수 하나로 묶는다. 값은 그대로다
-function hoistStrings(code) {
-  const field = /([{,](?:id|n|h):)("[^"\\\n]*")/g;
+const TEXTS = /([{,](?:id|n|h):)("[^"\\\n]*")/g;
+// 그래도 넘으면 되풀이되는 방향과 크기(up · xdir · exp · z)의 배열도 묶는다. 조립 코드는 이 배열을 읽기만 한다
+const ARRAYS = /([{,](?:up|xdir|exp|z):)(\[[-\d.,e]+\])/g;
+function hoistStrings(code, field = TEXTS, mark = '_') {
   const count = new Map();
   for (const [, , text] of code.matchAll(field)) count.set(text, (count.get(text) || 0) + 1);
   const names = new Map();
   for (const [text, n] of count) {
-    const name = `$${names.size.toString(36)}_`;
+    const name = `$${names.size.toString(36)}${mark}`;
     if (code.includes(name)) throw new Error('이미 쓰인 이름: ' + name);
     const size = Buffer.byteLength(text), used = name.length;
     if (n * (size - used) > size + used + 2) names.set(text, name);
@@ -126,6 +129,7 @@ for (const [id, partsOf] of Object.entries(ROBOTS)) {
   if (Buffer.byteLength(code) > MAX_BYTES) {
     const before = Buffer.byteLength(code);
     code = hoistStrings(code);
+    if (Buffer.byteLength(code) > MAX_BYTES) code = hoistStrings(code, ARRAYS, '$');
     writeFileSync(file, code);
     console.log(`${id}: 한도 ${MAX_BYTES / 1024} KB를 넘어 되풀이되는 글을 묶음 (${Math.round(before / 1024)} → ${Math.round(Buffer.byteLength(code) / 1024)} KB)`);
   }
