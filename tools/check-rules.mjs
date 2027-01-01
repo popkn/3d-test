@@ -4,7 +4,7 @@
 import { pathToFileURL } from 'node:url';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkRobot, checkHoleAlignment, checkShaftAlignment, checkAxleThroughFrame } from '../src/assembly/rules.js';
+import { checkRobot, checkHoleAlignment, checkShaftAlignment, checkWheelBolt, checkAxleThroughFrame } from '../src/assembly/rules.js';
 import conn from '../src/catalog/connectors.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,4 +23,7 @@ console.log(`규칙 4.2 구멍 맞춤 · 출력축 맞춤: 오류 ${h.errors.len
 h.errors.slice(0, 30).forEach((e) => console.log(`  ✘ ${e}`));
 console.log(`규칙 2.7 축과 프레임 구멍: 경고 ${axle.length}`);
 axle.forEach((w) => console.log(`  ! ${w}`));
+const wb = checkWheelBolt(A).warnings;
+console.log(`규칙 5.3.2 바퀴의 가운데 볼트: 경고 ${wb.length}`);
+wb.forEach((w) => console.log(`  ! ${w}`));
 process.exit(r.errors.length || h.errors.length ? 1 : 0);

@@ -4,8 +4,9 @@ import { mesh } from './materials.js';
 // 플라스틱 휠 (바퀴 축 = Z): 타이어가 앉는 림 + 양쪽 턱 + 살(spoke) 원판 + 모터 축 허브
 // seatR: 타이어 안쪽이 닿는 반지름, flangeR: 턱 반지름, width: 폭
 // ridgeR · ridgeW를 주면 턱 대신 가운데 돌기 (타이어 안쪽 홈에 숨는 부분, 휠 Ø50[V2] 방식)
+// boltSeat: 가운데 볼트의 머리가 앉는 z (바깥쪽 = +z). 주면 허브의 바깥쪽을 boreR로 파서 볼트 2.6×10이 모터 축까지 닿는다
 // ySpoke: 사진처럼 Y자 살 (살 하나가 바깥쪽에서 두 갈래), ribs: 림 바깥 홈 줄 수
-export function makeRim({ seatR, flangeR, width, hubR = 4.5, hubLen = null, spokes = 6, color = 0xf2f1ec, double = false, ridgeR = null, ridgeW = 0, ySpoke = false, ribs = 0 }) {
+export function makeRim({ seatR, flangeR, width, hubR = 4.5, hubLen = null, spokes = 6, color = 0xf2f1ec, double = false, ridgeR = null, ridgeW = 0, ySpoke = false, ribs = 0, boltSeat = null, boreR = 7.5 }) {
   const g = new THREE.Group();
   const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.55 });
   const w = width / 2, t = 1.2, rw = ridgeW / 2;
@@ -26,7 +27,7 @@ export function makeRim({ seatR, flangeR, width, hubR = 4.5, hubLen = null, spok
   // 살 원판: 원 안에 살 사이 창을 뚫는다
   const disc = (z) => {
     const s = new THREE.Shape(); s.absarc(0, 0, seatR - t + 0.2, 0, Math.PI * 2, false);
-    const r0 = hubR + 2.5, r1 = seatR - t - 2.2, gap = 0.16 + 2.2 / r1;
+    const r0 = (boltSeat != null && z > boltSeat ? boreR + 1.5 : hubR) + 2.5, r1 = seatR - t - 2.2, gap = 0.16 + 2.2 / r1;
     const n = ySpoke ? spokes * 2 : spokes;
     for (let i = 0; i < n; i++) {
       const a0 = (i / n) * Math.PI * 2 + gap * (ySpoke ? 0.6 : 1), a1 = ((i + 1) / n) * Math.PI * 2 - gap * (ySpoke ? 0.6 : 1);
@@ -38,6 +39,7 @@ export function makeRim({ seatR, flangeR, width, hubR = 4.5, hubLen = null, spok
       p.closePath();
       s.holes.push(p);
     }
+    if (boltSeat != null && z > boltSeat) { const p = new THREE.Path(); p.absarc(0, 0, boreR, 0, Math.PI * 2, true); s.holes.push(p); }
     const geo = new THREE.ExtrudeGeometry(s, { depth: 1.8, bevelEnabled: false, curveSegments: 24 });
     geo.translate(0, 0, z - 0.9);
     return mesh(geo, mat);
@@ -48,9 +50,15 @@ export function makeRim({ seatR, flangeR, width, hubR = 4.5, hubLen = null, spok
   const hs = new THREE.Shape(); hs.absarc(0, 0, hubR, 0, Math.PI * 2, false);
   hs.holes.push(new THREE.Path(new THREE.Shape().absarc(0, 0, 1.55, 0, Math.PI * 2, true).getPoints(24).map((p) => new THREE.Vector2(Math.min(p.x, 1.1), p.y))));
   const hl = hubLen ?? width;
-  const hub = new THREE.ExtrudeGeometry(hs, { depth: hl, bevelEnabled: false, curveSegments: 24 });
-  hub.translate(0, 0, -hl / 2);
-  g.add(mesh(hub, mat));
+  const tube = (shape, z0, z1) => { const q = new THREE.ExtrudeGeometry(shape, { depth: z1 - z0, bevelEnabled: false, curveSegments: 24 }); q.translate(0, 0, z0); g.add(mesh(q, mat)); };
+  tube(hs, -hl / 2, boltSeat ?? hl / 2);
+  if (boltSeat != null) {
+    const bs = new THREE.Shape(); bs.absarc(0, 0, boreR + 1.5, 0, Math.PI * 2, false);
+    const p = new THREE.Path(); p.absarc(0, 0, boreR, 0, Math.PI * 2, true); bs.holes.push(p);
+    tube(bs, boltSeat, hl / 2);
+    const fl = new THREE.Shape(); fl.absarc(0, 0, boreR + 1.5, 0, Math.PI * 2, false); fl.holes.push(...hs.holes);      // 볼트 머리가 앉는 바닥
+    tube(fl, boltSeat - 1.5, boltSeat);
+  }
   return g;
 }
 
