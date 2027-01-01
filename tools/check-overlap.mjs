@@ -320,6 +320,11 @@ const ROBOTS = {
     // 움직임: 크랭크 두 바퀴(720° = 사슬 한 바퀴)를 7.5°마다. 바람개비는 따로 도니 다른 빠르기로 함께 돌림
     poses: 'const P=[]; for(let i=0;i<96;i++) P.push({label:`크랭크 ${i*7.5}°`, set:()=>{e.reset(); e.setAll({t:i*7.5, fan:i*11});}}); return P;',
   },
+  'engine-v6': {
+    mod: '/src/engine-v6/assemble.js', data: '/src/engine-v6/assembly.js', fn: 'buildEngineV6',
+    // 움직임: 크랭크 한 바퀴를 7.5°마다. 덮개는 다른 빠르기로 여닫아 둘을 섞고, 끝에 덮개만 4씩 열고, 닫은 채로도 한 바퀴 돌린다
+    poses: 'const P=[]; for(let i=0;i<48;i++) P.push({label:`크랭크 ${i*7.5}°, 덮개 ${(i*37)%101}`, set:()=>{e.reset(); e.setAll({t:i*7.5, lid:(i*37)%101});}}); for(let i=0;i<=25;i++) P.push({label:`덮개 ${i*4}`, set:()=>{e.reset(); e.setAll({t:90, lid:i*4});}}); for(let i=0;i<24;i++) P.push({label:`크랭크 ${i*15}°, 덮개 닫음`, set:()=>{e.reset(); e.setAll({t:i*15, lid:0});}}); return P;',
+  },
   'formula-car': {
     mod: '/src/formula-car/assemble.js', data: '/src/formula-car/assembly.js', fn: 'buildFormulaCar',
     // 움직임: 조향 −24 ~ 20°, 앞 날개와 옆 날개 크랭크 반 바퀴, 뒤 날개 0 ~ 60°, 바퀴와 피스톤 한 바퀴를 하나씩, 그리고 섞은 자세 120가지
