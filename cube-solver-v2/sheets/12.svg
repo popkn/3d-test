@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 620" width="1300" height="620" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1272" height="592" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1272" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">세 손 큐브 로봇 · 도면 12</text>
+<text x="254.5" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">움직임 · 프로그램</text>
+<text x="1272.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">집게 셋이 번갈아 잡고 돌리기</text>
+<text x="40.0" y="92.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 동작</text>
+<text x="40.0" y="120.0" font-size="10" fill="#1d2230" font-weight="700" text-anchor="start">동작</text>
+<text x="150.0" y="120.0" font-size="10" fill="#1d2230" font-weight="700" text-anchor="start">왼쪽</text>
+<text x="270.0" y="120.0" font-size="10" fill="#1d2230" font-weight="700" text-anchor="start">오른쪽</text>
+<text x="400.0" y="120.0" font-size="10" fill="#1d2230" font-weight="700" text-anchor="start">밑</text>
+<text x="540.0" y="120.0" font-size="10" fill="#1d2230" font-weight="700" text-anchor="start">큐브</text>
+<text x="40.0" y="146.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">큐브 넣기</text>
+<text x="150.0" y="146.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">벌림</text>
+<text x="270.0" y="146.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">벌림</text>
+<text x="400.0" y="146.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">올림 · 앞뒤 방향</text>
+<text x="540.0" y="146.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">위에서 큐브를 밑 집게에 앉힘</text>
+<text x="40.0" y="170.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">잡기</text>
+<text x="150.0" y="170.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">조임 · 눕힘</text>
+<text x="270.0" y="170.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">조임 · 눕힘</text>
+<text x="400.0" y="170.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">올림</text>
+<text x="540.0" y="170.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">세 집게가 함께 잡음</text>
+<text x="40.0" y="194.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">오른쪽 면</text>
+<text x="150.0" y="194.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">잡음</text>
+<text x="270.0" y="194.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">93°까지 갔다 90°</text>
+<text x="400.0" y="194.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">앞뒤 방향으로 잡음</text>
+<text x="540.0" y="194.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">오른쪽 한 층만 돎</text>
+<text x="40.0" y="218.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">왼쪽 면</text>
+<text x="150.0" y="218.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">세운 턱까지</text>
+<text x="270.0" y="218.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">잡음</text>
+<text x="400.0" y="218.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">앞뒤 방향으로 잡음</text>
+<text x="540.0" y="218.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">왼쪽 한 층만 돎</text>
+<text x="40.0" y="242.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">밑면</text>
+<text x="150.0" y="242.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">눕혀 잡음</text>
+<text x="270.0" y="242.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">눕혀 잡음</text>
+<text x="400.0" y="242.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">92°까지 갔다 90°</text>
+<text x="540.0" y="242.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">밑 한 층만 돎</text>
+<text x="40.0" y="266.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">통째로 굴리기</text>
+<text x="150.0" y="266.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">함께 90°</text>
+<text x="270.0" y="266.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">함께 90°</text>
+<text x="400.0" y="266.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">내림</text>
+<text x="540.0" y="266.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">윗면이나 앞면이 밑으로 옴</text>
+<text x="40.0" y="290.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">되돌리기</text>
+<text x="150.0" y="290.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">빼서 되돌림</text>
+<text x="270.0" y="290.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">빼서 되돌림</text>
+<text x="400.0" y="290.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">내려서 되돌림</text>
+<text x="540.0" y="290.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">나머지 두 집게가 큐브를 잡고 있음</text>
+<text x="800.0" y="92.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② 꼭 지킬 것</text>
+<text x="810.0" y="115.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">밑이 내려가 있으면 양옆은 둘 다 잡고 있어야 한다</text>
+<text x="810.0" y="135.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">밑을 돌릴 때 잡고 있는 양옆은 눕혀 있어야 한다</text>
+<text x="810.0" y="155.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">양옆을 세우거나 돌릴 때 밑은 내려가 있거나 앞뒤 방향이어야 한다</text>
+<text x="800.0" y="189.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 더 돌렸다 돌아오기</text>
+<text x="810.0" y="212.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">집게와 큐브 사이의 틈 때문에 양옆은 3°, 밑은 1.6° 헛돈다</text>
+<text x="810.0" y="232.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">그만큼 더 갔다가 돌아오면 층이 90°에 남는다</text>
+<text x="800.0" y="266.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">④ 크랭크 셋</text>
+<text x="810.0" y="289.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">반 바퀴(0.23초)씩 왔다 갔다 한다</text>
+<text x="810.0" y="309.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">양 끝이 죽은점이라 모터를 꺼도 풀리지 않는다</text>
+<text x="810.0" y="329.0" font-size="10.0" fill="#1d2230" font-weight="400" text-anchor="start">조금 더 가거나 덜 가도 집게의 자리는 거의 같다</text></svg>
