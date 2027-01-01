@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1680" width="1260" height="1680" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="1652" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">열리는 얼굴 가면 · 도면 13</text>
+<text x="262.7" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 4 · 서보 2 · 센서 2 · 2198 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0장 기본 차체</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">메인 프레임 5장: 앞 바닥, 옆벽 둘, 목 가리개 둘</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2 모터</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">DC 4개(턱, 두 볼, 눈꺼풀) + 서보 2개(얼굴판) = 6개</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.7 축</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">축 75 없음</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임 · 3.2 경첩</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개 · 경첩 2개 (볼마다 하나)</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">접촉 센서 1개(누르는 단추), 적외선 센서 1개(얼굴 자리)</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">눈꺼풀, 턱, 두 볼을 저마다, 차례대로 열기 97자세와 닫기 41자세, 얼굴판과 덮개 1°씩: check-overlap --sweep</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 받침대 없음</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">목 가리개와 앞 깃의 밑변이 그대로 바닥에 닿음</text>
+<rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 이어지는 차례</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">눈꺼풀 → 턱 → 오른쪽 볼 → 왼쪽 볼 → 얼굴판 → 이마 덮개 1(45°부터) → 이마 덮개 2(86°부터). 덮개에는 모터가 없음</text>
+<rect x="50" y="355" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 덮개가 무게로 닫힘</text>
+<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">다 열렸을 때도 무게중심이 축보다 앞: 덮개 1 24, 덮개 2 25. 마찰은 실물에서 볼 것</text>
+<rect x="50" y="382" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="399.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 얼굴 쪽 무게</text>
+<text x="350.0" y="399.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">373 g (400 아래로)</text>
+<rect x="50" y="409" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="426.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 서보의 힘</text>
+<text x="350.0" y="426.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">서보 하나에 가장 클 때 1.75 kg·cm (모델의 무게로 계산, 마찰 빼고)</text>
+<rect x="50" y="436" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="453.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 넘어지는 각</text>
+<text x="350.0" y="453.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">앞 37°, 뒤 49°, 옆 38° (가장 나쁜 자세)</text>
+<rect x="50" y="463" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="480.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ --joints의 OFF</text>
+<text x="350.0" y="480.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">6개. 볼과 함께 도는 경첩 날개의 볼트 4개와, 옆벽에 닿지 않고 그 앞 0.4에서 끝나는 미는 핀의 나사 2개. 둘 다 벗어난 것이 아님</text>
+<rect x="50" y="490" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="507.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게</text>
+<text x="350.0" y="507.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">2198 g (건전지 4개 포함)</text>
+<rect x="50" y="517" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="534.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게중심</text>
+<text x="350.0" y="534.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">닫힘 앞으로 22, 다 열림 17 (귀에서)</text>
+<rect x="50" y="544" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="561.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 구조 부품</text>
+<text x="350.0" y="561.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">422개, 후크 관절 27개</text>
+<rect x="50" y="571" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="588.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
+<text x="350.0" y="588.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선과 사람 머리 없음</text>
+<text x="50.0" y="620.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="634" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="649.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="649.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="649.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="656" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="660" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="671.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
+<text x="160.0" y="671.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">모터 1 (DC 130rpm)</text>
+<text x="520.0" y="671.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">턱. 반 바퀴 돌아 내리고, 다시 반 바퀴 돌아 올림</text>
+<rect x="58" y="684" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="695.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M2</text>
+<text x="160.0" y="695.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">모터 2 (DC 130rpm)</text>
+<text x="520.0" y="695.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">오른쪽 볼. 반 바퀴</text>
+<rect x="50" y="704" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="708" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="719.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M3</text>
+<text x="160.0" y="719.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">모터 3 (DC 130rpm)</text>
+<text x="520.0" y="719.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">왼쪽 볼. 반 바퀴, 0.2초 늦게</text>
+<rect x="58" y="732" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="743.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M4</text>
+<text x="160.0" y="743.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">모터 4 (DC 130rpm 양축)</text>
+<text x="520.0" y="743.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">두 눈꺼풀. 반 바퀴</text>
+<rect x="50" y="752" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="756" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="767.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="767.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">서보 1 (Digital)</text>
+<text x="520.0" y="767.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">오른쪽 얼굴판. -74° = 닫힘, 32° = 열림</text>
+<rect x="58" y="780" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="791.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT2</text>
+<text x="160.0" y="791.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">서보 2 (Digital)</text>
+<text x="520.0" y="791.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">왼쪽 얼굴판. 서보 1과 거울처럼 함께</text>
+<rect x="50" y="800" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="804" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="815.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN1</text>
+<text x="160.0" y="815.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">누르는 단추 (접촉 센서)</text>
+<text x="520.0" y="815.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">누르면 열고, 다시 누르면 닫음</text>
+<rect x="58" y="828" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="839.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN2</text>
+<text x="160.0" y="839.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">얼굴 자리 센서 (적외선 센서 TR)</text>
+<text x="520.0" y="839.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">얼굴 자리에 손이나 물건이 있으면 닫지 않음. 읽는 거리는 실물에서 볼 것</text>
+<rect x="50" y="848" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="852" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="863.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT3 · 4</text>
+<text x="160.0" y="863.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">눈의 불 × 2 (RGB LED 보드)</text>
+<text x="520.0" y="863.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">닫히면 켜짐</text>
+<rect x="58" y="876" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="887.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="887.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 1</text>
+<text x="520.0" y="887.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">왼쪽 뒤 전기판</text>
+<text x="50.0" y="920.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="936" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="951.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">땅 · y −147.2. 밑테의 이음판과 가로 판이 닿음</text>
+<text x="60.0" y="966.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">y −154. 목 가리개와 앞 깃의 밑변이 닿음. 밑테 밑에는 볼트 머리가 나와 땅에 둘 수 없음</text>
+<text x="60.0" y="989.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">바닥 · 가로 판 둘 위에 앞 바닥</text>
+<text x="60.0" y="1004.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">앞 바닥과 좌우 밑테를 같은 높이에 두고 옵션 판 넷으로 이음. 가로 판은 뺌</text>
+<rect x="50" y="1012" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1027.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">다리 · 앞 x 30, 뒤 x −50</text>
+<text x="60.0" y="1042.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">앞 25, 뒤 −55. 밑테의 구멍에 맞추고 덮개의 멈춤턱을 비킴</text>
+<text x="60.0" y="1065.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">이마 덮개의 층 · 덮개 1 팔 z 73.8, 덮개 2 팔 z 82.4</text>
+<text x="60.0" y="1080.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">덮개 1 팔 z 70.4, 덮개 2 팔 z 78.6. 꺾쇠의 구멍이 판의 구멍(5 간격)에 맞는 층. 받침도 하나씩 따로</text>
+<rect x="50" y="1088" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1103.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">이마 덮개 1의 판 · 중 둘을 이은 148 폭 셋, 반지름 76</text>
+<text x="60.0" y="1118.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">중6 둘과 이음판으로 138 폭 셋, 반지름 74~76. 덮개 2의 옆판이 그 옆으로 지나가야 함</text>
+<text x="60.0" y="1141.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">이마 덮개 2의 판 · 넷, 반지름 96, 36~79°</text>
+<text x="60.0" y="1156.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">셋, 반지름 94~95, 44~76°. 옆판 하나의 구멍에 셋이 맞고 30 g 가벼움</text>
+<rect x="50" y="1164" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1179.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">미는 핀 · 축에서 60</text>
+<text x="60.0" y="1194.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">축에서 50. 덮개 2의 옆판을 비킴</text>
+<text x="60.0" y="1217.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">덮개가 움직이는 때 · 팔 48°와 82°에서 시작, 끝 38.5°와 16°</text>
+<text x="60.0" y="1232.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">45°와 86°에서 시작, 끝 32.2°와 10.0°</text>
+<rect x="50" y="1240" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1255.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">닫힌 자리의 받침 · 옆벽 안쪽의 서포트</text>
+<text x="60.0" y="1270.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">팔을 축 뒤로 늘인 꼬리가 옆벽의 서포트에 걸림. 앞쪽은 따라가는 막대가 지나가 볼트를 둘 수 없음</text>
+<text x="60.0" y="1293.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">정수리 판 셋 · 반지름 92, 100~126°</text>
+<text x="60.0" y="1308.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">기울기 94 · 107 · 118°. 기둥 넷으로 옆벽에서 세움</text>
+<rect x="50" y="1316" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1331.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">얼굴판이 도는 각 · 105°</text>
+<text x="60.0" y="1346.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">103°. 끝에서 덮개 2가 정수리 옆판에 1 닿았음</text>
+<text x="60.0" y="1369.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">서보의 축 · (−10, −85)</text>
+<text x="60.0" y="1384.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">(−5, −85). 기둥을 귀의 앞에 두고 밑테의 구멍에 맞춤. 팔 핀 서포트 7</text>
+<rect x="50" y="1392" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1407.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">턱을 당기는 곳 · (104, −86), 막대 40</text>
+<text x="60.0" y="1422.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">턱판 아래에 붙인 꺾쇠 (90.5, −88.1), 막대 30. 아래 턱판은 −70°에서 −79°로 눕혀 볼 막대를 비킴</text>
+<text x="60.0" y="1445.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">볼 · 축 x 40 z 115.2, 안쪽 띠 하나</text>
+<text x="60.0" y="1460.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">축 z 115, 띠 둘(x 75 · 95). 볼판은 기울이지 않고 나란히. 경첩은 볼마다 하나, y −35</text>
+<rect x="50" y="1468" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1483.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">옆 껍데기 · 중판 둘과 하프</text>
+<text x="60.0" y="1498.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">폭 18 띠 여섯. 둘은 앞 기둥까지 이어 두 기둥을 묶음</text>
+<text x="60.0" y="1521.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">앞 턱 가리개 · 두 줄, 모서리 중판</text>
+<text x="60.0" y="1536.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">세 줄에 세로 살 여섯, 옆은 중 판 두 줄. 모터를 가림</text>
+<rect x="50" y="1544" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1559.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">모터 드라이브 · 있음</text>
+<text x="60.0" y="1574.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">없음. DC 모터 넷은 CPU에 바로 이음(규칙 2.2)</text>
+<text x="60.0" y="1597.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">얼굴 자리 센서 · 이마 앞에서 아래로</text>
+<text x="60.0" y="1612.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">오른쪽 옆벽 안에서 옆으로. 이마 덮개가 움직여 달 자리가 없음</text>
+<rect x="50" y="1620" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1635.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">무게 · 약 1,750 g</text>
+<text x="60.0" y="1650.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">2198 g. 볼트와 꺾쇠를 모두 셈. 들고 다니는 로봇이 아니라 빼지 않음</text></svg>

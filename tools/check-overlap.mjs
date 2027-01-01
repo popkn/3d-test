@@ -275,6 +275,11 @@ const ROBOTS = {
     // 움직임: 네 손가락 35단계(엄지는 검지를 따라감), 검지와 나머지를 따로, 물건에 닿아 손가락만 멈춘 때. 검지는 엄지와 만나는 데까지. 팔 밑의 문 셋을 함께, 하나씩
     poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); const M=1, G=e.GRAB_AT; for(let i=0;i<=35;i++) add(`모두 ${i}/35`,()=>e.setAll({index:G*i/35,others:i/35})); for(let i=0;i<=6;i++) for(let j=0;j<=6;j++) add(`검지 ${i}/6 나머지 ${j}/6`,()=>e.setAll({index:M*i/6,others:j/6})); for(const s of [5,12,18,25]) for(let i=0;i<=9;i++) add(`${s}도에서 멈춤, 봉 ${i}/9`,()=>e.setAll({index:M*i/9,others:i/9,stop:[s,s,s,s]})); for(let i=1;i<=24;i++) add(`문 ${i}/24`,()=>e.setDoors(i/24)); for(const d of [0,1,2]) for(let i=1;i<=8;i++) add(`문 ${d} ${i}/8`,()=>e.setDoors(i/8,d)); return P;',
   },
+  'hero-mask': {
+    mod: '/src/hero-mask/assemble.js', data: '/src/hero-mask/assembly.js', fn: 'buildHeroMask',
+    // 움직임: 눈꺼풀 · 턱 · 볼 하나씩을 저마다 반 바퀴, 차례대로 열기 97단계와 닫기, 다 벌린 채 얼굴판과 이마 덮개 1°씩, 얼굴판이 멈추고 서보만 내려간 때
+    poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let i=0;i<=20;i++){ add(`눈꺼풀 ${i}/20`,()=>e.setLids(i/20)); add(`턱 ${i}/20`,()=>e.setJaw(i/20)); for(const [n,k] of [["오른쪽",1],["왼쪽",-1]]) for(const j of [0,1]) add(`${n} 볼 ${i}/20 턱 ${j}`,()=>{e.setJaw(j);e.setCheeks(i/20,k);}); } for(let i=0;i<=96;i++) add(`열기 ${(i/40).toFixed(2)}초`,()=>e.setOpen(i/40)); for(let i=0;i<=40;i++) add(`닫기 ${(i*e.CLOSE/40).toFixed(2)}초`,()=>e.setClose(i*e.CLOSE/40)); for(let t=0;t<=e.TURN;t++) add(`얼굴판 ${t}도`,()=>e.setAll({jaw:1,cheek:1,lid:t%2,face:t})); for(const t of [30,60,e.TURN]) for(const s of [0,t/2]) add(`얼굴판 ${t}도에서 멈춤, 서보 ${s}도`,()=>e.setAll({jaw:1,cheek:1,face:t,servo:s})); return P;',
+  },
   'wheel-plane-robot': {
     mod: '/src/wheel-plane-robot/assemble.js', data: '/src/wheel-plane-robot/assembly.js', fn: 'buildWheelPlaneRobot',
     // 움직임: 벌림에서 모음까지 × 바퀴 돌리기, 승강기 오르내리기 × 벌림 · 모음, 돌림판 좌우 × 벌림 · 모음 × 승강기 끝
