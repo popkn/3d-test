@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1330" width="1260" height="1330" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="1302" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">포뮬러 레이싱카 · 도면 08</text>
+<text x="254.7" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 4 · 센서 0 · 889 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0장 기본 차체</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">메인 프레임 2장을 앞뒤로 이음</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2 모터</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">DC 4개 · 서보 0개. 왼쪽 둘과 오른쪽 둘을 한 포트씩</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.5 바퀴</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">바퀴 넷 모두 모터 축에 바로 끼움</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.7 축</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">축 75 없음</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임 · 3.2 경첩</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개 · 0개</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">없음 (기능에 필요하지 않음)</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">바퀴 한 바퀴: check-overlap --sweep</text>
+<rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 제자리에서 도는 힘</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">모터 하나에 0.53 kg·cm (마찰 0.8로 계산)</text>
+<rect x="50" y="355" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 넘어지지 않기</text>
+<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">무게중심 높이 42, 앞뒤 -1. 옆 54°, 앞 59°, 뒤 59°까지 안 넘어짐</text>
+<rect x="50" y="382" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="399.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 바닥과의 틈</text>
+<text x="350.0" y="399.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">6.0 (모터 받침의 다리 끝). 건전지 밑은 18.4</text>
+<rect x="50" y="409" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="426.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게</text>
+<text x="350.0" y="426.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">889 g (건전지 4개 포함)</text>
+<rect x="50" y="436" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="453.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 구조 부품</text>
+<text x="350.0" y="453.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">112개</text>
+<rect x="50" y="463" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="480.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
+<text x="350.0" y="480.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선 없음. 로봇 부품만</text>
+<text x="50.0" y="512.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="526" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="541.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="541.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="541.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="548" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="552" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="563.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
+<text x="160.0" y="563.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">왼쪽 모터 둘 (DC 130)</text>
+<text x="520.0" y="563.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">왼 앞과 왼 뒤 바퀴. 한 포트에 함께 이어 늘 같이 돎</text>
+<rect x="58" y="576" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="587.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M2</text>
+<text x="160.0" y="587.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">오른쪽 모터 둘 (DC 130)</text>
+<text x="520.0" y="587.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">오른 앞과 오른 뒤 바퀴. 왼쪽과 마주 보므로 앞으로 갈 때 도는 쪽은 반대</text>
+<rect x="50" y="596" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="600" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="611.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="611.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="611.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">코 밑 · 스마트폰 조종</text>
+<rect x="58" y="624" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="635.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="635.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 1</text>
+<text x="520.0" y="635.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">차대 밑 가운데</text>
+<text x="50.0" y="668.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="684" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="699.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">모터와 차대 사이 · 끼움 판 하나, 틈 0.6</text>
+<text x="60.0" y="714.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">끼움 판 둘, 틈 2.2. 0.6이면 모터 위에 볼트 머리도 들어가지 않아 CPU 받침을 달 수 없음</text>
+<text x="60.0" y="737.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">차대 윗면 · 37.2</text>
+<text x="60.0" y="752.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">38.8 (끼움 판 한 장만큼)</text>
+<rect x="50" y="760" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="775.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">바퀴의 x · ±57.6</text>
+<text x="60.0" y="790.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">±59. 실제 바퀴가 모터 축에 들어가는 깊이. 몸통과의 틈 1.6</text>
+<text x="60.0" y="813.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">모터 받침의 볼트 · x 35, 25, 15</text>
+<text x="60.0" y="828.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">x 25와 15. 35에서는 모터 귀의 너트와 부딪힘</text>
+<rect x="50" y="836" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="851.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">운전석 바닥 · 없음</text>
+<text x="60.0" y="866.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">중프레임 둘을 가로로. 밑이 건전지라 너트를 넣을 수 없어, 헬멧 기둥을 이 판에 먼저 달아 얹음. 좌우 옆구리도 이어 줌</text>
+<text x="60.0" y="889.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">CPU 받침 · 서포트 5, 위에서 조임</text>
+<text x="60.0" y="904.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">서포트 5를 거꾸로 세우고 차대 밑에서 볼트로 조임. 덮개의 뒤기둥이 그 나사에 이어짐</text>
+<rect x="50" y="912" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="927.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 · 앞뒤로 길게 (0, −80)</text>
+<text x="60.0" y="942.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">좌우로 길게, 가운데 z −86. 이음판의 구멍에 맞춤</text>
+<text x="60.0" y="965.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">코와 덮개의 꺾쇠 · 높은 쪽 둘, 낮은 쪽 둘. 축 x 20</text>
+<text x="60.0" y="980.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">높은 쪽 둘(x 10), 낮은 쪽은 가운데 하나. 낮은 쪽 둘은 너트와 너트가 부딪힘</text>
+<rect x="50" y="988" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1003.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">기운 판의 끼움 · 판 1.6</text>
+<text x="60.0" y="1018.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">너트 2.4. 판이 받침 꺾쇠의 끝에 1.1 파고들었음</text>
+<text x="60.0" y="1041.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">코 받침판 · 이음판 위</text>
+<text x="60.0" y="1056.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">두 이음판 사이를 옵션 판으로 채우고 그 위에. 모터 받침이 있는 자리에는 너트를 넣을 수 없음</text>
+<rect x="50" y="1064" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1079.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">머리 보호 틀 · 앞기둥 둘 (±15, −35), 구멍 사이 50</text>
+<text x="60.0" y="1094.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">가운데 앞기둥 하나 (0, −35), 구멍 사이 60. 앞기둥 둘의 자리는 건전지의 볼트와 겹침. 진짜 포뮬러카도 가운데 기둥 하나</text>
+<text x="60.0" y="1117.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">옆구리 벽 · 가운데 z 0, 꺾쇠 네 개</text>
+<text x="60.0" y="1132.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">가운데 z −5, 밑의 꺾쇠 둘. 구멍 줄이 5 어긋나 있음</text>
+<rect x="50" y="1140" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1155.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">덮개 받침 기둥 · (±25, 25)와 (±25, 105)</text>
+<text x="60.0" y="1170.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">(±35, 25)와 CPU 받침 위 (±35, 95). 건전지와 CPU를 비킴</text>
+<text x="60.0" y="1193.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">위 날개의 기울기 · 26°, 볼트 마찰로 지킴</text>
+<text x="60.0" y="1208.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">30°, 120° 꺾쇠가 각을 정함. 마찰에 기대지 않음</text>
+<rect x="50" y="1216" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1231.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">앞 날개 기둥과 끼움 · 서포트 10 네 개, s3</text>
+<text x="60.0" y="1246.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">같음. 끼움은 옵션 판 하나</text></svg>
