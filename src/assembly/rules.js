@@ -173,6 +173,13 @@ function outsideRealShape(b, s, connMap) {
     const bu = b.up || [0, 1, 2].map((i) => (i === (b.axis ?? 1) ? 1 : 0));
     if (Math.abs(bu[0] * s.up[0] + bu[1] * s.up[1] + bu[2] * s.up[2]) < 0.01 && h < -3 && Math.sqrt(Math.max(0, d[0] ** 2 + d[1] ** 2 + d[2] ** 2 - h * h)) > 5 + 6) return true;
   }
+  if (s.id === 'caterpillar-wheel-guide' && s.o && s.up) {   // 궤도 휠가이드는 층마다 굵기가 다르다 [여기까지의 높이, 반지름]. 볼트가 차지하는 높이에서 가장 굵은 곳보다 바깥이면 빈 곳이다
+    const d = [0, 1, 2].map((i) => b.c[i] - s.o[i]), h = d[0] * s.up[0] + d[1] * s.up[1] + d[2] * s.up[2];
+    const half = { 'bolt-m3x6': 3.8, 'bolt-m3x10': 5.8 }[b.id] ?? 1.2;
+    let r = 0, lo = 0;
+    for (const [hi, q] of [[3, 15], [4.5, 15], [15, 10.7], [19, 12], [20, 12], [26, 6.5]]) { if (h + half > lo && h - half < hi) r = Math.max(r, q); lo = hi; }
+    if (Math.sqrt(Math.max(0, d[0] ** 2 + d[1] ** 2 + d[2] ** 2 - h * h)) > r + 3.4) return true;
+  }
   const size = connMap?.[s.id]?.size;
   // 휠가이드: 판은 2.7 mm뿐이고 그 뒤는 가는 허브(반지름 5)라, 판 뒤쪽 허브 바깥은 빈 곳이다
   if (s.id.startsWith('wheel-guide-30') && s.o && s.up) {
