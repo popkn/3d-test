@@ -6,13 +6,18 @@
 //   볼트 · 너트 · 캡너트는 구멍을 지나가므로 빼고, 서포트 수나사처럼 구멍을 지나는 가는 메시(지름 ≤ 3.4 mm)도 뺀다.
 //   로봇 조립 데이터의 TRACK.allowedPairs(축 ↔ 허브처럼 끼워지는 짝)는 겹쳐도 된다.
 //   둥근 메시(원판 · 원통)는 24각기둥, 나머지는 방향 상자로 근사하므로 0.5 mm 이하는 맞닿음으로 본다 (--tol로 바꿈).
-//   --sweep: 움직이는 부품을 동작 범위 전체로 돌려 가며 다시 검사 (규칙 10.7, 3단계 확인용)
+//   --sweep: 움직이는 부품을 동작 범위 전체로 돌려 가며 다시 검사 (규칙 10.7, 2단계와 3단계 모두)
+//   --no-allow: allowedPairs를 쓰지 않고 검사. 남은 곳이 모두 정말 끼워지는 짝인지 눈으로 본다 (규칙 12.3)
+//   --bolts: 볼트 · 너트 · 후크 · 서포트가 다른 묶음의 부품과 닿는지 검사 (--sweep과 함께, 규칙 12.2)
+//   --joints: 관절마다 꿰인 부품, 움직일 때 관절에서 벗어나는 짝(OFF), 모터 · 서보 축 방향을 적는다 (규칙 12.1)
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { resolve, dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { PAIRS } from './lib/pairs.mjs';
+import { PROBE } from './lib/joints.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 
@@ -20,6 +25,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const robot = args.find((a) => !a.startsWith('--')) || 'battlebot';
 const sweep = args.includes('--sweep');
+const bolts = args.includes('--bolts'), joints = args.includes('--joints'), noAllow = args.includes('--no-allow');
 const tol = args.includes('--tol') ? Number(args[args.indexOf('--tol') + 1]) : 0.5;
 
 const ROBOTS = {
@@ -364,16 +370,29 @@ const page = await browser.newPage();
 const logs = [];
 page.on('pageerror', (e) => logs.push(String(e)));
 await page.goto(`${base}/__check.html`);
-const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
+if (joints) {
+  const text = await page.evaluate(PROBE, { cfg });
+  await browser.close(); server.close();
+  if (logs.length) console.error(logs.join('\n'));
+  console.log(`=== ${robot}\n${String(text).split('\n').filter((l) => !/^(LOOSE|ISLANDS)/.test(l)).join('\n')}`);      // 고정은 check-loose가 본다
+  process.exit(0);
+}
+const jp = bolts ? await page.evaluate(PAIRS, { cfg: { ...cfg, exp: false } }) : [];
+if (bolts && /setExperiment/.test(cfg.poses || '')) jp.push(...await page.evaluate(PAIRS, { cfg: { ...cfg, exp: true } }));
+const result = await page.evaluate(async ({ cfg, tol, sweep, bolts, noAllow, jp }) => {
   const THREE = await import('three');
   const D = await import(cfg.data);
   const M = await import(cfg.mod);
   const loadPart = (id) => import(`/src/catalog/parts/${id}/model.js`);
   const e = await M[cfg.fn](loadPart, cfg.arg);
   const FAST = new Set(['bolt-m3x6', 'bolt-m3x10', 'bolt-m26x10', 'nut-m3', 'cap-nut-m3', 's-nut-blue']);
-  const allowed = new Set((D.TRACK?.allowedPairs || []).flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
+  const allowed = new Set((noAllow || bolts ? [] : D.TRACK?.allowedPairs || []).flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
   // 부품 = order에 든 홀더 하나 (궤도 고리는 마디 전체를 한 부품으로)
-  const holders = [...Object.values(e.order).flat().map((q) => q.h || q), ...(e.extra || [])].filter((h) => !h.userData.fastener && !FAST.has(h.userData.id));
+  const holders = [...Object.values(e.order).flat().map((q) => q.h || q), ...(e.extra || [])].filter((h) => bolts || (!h.userData.fastener && !FAST.has(h.userData.id)));
+  // --bolts: 묶음(움직이는 덩어리)이 다르고 한쪽이 체결 부품인 짝만 본다. 관절 핀이 꿰는 짝(jp)은 뺀다
+  const jpSet = new Set(jp), groupOf = (h) => { for (const [k, g] of Object.entries(e.pivots || {})) if (h.parent === g) return k; return '-'; };
+  const ownBolt = (a, b) => a.id === 'bolt-m26x10' && /^(servo|dc-motor)/.test(b.id);      // 모터 · 서보 축에 박는 볼트
+  const isPin = (h) => h.userData.fastener || FAST.has(h.userData.id) || h.userData.id === 's-hook-35' || h.userData.id === 'support-spacer';
   // 자세마다 다시 모은다: 실험 모드에서 부품을 바꿔 끼우면(막대 길이 등) 메시도 바뀐다. 모양 재기는 메시마다 한 번만
   const measured = new Map();
   const meshesOf = (h) => {
@@ -389,7 +408,7 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
       const sz = bb.getSize(new THREE.Vector3());
       const dims = [sz.x, sz.y, sz.z].sort((a, b) => a - b);
       // 구멍을 지나는 수나사 · 핀처럼 가는 메시는 뺀다 (지름 ≤ 3.4)
-      if (dims[1] <= 3.4 && /support-spacer|s-hook|shaft/.test(h.userData.id)) return;
+      if (!bolts && dims[1] <= 3.4 && /support-spacer|s-hook|shaft/.test(h.userData.id)) return;
       // 둥근 메시인지 (두 변이 같고, 모든 꼭짓점이 그 원 안에 있음) → 상자 대신 24각기둥으로 본다
       let round = -1;
       const hs = [sz.x, sz.y, sz.z];
@@ -409,7 +428,7 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
     });
     return meshes;
   };
-  const parts = holders.map((h) => ({ h, id: h.userData.id, name: h.userData.name, meshes: meshesOf(h) }));
+  const parts = holders.map((h, ix) => ({ h, ix, g: bolts ? groupOf(h) : '', pin: bolts && isPin(h), id: h.userData.id, name: h.userData.name, meshes: meshesOf(h) }));
   // 두 방향 상자(OBB)의 겹친 깊이 (분리축 15개 중 가장 얕게 겹친 값, 떨어져 있으면 0)
   const ax = (m) => [0, 1, 2].map((i) => new THREE.Vector3().setFromMatrixColumn(m, i));
   function depthOf(A, B) {
@@ -477,6 +496,7 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
     for (let i = 0; i < parts.length; i++) {
       for (let j = i + 1; j < parts.length; j++) {
         const a = parts[i], b = parts[j];
+        if (bolts && (a.g === b.g || !(a.pin || b.pin) || jpSet.has(`${a.ix}|${b.ix}`) || ownBolt(a, b) || ownBolt(b, a))) continue;
         if (!a.box.intersectsBox(b.box)) continue;
         if (allowed.has(`${a.id}|${b.id}`)) continue;
         let depth = 0, why = '';
@@ -531,13 +551,13 @@ const result = await page.evaluate(async ({ cfg, tol, sweep }) => {
     out.sweep = [...seen.values()].filter((h) => !st.has(`${h.a}|${h.b}`));
   }
   return out;
-}, { cfg, tol, sweep });
+}, { cfg, tol, sweep, bolts, noAllow, jp });
 await browser.close();
 server.close();
 if (logs.length) console.error(logs.join('\n'));
 
 const fmt = (h) => `  ${h.a} ↔ ${h.b} (${h.depth} mm${h.label !== '정지 자세' ? ` · ${h.label}` : ''})${process.env.WHY ? '\n      ' + h.why : ''}`;
-console.log(`${robot}: 부품 ${result.parts}개 검사 (볼트 · 너트 제외, 접촉 허용 ${tol} mm)`);
+console.log(`${robot}: 부품 ${result.parts}개 검사 (${bolts ? '볼트 · 너트 · 후크 · 서포트가 다른 묶음에 닿는지' : `볼트 · 너트 제외${noAllow ? ' · 허용 목록 없이' : ''}`}, 접촉 허용 ${tol} mm)`);
 if (result.empty.length) console.log(`메시 없는 부품 ${result.empty.length}개: ${result.empty.join(', ')}`);
 // 규칙 2.7: 축은 축가이드와 바퀴 구멍의 한가운데에 있어야 한다 (0.15 mm까지 봄. 구멍은 축보다 지름이 0.2 큼)
 const crooked = result.axles.flatMap((s) => s.parts.filter((p) => p.off > 0.15).map((p) => `  ${s.name} ↔ ${p.name} (중심이 ${p.off} mm 어긋남)`));

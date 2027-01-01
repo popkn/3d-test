@@ -58,6 +58,17 @@
 
 **(추정)** 은 상품 페이지에 크기가 없어 사진 비율, 핀 간격(2.54mm), 같은 계열 부품의 공식 규격으로 정한 값입니다. 화면에도 "추정"으로 표시됩니다.
 
+## 로봇 제작 규칙
+
+| 문서 | 내용 |
+|---|---|
+| [ASSEMBLY_RULES.md](ASSEMBLY_RULES.md) | 모든 단계가 지키는 부품 · 조립 · 맞물림 · 난이도 규칙 |
+| [1단계 구조 설계](docs/stage-1-design.md) | 설계서에 넣을 것, 계산할 것, 넘기는 방법 |
+| [2단계 모델링](docs/stage-2-modeling.md) | 부품 배치, 넘기기 전 검사 |
+| [3단계 동작 구현](docs/stage-3-motion.md) | 기능 버튼, 조립 단계, 분해 |
+| [4단계 최적화와 배포](https://github.com/popkn/3d-test/blob/main/docs/stage4-optimization.md) | 사진, 용량, 앱에 올리기 (`main` 브랜치) |
+| [로봇마다 규칙 올리기](docs/robot-upgrade.md) | 나아진 점을 스스로 재서 규칙에 더하는 방법과 기록 |
+
 ## 구조
 
 ```
