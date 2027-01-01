@@ -172,7 +172,7 @@ export async function buildRobotGlove(loadPart, onProgress, { merge = false } = 
 
   let propsOn = true, explode = 0, boltsPref = true, guidesOn = true;
   const now = { ...REST, f: [...REST.f], doors: [...REST.doors], latches: [...REST.latches] };
-  const hidden = {};
+  const hidden = {}, drawn = [];
   const qSpin = new THREE.Quaternion(), invQ = new THREE.Quaternion();
   const locOff = new THREE.Vector3(), w0 = new THREE.Vector3(), w1 = new THREE.Vector3();
 
@@ -190,13 +190,15 @@ export async function buildRobotGlove(loadPart, onProgress, { merge = false } = 
     const horn = (i, a) => { const h = servos[i]?.hub?.userData?.spin; if (h) h.rotation.y = a * DEG; };      // 부품 차례: 세 손가락 서보(왼쪽을 봄), 검지 서보
     horn(0, -turn(P, 'hornA')); horn(1, turn(P, 'hornI'));
     for (const h of hinges) h.pivot.rotation.z = P[h.by].a * DEG;
-    now.f.forEach((t, i) => band(bands[i], t)); ringThumb(P);
+    now.f.forEach((t, i) => { if (drawn[i] !== t) band(bands[i], drawn[i] = t); });      // 그대로면 다시 만들지 않음
+    if (drawn[4] !== now.armI) { drawn[4] = now.armI; ringThumb(P); }
     props.visible = propsOn && explode < 0.0001;
     moved();
   }
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), deg = (k, max = FINGER.fist) => FINGER.open + (max - FINGER.open) * clamp(k, 0, 1);
-  /** 여럿을 한꺼번에: index(검지와 엄지) = 0 폄 ~ 1 집기(엄지와 만남), others = 0 폄 ~ 1 잡기. stop = 물건에 닿아 멈춘 각 [새끼, 약지, 중지, 검지] (봉만 더 앞으로 간다) */
-  const setAll = ({ index, others, stop }) => {
+  /** 여럿을 한꺼번에: index(검지와 엄지) = 0 폄 ~ 1 집기(엄지와 만남), others = 0 폄 ~ 1 잡기, doors = 문 셋 [손목, 팔 앞, 팔 뒤] (setDoors 값). stop = 물건에 닿아 멈춘 각 [새끼, 약지, 중지, 검지] (봉만 더 앞으로 간다) */
+  const setAll = ({ index, others, stop, doors }) => {
+    doors?.forEach(door);
     if (others !== undefined) now.armA = deg(others);
     if (index !== undefined) now.armI = deg(index, PINCH.t);
     now.f = [now.armA, now.armA, now.armA, now.armI].map((t, i) => Math.min(t, stop?.[i] ?? 99));
@@ -207,10 +209,8 @@ export async function buildRobotGlove(loadPart, onProgress, { merge = false } = 
   /** 잡기에서 검지가 서는 자리 (setIndex 값). 다른 손가락과 같은 각 */
   const GRAB_AT = (FINGER.fist - FINGER.open) / (PINCH.t - FINGER.open);
   /** 팔 밑의 문: 0 잠금 ~ 1 활짝. 앞의 절반은 돌림쇠가 풀리고, 뒤의 절반은 문이 아래로 열린다. only = 문 하나만 (0 손목, 1 팔 앞, 2 팔 뒤) */
-  const DOOR_MAX = 95, setDoors = (k, only) => {
-    for (const i of only === undefined ? [0, 1, 2] : [only]) { now.latches[i] = (DOORS[i].open || 90) * clamp(2 * k, 0, 1); now.doors[i] = DOOR_MAX * clamp(2 * k - 1, 0, 1); }
-    place();
-  };
+  const DOOR_MAX = 95, door = (k, i) => { now.latches[i] = (DOORS[i].open || 90) * clamp(2 * k, 0, 1); now.doors[i] = DOOR_MAX * clamp(2 * k - 1, 0, 1); };
+  const setDoors = (k, only) => { for (const i of only === undefined ? [0, 1, 2] : [only]) door(k, i); place(); };
   const showProps = (on) => { propsOn = !!on; props.visible = propsOn && explode < 0.0001; };
   const shown = () => true;
 
