@@ -6,10 +6,10 @@
 <rect x="72" y="100" width="622" height="123" fill="url(#g)" stroke="#aab4c3" stroke-dasharray="4 3"/>
 <text x="72.0" y="92.0" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">정면도 (앞에서)</text>
 <svg x="72" y="100" width="622" height="123" viewBox="72 100 622 123" overflow="hidden">
-<circle cx="185.8" cy="102.6" r="12.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>뒤 왼 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></circle>
-<circle cx="580.1" cy="102.6" r="12.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>뒤 오른 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></circle>
 <circle cx="185.8" cy="102.6" r="131.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤 왼 바퀴 M2 (버기 바퀴 Ø80) (wheel-80-buggy-set)</title></circle>
 <circle cx="580.1" cy="102.6" r="131.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤 오른 바퀴 M2 (버기 바퀴 Ø80) (wheel-80-buggy-set)</title></circle>
+<circle cx="185.8" cy="102.6" r="12.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>뒤 왼 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></circle>
+<circle cx="580.1" cy="102.6" r="12.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>뒤 오른 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></circle>
 <polygon points="221.9,-99.9 544.0,-99.9 544.0,-40.3 221.9,-40.3" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>꽁무니 (배틀무기 G) (battle-g)</title></polygon>
 <circle cx="267.9" cy="-81.9" r="10.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>꽁무니 받침 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="333.7" cy="-81.9" r="10.4" fill="none" stroke="#1d2230" stroke-width="0.7"><title>꽁무니 받침 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -493,10 +493,10 @@
 <polygon points="189.1,-97.0 576.9,-97.0 576.9,-71.6 189.1,-71.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>이마 띠 (소12 PCB) (frame-s12-pcb)</title></polygon>
 <polygon points="521.0,-62.4 618.6,-62.4 618.6,-57.1 521.0,-57.1" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>집게팔 오른 (중16 PCB) (frame-m16-pcb)</title></polygon>
 <polygon points="151.5,-62.4 242.7,-62.4 242.7,-57.1 151.5,-57.1" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>집게팔 왼 (중16 PCB) (frame-m16-pcb)</title></polygon>
-<circle cx="185.8" cy="102.6" r="131.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 왼 바퀴 M1 (버기 바퀴 Ø80) (wheel-80-buggy-set)</title></circle>
-<circle cx="580.1" cy="102.6" r="131.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 오른 바퀴 M1 (버기 바퀴 Ø80) (wheel-80-buggy-set)</title></circle>
 <circle cx="185.8" cy="102.6" r="12.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>앞 왼 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></circle>
 <circle cx="580.1" cy="102.6" r="12.2" fill="none" stroke="#1d2230" stroke-width="0.7"><title>앞 오른 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></circle>
+<circle cx="185.8" cy="102.6" r="131.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 왼 바퀴 M1 (버기 바퀴 Ø80) (wheel-80-buggy-set)</title></circle>
+<circle cx="580.1" cy="102.6" r="131.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 오른 바퀴 M1 (버기 바퀴 Ø80) (wheel-80-buggy-set)</title></circle>
 <rect x="586.8" y="-67.3" width="20.7" height="24.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>집게 안쪽 다리 오른 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="587.6" y="-53.8" width="19.1" height="7.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>집게 안쪽 다리 오른 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="161.2" y="-67.3" width="20.7" height="24.6" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>집게 안쪽 다리 왼 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -787,9 +787,9 @@
 <rect x="631.0" y="-53.8" width="19.1" height="7.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>집게 안쪽 다리 왼 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="558.9" y="-57.1" width="29.9" height="190.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>집게 안쪽 다리 왼 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="685.0" y="-28.8" width="108.4" height="262.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 왼 바퀴 M1 (버기 바퀴 Ø80) (wheel-80-buggy-set)</title></rect>
-<rect x="679.1" y="90.4" width="38.8" height="24.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 왼 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
+<rect x="749.8" y="90.4" width="38.8" height="24.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 왼 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <rect x="1240.4" y="-28.8" width="108.4" height="262.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤 왼 바퀴 M2 (버기 바퀴 Ø80) (wheel-80-buggy-set)</title></rect>
-<rect x="1316.0" y="90.4" width="38.8" height="24.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤 왼 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
+<rect x="1245.4" y="90.4" width="38.8" height="24.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤 왼 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <rect x="591.7" y="-57.1" width="29.9" height="190.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>집게 바깥 다리 왼 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="624.5" y="-57.1" width="29.9" height="190.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>집게 안쪽 다리 왼 (L자 2×6) (l-frame-2x6)</title></rect>
 <polygon points="526.1,-62.4 1048.0,-62.4 1048.0,-57.1 526.1,-57.1" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>집게팔 왼 (중16 PCB) (frame-m16-pcb)</title></polygon>
@@ -1054,9 +1054,9 @@
 <polygon points="526.0,-62.4 1048.2,-62.4 1048.2,-57.1 526.0,-57.1" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>집게팔 오른 (중16 PCB) (frame-m16-pcb)</title></polygon>
 <polygon points="498.6,-84.1 689.7,-84.1 689.7,-78.8 498.6,-78.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>초승달 집게 오른 뒤 (배틀무기 T) (battle-t)</title></polygon>
 <rect x="685.0" y="-28.8" width="108.4" height="262.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 오른 바퀴 M1 (버기 바퀴 Ø80) (wheel-80-buggy-set)</title></rect>
-<rect x="679.1" y="90.4" width="38.8" height="24.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 오른 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
+<rect x="749.8" y="90.4" width="38.8" height="24.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 오른 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <rect x="1240.4" y="-28.8" width="108.4" height="262.9" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤 오른 바퀴 M2 (버기 바퀴 Ø80) (wheel-80-buggy-set)</title></rect>
-<rect x="1316.0" y="90.4" width="38.8" height="24.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤 오른 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
+<rect x="1245.4" y="90.4" width="38.8" height="24.3" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤 오른 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <rect x="624.4" y="-57.1" width="30.6" height="190.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>집게 안쪽 다리 오른 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="591.6" y="-57.1" width="30.6" height="190.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>집게 바깥 다리 오른 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="558.8" y="-57.1" width="30.6" height="190.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>집게 안쪽 다리 오른 (L자 2×6) (l-frame-2x6)</title></rect>
@@ -1308,16 +1308,16 @@
 <rect x="353.4" y="399.4" width="59.2" height="256.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>서보 받침 판 (중프레임 PCB) (frame-mid-pcb)</title></rect>
 <rect x="152.9" y="307.4" width="131.5" height="108.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 왼 구동 모터 M1 (DC 130rpm) (dc-motor-130-rs)</title></rect>
 <rect x="54.3" y="195.7" width="262.9" height="108.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 왼 바퀴 M1 (버기 바퀴 Ø80) (wheel-80-buggy-set)</title></rect>
-<rect x="173.6" y="189.7" width="24.3" height="38.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 왼 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
+<rect x="173.6" y="260.4" width="24.3" height="38.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 왼 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <rect x="481.6" y="307.4" width="131.5" height="108.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 오른 구동 모터 M1 (DC 130rpm) (dc-motor-130-rs)</title></rect>
 <rect x="448.7" y="195.7" width="262.9" height="108.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 오른 바퀴 M1 (버기 바퀴 Ø80) (wheel-80-buggy-set)</title></rect>
-<rect x="568.0" y="189.7" width="24.3" height="38.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 오른 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
+<rect x="568.0" y="260.4" width="24.3" height="38.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 오른 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <rect x="152.9" y="639.3" width="131.5" height="108.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤 왼 구동 모터 M2 (DC 130rpm) (dc-motor-130-rs)</title></rect>
 <rect x="54.3" y="751.0" width="262.9" height="108.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤 왼 바퀴 M2 (버기 바퀴 Ø80) (wheel-80-buggy-set)</title></rect>
-<rect x="173.6" y="826.6" width="24.3" height="38.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤 왼 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
+<rect x="173.6" y="756.0" width="24.3" height="38.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤 왼 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <rect x="481.6" y="639.3" width="131.5" height="108.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤 오른 구동 모터 M2 (DC 130rpm) (dc-motor-130-rs)</title></rect>
 <rect x="448.7" y="751.0" width="262.9" height="108.4" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤 오른 바퀴 M2 (버기 바퀴 Ø80) (wheel-80-buggy-set)</title></rect>
-<rect x="568.0" y="826.6" width="24.3" height="38.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤 오른 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
+<rect x="568.0" y="756.0" width="24.3" height="38.8" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>뒤 오른 바퀴 축 고정 (볼트 2.6×10) (bolt-m26x10)</title></rect>
 <circle cx="300.8" cy="412.5" r="10.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>보드 기둥 (서포트 20) (support-spacer)</title></circle>
 <circle cx="136.5" cy="412.5" r="10.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>보드 기둥 (서포트 20) (support-spacer)</title></circle>
 <circle cx="136.5" cy="642.6" r="10.5" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>보드 기둥 (서포트 20) (support-spacer)</title></circle>

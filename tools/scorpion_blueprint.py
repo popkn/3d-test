@@ -260,7 +260,7 @@ for sx, sz, label, mport, gzs, mz, wz, mxdir in DRIVE_UNITS:
     part(S1, 'wheel-80-buggy-set', f'{label} 구동 바퀴 (Ø80 버기 세트, {mport})', (84.5 * sx, AXLE, wz), (33, 76, 76), BLACK, 'disc',
          f'{mport} 모터 D컷 축 직접 장착 · Ø80×33 큰 바퀴 · 안쪽 면 x=±68.0 (모터 67.0과 +1.0 mm 여유) · 지면 y=0', axis=0,
          xdir=(0, 0, -sx), up=(0, 1, 0), exp=(70 * sx, 0, 0), group=f'wheel_{mport}', h='모터 축 직결 후 볼트 2.6×10')
-    fasten_tapping(S1, (101.0 * sx, AXLE, wz), (sx, 0, 0), f'{label} 구동 바퀴 축 고정', group=f'wheel_{mport}')
+    fasten_tapping(S1, (79.5 * sx, AXLE, wz), (sx, 0, 0), f'{label} 구동 바퀴 축 고정', group=f'wheel_{mport}')
 
 # AA 배터리케이스 1×4 (하부 바닥 중앙·저중심: x [-29,+29] · z [0.2, 79.8] → 4개 모터 ±34와 5 mm 여유!)
 part(S1, 'battery-case-4aa', '배터리케이스 (AA 4개, 6V)', (0, TOP + 9.4, 40.0), (58, 18.8, 79.6), BLACK,

@@ -327,7 +327,7 @@ for sx, sz, label, port, grp in DRIVE:
         origin=(50 * sx, AXLE, 34 * sz), shaft=(WHX * sx, AXLE, 72 * sz), up=(0, 0, sz), xdir=(-sx, 0, 0), exp=(0, 8, 34 * sz), h='귀 구멍 4곳을 모터 받침 세운 다리 구멍에 볼트 3×6 + 너트')
     add(S2, 'wheel-80-buggy-set', f'{label} 바퀴 {port} (버기 바퀴 Ø80)', (WHX * sx, AXLE, WHZ * sz), (80, 80, 33), BLACK, 'disc', '모터 축 직결 · 옆으로 구름', axis=2,
         origin=(WHX * sx, 0.0, WHZ * sz), xdir=(sz, 0, 0), up=UP, exp=(0, 0, 60 * sz), group=grp, h='모터 축에 끼우고 가운데 볼트 2.6×10')
-    fasten_tapping(S2, (WHX * sx, AXLE, 101.0 * sz), (0, 0, sz), f'{label} 바퀴 축 고정', group=grp)
+    fasten_tapping(S2, (WHX * sx, AXLE, 79.5 * sz), (0, 0, sz), f'{label} 바퀴 축 고정', group=grp)
 
 # ═══════════════════════════════════════════════════════════════════════
 # ── 03 기둥 · 서보 · 보드

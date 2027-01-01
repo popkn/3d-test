@@ -254,7 +254,7 @@ for sx, sz, label, port, grp in DRIVE:
         f'모터 축 직결 · x [{68*sx:+.0f},{101*sx:+.0f}] · 축 ({84.5*sx:+.1f}, 40, {wz:+.0f}) · 지면 y 0', axis=0,
         origin=(84.5 * sx, 0.0, wz), xdir=(0, 0, -sx), up=(0, 1, 0), exp=(60 * sx, 0, 0), group=grp,
         h='모터 축에 끼우고 가운데 볼트 2.6×10')
-    fasten_tapping(S2, (101.0 * sx, AXLE, wz), (sx, 0, 0), f'{label} 바퀴 축 고정', group=grp)
+    fasten_tapping(S2, (79.5 * sx, AXLE, wz), (sx, 0, 0), f'{label} 바퀴 축 고정', group=grp)
 
 # 앞 · 뒤 스키드 판 (소12 PCB, 세워서 L자 세운 다리 바깥에) — 평소엔 땅에서 10 mm 떠 있다가 기울면 닿아 버팀
 for sz, tag in ((-1, '앞'), (1, '뒤')):

@@ -322,7 +322,7 @@ for sx, sd, port in ((-1.0, '왼', 'M1'), (1.0, '오른', 'M2')):
         panel(S2, 'battle-i' if sx * s > 0 else 'battle-j', f'{nm} 흙받이 (배틀무기 {"I" if sx * s > 0 else "J"})', V(73 * sx, FY, 65 * s), (0, 0, -float(s)), UP, WHITE, exp=(30 * sx, 50, 0))
         add(S2, 'dc-motor-130-rs', f'{nm} 바퀴 모터 {port} (DC 130rpm)', V(50.5 * sx, AX, mf), (33, 20, 40), BLACK, 'servo', '축이 바깥을 봄', origin=V(34 * sx, AX, mf), shaft=V(72 * sx, AX, wf), up=O, xdir=(0, 0, float(s)), exp=(34 * sx, 8, 0), h='귀 구멍 4곳을 모터 받침에 볼트 3×6 + 너트').update(role=g)
         add(S2, 'wheel-80-buggy-set', f'{nm} 바퀴 {port} (버기 바퀴 Ø80)', V(84.5 * sx, AX, wf), (33, 80, 80), BLACK, 'disc', '모터 축에 바로 끼움', axis=0, origin=V(84.5 * sx, 0, wf), xdir=(0, 0, -sx), up=UP, exp=(60 * sx, 0, 0), group=g, h='모터 축에 끼우고 가운데 볼트 2.6×10')
-        fasten_tapping(S2, V(101 * sx, AX, wf), O, f'{nm} 바퀴 축 고정', group=g)
+        fasten_tapping(S2, V(79.5 * sx, AX, wf), O, f'{nm} 바퀴 축 고정', group=g)
 
 # ═══════════════════════════════════════════════════════════════════════
 # ── 03 기둥과 서보 1

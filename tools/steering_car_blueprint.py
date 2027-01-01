@@ -374,8 +374,8 @@ for sx, sz, label, port, grp in DRIVE:
         origin=at(54, AXLE, 15), shaft=at(92, AXLE, 5), up=(sx, 0, 0), xdir=(0, 0, -sz), exp=e(), h='귀 구멍 4곳을 모터 받침에 볼트 3×6 + 너트')
     P[-1]['group'] = kg
     add(S2, 'wheel-80-buggy-set', f'{label} 바퀴 {port} (버기 바퀴 Ø80)', at(WX, AXLE, 5), (33, 80, 80), BLACK, 'disc', '모터 축에 바로 끼움', axis=0,
-        origin=at(WX, 0.0, 5), xdir=(0, 0, -sx), up=UP, exp=(80 * sx, 0, 0), group=grp, h='모터 축에 끼우고 가운데 볼트 2.6×10')
-    fasten_tapping(S2, at(WX + 16.5, AXLE, 5), (sx, 0, 0), f'{label} 바퀴 축 고정', group=grp)
+        origin=at(WX, AXLE - 40, 5), xdir=(0, 0, -sx), up=UP, exp=(80 * sx, 0, 0), group=grp, h='모터 축에 끼우고 가운데 볼트 2.6×10')
+    fasten_tapping(S2, at(WX - 5, AXLE, 5), (sx, 0, 0), f'{label} 바퀴 축 고정', group=grp)
     if front:
         hook(S2, f'{label} 꺾이는 축 위 (후크 S35)', at(KX, UT, 0), UP)
         hook(S2, f'{label} 꺾이는 축 아래 (후크 S35)', at(KX, LB, 0), DN)
