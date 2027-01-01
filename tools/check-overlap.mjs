@@ -320,6 +320,11 @@ const ROBOTS = {
     // 움직임: 크랭크 두 바퀴(720° = 사슬 한 바퀴)를 7.5°마다. 바람개비는 따로 도니 다른 빠르기로 함께 돌림
     poses: 'const P=[]; for(let i=0;i<96;i++) P.push({label:`크랭크 ${i*7.5}°`, set:()=>{e.reset(); e.setAll({t:i*7.5, fan:i*11});}}); return P;',
   },
+  'formula-car': {
+    mod: '/src/formula-car/assemble.js', data: '/src/formula-car/assembly.js', fn: 'buildFormulaCar',
+    // 움직임: 조향 −24 ~ 20°, 앞 날개와 옆 날개 크랭크 반 바퀴, 뒤 날개 0 ~ 60°, 바퀴와 피스톤 한 바퀴를 하나씩, 그리고 섞은 자세 120가지
+    poses: 'const P=[]; const add=(l,o)=>P.push({label:l, set:()=>{e.reset(); e.setAll(o);}}); for(let a=-24;a<=20;a+=4) add(`조향 ${a}°`,{steer:a}); for(let k=0;k<=180;k+=15){ add(`앞 날개 ${k}°`,{front:k}); add(`옆 날개 ${k}°`,{side:k}); add(`뒤 날개 ${k/4}°`,{rear:k/4}); } for(let w=0;w<360;w+=20) add(`바퀴 ${w}°`,{left:w,right:w}); let i=0; for(const s of [-24,-12,0,10,20]) for(const f of [0,90,180]) for(const d of [0,90,180,135]) for(const r of [0,45]) { i++; add(`섞음 조향 ${s} 앞 ${f} 옆 ${d} 뒤 ${r}`,{steer:s,front:f,side:d,rear:r,left:i*37%360,right:i*53%360}); } return P;',
+  },
   'cube-solver-v2': {
     mod: '/src/cube-solver-v2/assemble.js', data: '/src/cube-solver-v2/assembly.js', fn: 'buildCubeSolverV2',
     // 움직임: 양옆과 밑을 저마다 벌리고 조이기 × 집게를 눕힘 · 세움, 세 집게가 층 돌리기(3° 더 감), 빼서 빈손으로 되돌리기, 통째로 굴리기와 돌리기
