@@ -369,7 +369,7 @@ for sx, sz, label, port, grp in DRIVE:
         f'모터 축 직결 · x [{68*sx:+.0f},{101*sx:+.0f}] · 지면 y 0', axis=0,
         origin=(84.5 * sx, 0.0, wz), xdir=(0, 0, -sx), up=(0, 1, 0), exp=(60 * sx, 0, 0), group=grp,
         h='모터 축에 끼우고 가운데 볼트 2.6×10')
-    fasten_tapping(S2, (101.0 * sx, AXLE, wz), (sx, 0, 0), f'{label} 바퀴 축 고정', group=grp)
+    fasten_tapping(S2, (79.5 * sx, AXLE, wz), (sx, 0, 0), f'{label} 바퀴 축 고정', group=grp)
 
 for bz, tag in ((-40.0, '앞'), (40.0, '뒤')):
     add(S1, 'battery-case-4aa', f'{tag} 배터리 (배터리케이스 AA 4개)', (0, BOT - 9.4, bz), (58, 18.8, 79.6), BLACK, note='차체 밑에 거꾸로. 무게중심을 낮춤',
