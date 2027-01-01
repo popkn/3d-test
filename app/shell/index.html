@@ -52,7 +52,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .fbar[hidden] { display: none; }
 .levbar .ftab { flex: 1 1 auto; justify-content: center; padding: 0 3px; font-size: 13px; letter-spacing: -0.03em; white-space: nowrap; }
 /* 휴대폰 폭에는 난이도 탭이 다 들어가지 않으므로 고른 탭만 "난이도"를 붙이고 나머지는 숫자만 보인다 */
-@media (max-width: 480px) { .levbar .ftab:not([aria-selected="true"]) .flv { display: none; } }
+@media (max-width: 480px), (orientation: landscape) and (max-width: 960px) { .levbar .ftab:not([aria-selected="true"]) .flv { display: none; } }
 .eyebrow { font-size: 11px; color: var(--soft); letter-spacing: .08em; }
 .h-title h1 { font-size: 24px; letter-spacing: -0.01em; margin-top: 4px; display: flex; align-items: baseline; gap: 8px; }
 .h-title h1 small { font-size: 12px; font-weight: 700; color: var(--accent-t); }
@@ -158,6 +158,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .htoast { position: absolute; z-index: 45; left: 50%; bottom: calc(var(--sab) + 24px); transform: translate(-50%, 12px); padding: 10px 16px; border-radius: 14px; background: rgba(29, 29, 31, .92);
   color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .25s, transform .32s var(--ease); }
 .htoast.show { opacity: 1; transform: translate(-50%, 0); }
+.htoast.hasact { padding: 0 6px 0 16px; display: flex; align-items: center; gap: 4px; font-size: 13px; }
+.htoast.hasact.show { pointer-events: auto; }
+.htoast button { min-height: 44px; padding: 0 12px; border: 0; background: none; color: #ffb59e; font: inherit; }
 
 /* ───────── 조립 뷰어 ───────── */
 .stage { position: absolute; inset: 0; background: var(--bg); }
@@ -554,6 +557,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #home .h-title h1.cats { margin: 0; gap: 16px; flex-wrap: nowrap; }
 #home .cat, #home .cat[aria-selected="true"] { font-size: 21px; font-weight: 700; letter-spacing: -0.04em; min-height: 44px; align-items: center; }
 #home .cat { color: #8a867e; }
+/* 갈래 셋이 좁은 폰(360 px)에서 폴더 단추 두 개와 함께 한 줄에 들어가게 */
+@media (max-width: 430px) { #home .h-head { column-gap: 4px; } #home .h-title h1.cats { gap: 12px; } #home .cat, #home .cat[aria-selected="true"] { font-size: 18px; letter-spacing: -0.05em; } #home .h-acts .ibtn { width: 40px; } }
 #home .cat[aria-selected="true"] { color: var(--ink); }
 #home .cat small { display: none; }
 #home .h-acts .ibtn { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--ink); }
@@ -577,6 +582,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #home .card .chipf { height: auto; padding: 0; margin: 0; background: none; box-shadow: none; }
 #home .cmore { position: absolute; right: -6px; bottom: -10px; width: 44px; height: 44px; border: 0; background: none; color: #8a867e; display: flex; align-items: center; justify-content: center; }
 #home .card { align-self: start; }
+.rmrow { grid-column: 1 / -1; justify-self: center; min-height: 44px; padding: 0 18px; border: 0; background: none; color: var(--soft); font: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(0, 0, 0, .2); }
+.oback { flex: none; font-size: 13px; color: var(--accent-t); }
 .dlrow { width: 100%; height: 48px; border-radius: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
 @media (orientation: landscape) { #home .cat, #home .cat[aria-selected="true"] { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
@@ -595,7 +602,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 <div id="app">
   <section id="home" class="screen" aria-label="완성 로봇 목록">
     <header class="h-head">
-      <div class="h-title"><div class="eyebrow"><span class="bar"></span>ROBOROBO</div><h1 class="cats" id="cats" role="tablist" aria-label="로봇 갈래"><button type="button" class="cat pr" role="tab" data-cat="robot" aria-selected="true">완성 로봇 <small></small></button><button type="button" class="cat pr" role="tab" data-cat="mech" aria-selected="false">메커니즘 연구 <small></small></button></h1></div>
+      <div class="h-title"><div class="eyebrow"><span class="bar"></span>ROBOROBO</div><h1 class="cats" id="cats" role="tablist" aria-label="로봇 갈래"><button type="button" class="cat pr" role="tab" data-cat="robot" aria-selected="true">완성 로봇 <small></small></button><button type="button" class="cat pr" role="tab" data-cat="battle" aria-selected="false">배틀봇 <small></small></button><button type="button" class="cat pr" role="tab" data-cat="mech" aria-selected="false">메커니즘 연구 <small></small></button></h1></div>
       <div class="h-acts">
         <button type="button" class="ibtn pr" id="folderMenu" aria-label="이 폴더 설정" hidden>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>

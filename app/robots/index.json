@@ -1,9 +1,10 @@
 {
-  "updated": "2027-01-01T06:40:02.000Z",
+  "updated": "2027-01-01T09:45:00.000Z",
   "robots": [
     {
       "id": "bot",
       "name": "배틀로봇 썬더 웨지 V4",
+      "kind": "battle",
       "mods": 6,
       "file": "bot.js",
       "version": "9c337fdf85",
@@ -13,6 +14,7 @@
     {
       "id": "hammer",
       "name": "배틀로봇 썬더 해머",
+      "kind": "battle",
       "mods": 5,
       "file": "hammer.js",
       "version": "6d94ba1bcd",
@@ -621,6 +623,7 @@
     {
       "id": "bigbot",
       "name": "배틀로봇 썬더 타이탄 6륜",
+      "kind": "battle",
       "mods": 7,
       "file": "bigbot.js",
       "version": "247eb10e57",
@@ -630,6 +633,7 @@
     {
       "id": "gatling",
       "name": "썬더 개틀링 6연장 v3",
+      "kind": "battle",
       "mods": 5,
       "file": "gatling.js",
       "version": "151b7a51a7",
@@ -639,6 +643,7 @@
     {
       "id": "scorpion",
       "name": "크림슨 스콜피온 v4",
+      "kind": "battle",
       "mods": 6,
       "file": "scorpion.js",
       "version": "86215185b2",
