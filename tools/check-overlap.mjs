@@ -315,6 +315,11 @@ const ROBOTS = {
     // 움직임: 말이 가득한 판에서 아홉 칸과 집는 자리(올림 · 가운데 · 내림 × 집게 폄 · 오므림), 색 읽는 아홉 자리(올림), 받침판 · 집게 · 밀판 한 번씩, 빈 판 기울이기
     poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); const full=(s)=>{let y=1,w=5; for(let i=0;i<9;i++){ const q=e.cell(i); if(i===s) continue; if((i%2===0&&y<5)||w>9) e.setPieceOnBoard(y++,...q); else e.setPieceOnBoard(w++,...q);} }; for(let i=0;i<=9;i++) for(const r of [1,0.5,0]) for(const j of [0,1]) add(`${i<9?`칸 ${i}`:"집는 자리"} 높이 ${r} 집게 ${j}`,()=>{ if(i<9) full(i); const q=i<9?e.cell(i):[e.FEED.x,e.FEED.d]; e.setGrip(...q); e.setRaise(r); e.setJaw(j); if(i<9) e.setPiece(0,...q,e.BOARD.top); }); for(let i=0;i<=9;i++) add(`색 읽기 ${i}`,()=>{ full(-1); const s=e.readAt(i<9?e.cell(i):[e.FEED.x,e.FEED.d]); e.setArm(s.a,s.b); }); for(let k=0;k<=8;k++){ add(`올리기 ${k}/8`,()=>e.setRaise(k/8)); add(`집게 ${k}/8`,()=>e.setJaw(k/8)); add(`내주기 ${k}/8`,()=>{ e.setFeed(k/8); const f=e.feedEdge(), D=e.FEED.disc; e.setPiece(0,0,0,300); let x=e.queue(1)[1], y=e.queue(2)[1]; y=Math.min(y,f-D/2); x=Math.min(x,y-D/2-D/2); e.setPiece(1,e.FEED.x,x,e.BOARD.top); e.setPiece(2,e.FEED.x,y,e.BOARD.top); }); add(`판 ${k}/8`,()=>{ e.setBoard(k/8); let y=0,w=5; for(let i=0;i<9;i++) e.setPieceOnBoard(i%2?w++:y++,...e.cell(i)); }); } return P;',
   },
+  'engine-v2': {
+    mod: '/src/engine-v2/assemble.js', data: '/src/engine-v2/assembly.js', fn: 'buildEngineV2',
+    // 움직임: 크랭크 두 바퀴(720° = 사슬 한 바퀴)를 7.5°마다. 바람개비는 따로 도니 다른 빠르기로 함께 돌림
+    poses: 'const P=[]; for(let i=0;i<96;i++) P.push({label:`크랭크 ${i*7.5}°`, set:()=>{e.reset(); e.setAll({t:i*7.5, fan:i*11});}}); return P;',
+  },
   'cube-solver-v2': {
     mod: '/src/cube-solver-v2/assemble.js', data: '/src/cube-solver-v2/assembly.js', fn: 'buildCubeSolverV2',
     // 움직임: 양옆과 밑을 저마다 벌리고 조이기 × 집게를 눕힘 · 세움, 세 집게가 층 돌리기(3° 더 감), 빼서 빈손으로 되돌리기, 통째로 굴리기와 돌리기
