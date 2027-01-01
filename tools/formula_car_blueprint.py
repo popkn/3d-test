@@ -463,11 +463,11 @@ for x in (-35, 35):
     add_spacer(S7, (x, NT, -165), UP, 25, '코 덮개 뒤기둥', nut_face=(x, CT, -165), exp=(0, 20, 0)); add_spacer(S7, (x, NT, -235), UP, 25, '코 덮개 앞기둥', nut_face=(x, CT - 1, -235), exp=(0, 20, 0), note='나사가 날개 판 꺾쇠까지 조임')
     add_spacer(S7, (x, NT, -265), UP, 15, '코끝 기둥', nut_face=(x, CT - 1, -265), exp=(0, 14, 0), note='나사가 날개 판 꺾쇠까지 조임')
 NB = NT + 25
-for z, zz, nm in ((-170, -165, '뒤'), (-240, -235, '앞')):
+for z, zz, nm in ((-170, -165, '뒤'), (-230, -235, '앞')):
     panel(S7, 'frame-mid-pcb', f'코 덮개 받침 {nm} (중 PCB 2×8)', (0, NB, z), RT, UP, exp=(0, 30, 0), note='모터 위를 건넘')
     for x in (-35, 35): fasten_bolt(S7, (x, NB + T, zz), UP, T, f'코 덮개 받침 {nm} 체결', nut=False)
 SL = 2 * math.atan(1 / 6)
-def slope_plate(sheet, name, base, zhi, d, color, pair=False):
+def slope_plate(sheet, name, base, zhi, d, color, pair=False, lo_ply=1):
     """기운 판. 판의 구멍은 앞뒤 60, 꺾쇠의 구멍은 14와 4라서 18.9°가 저절로 정해진다. base = 받침 면, zhi = 높은 쪽 축의 z, d = 낮아지는 쪽(−1 앞, +1 뒤)"""
     t = (0.0, -math.sin(SL), d * math.cos(SL)); n = (0.0, math.cos(SL), d * math.sin(SL))
     f = base + 2.4; hi, lo = (0.0, f + 14, zhi), (0.0, f + 4, zhi + 60 * d)
@@ -488,8 +488,8 @@ def slope_plate(sheet, name, base, zhi, d, color, pair=False):
     leg('낮은 쪽 받침', (-1.0, f, lo[2]), LT, UP, (0, 14, 0)); fasten_nut(sheet, (-1.0, lo[1], lo[2]), LT, f'{name} 낮은 쪽 사이')
     fasten_bolt(sheet, (2.0, lo[1], lo[2]), RT, 4.4, f'{name} 낮은 쪽 축 체결', bolt_id=M10)
     for x, z in ((-5, zhi), (5, zhi), (-15, lo[2])):      # 받침 꺾쇠의 발: 밑에 너트를 끼워 높이를 맞춤
-        fasten_nut(sheet, (x, f, z), UP, f'{name} 발 띄움'); fasten_bolt(sheet, (x, f + 1, z), UP, 3.4 + T, f'{name} 발 체결', bolt_id=M10)
-slope_plate(S7, '코 덮개', NB + T, -175, -1, WHITE)
+        fasten_nut(sheet, (x, f, z), UP, f'{name} 발 띄움'); fasten_bolt(sheet, (x, f + 1, z), UP, 3.4 + T * (1 if z == zhi else lo_ply), f'{name} 발 체결', bolt_id=M10)
+slope_plate(S7, '코 덮개', NB + T, -175, -1, WHITE, lo_ply=2)      # 낮은 쪽 발은 멈춤턱 받침까지 함께 조임
 panel(S7, 'frame-mid-pcb', '코끝 받침 (중 PCB 2×8)', (0, NT + 15, -270), RT, UP, exp=(0, 24, 0))
 for x in (-35, 35): fasten_bolt(S7, (x, NT + 15 + T, -265), UP, T, '코끝 받침 체결', nut=False)
 NE = NT + 15 + T + 2.4
@@ -679,10 +679,14 @@ l21_(S11, '뒤 등 꺾쇠', (0, CT, 209), UP, FR, exp=(0, 6, 20)); fasten_bolt(S
 add(S11, 'led-board-red-s', '뒤 등 (LED 보드 빨강)', (0, CT + 14 - 11.8, 215), (22, 32, 12), RED, note='멈출 때 켜짐', origin=(0, CT + 14 - 11.8, 209), xdir=LT, up=BK, exp=(0, 0, 40), use='기능: 속도를 줄이거나 멈출 때 켜짐', h='가운데 구멍에 볼트 3×10 + 너트')
 fasten_bolt(S11, (0, CT + 14, 212), BK, 4, '뒤 등 체결', bolt_id=M10)
 # ═══ 크랭크의 멈춤턱 (규칙 2.8.3 · 12.6): 핀이 지나지 않는 쪽에 세워 죽은점을 조금 지나 섬
-panel(S7, 'frame-s5-pcb', '앞 날개 멈춤턱 받침 (소7 48mm PCB)', (-15, NB - T, -185), BK, UP, exp=(0, 24, 0), note='코 덮개 받침 밑에서 앞으로 뻗음')
-for z in (-175, -165): fasten_bolt(S7, (-15, NB + T, z), UP, 2 * T, '앞 날개 멈춤턱 받침 체결')
-for z, n, nm in ((-185, 5, '누울 때'), (-205, 10, '설 때')): add_spacer(S7, (-15, NB - T, z), DN, n, f'앞 날개 멈춤턱 {nm}', nut_face=(-15, NB, z), exp=(0, 18, 0), note='밀대 끝이 닿아 멈춤')
-for z, b, n, nm in ((45, CT, 10, '열릴 때'), (55, NT, 7, '닫힐 때')): add_spacer(S8, (-15, b, z), UP, n, f'옆 날개 멈춤턱 {nm}', nut_face=(-15, BOT, z), exp=(-10, 7, 0), note='오른쪽 밀대의 남는 끝이 닿아 멈춤')
+# 밀대가 지나는 면(x -11.4)에 오도록 중 PCB의 가운데 구멍 줄(x -10)을 씀
+panel(S7, 'frame-mid-pcb', '앞 날개 멈춤턱 받침 (중 PCB 2×8)', (-15, NB - T, -220), BK, UP, exp=(0, 24, 0), note='앞쪽 코 덮개 받침 밑에서 뒤로 뻗음. 가운데 구멍 줄이 밀대 바로 위')
+fasten_bolt(S7, (-15, NB + T, -225), UP, 2 * T, '앞 날개 멈춤턱 받침 체결')
+for z, n, nm in ((-195, 7, '누울 때'), (-205, 10, '설 때')): add_spacer(S7, (-10, NB - T, z), DN, n, f'앞 날개 멈춤턱 {nm}', nut_face=(-10, NB, z), exp=(0, 18, 0), note='밀대 끝이 닿아 멈춤')
+# 옆: 서포트 하나가 열릴 때는 오른쪽 밀대의 남는 끝을, 닫힐 때는 왼쪽 밀대(아래층)를 받음
+panel(S8, 'frame-s7-pcb', '옆 날개 멈춤턱 받침 (소7 68mm PCB)', (-15, CT, 15), BK, UP, exp=(-10, 5, 0), note='5칸 구멍으로 멈춤턱의 자리를 맞춤')
+fasten_bolt(S8, (-15, NT, 25), UP, 2 * T, '옆 날개 멈춤턱 받침 체결')      # 둘째 체결은 멈춤턱의 나사. 앞쪽 밑은 건전지
+add_spacer(S8, (-15, NT, 40), UP, 7, '옆 날개 멈춤턱', nut_face=(-15, BOT, 40), exp=(-10, 7, 0), note='두 밀대가 양 끝에서 닿아 멈춤')
 # ── 조립 차례: 도면마다 낮은 것을 먼저, 볼트와 너트는 저마다 조이는 부품 바로 뒤에
 def _with_fasteners(parts):
     """볼트와 너트를, 닿아 있는 부품 가운데 가장 나중에 놓이는 것 바로 뒤로 옮긴다. 너트는 제 볼트보다 앞서지 않는다"""
@@ -763,13 +767,13 @@ CHANGES = [
     ('뒤 날개가 서는 각', '0 ~ 75°', '0 ~ 45°. 더 세우면 갈비의 볼트가 기둥에 닿음'),
     ('뒤 날개 서보', '막대가 꼬리와 나란함', '밀대(구멍 사이 50)를 비스듬히. 서보를 엔진 덮개 뒤로 낮춤'),
     ('뒤 날개 끝판', '배틀무기 S', '배틀무기 I와 J. S는 구멍이 기둥과 맞지 않음'),
-    ('피스톤', 'V자, 막대 40', f'둘 다 곧게 섬. 막대 60, 나란한 두 팔이 잡음. 위아래 {RNG["p"][0]:.0f}씩. 왼쪽 옆구리 뒤라 밖에서 보임'),
+    ('피스톤', 'V자, 막대 40', f'둘 다 곧게 섬. 막대 60, 나란한 두 팔이 잡음. 위아래로 앞 20.0, 뒤 21.8. 왼쪽 옆구리 뒤라 밖에서 보임'),
     ('엔진 덮개', '배틀무기 S 한 장과 지느러미 V', '배틀무기 I와 J를 나란히. S는 넓어 피스톤과 닿고, V는 구멍 둘이 받침과 맞지 않아 뺌'),
     ('건전지', '둘 다 차대 밑', '하나는 차대 밑 가운데, 하나는 엔진 덮개 밑. 차대 밑은 CPU 자리'),
     ('CPU', '하프 PCB 위', '차대 밑 뒤쪽. 옆에서 스위치에 손이 닿음'),
     ('옆구리 지붕', '메인 플라스틱', '5×13 PCB 두 장. 레일의 구멍과 바로 맞음'),
     ('머리 보호 틀', '막대 둘', '가운데 앞기둥 하나에서 좌우로 갈라짐. 구멍 사이 60'),
-    ('멈춤턱', '크랭크의 0°와 180°', '앞 날개는 밀대 끝이 서포트 5와 10에, 옆 날개는 밀대의 남는 끝이 서포트 10과 7에 닿음. 죽은점을 조금 지나 섬'),
+    ('멈춤턱', '크랭크의 0°와 180°', '앞 날개는 밀대 끝이 서포트 7과 10에, 옆 날개는 두 밀대가 서포트 7 하나에 닿음. 앞은 죽은점을 10°, 옆은 열 때 8°, 닫을 때 12 ~ 19°(서포트의 모서리가 보는 쪽에 따라) 지나 섬. 그때 왼쪽 판은 1 ~ 3° 열린 채임'),
 ]
 
 spacers = Counter(int(p['length']) for p in P if p['id'] == 'support-spacer')
