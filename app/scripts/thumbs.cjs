@@ -10,6 +10,7 @@ const only = process.argv.slice(2);
 // press = 누를 버튼 (없으면 기능 조작의 첫 자세 그대로), barMax = 끝까지 올릴 조절바 (keys를 주면 그 칸 수만큼만), wait = 움직임이 끝날 때까지(ms)
 // near = 전체를 넣지 않고 기능 조작의 구도 그대로 찍을 때 카메라 거리의 배수 (계단처럼 로봇보다 큰 것이 딸린 로봇)
 const POSE = {
+  'formula-car': { press: ['앞 날개', '옆 날개', '뒤 날개'], wait: 3500 },
   'engine-v2': { wait: 2500 },
   'easy-formula-car': { wait: 2500 },
   'toy-chainsaw': { wait: 2500 },
@@ -58,7 +59,7 @@ const server = http.createServer((q, s) => {
     // 조립 단계가 있으면 완성 상태(마지막 단계), 없으면 기능 조작 화면 그대로
     const pose = POSE[id];
     if (pose) {
-      if (pose.press) await p.getByText(pose.press, { exact: true }).click();
+      for (const t of [pose.press || []].flat()) await p.getByRole('button', { name: t, exact: true }).click();      // 여러 개면 차례로 누름
       if (pose.barMax) {
         // 조절바는 화살표 키로 한 칸씩 움직인다 (끝에서는 더 올라가지 않음)
         await p.evaluate(({ id, keys }) => {
