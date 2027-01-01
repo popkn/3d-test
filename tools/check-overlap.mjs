@@ -267,8 +267,8 @@ const ROBOTS = {
   },
   'robot-glove': {
     mod: '/src/robot-glove/assemble.js', data: '/src/robot-glove/assembly.js', fn: 'buildRobotGlove',
-    // 움직임: 네 손가락 38단계, 검지와 나머지를 따로, 물건에 닿아 손가락만 멈춘 때, 엄지 반 바퀴 × 검지(엄지와 만나는 데까지)
-    poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let i=0;i<=38;i++) add(`모두 ${i}/38`,()=>e.setAll({index:i/38,others:i/38})); for(let i=0;i<=6;i++) for(let j=0;j<=6;j++) add(`검지 ${i}/6 나머지 ${j}/6`,()=>e.setAll({index:i/6,others:j/6})); for(const s of [5,15,25,35]) for(let i=0;i<=9;i++) add(`${s}도에서 멈춤, 봉 ${i}/9`,()=>e.setAll({index:i/9,others:i/9,stop:[s,s,s,s]})); for(let i=0;i<=20;i++) for(const k of [0,.5,1]) add(`엄지 ${i}/20 검지 ${k}`,()=>e.setAll({thumb:i/20,index:k*Math.min(1,e.PINCH_AT),others:k})); return P;',
+    // 움직임: 네 손가락 35단계(엄지는 검지를 따라감), 검지와 나머지를 따로, 물건에 닿아 손가락만 멈춘 때. 검지는 엄지와 만나는 데까지
+    poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); const M=Math.min(1,e.PINCH_AT); for(let i=0;i<=35;i++) add(`모두 ${i}/35`,()=>e.setAll({index:M*i/35,others:i/35})); for(let i=0;i<=6;i++) for(let j=0;j<=6;j++) add(`검지 ${i}/6 나머지 ${j}/6`,()=>e.setAll({index:M*i/6,others:j/6})); for(const s of [5,15,25,32]) for(let i=0;i<=9;i++) add(`${s}도에서 멈춤, 봉 ${i}/9`,()=>e.setAll({index:M*i/9,others:i/9,stop:[s,s,s,s]})); return P;',
   },
   'wheel-plane-robot': {
     mod: '/src/wheel-plane-robot/assemble.js', data: '/src/wheel-plane-robot/assembly.js', fn: 'buildWheelPlaneRobot',

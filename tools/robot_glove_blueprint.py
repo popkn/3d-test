@@ -18,11 +18,7 @@ BOLT_COL, NUT_COL, CAP_COL = '#e6b800', '#7e8694', '#8e9196'
 
 NAMES = {
     'battery-case-4aa': 'AA 배터리케이스 1×4',
-    'bt-module': '무선 통신보드 (블루투스 모듈)',
     'cpu-board-8m': 'CPU Board 8M [12V/S]',
-    'dc-motor-130-rs': 'DC Motor 130rpm [RS]',
-    'frame-half-pcb': '프레임 반판 [PCB] 6×8',
-    'frame-m-pcb': '프레임 ㅁ자 [PCB]',
     'frame-m6-pcb': '프레임 중6 [PCB]',
     'frame-main-pcb': '프레임 Main PCB 8×12',
     'frame-mid-pcb': '프레임 중 [PCB] 2×8',
@@ -34,13 +30,11 @@ NAMES = {
     'frame-s7-pcb': '프레임 소7 68mm [PCB]',
     'frame-s8-pcb': '프레임 소7 78mm [PCB]',
     'l-frame-2x1': '프레임 2x1 [L자]',
-    'l-frame-2x2': '프레임 2×2 [L자]',
-    'l-frame-6x6': '프레임 6x6 [L자]',
+    'l-frame-2x6': '프레임 2×6 [L자]',
     's-hook-35': '후크 S35 [노랑]',
     'sensor-touch': '접촉 센서 보드',
     'servo-digital': 'Servo Motor [Digital]',
     'support-spacer': '서포트',
-    'wheel-guide-30-nylon': '휠가이드 [Ø30/나일론]',
     'wheel-guide-30-servo': '휠가이드 [Ø30/Servo]',
     'bolt-m26x10': '볼트 2.6×10 와셔붙이',
     'bolt-m3x10': '볼트 M3×10',
@@ -212,20 +206,6 @@ def slope_corner(sheet, edge_pt, h, top_stack, label, first=4.0):
     for s in (first, first + 10.0):
         fasten_bolt(sheet, (edge_pt[0] - h[0] * s, edge_pt[1] + top_stack, edge_pt[2] - h[2] * s), (0, 1, 0), top_stack, f'{label} 꺾쇠 체결', nut=False)
 
-def corner(sheet, name, fold, base_dir, up, base, wall, exp=None, group=None, keep_base=False):
-    """L자 2×2 + 볼트. base · wall = [(꺾인 모서리에서 구멍까지, 볼트 머리가 앉는 쪽 판 두께, 너트), ...]. 볼트 머리는 판 바깥쪽, 너트는 L자 안쪽.
-    모서리에서 가까운 구멍 두 개를 함께 쓰면 너트끼리 부딪히므로 한쪽만 조인다 (보통 벽 쪽, keep_base면 바닥 쪽)"""
-    if any(q[0] < 5 for q in base) and any(q[0] < 5 for q in wall):
-        if keep_base: wall = [q for q in wall if q[0] > 5]
-        else: base = [q for q in base if q[0] > 5]
-    bd, u = _vnorm(base_dir), _vnorm(up)
-    bracket(sheet, 'l-frame-2x2', f'{name} (L자 2×2)', fold, bd, u, exp=exp, group=group)
-    for s, t, nut in base:
-        fasten_bolt(sheet, tuple(fold[i] + bd[i] * s - u[i] * t for i in range(3)), tuple(-v for v in u), t + 1.0, f'{name} 바닥 체결', nut=nut, group=group)
-    for s, t, nut in wall:
-        fasten_bolt(sheet, tuple(fold[i] + u[i] * s - bd[i] * t for i in range(3)), tuple(-v for v in bd), t + 1.0, f'{name} 벽 체결', nut=nut, group=group)
-N, F = (4.0, 1.6, True), (14.0, 1.6, True)      # 모서리에서 가까운 구멍 · 먼 구멍
-
 def hook(sheet, name, pt, up, group=None):
     """후크 S35: 머리 밑면 = pt, 머리 = up 쪽. 맞닿은 판 2장을 꿰어 도는 관절 (규칙 5.2)"""
     u = _vnorm(up)
@@ -237,21 +217,6 @@ def hook(sheet, name, pt, up, group=None):
 
 def pl(o, *vs): return tuple(o[i] + sum(v[i] * k for v, k in vs) for i in range(3))
 M10 = 'bolt-m3x10'
-def disc(sheet, pid, name, o, up, x, color, exp, note='', group=None):
-    """휠가이드: o = 뒤 판에 닿는 자리, up = 앞. 노랑 40은 허브가 뒤로 5.6 나옴"""
-    ax = _axis_of(up); y = '40' in pid; d = 40.6 if y else 30; z = [d, d, d]; z[ax] = 8
-    e = add(sheet, pid, name, pl(o, (up, -1.3 if y else 4)), tuple(z), color, 'disc', note or name, axis=ax, origin=pl(o, (up, .3)), xdir=x, up=up, exp=exp, h='볼트로 고정')
-    if group: e['group'] = group
-def l21(sheet, name, fold, base_dir, up, tb, tw, exp=None, group=None, far=False):
-    """L자 2×1 + 볼트. 긴 다리 = 바닥(base_dir), 짧은 다리 = 벽(up). tb · tw = 바닥 · 벽 쪽 판 두께"""
-    bd, u = _vnorm(base_dir), _vnorm(up)
-    bracket(sheet, 'l-frame-2x1', f'{name} (L자 2×1)', fold, bd, u, exp=exp, group=group)
-    fasten_bolt(sheet, pl(fold, (bd, 14 if far else 4), (u, -tb)), neg(u), tb + 1, f'{name} 바닥 체결', group=group); fasten_bolt(sheet, pl(fold, (u, 4), (bd, -tw)), neg(bd), tw + 1, f'{name} 벽 체결', group=group)
-
-
-def disc30(sheet, name, o, out, xdir, group, exp):
-    """휠가이드 Ø30: o = 판의 바깥 면 가운데, out = 판이 보는 쪽 (허브는 반대쪽)"""
-    return add(sheet, 'wheel-guide-30-nylon', f'{name} (휠가이드 Ø30)', pl(o, (out, -4)), _aabb((1, 0, 0) if abs(out[0]) < .5 else (0, 0, 1), out, (30, 8, 30)), BLACK, 'disc', '모터 축에 끼움', axis=_axis_of(out), origin=pl(o, (out, -.3)), xdir=xdir, up=neg(out), exp=exp, group=group, h='모터 축에 끼우고 가운데 볼트 2.6×10')
 
 # ── 기준 치수. 자리는 V(u, v, z): u 앞, v 아래, z 옆(+ = 엄지 쪽). 원점 = 손가락 뿌리 축. 세계 좌표는 [−z, LIFT − v, −u]. 조립 자세 = 손가락을 모두 편 때
 import subprocess
@@ -283,46 +248,38 @@ def chain(sheet, pt, d, lens, name, nut=None, end=None, exp=None, group=None):
     if end is not None: fasten_bolt(sheet, pl(pt, (d, s + end)), d, end, f'{name} 체결', nut=False, group=group)
 def disc_servo(sheet, name, g, z, d, exp):
     add(sheet, 'wheel-guide-30-servo', f'{name} (휠가이드 서보)', pl(g.at(0, 0, z), (d, -4)), (8, 30, 30), WHITE, 'disc', '서보 출력축에 끼움', axis=0, origin=g.at(0, 0, z), xdir=g.u, up=neg(d), exp=exp, h='서보 출력축에 끼움', group=g.n)
-S1, S2, S3, S4, S5, S6, S7, S8 = ('01', '02', '03', '04', '05', '06', '07', '08')
-ROOF, RB, FT, FB = 14.0, 15.6, 87.2, 88.8                # 지붕의 윗면 · 밑면, 바닥의 윗면 · 밑면 (v)
+S1, S2, S3, S4, S5, S6 = ('01', '02', '03', '04', '05', '06')
+ROOF, RB = 14.0, 15.6                                    # 손등 판의 윗면 · 밑면 (v)
 FN = ('새끼', '약지', '중지', '검지')
-def dc130(sheet, name, ear, out, side, role, exp, group=None):
-    """DC 130: ear = 축의 줄이 귀 앞면과 만나는 점, out = 축이 나오는 쪽, side = 몸통이 치우친 쪽 (귀는 축에서 그쪽으로 35, 반대쪽으로 15)"""
-    d = add(sheet, 'dc-motor-130-rs', f'{name} (DC 130rpm)', pl(ear, (side, 10), (out, -7.5)), _aabb(side, out, (40, 33, 20)), BLACK, 'servo', '축이 원판을 돌림', origin=pl(ear, (side, 10), (out, -24)), shaft=pl(ear, (out, 16)), up=out, xdir=side, exp=exp, h='귀 구멍 4곳에 볼트 + 너트')
-    d['role'] = role
-    return d
 def servo(sheet, name, c, d, along, exp):
     """서보: c = 축의 줄이 귀 뒷면과 만나는 점, d = 축이 보는 쪽, along = 몸통에서 축 쪽"""
     return add(sheet, 'servo-digital', name, pl(c, (along, -10), (d, -5.1)), _aabb(along, d, (40, 33, 20)), BLACK, 'servo', '축으로 판을 돌림', origin=pl(c, (along, -10), (d, -21.6)), shaft=pl(c, (d, 18.6)), up=d, xdir=neg(along), exp=exp, h='귀 구멍 4곳에 볼트 + 너트')
 # ═══════════════════════════════════════════════════════════════════════
-# ── 01 손이 들어가는 상자: 지붕 둘, 바닥 하나, 앞벽. 볼트 머리는 모두 손 쪽
+# ── 01 손등과 팔을 덮는 판, 내 손과 팔을 양옆에서 감싸는 갈비. 살에 닿는 쪽은 둥근 볼트 머리, 너트는 바깥
 # ═══════════════════════════════════════════════════════════════════════
-panel(S1, 'frame-main-pcb', '바닥판 (메인 PCB 8×12)', V(-55, FB, 0), LT, UP, exp=(0, -30, 0), note='손 밑. 엄지가 이 밑에 매달림')
-for z in (-55, 55):
-    for u in (-90, -20):
-        add_spacer(S1, V(u, FT, z), UP, 30, '아래 기둥', nut_face=V(u, FB, z), exp=(0, 14, 0))
-    panel(S1, 'frame-s8-pcb', f'옆 선반 {"엄지 쪽" if z > 0 else "새끼 쪽"} (소7 78mm PCB)', V(-55, 57.2, z), FW, UP, exp=(0, 16, 0), note='손잡이가 얹히는 자리')
-    for u in (-90, -20): add_spacer(S1, V(u, 55.6, z), UP, 40, '위 기둥', exp=(0, 20, 0), note='수나사가 옆 선반을 지나 아래 기둥에')
-panel(S1, 'frame-main-pcb', '앞 지붕 (메인 PCB 8×12)', V(-55, RB, 0), LT, UP, exp=(0, 30, 0), note='손등 위. 손가락과 서보가 섬')
-panel(S1, 'frame-main-pcb', '뒤 지붕 (메인 PCB 8×12)', V(-135, RB, 0), LT, UP, exp=(0, 30, 30), note='팔 위. 배터리와 CPU')
-for z in (-50, 50):
-    sg = 1 if z > 0 else -1
-    panel(S1, 'frame-option-pcb', f'지붕 이음판 {"엄지 쪽" if z > 0 else "새끼 쪽"} (옵션 PCB 2×4)', V(-95, ROOF, z), FW, UP, exp=(0, 36, 0), note='두 지붕을 이음')
-    for u, k in ((-80, 45), (-100, 55), (-110, 45)): fasten_bolt(S1, V(u, RB, k * sg), DN, 2 * T, '지붕 이음 체결')
-    fasten_bolt(S1, V(-90, ROOF - T, 55 * sg), UP, 2 * T, '위 기둥 체결', nut=False)
-fasten_bolt(S1, V(-20, ROOF, -55), UP, T, '위 기둥 체결', nut=False)
-fasten_bolt(S1, V(-20, ROOF - 1, 55), UP, T + 1, '위 기둥 체결 (검지 꺾쇠까지)', nut=False)
-WV, WU = 54.8, -16                                       # 앞벽의 가운데 높이, 안쪽 면
-for i in (0, 1): panel(S1, 'frame-s8-pcb', f'앞벽 꺾쇠 받침 {i + 1} (소7 78mm PCB)', V(-20, FT - T * i, 0), LT, UP, exp=(0, 8 + 4 * i, 0), note='꺾쇠를 앞벽의 구멍 높이에 맞춤')
-def inner(sheet, name, u, v, z, bd, up, stack, far=14, exp=None):
-    """안쪽 구석의 L자: 볼트 머리가 모두 손 쪽. stack = 바닥 다리의 볼트가 꿰는 두께(L자 포함)"""
-    f = V(u, v, z); bracket(sheet, 'l-frame-2x2', f'{name} (L자 2×2)', f, bd, up, exp=exp)
-    fasten_bolt(sheet, pl(f, (bd, 4), (up, 1)), up, stack, f'{name} 바닥 체결'); fasten_bolt(sheet, pl(f, (up, far), (bd, 1)), bd, 1 + T, f'{name} 벽 체결')
-for z in (-45, -15, 15, 45): inner(S1, '앞벽 위 꺾쇠', WU, RB, z, BK, DN, 1 + T + (0 if z == -45 else 1), exp=(0, -8, 8))
-for z in (-25, -5, 5, 25): inner(S1, '앞벽 아래 꺾쇠', WU, FT - 2 * T, z, BK, UP, 1 + 3 * T, exp=(0, 8, 8))
-for z in (-30, 30): panel(S1, 'frame-half-pcb', f'앞벽 {"엄지 쪽" if z > 0 else "새끼 쪽"} (반판 PCB 6×8)', V(WU, WV, z), LT, FW, exp=(0, 0, -30), note='내 손가락이 로봇 손가락 쪽으로 나가지 못하게 막음')
-PEG = (-25, -5, 15, 45)
-for z, n in zip(PEG, FN): fasten_bolt(S1, V(WU, WV - 5, z), BK, T, f'고무줄 걸이 {n}', bolt_id=M10)
+panel(S1, 'frame-main-pcb', '손등 판 (메인 PCB 8×12)', V(-65, RB, 0), LT, UP, exp=(0, -10, 0), note='손등 위. 손가락과 서보가 섬')
+panel(S1, 'frame-main-pcb', '팔 판 (메인 PCB 8×12)', V(-165, RB, 0), FW, UP, exp=(0, -10, 20), note='팔목 위. 배터리와 CPU가 얹힘')
+RIB = 'l-frame-2x6'
+def rib(u, k, f, name, over):
+    """갈비: 판 밑에서 아래로 내려옴. over = 바닥 볼트 둘(꺾임에서 4, 14)이 더 묶는 두께"""
+    d = LT if k > 0 else RT
+    bracket(S1, RIB, f'{name} (L자 2×6)', V(u, RB, f * k), neg(d), DN, exp=(-8 * k, -14, 0))
+    for s, o in zip((4, 14), over): fasten_bolt(S1, V(u, RB + T, (f - s) * k), DN, 2 * T + o, f'{name} 바닥 체결', bolt_id=M10 if o else None)
+for k, nm in ((1, '엄지 쪽'), (-1, '새끼 쪽')):
+    panel(S1, 'frame-option-pcb', f'팔목 이음판 {nm} (옵션 PCB 2×4)', V(-105, ROOF, 40 * k), FW, UP, exp=(0, 14, 0), note='손등 판과 팔 판을 이음')
+    fasten_bolt(S1, V(-100, RB, 45 * k), DN, 2 * T, f'팔목 이음판 {nm} 앞 체결')
+    for u in (-110, -120): fasten_bolt(S1, V(u, RB, 35 * k), DN, 2 * T, f'팔목 이음판 {nm} 뒤 체결')
+    rib(-90, k, 49, f'손목 갈비 {nm}', (T, T))
+    for u in (-130, -210): rib(u, k, 39, f'팔 갈비 {"앞" if u > -200 else "뒤"} {nm}', (0, 0))
+    for v in (29.6, 59.6):
+        panel(S1, 'frame-s12-pcb', f'팔 옆 띠 {nm} {"위" if v < 40 else "아래"} (소12 PCB)', V(-165, v, 39 * k), FW, LT if k > 0 else RT, exp=(-20 * k, 0, 0), note='앞뒤 갈비를 묶음')
+        for u in (-130, -210): fasten_bolt(S1, V(u, v, 37.4 * k), RT if k > 0 else LT, 2 * T, f'팔 옆 띠 {nm} 체결')
+rib(-50, -1, 49, '손 갈비 새끼 쪽', (0, 0))
+# 감싸는 고무줄이 걸리는 봉
+for u, k, f in ((-90, 1, 49), (-90, -1, 49), (-50, -1, 49), (-130, 1, 39), (-130, -1, 39), (-210, 1, 39), (-210, -1, 39)):
+    d = LT if k > 0 else RT; PEG_V = {-210: 69.6, -130: 49.6}.get(u, 39.6)      # 팔의 굵은 곳에서는 옆이 꽉 차므로 아래 끝에
+    add_spacer(S1, V(u, PEG_V, f * k), d, 7, '고무줄 걸이', nut_face=V(u, PEG_V, (f - T) * k), exp=(-16 * k, 0, 0))
+    fasten_bolt(S1, V(u, PEG_V, (f + 7) * k), d, 0, '고무줄 걸이 마개', nut=False)
 # ═══════════════════════════════════════════════════════════════════════
 # ── 02 로봇 손가락 넷 (모두 같다). 층은 고정 판 밑면 z0에서 잰 값
 # ═══════════════════════════════════════════════════════════════════════
@@ -338,17 +295,17 @@ def gaps(sheet, g, p, z, name, **kw):
     for i in (0, 1): lay(sheet, 'frame-s3-pcb', f'{name} {i + 1} (소3 PCB)', g, p, 0, z + T * i, **kw)
 NUTS = (2, 1, 0, 1)
 F0 = Fixed([0, 0])
+FU = ((-60, -70), (-50, -70), (-60, -70), (-50, -70))     # 손등 꺾쇠의 자리. 서보 기둥과 받침 판의 꺾쇠를 비킴
 def finger(i):
     z0, n, S = FZ[i], FN[i], S2; A, B, C, R1, R2 = (G(f'f{i}{k}') for k in 'abcrs'); x = (-18 if z0 > 0 else 18)
     # 손등에 붙는 쪽
     zf = z0 + T + 2.4 * NUTS[i]
-    for u in (-60, -20):
-        shared = u == -20 and i != 1                     # 앞벽 꺾쇠의 볼트가 이 꺾쇠까지 함께 묶음
-        bracket(S, 'l-frame-2x2', f'{n} 꺾쇠 (L자 2×2)', V(u, ROOF, zf), LT, UP, exp=(0, 10, 0))
-        if not shared: fasten_bolt(S, V(u, RB, zf + 4), DN, T + 1, f'{n} 꺾쇠 바닥 체결')
+    for u in FU[i]:
+        bracket(S, 'l-frame-2x1', f'{n} 꺾쇠 (L자 2×1)', V(u, ROOF, zf), UP, LT, exp=(0, 10, 0))
+        fasten_bolt(S, V(u, RB, zf + 4), DN, T + 1, f'{n} 꺾쇠 바닥 체결')
         nuts(S, V(u, 0, z0 + T), LT, NUTS[i], f'{n} 고정 판 띄움')
         fasten_bolt(S, V(u, 0, z0), RT, T + 2.4 * NUTS[i] + 1, f'{n} 고정 판 체결')
-    lay(S, 'frame-mid-pcb', f'{n} 고정 판 (중 PCB 2×8)', F0, -35, 0, z0, exp=(0, 30, 0), note='손등에 섬. 앞 끝이 뿌리 축')
+    lay(S, 'frame-s8-pcb', f'{n} 고정 판 (소7 78mm PCB)', F0, -35, 0, z0, exp=(0, 30, 0), note='손등에 섬. 앞 끝이 뿌리 축')
     # 마디 셋을 후크로 먼저 잇고(후크 머리가 덧판 밑에 들어감), 그다음 덧판, 마지막에 막대
     lay(S, 'frame-m6-pcb', f'{n} 첫 마디 (중6 PCB)', A, 25, 0, z0 + T, color=BLUE, exp=(0, 10, -30))
     hook(S, f'{n} 뿌리 관절', A.at(0, 0, z0), RT, A.n)
@@ -356,12 +313,17 @@ def finger(i):
     hook(S, f'{n} 둘째 관절', B.at(0, 0, z0), RT, B.n)
     lay(S, 'frame-s4-pcb', f'{n} 끝마디 (소4 PCB)', C, 15, 0, z0 + T, color=BLUE, exp=(0, 0, -90))
     hook(S, f'{n} 셋째 관절', C.at(0, 0, z0), RT, C.n)
-    gaps(S, F0, -40, z0 - 2 * T, f'{n} 고정 틈판', exp=(0, 44, 0))
+    gaps(S, F0, -30, z0 - 2 * T, f'{n} 고정 틈판', exp=(0, 44, 0))
     lay(S, 'frame-m6-pcb', f'{n} 고정 덧판 (중6 PCB)', F0, -15, -5, z0 - 3 * T, exp=(0, 56, 0), note='막대 1이 걸림')
     pair(S, F0, (-30, -40), z0 + T, f'{n} 고정 덧판 체결', LT)
     gaps(S, A, 30, z0 + 2 * T, f'{n} 첫 틈판', exp=(0, 20, -30))
-    lay(S, 'frame-option-pcb', f'{n} 첫 덧판 (옵션 PCB 2×4)', A, 35, 5, z0 + 4 * T, color=BLUE, exp=(0, 30, -30), note='아랫변을 미는 봉이 받침. 막대 2가 걸림')
+    lay(S, 'frame-option-pcb', f'{n} 첫 덧판 (옵션 PCB 2×4)', A, 35, 5, z0 + 4 * T, color=BLUE, exp=(0, 30, -30), note='막대 2가 걸림')
     pair(S, A, (20, 30), z0 + T, f'{n} 첫 마디 체결', RT)
+    lay(S, 'frame-s5-pcb', f'{n} 뿔 (소7 48mm PCB)', A, 10, -15, z0 + 2 * T, along=A.v, color=GREEN, exp=(0, 20, -20), note='당기는 봉이 앞면을 뒤로 당겨 편다')
+    lay(S, 'frame-s4-pcb', f'{n} 뿔 덧판 (소4 PCB)', A, 10, -10, z0 + 3 * T, along=A.v, exp=(0, 26, -20))
+    lay(S, 'frame-option-pcb', f'{n} 꼬리 (옵션 PCB 2×4)', A, -5, 0, z0 + 4 * T, color=BLUE, exp=(0, 20, 10), note='접는 고무줄이 걸림')
+    for q in (-5, 5): fasten_bolt(S, A.at(10, q, z0 + T), RT, 4 * T, f'{n} 뿔과 꼬리 체결', group=A.n)
+    fasten_bolt(S, A.at(-10, 5, z0 + 4 * T), RT, T, f'{n} 고무줄 걸이', group=A.n)
     gaps(S, B, 20, z0 - 2 * T, f'{n} 둘째 틈판', exp=(0, 14, -60))
     lay(S, 'frame-option-pcb', f'{n} 둘째 덧판 (옵션 PCB 2×4)', B, 15, 5, z0 - 3 * T, color=BLUE, exp=(0, 26, -60), note='막대 1이 걸림')
     pair(S, B, (20, 30), z0 + T, f'{n} 둘째 마디 체결', LT)
@@ -376,138 +338,109 @@ def finger(i):
     hook(S, f'{n} 막대 2 앞', R2.at(35, 0, z0 + 6 * T), LT, R2.n)
 for i in range(4): finger(i)
 # ═══════════════════════════════════════════════════════════════════════
-# ── 03 미는 팔과 서보: 봉이 손가락을 밑에서 받친다. 서보가 봉을 내리면 고무줄이 접는다
+# ── 03 당기는 팔과 서보: 서보가 봉을 뒤로 당겨 손가락을 편다. 봉을 놓아 주면 고무줄이 접는다
 # ═══════════════════════════════════════════════════════════════════════
-def carrier(name, z, fold, bd, us):
-    """미는 팔이 도는 고정 판: 판 안쪽 면 z, 꺾쇠의 접힌 자리 fold"""
-    d = neg(bd); lo = min(z, z + (T if d == LT else -T))
-    for u in us:
-        corner(S3, f'{name} 꺾쇠', V(u, ROOF, fold), bd, UP, [(4, T, True)], [(14, T + 4.8, True)], exp=(0, 10, 0)); nuts(S3, V(u, 0, fold), d, 2, f'{name} 띄움')
-    lay(S3, 'frame-mid-pcb', f'{name} (중 PCB 2×8)', F0, -35, 0, lo, exp=(0, 34, 0), note='앞 끝이 손가락 뿌리 축')
-def push_arm(tag, name, z, out):
-    """미는 팔: 안쪽 면 z, 받침 판이 있는 쪽 out"""
-    g = G(f'arm{tag}'); lay(S3, 'frame-m-pcb', f'{name} (중판 PCB 4×8)', g, -5, -15, z if out == LT else z - T, color=GREEN, exp=(0, 30, -20), note='뿌리 축에서 돌며 봉을 내리고 올림')
-    hook(S3, f'{name} 축', g.at(0, 0, z), neg(out), g.n); return g
+CZ, AZ, MZ = 58.4, 56.8, 23.2                            # 바깥 받침 판 · 팔의 안쪽 면 |z|, 가운데 팔의 안쪽 면 z
+def arm_plate(tag, name, pid, pname, p0, z, out):
+    """당기는 팔: 밑면 z, out = 받침 판이 있는 쪽. p0 = 뿌리 축에서 판 가운데까지"""
+    g = G(f'arm{tag}'); lay(S3, pid, f'{name} ({pname})', g, p0, 0, z, color=GREEN, exp=(0, 30, -20), note='뿌리 축에서 돌며 봉을 당김')
+    hook(S3, f'{name} 축', g.at(0, 0, z if out == LT else z + T), neg(out), g.n); return g
 def servo_set(tag, name, out, no):
-    """서보 하나: 지붕에 선 띠 둘이 귀를 잡고, 혼의 짧은 팔과 막대가 미는 팔을 돌림"""
+    """서보 하나: 손등에 선 띠 둘이 귀를 잡고, 짧은 팔과 막대가 당기는 팔을 돌림"""
     k = 1 if out == LT else -1; su, sv = K['ARM']['S']; H, R, A = G(f'horn{tag}'), G(f'rod{tag}'), G(f'arm{tag}'); L = lambda z: k * z if k > 0 else k * z - T
     for u in (-50, -100):
-        f = V(u, ROOF, 31 * k)
-        if u == -50: corner(S3, f'{name} 앞 꺾쇠', f, out, UP, [N], [F], exp=(0, 10, 0))
-        else:
-            bracket(S3, 'l-frame-2x1', f'{name} 뒤 꺾쇠 (L자 2×1)', f, UP, out, exp=(0, 10, 0))
-            fasten_bolt(S3, V(u, 0, (31 - T) * k), neg(out), T + 1, f'{name} 뒤 꺾쇠 벽 체결'); fasten_bolt(S3, V(u, RB, 35 * k), DN, T + 1, f'{name} 뒤 꺾쇠 바닥 체결')
-        panel(S3, 'frame-s5-pcb', f'{name} 기둥 {"앞" if u == -50 else "뒤"} (소7 48mm PCB)', V(u, -20, L(29.4)), UP, LT, exp=(0, 20, 0), note='서보의 귀가 붙음')
-    servo(S3, f'{name} (Servo Digital)', V(su, sv, 27 * k), out, FW, (0, 50, 0))
-    for u in (-50, -100):
-        for v in (-30, -40): fasten_bolt(S3, V(u, v, 27 * k), neg(out), 2.4 + T, f'{name} 귀 체결')
-    disc_servo(S3, f'{name} 허브', H, 50.4 * k, out, (-26 * k, 50, 0))
-    lay(S3, 'frame-s3-pcb', f'{name} 팔 띄움판 (소3 PCB)', H, 0, 0, L(50.4), exp=(-34 * k, 50, 0)); lay(S3, 'frame-s4-pcb', f'{name} 팔 (소4 PCB)', H, 5, 0, L(52), color=RED, exp=(-42 * k, 50, 0), note='길이 20')
-    for p in (-10, 10): fasten_bolt(S3, H.at(p, 0, 53.6 * k), out, 2 * T + 2.7, f'{name} 허브 체결', bolt_id=M10, group=H.n)
-    fasten_tapping(S3, H.at(0, 0, 53.6 * k), out, f'{name} 축 고정', group=H.n)
-    lay(S3, 'frame-s12-pcb', f'{name} 막대 (소12 PCB)', R, 40 + 5 * RODK, 0, L(53.8), color=YELLOW, exp=(-50 * k, 50, 0), note='길이 80. 서보 팔과 미는 팔을 이음')
-    hook(S3, f'{name} 팔 핀', H.at(20, 0, 55.4 * k), out, H.n); hook(S3, f'{name} 막대 앞 핀', A.at(*K['ARM']['pin'], 55.4 * k), out, A.n)
-RODK = 1                                                 # 막대의 남는 길이: 뒤 14, 앞 24
-B_ = K['ARM']['bar']
-carrier('새끼 쪽 받침 판', -53.8, -49, LT, (-30, -70)); carrier('가운데 받침 판', 23.8, 19, RT, (-30, -70)); carrier('엄지 쪽 받침 판', 53.8, 49, RT, (-30, -70))
-AL = push_arm('A', '새끼 쪽 미는 팔', -52.2, RT); AR = push_arm('A', '가운데 미는 팔', 22.2, LT); AI = push_arm('I', '검지 미는 팔', 52.2, LT)
-chain(S3, AL.at(B_, 0, -52.0), LT, (7, 30, 30, 7), '미는 봉', nut=1.8, end=1.8, exp=(0, -20, -20), group='armA')
-chain(S3, AI.at(B_, 0, 52.2), RT, (25,), '검지 미는 봉', nut=T, exp=(0, -20, -20), group='armI')
+        m = '앞' if u == -50 else '뒤'
+        bracket(S3, 'l-frame-2x1', f'{name} {m} 꺾쇠 (L자 2×1)', V(u, ROOF, 29 * k), UP, neg(out), exp=(0, 10, 0))
+        fasten_bolt(S3, V(u, RB, 25 * k), DN, T + 1, f'{name} {m} 꺾쇠 바닥 체결'); fasten_bolt(S3, V(u, 0, (29 + T) * k), out, T + 1, f'{name} {m} 꺾쇠 벽 체결')
+        panel(S3, 'frame-s5-pcb', f'{name} 기둥 {m} (소7 48mm PCB)', V(u, -20, L(29)), UP, LT, exp=(0, 20, 0), note='서보의 귀가 붙음')
+        for v in (-30, -40): fasten_bolt(S3, V(u, v, 29 * k), neg(out), 2.4 + T, f'{name} 귀 체결')
+    servo(S3, f'{name} (Servo Digital)', V(su, sv, (29 + T) * k), out, FW, (0, 50, 0))
+    disc_servo(S3, f'{name} 허브', H, (AZ - 2 * T) * k, out, (-26 * k, 50, 0))
+    for j in (0, 1): lay(S3, 'frame-s3-pcb', f'{name} 팔 띄움판 {j + 1} (소3 PCB)', H, 0, 0, L(AZ - 2 * T + j * T), exp=(-(30 + 4 * j) * k, 50, 0))
+    lay(S3, 'frame-s4-pcb', f'{name} 팔 (소4 PCB)', H, 5, 0, L(AZ), color=RED, exp=(-42 * k, 50, 0), note='길이 20')
+    for p in (-10, 10): fasten_bolt(S3, H.at(p, 0, CZ * k), out, 3 * T + 2.7, f'{name} 허브 체결', bolt_id=M10, group=H.n)
+    fasten_tapping(S3, H.at(0, 0, CZ * k), out, f'{name} 축 고정', group=H.n)
+    lay(S3, 'frame-s12-pcb', f'{name} 막대 (소12 PCB)', R, 50 + 5 * RODK, 0, L(CZ), color=YELLOW, exp=(-50 * k, 50, 0), note='길이 100. 서보 팔과 당기는 팔을 이음')
+    hook(S3, f'{name} 팔 핀', H.at(20, 0, (CZ + T) * k), out, H.n); hook(S3, f'{name} 막대 앞 핀', A.at(*K['ARM']['pin'], (CZ + T) * k), out, A.n)
+RODK = 1
+for nm, z, f, us, d in (('새끼 쪽', -CZ - T, -49, (-60, -40), LT), ('엄지 쪽', CZ, 49, (-60, -40), RT)):
+    lay(S3, 'frame-s8-pcb', f'{nm} 받침 판 (소7 78mm PCB)', F0, -35, 0, z, exp=(0, 34, 0), note='앞 끝이 손가락 뿌리 축')
+    k = 1 if f > 0 else -1
+    for u in us:
+        bracket(S3, 'l-frame-2x1', f'{nm} 받침 꺾쇠 (L자 2×1)', V(u, ROOF, f), UP, d, exp=(0, 10, 0))
+        sh = k > 0 and u == -40      # 단추 받침의 바닥과 볼트를 같이 씀
+        fasten_bolt(S3, V(u, RB + (T if sh else 0), f - 4 * k), DN, 3 * T if sh else T + 1, f'{nm} 받침 꺾쇠 바닥 체결', bolt_id=M10 if sh else None)
+        fasten_nut(S3, V(u, 0, 49 * k), d, f'{nm} 받침 띄움')
+        add_spacer(S3, V(u, 0, 51.4 * k), neg(d), 7, f'{nm} 받침 서포트', nut_face=V(u, 0, 48 * k), exp=(-6 * k, 20, 0))
+        if u != -40: fasten_bolt(S3, V(u, 0, (CZ + T) * k), neg(d), T, f'{nm} 받침 판 체결', nut=False)
+lay(S3, 'frame-s8-pcb', '가운데 받침 판 (소7 78mm PCB)', F0, -35, 0, MZ + T, exp=(0, 34, 0), note='앞 끝이 손가락 뿌리 축')
+for u in (-70, -60):
+    bracket(S3, 'l-frame-2x1', '가운데 받침 꺾쇠 (L자 2×1)', V(u, ROOF, 31.2), UP, LT, exp=(0, 10, 0))
+    fasten_bolt(S3, V(u, RB, 35), DN, T + 1, '가운데 받침 꺾쇠 바닥 체결')
+    nuts(S3, V(u, 0, MZ + 2 * T), LT, 2, '가운데 받침 판 띄움'); fasten_bolt(S3, V(u, 0, MZ + T), RT, T + 5.8, '가운데 받침 판 체결')
+AL = arm_plate('A', '새끼 쪽 당기는 팔', 'frame-mid-pcb', '중 PCB 2×8', 15, -CZ, RT)
+AR = arm_plate('A', '가운데 당기는 팔', 'frame-s7-pcb', '소7 68mm PCB', 20, MZ, LT)
+AI = arm_plate('I', '검지 당기는 팔', 'frame-mid-pcb', '중 PCB 2×8', 15, AZ, LT)
+chain(S3, AL.at(40, 0, -AZ), LT, (40, 40), '당기는 봉', nut=T, end=T, exp=(0, 20, -30), group='armA')
+chain(S3, AI.at(40, 0, AZ), RT, (25,), '검지 당기는 봉', nut=T, exp=(0, 20, -30), group='armI')
 servo_set('A', '세 손가락 서보 2', RT, 2); servo_set('I', '검지 서보 1', LT, 1)
 # ═══════════════════════════════════════════════════════════════════════
-# ── 04 엄지와 크랭크 (모터 1). 손가락을 위아래로 뒤집은 두 마디. 반 바퀴의 두 끝이 모두 죽은점
+# ── 04 접는 고무줄의 걸이 봉과 로봇 엄지. 엄지는 내 엄지가 지나는 z 83보다 모두 바깥에 있고 가로 끝만 안으로 들어온다
 # ═══════════════════════════════════════════════════════════════════════
-Z = FZ[3]; TR, TG = K['THUMB']['R'], K['THUMB']['G']; FX = Fixed(TR); TA, TB, TC, TD, TE = G('ta'), G('tb'), G('tr'), G('crank'), G('trod')
-for u in (-80, -40):
-    corner(S4, '엄지 꺾쇠', V(u, FB, 41), LT, DN, [(4, T, True)], [(14, T + 2.4, True)], exp=(0, -10, 0)); nuts(S4, V(u, TR[1], Z + T), LT, 1, '엄지 고정 판 띄움')
-lay(S4, 'frame-mid-pcb', '엄지 고정 판 (중 PCB 2×8)', FX, -35, 0, Z, exp=(0, -30, 0), note='손바닥 쪽에 매달림')
-lay(S4, 'frame-m6-pcb', '엄지 첫 마디 (중6 PCB)', TA, 25, 0, Z + T, color=BLUE, exp=(0, -10, -30))
-hook(S4, '엄지 뿌리 관절', TA.at(0, 0, Z), RT, 'ta')
-lay(S4, 'frame-s5-pcb', '엄지 끝마디 (소7 48mm PCB)', TB, 20, 0, Z, color=BLUE, exp=(0, 0, -60))
-hook(S4, '엄지 둘째 관절', TB.at(0, 0, Z), RT, 'tb')
-gaps(S4, FX, -40, Z - 2 * T, '엄지 고정 틈판', exp=(0, -40, 0))
-lay(S4, 'frame-option-pcb', '엄지 고정 덧판 (옵션 PCB 2×4)', FX, -25, 5, Z - 3 * T, exp=(0, -50, 0), note='엄지 막대가 걸림')
-pair(S4, FX, (-30, -40), Z + T, '엄지 고정 덧판 체결', LT)
-lay(S4, 'frame-s3-pcb', '엄지 지렛대 띄움판 (소3 PCB)', TA, 20, 5, Z + 2 * T, exp=(0, -20, -30))
-lay(S4, 'frame-option-pcb', '엄지 지렛대 (옵션 PCB 2×4)', TA, 25, 20, Z + 3 * T, along=TA.v, color=GREEN, exp=(0, -30, -30), note='첫 마디에 직각. 크랭크 막대가 밂')
-for p in (20, 30): fasten_bolt(S4, TA.at(p, 5, Z + T), RT, 3 * T, '엄지 지렛대 체결', group='ta')
-gaps(S4, TB, 20, Z - 2 * T, '엄지 끝 틈판', exp=(0, -14, -60))
-lay(S4, 'frame-option-pcb', '엄지 끝 덧판 (옵션 PCB 2×4)', TB, 15, -5, Z - 3 * T, color=BLUE, exp=(0, -26, -60), note='엄지 막대가 걸림')
-pair(S4, TB, (20, 30), Z + T, '엄지 끝마디 체결', LT)
-lay(S4, 'frame-s7-pcb', '엄지 막대 (소7 68mm PCB)', TC, 25, 0, Z - 4 * T, color=ORANGE, exp=(0, -40, -40), note='첫 마디가 올라오면 끝마디를 더 접음')
-for p, n in ((0, '뒤'), (50, '앞')): hook(S4, f'엄지 막대 {n}', TC.at(p, 0, Z - 4 * T), RT, 'tr')
-# 모터와 크랭크
-MU, MV = K['THUMB']['M']; ZD, ZE = Z + 2 * T - 10, 9.2           # 원판의 앞면, 모터 귀의 앞면
-for u in (MU - 15, MU + 35):
-    corner(S4, '엄지 모터 꺾쇠', V(u, FB, 10.8), LT, DN, [N], [F], exp=(0, -10, 0))
-    panel(S4, 'frame-s7-pcb', f'엄지 모터 기둥 {"앞" if u > MU else "뒤"} (소7 68mm PCB)', V(u, 132.8, ZE), UP, LT, exp=(0, -20, 0), note='바닥 밑에 매달림')
-    add_spacer(S4, V(u, MV + 15, 10.8), LT, 25, '멈춤턱 기둥', nut_face=V(u, MV + 15, ZE), exp=(-16, -10, 0)); fasten_bolt(S4, V(u, MV + 15, 37.4), LT, T, '멈춤턱 체결', nut=False)
-dc130(S4, '엄지 모터 1', V(MU, MV, ZE), LT, FW, 'crank', (30, -20, 0))
-for u in (MU - 15, MU + 35):
-    for v in (-5, 5): fasten_bolt(S4, V(u, MV + v, ZE - 2.4), RT, 2.4 + T, '엄지 모터 귀 체결')
-disc30(S4, '엄지 크랭크 원판', TD.at(0, 0, ZD), LT, TD.u, 'crank', (-20, -20, 0)); fasten_tapping(S4, TD.at(0, 0, ZD), LT, '엄지 크랭크 원판 축 고정', group='crank')
-add_spacer(S4, TD.at(10, 0, ZD), LT, 10, '크랭크 핀', nut_face=TD.at(10, 0, ZD - 2.7), exp=(-26, -20, 0), group='crank')
-lay(S4, 'frame-s5-pcb', '크랭크 막대 (소7 48mm PCB)', TE, 20, 0, Z + 2 * T, color=YELLOW, exp=(-36, -20, 0), note='길이 40. 모터의 반 바퀴를 엄지로')
-fasten_bolt(S4, TD.at(10, 0, Z + 3 * T), LT, T, '크랭크 핀 (막대가 돌 만큼만 조임)', nut=False, group='crank'); hook(S4, '크랭크 막대 앞 핀', TE.at(40, 0, Z + 4 * T), LT, 'trod')
-panel(S4, 'frame-m6-pcb', '크랭크 멈춤턱 (중6 PCB)', V(MU + 10, MV + 15, 35.8), FW, LT, exp=(-30, -16, 0), note='크랭크가 죽은점을 조금 지나면 핀이 윗변에 닿아 섬')
-# ═══════════════════════════════════════════════════════════════════════
-# ── 05 손잡이와 단추 셋. 옆 선반에 얹혀 상자 한가운데에
-# ═══════════════════════════════════════════════════════════════════════
-EP = 49.5                                                # 손잡이 끝 판의 안쪽 면
+PZ = 62.5
 for k, nm in ((-1, '새끼 쪽'), (1, '엄지 쪽')):
-    d = LT if k > 0 else RT; zf = (EP + T) * k
-    for u in (-80, -50): bracket(S5, 'l-frame-2x1', f'손잡이 꺾쇠 {nm} (L자 2×1)', V(u, 55.6, zf), UP, d, exp=(0, 12, 0))
-    panel(S5, 'frame-option-pcb', f'손잡이 끝 판 {nm} (옵션 PCB 2×4)', V(-65, 46.6, zf if k < 0 else EP), FW, LT, exp=(0, 16, 0), note='손잡이 봉의 끝')
-    for u in (-80, -50): fasten_bolt(S5, V(u, 54.6, zf + 4 * k), UP, 1 + T + (1 if k > 0 and u == -80 else 0), f'손잡이 꺾쇠 {nm} 바닥 체결')
-    fasten_bolt(S5, V(-80, 41.6, EP * k), neg(d), T + 1, f'손잡이 끝 판 {nm} 체결')
-    fasten_bolt(S5, V(-50, 41.6, EP * k), neg(d), T + 1, f'손잡이 끝 판 {nm} 체결')
-for u in (-70, -60): chain(S5, V(u, 51.6, -EP), LT, (40, 7, 5, 7, 40), '손잡이 봉', nut=T, end=T, exp=(0, 20, 0))
-def button(name, o, xd, up, use, holes, exp):
-    c = pl(o, (up, 4.5)); zd = _vcross(xd, up)
-    add(S5, 'sensor-touch', f'{name} (접촉 센서 보드)', c, _aabb(xd, up, (48, 9, 28)), BLUE, origin=o, xdir=xd, up=up, exp=exp, use=use, h='볼트 2개로 단추가 손가락 쪽을 보게')
-    for p, dd, st in holes:
-        if dd: fasten_nut(S5, pl(o, (xd, p[0]), (zd, p[1])), up, f'{name} 띄움')
-        fasten_bolt(S5, pl(o, (xd, p[0]), (zd, p[1]), (up, 3)), up, st, f'{name} 체결')
-# 검지와 중지 단추: 앞벽 안쪽에 세로로. 핀과 전선은 단추 밑으로 나와 손가락 길에 없고, 손잡이 밑은 비어 있다
-BV = WV - 5                                              # 보드의 가운데 높이
-for nm, n, zc, use in (('검지', 1, 24, '검지로 누르면 로봇 검지가 접힌다'), ('중지', 2, -6, '중지로 누르면 로봇 중지 · 약지 · 새끼가 접힌다')):
-    hs = ((20, -11), (-20, 9))
-    for x, zl in hs: add_spacer(S5, V(WU, BV - x, zc - zl), BK, 5, f'{nm} 단추 받침', nut_face=V(WU + T, BV - x, zc - zl), exp=(0, 0, 10))
-    button(f'{nm} 단추 IN{n}', V(WU - 5, BV, zc), UP, BK, use, [], (0, 0, 24))
-    for x, zl in hs: fasten_bolt(S5, V(WU - 8, BV - x, zc - zl), BK, 3, f'{nm} 단추 체결', nut=False)
-for u in (-80, -40): bracket(S5, 'l-frame-2x1', '엄지 단추 꺾쇠 (L자 2×1)', V(u, 57.2, EP + T), DN, LT, exp=(0, -12, 0))
-fasten_bolt(S5, V(-40, 55.6, EP + T + 4), UP, T + 1, '엄지 단추 꺾쇠 바닥 체결')
-button('엄지 단추 IN3', V(-60, 72.2, EP + T), FW, RT, '엄지로 누르면 로봇 엄지가 접힌다', [((x, -1), 0, 4) for x in (-20, 20)], (26, -10, 0))
+    d = LT if k > 0 else RT
+    panel(S4, 'frame-mid-pcb', f'걸이 기둥 {nm} (중 PCB 2×8)', V(-35, -35, PZ * k), UP, d, exp=(-24 * k, 16, 0), note='접는 고무줄의 봉을 받침')
+    for u in (-30, -40):      # -40은 받침 판의 서포트에 바로 조임
+        fasten_nut(S4, V(u, 0, (CZ + T) * k), d, f'걸이 기둥 {nm} 띄움'); fasten_bolt(S4, V(u, 0, (PZ + T) * k), d, 2 * T + 2.5, f'걸이 기둥 {nm} 체결', nut=u == -30, bolt_id=M10)
+chain(S4, V(-30, -60, -PZ), LT, (40, 40, 40, 5), '고무줄 걸이 봉', nut=T, end=T, exp=(0, 30, 0))
+R0 = K['THUMB']['R']; FX = Fixed(R0); TA, TB, TC = G('ta'), G('tb'), G('tr'); ZF = 89.0
+for u in (-50, -70):
+    bracket(S4, 'l-frame-2x1', '엄지 꺾쇠 (L자 2×1)', V(u, RB, 59), RT, DN, exp=(-10, -10, 0))
+    for z in (55, 45): fasten_bolt(S4, V(u, RB + T, z), DN, 2 * T, '엄지 꺾쇠 바닥 체결')
+    chain(S4, V(u, R0[1], 59), LT, (20, 10), '엄지 받침 기둥', nut=T, end=T, exp=(-16, 0, 0))
+lay(S4, 'frame-s5-pcb', '엄지 고정 띠 (소7 48mm PCB)', FX, -10, 0, ZF, exp=(-26, 0, 0), note='앞쪽 두 구멍에 엄지의 뿌리 축과 막대가 걸림')
+lay(S4, 'frame-s7-pcb', '엄지 첫 마디 (소7 68mm PCB)', TA, 20, 0, ZF + T, color=BLUE, exp=(-36, -10, 0))
+hook(S4, '엄지 뿌리 관절', TA.at(0, 0, ZF), RT, 'ta')
+lay(S4, 'frame-m6-pcb', '엄지 끝마디 (중6 PCB)', TB, 25, 5, ZF, color=BLUE, exp=(-30, -24, 0))
+hook(S4, '엄지 둘째 관절', TB.at(0, 0, ZF), RT, 'tb')
+lay(S4, 'frame-s3-pcb', '엄지 지렛대 띄움판 (소3 PCB)', TA, 20, 0, ZF + 2 * T, exp=(-44, 0, 0))
+lay(S4, 'frame-option-pcb', '엄지 지렛대 (옵션 PCB 2×4)', TA, 15, -15, ZF + 3 * T, along=TA.v, color=GREEN, exp=(-52, 0, 0), note='첫 마디에 직각. 검지 팔의 핀이 뒷변을 밂')
+for p in (10, 20): fasten_bolt(S4, TA.at(p, 0, ZF + T), RT, 3 * T, '엄지 지렛대 체결', bolt_id=M10, group='ta')
+add_spacer(S4, TA.at(20, -30, ZF + 3 * T), RT, 5, '엄지 고무줄 걸이', nut_face=TA.at(20, -30, ZF + 4 * T), exp=(-46, 10, 0), group='ta')
+lay(S4, 'frame-s7-pcb', '엄지 막대 (소7 68mm PCB)', TC, 30, 0, ZF - T, color=ORANGE, exp=(-20, -14, 0), note='첫 마디가 올라오면 끝마디를 더 접음')
+for p, n in ((0, '뒤'), (50, '앞')): hook(S4, f'엄지 막대 {n}', TC.at(p, 0, ZF - T), RT, 'tr')
+bracket(S4, 'l-frame-2x1', '엄지 끝 꺾쇠 (L자 2×1)', TB.at(50, -4, ZF), RT, TB.v, exp=(-24, -30, 0), group='tb')
+fasten_bolt(S4, TB.at(50, 0, ZF - T), RT, 2 * T, '엄지 끝 꺾쇠 체결', group='tb')
+panel(S4, 'frame-s5-pcb', '엄지 끝 가로 판 (소7 48mm PCB)', TB.at(50, -4 - T, 65), LT, TB.v, color=BLUE, exp=(-10, -34, 0), group='tb', note='검지 끝과 만나 집음')
+for z in (85, 75): fasten_bolt(S4, TB.at(50, -4 - T, z), neg(TB.v), 2 * T, '엄지 끝 가로 판 체결', group='tb')
+add_spacer(S4, AI.at(-20, 0, AZ + T), LT, 40, '엄지 미는 핀', nut_face=AI.at(-20, 0, AZ), exp=(-20, 10, 0), group='armI')
 # ═══════════════════════════════════════════════════════════════════════
-# ── 06 전기 부품: 뒤 지붕 위에 배터리, 그 위에 CPU. 블루투스는 바닥 밑 새끼 쪽(엄지 모터와 맞섬)
+# ── 05 단추 둘: 내 엄지 끝이 닿는 검지 옆. 손등 판 앞쪽 끝에 매단 판 하나가 잡는다
 # ═══════════════════════════════════════════════════════════════════════
-for u, z in ((-150, 35), (-120, -35)):
+BZ = 49.0                                                # 단추 받침의 바깥 면
+bracket(S5, 'l-frame-2x6', '단추 받침 (L자 2×6)', V(-40, RB, BZ), RT, DN, exp=(0, -20, 0), note='손등 판 앞쪽 끝에 매달림')
+fasten_bolt(S5, V(-40, RB + T, 35), DN, 2 * T, '단추 받침 바닥 체결')
+for v in (29.6, 39.6):
+    panel(S5, 'frame-s3-pcb', '집기 단추 받침 띠 (소3 PCB)', V(-30, v, BZ - 2 * T), FW, LT, exp=(0, -10, 0), note='집기 단추를 앞으로 내밈')
+    fasten_bolt(S5, V(-40, v, BZ), LT, 2 * T, '집기 단추 받침 띠 체결')
+def button(name, u, v, xd, use, holes, zf):
+    o = V(u, v, zf + 2.4); c = pl(o, (LT, 4.5)); zd = _vcross(xd, LT)
+    add(S5, 'sensor-touch', f'{name} (접촉 센서 보드)', c, _aabb(xd, LT, (48, 9, 28)), BLUE, origin=o, xdir=xd, up=LT, exp=(-24, 0, 0), use=use, h='볼트 2개로 단추가 내 엄지 쪽을 보게')
+    for hu, hv in holes: fasten_nut(S5, V(hu, hv, zf), LT, f'{name} 띄움'); fasten_bolt(S5, V(hu, hv, zf + 2.4 + 3), LT, T + 2.4 + 3, f'{name} 체결', bolt_id=M10)
+button('집기 단추 IN1', -10, 35.6, BK, '누르는 동안 검지와 엄지로 집는다', ((-30, 29.6), (-30, 39.6)), BZ - T)
+button('잡기 단추 IN2', -20, 68.6, FW, '누르는 동안 모든 손가락으로 잡는다', ((-40, 59.6), (-40, 69.6)), BZ)
+# ═══════════════════════════════════════════════════════════════════════
+# ── 06 전기 부품: 팔 판 위에 배터리, 그 위에 CPU. 앞쪽의 손가락과 무게가 맞선다
+# ═══════════════════════════════════════════════════════════════════════
+for u, z in ((-190, 35), (-160, -35)):
     fasten_nut(S6, V(u, ROOF - 2.4, z), UP, '배터리 띄움'); fasten_bolt(S6, V(u, RB, z), DN, T + 2.4 + 2.5, '배터리 체결', bolt_id=M10)
-bo = V(-135, ROOF - 2.4, 0)
-add(S6, 'battery-case-4aa', '배터리 (배터리케이스 AA 4개)', pl(bo, (UP, 9.4)), (79.6, 18.8, 58), BLACK, note='손목 바로 뒤. 앞쪽 손가락과 맞섬', origin=bo, xdir=LT, up=UP, exp=(0, 30, 20), h='대각선 귀 구멍 2곳')
-SV = ROOF - 25                                           # CPU 받침 띠의 밑면
-for u in (-170, -120):
-    for z in (-45, 45):
-        add_spacer(S6, V(u, SV, z), DN, 25, 'CPU 받침 기둥', nut_face=V(u, SV - T, z), exp=(0, 20, 10)); fasten_bolt(S6, V(u, RB, z), DN, T, 'CPU 받침 기둥 체결', nut=False)
-    panel(S6, 'frame-s12-pcb', f'CPU 받침 띠 {"뒤" if u < -150 else "앞"} (소12 PCB)', V(u, SV, 0), LT, UP, exp=(0, 34, 10))
-co = V(-142.5, SV - T - 5, 2.5)
-for u, z in ((-170, 35), (-170, -35), (-120, -35)):
-    add_spacer(S6, V(u, SV - T, z), UP, 5, 'CPU 기둥', nut_face=V(u, SV, z), exp=(0, 40, 10)); fasten_bolt(S6, V(u, SV - 2 * T - 5, z), UP, T, 'CPU 체결', nut=False)
-add(S6, 'cpu-board-8m', 'CPU 보드 (CPU보드 8M)', pl(co, (UP, 6.75)), (81, 13.5, 61), WHITE, note='배터리 위', origin=co, xdir=LT, up=UP, exp=(0, 50, 20), h='기둥 3개에 볼트 3×6')
-to = V(-55, FB + 5, -36)
-add(S6, 'bt-module', '블루투스 (블루투스 모듈)', pl(to, (DN, 4.75)), (28, 9.5, 48), BLUE, note='바닥 밑', origin=to, xdir=BK, up=DN, exp=(0, -24, 0), use='조종: 스마트폰 블루투스', h='서포트 5에 너트')
-for u in (-60, -50): add_spacer(S6, V(u, FB + 5, -25), UP, 5, '블루투스 기둥', nut_face=V(u, FB + 5 + T, -25), exp=(0, -12, 0)); fasten_bolt(S6, V(u, FT, -25), UP, T, '블루투스 기둥 체결', nut=False)
-# ═══════════════════════════════════════════════════════════════════════
-# ── 07 받침대 (따로 둠): 장갑 기둥의 수나사 끝이 받침 기둥의 암나사 구멍에 얹혀 자리를 잡는다
-# ═══════════════════════════════════════════════════════════════════════
-BT_ = 182.8
-panel(S7, 'frame-main-pcb', '받침대 바닥 (메인 PCB 8×12)', V(-55, BT_ + T, 0), LT, UP, exp=(0, -60, 0), note='책상 위에 둠')
-for z in (-55, 55):
-    for u in (-90, -20): add_spacer(S7, V(u, BT_, z), UP, 40, '받침 기둥 아래', nut_face=V(u, BT_ + T, z), exp=(0, -48, 0))
-    panel(S7, 'frame-s8-pcb', f'받침대 옆 띠 {"엄지 쪽" if z > 0 else "새끼 쪽"} (소7 78mm PCB)', V(-55, BT_ - 40, z), FW, UP, exp=(0, -40, 0), note='앞뒤 기둥을 묶음')
-    for u in (-90, -20):
-        add_spacer(S7, V(u, BT_ - 40 - T, z), UP, 40, '받침 기둥 가운데', exp=(0, -32, 0), note='수나사가 옆 띠를 지나 아래 기둥에')
-        add_spacer(S7, V(u, BT_ - 80 - T, z), UP, 10, '받침 기둥 위', exp=(0, -24, 0), note='암나사 구멍에 장갑의 수나사 끝이 얹힘')
+bo = V(-175, ROOF - 2.4, 0)
+add(S6, 'battery-case-4aa', '배터리 (배터리케이스 AA 4개)', pl(bo, (UP, 9.4)), (79.6, 18.8, 58), BLACK, note='팔목 뒤. 앞쪽 손가락과 맞섬', origin=bo, xdir=LT, up=UP, exp=(0, 30, 20), h='대각선 귀 구멍 2곳')
+SV = ROOF - 25; co = V(-172.5, SV, -2.5)
+for u, z in ((-210, 25), (-210, -25), (-140, 25)):
+    add_spacer(S6, V(u, ROOF, z), UP, 25, 'CPU 기둥', nut_face=V(u, RB, z), exp=(0, 20, 10)); fasten_bolt(S6, V(u, SV - T, z), UP, T, 'CPU 체결', nut=False)
+add(S6, 'cpu-board-8m', 'CPU 보드 (CPU보드 8M)', pl(co, (UP, 6.75)), (61, 13.5, 81), WHITE, note='배터리 위', origin=co, xdir=FW, up=UP, exp=(0, 50, 20), h='기둥 3개에 볼트 3×6')
 # ── 조립 차례: 부품은 위에서 적은 차례 그대로(받치는 것 → 그 위의 판), 볼트와 너트는 저마다 꿰는 부품 바로 뒤에
 def _with_fasteners(parts):
     """볼트와 너트를, 닿아 있는 부품 가운데 가장 나중에 놓이는 것 바로 뒤로 옮긴다. 너트는 제 볼트보다 앞서지 않는다"""
@@ -529,7 +462,7 @@ fastener_parts = [p for p in P if p.get('fastener')]
 missing_o = [p['name'] for p in P if 'origin' not in p or 'up' not in p]
 assert not missing_o, f'원점 · 축 방향 누락: {missing_o[:10]}'
 bom = Counter(p['id'] for p in P)
-assert bom['cpu-board-8m'] == 1 and bom['dc-motor-130-rs'] == 1 and bom['servo-digital'] == 2 and bom['sensor-touch'] == 3, '모터 · CPU 수량'
+assert bom['cpu-board-8m'] == 1 and bom['dc-motor-130-rs'] == 0 and bom['servo-digital'] == 2 and bom['sensor-touch'] == 2, '모터 · CPU 수량'
 
 MASS = {
     'axle-guide': 5, 'battery-case-4aa': 125, 'battle-g': 5, 'battle-i': 6, 'bolt-m26x10': 0.7, 'bolt-m3x10': 0.8, 'bolt-m3x6': 0.6, 'bt-module': 10, 'cpu-board-8m': 35, 'dc-motor-130-rs': 42, 'dc-motor-400-rs': 45, 'wheel-set-130': 80,
@@ -539,14 +472,14 @@ MASS = {
     'wheel-guide-30-nylon': 2, 'wheel-guide-40-yellow': 4, 'wheel-guide-30-servo': 2.5,
 }
 def part_mass(p): return p['length'] * 0.14 if p['id'] == 'support-spacer' else MASS[p['id']]
-GLOVE = [p for p in P if p['sheet'] != S7]; TOTAL_G = sum(part_mass(p) for p in GLOVE); STAND_G = sum(part_mass(p) for p in P) - TOTAL_G
-CG_X, CG_Y, CG_Z = (sum(p['c'][i] * part_mass(p) for p in GLOVE) / TOTAL_G for i in range(3))
+TOTAL_G = sum(part_mass(p) for p in P)
+CG_X, CG_Y, CG_Z = (sum(p['c'][i] * part_mass(p) for p in P) / TOTAL_G for i in range(3))
 CG_U = -CG_Z
 # 힘: 묶음마다 무게중심을 옮겨 가며 높이 에너지와 고무줄 에너지를 더하고, 서보 각으로 나눈 것이 서보의 힘 (마찰 빼고)
-TS = list(range(5, 44)); PO = _link('Array.from({length: 39}, (_, i) => L.poses({f: Array(4).fill(i + 5), armA: i + 5, armI: i + 5}))'); FIN = _link('Array.from({length: 39}, (_, i) => L.finger(i + 5))')
+TS = list(range(5, 41)); PO = _link('Array.from({length: 36}, (_, i) => L.poses({f: Array(4).fill(i + 5), armA: i + 5, armI: i + 5}))'); FIN = _link('Array.from({length: 36}, (_, i) => L.finger(i + 5))')
 BK_, BL = .10, 25                                       # 고무줄의 세기 (N/mm), 그냥 길이. 실물로 재서 고를 것
 def band(t):
-    a = t * DEG; x, y = 20 * math.cos(a), 20 * math.sin(a); dx, dy = -11.5 - x, 49.8 - y; n = math.hypot(dx, dy); f = BK_ * max(0, n - BL)
+    a = t * DEG; x, y = -10 * math.cos(a) - 5 * math.sin(a), -10 * math.sin(a) + 5 * math.cos(a); dx, dy = -30 - x, -60 - y; n = math.hypot(dx, dy); f = BK_ * max(0, n - BL)
     return n, f * (x * dy - y * dx) / n
 def energy(i, gs, bands):
     e = bands * .5 * BK_ * (band(TS[i])[0] - BL) ** 2
@@ -559,79 +492,72 @@ def energy(i, gs, bands):
 def servo_need(gs, bands, h):
     E_ = [energy(i, gs, bands) for i in range(len(TS))]; A_ = [PO[i][h]['a'] * DEG for i in range(len(TS))]
     return max(abs((E_[i + 1] - E_[i]) / (A_[i + 1] - A_[i])) for i in range(len(TS) - 1)) / 98.07
-SV_A = servo_need([f'f{i}{k}' for i in range(3) for k in 'abcrs'] + ['armA', 'rodA', 'hornA'], 3, 'hornA'); SV_I = servo_need([f'f3{k}' for k in 'abcrs'] + ['armI', 'rodI', 'hornI'], 1, 'hornI')
+SV_A = servo_need([f'f{i}{k}' for i in range(3) for k in 'abcrs'] + ['armA', 'rodA', 'hornA'], 3, 'hornA'); SV_I = servo_need([f'f3{k}' for k in 'abcrs'] + ['armI', 'rodI', 'hornI', 'ta', 'tb', 'tr'], 1, 'hornI')
 TIPF = [band(t)[1] / math.hypot(*FIN[i]['T']) for i, t in enumerate(TS)]; BANDL = [band(t)[0] for t in TS]
 HORN = [PO[i]['hornA']['a'] for i in range(len(TS))]; TIPA = [f['a'][2] for f in FIN]
-TH_KG = max(sum(part_mass(p) for p in P if p.get('group') in ('ta', 'tb', 'tr')) * 9.807e-3 * 45 / 98.07 * 10 / 41, 0)      # 엄지 마디를 드는 크랭크의 힘 (어림: 무게중심 45, 지렛대 40, 크랭크 10)
-TH = _link('Array.from({length: 21}, (_, i) => L.thumb(i / 20))'); PINCH = _link('L.PINCH')
+TH = _link('Array.from({length: 33}, (_, i) => L.thumb(i + 5))'); PINCH = _link('L.PINCH')
 
 def ext(parts, axis):
     return (min(p['c'][axis] - p['s'][axis] / 2 for p in parts), max(p['c'][axis] + p['s'][axis] / 2 for p in parts))
-EXT = [ext(P, a) for a in range(3)]; EXG = [ext(GLOVE, a) for a in range(3)]
-W_, H_, L_ = (EXT[a][1] - EXT[a][0] for a in range(3)); GH = EXG[1][1] - EXG[1][0]
+EXT = [ext(P, a) for a in range(3)]
+W_, H_, L_ = (EXT[a][1] - EXT[a][0] for a in range(3))
 
 SHEET_INFO = OrderedDict([
-    ('00', ('전체 조립도 (손가락을 모두 편 자세, 받침대에 얹음)', None)),
-    ('01', ('손이 들어가는 상자', S1)),
+    ('00', ('전체 조립도 (손가락을 모두 편 자세)', None)),
+    ('01', ('손등과 팔을 덮는 판, 갈비', S1)),
     ('02', ('로봇 손가락 넷', S2)),
-    ('03', ('미는 팔과 서보 둘', S3)),
-    ('04', ('엄지와 반 바퀴 크랭크', S4)),
-    ('05', ('손잡이와 단추 셋', S5)),
+    ('03', ('당기는 팔과 서보 둘', S3)),
+    ('04', ('고무줄 걸이 봉과 엄지', S4)),
+    ('05', ('단추 둘', S5)),
     ('06', ('전기 부품', S6)),
-    ('07', ('받침대 (따로 둠)', S7)),
-    ('08', ('움직임 · 프로그램', None)),
-    ('09', ('포트 배정 · 검증표', None)),
+    ('07', ('움직임 · 프로그램', None)),
+    ('08', ('포트 배정 · 검증표', None)),
 ])
 
 WIRING = [
-    ('OUT1', '검지 서보 (Digital)', 'servo-digital', f'검지를 받치는 봉을 올리고 내림 ({HORN[0]:.0f}° = 폄, {HORN[-1]:.0f}° = 접음)'),
-    ('OUT2', '세 손가락 서보 (Digital)', 'servo-digital', '중지 · 약지 · 새끼를 받치는 봉을 올리고 내림. 각은 서보 1과 같음'),
-    ('M1', '엄지 모터 (DC 130)', 'dc-motor-130-rs', '크랭크 반 바퀴로 엄지를 접고 폄. 두 끝이 모두 죽은점'),
-    ('IN1', '검지 단추 (접촉 센서)', 'sensor-touch', '누르는 동안 검지가 접힘'),
-    ('IN2', '중지 단추 (접촉 센서)', 'sensor-touch', '누르는 동안 중지 · 약지 · 새끼가 접힘'),
-    ('IN3', '엄지 단추 (접촉 센서)', 'sensor-touch', '엄지를 바깥으로 밀어 누르는 동안 엄지가 접힘'),
-    ('UART', '블루투스 모듈', 'bt-module', '바닥 밑 새끼 쪽'),
-    ('BATT', 'AA 배터리케이스 × 1', 'battery-case-4aa', '뒤 지붕 위 (전압 스위치 6V)'),
+    ('OUT1', '검지 서보 1 (Digital)', 'servo-digital', f'검지와 엄지. 봉을 뒤로 당겨 펴고, 놓아 주면 접힘 ({HORN[0]:.0f}° = 폄, {HORN[-1]:.0f}° = 접음)'),
+    ('OUT2', '세 손가락 서보 2 (Digital)', 'servo-digital', '중지 · 약지 · 새끼. 각은 서보 1과 같음'),
+    ('IN1', '집기 단추 (접촉 센서)', 'sensor-touch', '누르는 동안 검지와 엄지로 집음'),
+    ('IN2', '잡기 단추 (접촉 센서)', 'sensor-touch', '누르는 동안 모든 손가락으로 잡음'),
+    ('BATT', 'AA 배터리케이스 × 1', 'battery-case-4aa', '팔 판 위 (전압 스위치 6V)'),
 ]
 
 CHANGES = [
-    ('손가락 층', '고정 판 z −35.0 · −12.6 · 9.8 · 37.4', '−35.4 · −13.0 · 9.4 · 37.0. 0.4씩 옮기면 꺾쇠와 너트로 만든 자리가 구멍에 꼭 맞음'),
-    ('고정 틈판', 'u −40 ~ −20', '−50 ~ −30. 꺾쇠의 볼트 머리가 덧판 밑 틈에 들어가 손가락 바로 뒤(−20)를 잡음'),
-    ('서보 팔과 막대', '팔 25, 막대 70, 핀 (−30, −30)', f'팔 20(소4), 막대 80(소12), 핀 (−20, −30). 팔의 꼬리가 받침 판의 볼트에 닿지 않음. {HORN[0]:.0f}° → {HORN[-1]:.0f}°'),
-    ('엄지 막대', '막대 1, 길이 45', '고정 덧판 (−10, 10)에서 길이 50. 설계의 핀 자리는 65° 돌아가 있어 실제 구멍에 없었음. 마디 각이 고르게 변하는 자리를 다시 찾음'),
-    ('엄지 뿌리', '(−20, 101)', f'(−20, {TR[1]}). 옆 선반 한 장만큼 상자가 높아짐. 안 높이 71.6'),
-    ('엄지 지렛대와 모터', '지렛대 40을 아래로, 모터 (−73, 140)', f'지렛대 핀 (20, 35), 모터 ({MU}, {MV}), 막대 40. 첫 마디 {TH[0]["a"][0]:.0f}° → {TH[-1]["a"][0]:.0f}°'),
-    ('멈춤턱', '둘', '판 한 장의 윗변이 두 끝에서 모두 핀을 받음. 죽은점에서 약 10° · 20° 지난 곳'),
-    ('검지와 중지 단추', '손잡이 앞', '앞벽 안쪽에 세로로 붙여 손가락을 앞으로 밀어 누름. 손잡이 앞은 단추까지 27, 밑은 바닥까지 비어 손가락이 감김. 핀은 단추 밑으로 나옴'),
-    ('안 폭', '약 110', '기둥 사이 103.6, 손잡이 봉의 길이 99. 110은 기둥 가운데 사이의 값'),
-    ('엄지 단추', '엄지 쪽', '엄지 쪽 벽 안쪽. 엄지를 바깥으로 밀어 누름'),
-    ('앞벽', '절반 판 둘', '같음. 아래 꺾쇠 밑에 판 두 장을 깔아 구멍 높이를 맞춤'),
-    ('받침대', '90 기둥', '장갑 기둥의 수나사 끝이 받침 기둥의 암나사 구멍에 얹혀 자리를 잡음'),
-    ('모터 드라이브', '1', '없음. DC 모터가 하나라 CPU에 바로 꽂음'),
-    ('무게', '990 g', f'{TOTAL_G:.0f} g. 서포트와 볼트의 무게가 종이 값보다 큼. 받침대 {STAND_G:.0f} g은 따로'),
+    ('당기는 봉의 막대', '핀 (−5, −50)', '핀 (50, −5). 막대가 봉을 10 넘게 비켜 감. 서보 축 (−65, −35)'),
+    ('엄지 뿌리', '(−40, 20)', '(−40, 19.6). 꺾쇠의 구멍 높이에 맞춤'),
+    ('엄지의 z', '첫 마디 94', '첫 마디 90.6, 막대 87.4. 가로 끝 말고는 가장 안쪽 후크까지 모두 84보다 바깥'),
+    ('엄지를 올리는 힘', '손등에 거는 고무줄', '미는 핀과 지렛대를 묶은 작은 고무줄. 핀이 물러나면 엄지가 따라옴'),
+    ('엄지 끝', '가로 판이 끝의 가운데', f'가로 판이 끝마디 앞으로 4 나옴 (꺾쇠 바깥쪽에 붙음). 검지 {PINCH["t"]:.1f}°에서 만남'),
+    ('고무줄 걸이 봉', '(−20, −60)', '(−30, −60). (−10, 0)의 볼트는 당기는 팔이 지나는 자리라 기둥을 한 칸 뒤로'),
+    ('단추 판', '가운데 u −16 둘, z 50', '집기 u −10, v 35.6, 윗면 쪽 z 49.8. 잡기 u −20, v 68.6, z 51.4. 실제 구멍에 맞추고 위아래를 어긋나게 둠'),
+    ('누르는 자리', '(−14, 41), (−18, 61)', '(−12, 39.6), (−18, 64.6). 접촉 센서의 단추는 보드 가운데에서 2 비켜 있음'),
+    ('단추 받침', '8 폭의 띠를 앞쪽 끝에', '2×6 L자 하나 (u −40). 바닥의 볼트를 당기는 팔의 꺾쇠와 같이 씀'),
+    ('갈비', '여덟 개, z ±44', '일곱 개, 손 ±49 · 팔 ±39. 엄지 쪽 앞 갈비는 엄지 뿌리가 지나는 자리라 뺌'),
+    ('감싸는 고무줄의 걸이', '높이 적지 않음', '손 v 39.6, 팔 앞 49.6, 팔 뒤 69.6. 팔 뒤의 49.6은 걸이의 너트가 팔에 2.8 파고들었음'),
+    ('모터 드라이브 · 블루투스', '없음', '같음. 서보 둘과 단추 둘이 CPU에 바로 꽂힘'),
 ]
 
 spacers = Counter(int(p['length']) for p in P if p['id'] == 'support-spacer')
 struct_count, fastener_count = len(struct_parts), len(fastener_parts)
-NOT_FRAME = ('battery-case-4aa', 'servo-digital', 'cpu-board-8m', 'bt-module', 'sensor-touch', 'dc-motor-130-rs')
+NOT_FRAME = ('battery-case-4aa', 'servo-digital', 'cpu-board-8m', 'sensor-touch')
 frame_count = sum(1 for p in struct_parts if p['id'] not in NOT_FRAME)
 hooks = bom['s-hook-35']
+HAND = '/mnt/project-files/robot-glove/hand3d'
 RULES = [
-    ('0장 기본 차체', '메인 프레임 두 장을 이은 지붕', bom['frame-main-pcb'] == 4),
+    ('0장 기본 차체', '메인 프레임 두 장: 손등 판과 팔 판', bom['frame-main-pcb'] == 2),
     ('1.1 CPU', 'CPU 보드 1개', True),
-    ('2 모터', 'DC 130 1개 · 서보 2개 (서보는 가진 수 2개까지)', bom['dc-motor-130-rs'] == 1 and bom['servo-digital'] == 2),
-    ('2.6 모터 2개 이상', f'지키지 못함: DC 모터가 하나. 1단계가 무게 때문에 고른 예외이고 사용자 확인이 필요함. 엄지를 드는 힘은 {TH_KG:.2f} kg·cm', False),
+    ('2 모터', '서보 2개 (가진 수 2개까지). DC 모터 없음', bom['servo-digital'] == 2),
     ('2.7 축', '축 75 없음', bom['shaft-75'] == 0),
     ('3.1 5×13 프레임 · 3.2 경첩', '0개 · 0개', bom['frame-5x13-pcb'] == 0 and bom['hinge-3x3'] == 0),
-    ('7.1 센서', '접촉 센서 3개 (손가락마다 단추)', bom['sensor-touch'] == 3),
-    ('10.7 움직임', '손가락 38단계, 따로 접기, 물건에 닿아 멈춘 때, 엄지: check-overlap --sweep', True),
-    ('12.6 멈춤턱', '크랭크 핀이 지나지 않는 아래쪽 반원에', True),
-    ('검지와 엄지', f'검지 {PINCH["t"]:.0f}°에서 두 손끝 가운데의 사이 {PINCH["gap"]:.1f}', PINCH['gap'] < 3),
+    ('7.1 센서', '접촉 센서 2개 (집기, 잡기 단추)', bom['sensor-touch'] == 2),
+    ('10.7 움직임', '모두 36단계, 검지와 나머지를 따로, 물건에 닿아 멈춘 때: check-overlap --sweep', True),
+    ('바닥에 놓지 않음', '받침대와 다리가 없음. 손등과 팔목에 얹고 고무줄 넷으로 감아 낌', True),
+    ('3D 손에 끼우기', '초등학생 10살 · 12살 손(편 손, 집기, 잡기)에서 살에 파고드는 부품 0. 엄지가 누르는 단추만 살에 닿음. 7살 손에는 맞지 않음', True),
+    ('검지와 엄지', f'검지 {PINCH["t"]:.1f}°에서 검지 끝과 엄지 가로 판의 틈 {PINCH["gap"]:.1f}', PINCH['gap'] < 1),
     ('손끝 힘', f'{min(TIPF):.2f} ~ {max(TIPF):.2f} N (고무줄 {BK_} N/mm일 때, 손가락 무게와 마찰 빼고). 서보는 물건을 누르지 못함', max(TIPF) < .5),
-    ('서보의 힘', f'세 손가락 {SV_A:.1f} kg·cm, 검지 {SV_I:.1f} kg·cm (모델의 무게와 고무줄로 다시 계산, 마찰 빼고)', SV_A < 2),
-    ('손이 들어가는 자리', '기둥 사이 103.6, 안 높이 71.6, 뒤는 열림. 움직이는 부품은 모두 상자 밖', True),
-    ('무게', f'장갑 {TOTAL_G:.0f} g (건전지 4개 포함). 목표 900 g보다 {TOTAL_G - 900:.0f} g 무거움. 받침대 {STAND_G:.0f} g은 따로', TOTAL_G <= 900),
-    ('무게중심', f'손잡이(u −65)보다 {CG_U + 65:.0f} 앞, 옆으로 {abs(CG_X):.0f}. 받침 기둥 네 개 안쪽', -90 < CG_U < -20 and abs(CG_X) < 50),
+    ('서보의 힘', f'세 손가락 {SV_A:.1f} kg·cm, 검지와 엄지 {SV_I:.1f} kg·cm (모델의 무게와 고무줄로 계산, 마찰 빼고)', SV_A < 2),
+    ('무게', f'{TOTAL_G:.0f} g (건전지 4개 포함). 목표 900 g 안', TOTAL_G <= 900),
+    ('무게중심', f'손가락 뿌리에서 {-CG_U:.0f} 뒤 (손등 위), 옆으로 {abs(CG_X):.0f}', -110 < CG_U < -40 and abs(CG_X) < 15),
     ('구조 부품', f'{frame_count}개, 후크 관절 {hooks}개', True),
     ('10.8 · 10.9', '3D에 전선과 사람 손 없음. 고무줄은 소모품으로 그리고 부품표에 넣지 않음', True),
 ]
@@ -644,13 +570,13 @@ for no, (title, grp) in SHEET_INFO.items():
 
 OVERALL_NOTES = [
     f'손에 끼는 로봇 장갑 · 뼈대 부품 {frame_count} (전자 포함 {struct_count}) + 체결 {fastener_count} = {len(P)}개',
-    f'장갑 약 {TOTAL_G:.0f} g, 받침대 약 {STAND_G:.0f} g · 오른손용. 뒤에서 손을 넣어 손잡이를 잡는다',
-    '단추를 누르면 서보가 봉을 내려 주고, 고무줄이 손가락을 접는다',
+    f'약 {TOTAL_G:.0f} g · 오른손용. 밑에서 손등을 대고 고무줄 넷으로 손과 팔목을 감아 낀다',
+    '엄지로 단추를 누르면 서보가 봉을 놓아 주고, 고무줄이 손가락을 접는다',
 ]
 
 def make_motion():
     sv = Svg(1300, 480)
-    title_block(sv, '08', '움직임 · 프로그램', '받치던 봉을 내려 준다')
+    title_block(sv, '07', '움직임 · 프로그램', '당기던 봉을 놓아 준다')
     def graph(x, y, w, h, vals, col, cap):
         lo, hi = min(vals), max(vals); r = (hi - lo) or 1
         sv.text(x, y - 8, cap, 11.5, '#1d2230', 700)
@@ -664,9 +590,9 @@ def make_motion():
     graph(40, 362, 520, 80, TIPF, '#f08a24', '손끝 힘 (N)')
     x, y = 690, 100
     for head, lines in (
-        ('② 단추와 움직임', ('검지 단추: 누르는 동안 서보 1이 봉을 내린다. 떼면 올린다', '중지 단추: 누르는 동안 서보 2가 봉을 내린다. 떼면 올린다', '엄지 단추: 누르면 크랭크가 접는 쪽으로 반 바퀴, 떼면 반대로 반 바퀴. 1초가 지나면 멈춘다')),
-        ('③ 부드럽게', ('20 ms마다 조금씩, 처음과 끝은 천천히 (가장 빠를 때 130°/s)', '도중에 떼면 그 자리에서 천천히 돌아선다', '물건에 닿은 손가락은 멈추고 봉만 더 내려간다')),
-        ('④ 꼭 지킬 것', ('켤 때는 손가락을 모두 편다. 단추가 30초 내내 눌려 있으면 편다', '얼굴 가까이에서 쓰지 않는다', '고무줄은 손끝이 0.5 N을 넘지 않는 것으로 고른다', '무거우면 쉬고, 쓰지 않을 때는 받침대에 얹는다')),
+        ('② 단추와 움직임', ('집기 단추: 누르는 동안 서보 1이 봉을 놓아 준다. 검지와 엄지가 만난다', '잡기 단추: 누르는 동안 서보 1과 2가 함께 봉을 놓아 준다', '떼면 서보가 봉을 뒤로 당겨 손가락을 편다')),
+        ('③ 부드럽게', ('20 ms마다 조금씩, 처음과 끝은 천천히 (가장 빠를 때 130°/s)', '도중에 떼면 그 자리에서 천천히 돌아선다', '물건에 닿은 손가락은 멈추고 봉만 더 앞으로 간다')),
+        ('④ 꼭 지킬 것', ('켤 때는 손가락을 모두 편다. 단추가 30초 내내 눌려 있으면 편다', '얼굴 가까이에서 쓰지 않는다', '고무줄은 손끝이 0.5 N을 넘지 않는 것으로 고른다', '밑에서 손을 넣고 고무줄을 감는다. 벗을 때는 고무줄을 먼저 푼다')),
     ):
         sv.text(x, y, head, 12.2, '#1d2230', 700); y += 23
         for s_ in lines: sv.text(x + 10, y, s_, 10.0); y += 20
@@ -676,7 +602,7 @@ def make_motion():
 def make_wiring():
     W, H = 1260, 1420
     sv = Svg(W, H)
-    title_block(sv, '09', '포트 배정 · 검증표', f'CPU 1 · DC 1 · 서보 2 · 센서 3 · {TOTAL_G:.0f} g')
+    title_block(sv, '08', '포트 배정 · 검증표', f'CPU 1 · 서보 2 · 센서 2 · {TOTAL_G:.0f} g')
     ox, y = 50, 96
     sv.text(ox, y, '① 자동 검증', 12.2, '#1d2230', 700); y += 16
     for r, v, ok in RULES:
@@ -711,21 +637,21 @@ def make_md(all_items):
     a('1단계 설계서(`/mnt/project-files/robot-glove/1단계_구조설계.md`)를 실제 부품 모양으로 배치한 2단계 결과입니다. [`ASSEMBLY_RULES.md`](../ASSEMBLY_RULES.md) 0 · 1~13장을 따릅니다.')
     a(''); a('다시 만들기: `python3 tools/robot_glove_blueprint.py` · 검사: `node tools/check-rules.mjs robot-glove` · `node tools/check-overlap.mjs robot-glove --sweep`'); a('')
     a('## 1. 1단계 설계에서 바뀐 점'); a('')
-    a('손가락의 마디와 막대, 봉으로 받치는 방법, 모터와 센서의 수는 설계와 같습니다. 단위는 mm이고 자리는 (u 앞, v 아래), 원점은 손가락 뿌리 축입니다.'); a('')
+    a('손가락의 마디와 막대, 봉을 당겨 펴는 방법, 서보와 단추의 수는 설계와 같습니다. 단위는 mm이고 자리는 (u 앞, v 아래), 원점은 손가락 뿌리 축입니다.'); a('')
     a('| 항목 | 1단계 | 2단계 |'); a('|---|---|---|')
     for k, b, c in CHANGES: a(f'| {k} | {b} | {c} |')
     a(''); a('## 2. 개요'); a('')
     a('| 항목 | 값 |'); a('|---|---|')
-    a(f'| 크기 | 길이 {L_:.0f} × 폭 {W_:.0f} × 높이 {GH:.0f} mm (받침대까지 높이 {H_:.0f}) |')
-    a(f'| 무게 | 장갑 {TOTAL_G:.0f} g (건전지 4개 포함), 받침대 {STAND_G:.0f} g |')
-    a(f'| 손가락 | 세 마디. 첫 마디 5° ~ 43°, 끝마디 {TIPA[0]:.0f}° ~ {TIPA[-1]:.0f}°. 서보 {HORN[0]:.0f}° ~ {HORN[-1]:.0f}° |')
+    a(f'| 크기 | 길이 {L_:.0f} × 폭 {W_:.0f} × 높이 {H_:.0f} mm |')
+    a(f'| 무게 | {TOTAL_G:.0f} g (건전지 4개 포함) |')
+    a(f'| 손가락 | 세 마디. 첫 마디 5° ~ 40°, 끝마디 {TIPA[0]:.0f}° ~ {TIPA[-1]:.0f}°. 서보 {HORN[0]:.0f}° ~ {HORN[-1]:.0f}° |')
     a(f'| 고무줄 | 손가락마다 하나. 늘인 길이 {max(BANDL):.0f} ~ {min(BANDL):.0f}, 그냥 길이 {BL}, 세기 {BK_} N/mm (실물로 재서 고를 것) |')
     a(f'| 엄지 | 두 마디. 첫 마디 {TH[0]["a"][0]:.0f}° ~ {TH[-1]["a"][0]:.0f}°, 끝마디 {TH[0]["a"][1]:.0f}° ~ {TH[-1]["a"][1]:.0f}° |')
     a(f'| 부품 수 | 뼈대 {frame_count} + 전자 {struct_count - frame_count} + 체결 {fastener_count} = **{len(P)}개** ({len(bom)}종) |')
     a(''); a('## 3. 장면을 움직이는 함수'); a('')
-    a('- `setIndex(0 폄 ~ 1 접음)`: 검지 · `setOthers(0 ~ 1)`: 중지와 약지와 새끼 · `setThumb(0 ~ 1)`: 엄지 (크랭크 반 바퀴)')
-    a('- `setAll({ index, others, thumb, stop })`: 여럿을 한꺼번에. `stop` = 물건에 닿아 멈춘 첫 마디의 각 [새끼, 약지, 중지, 검지]. 그 손가락은 거기서 멈추고 봉만 더 내려간다')
-    a('- `PINCH_AT`: 엄지를 접었을 때 검지가 엄지와 만나는 `index` 값. 엄지가 접혀 있으면 검지는 이보다 더 접지 않는다 (두 손끝이 같은 줄에 있음)')
+    a('- `setIndex(0 폄 ~ 1 접음)`: 검지와 엄지 (서보 1) · `setOthers(0 ~ 1)`: 중지와 약지와 새끼 (서보 2)')
+    a('- `setAll({ index, others, stop })`: 여럿을 한꺼번에. `stop` = 물건에 닿아 멈춘 첫 마디의 각 [새끼, 약지, 중지, 검지]. 그 손가락은 거기서 멈추고 봉만 더 앞으로 간다')
+    a('- `PINCH_AT`: 검지가 엄지와 만나는 `index` 값. 집기도 잡기도 검지는 여기까지만 접는다')
     a('- `showProps(false)`: 고무줄을 숨김 (조립 화면). 분해하면 저절로 숨음')
     a(''); a('## 4. 검증'); a('')
     a('| 항목 | 결과 | 판정 |'); a('|---|---|---|')
@@ -734,7 +660,7 @@ def make_md(all_items):
     for no, (title, grp) in SHEET_INFO.items():
         a(f'### 도면 {no} · {title}'); a(''); a(f'![도면 {no}](sheets/{no}.svg)'); a('')
     a('## 6. 부품 배치'); a('')
-    a('좌표는 부품 중심(mm, 원점 = 책상 위 손가락 뿌리 밑, X 새끼 쪽, Y 위, 앞 = −Z).'); a('')
+    a('좌표는 부품 중심(mm, 원점 = 손가락 뿌리에서 똑바로 아래, X 새끼 쪽, Y 위, 앞 = −Z).'); a('')
     for no, (title, grp) in SHEET_INFO.items():
         if not grp: continue
         a(f'### {no} {title}'); a('')
@@ -767,8 +693,8 @@ for no, (title, grp) in SHEET_INFO.items():
         svg, items = make_sheet(no)
         all_items[no] = items
         open(os.path.join(SHEETS, f'{no}.svg'), 'w', encoding='utf-8').write(svg)
-open(os.path.join(SHEETS, '08.svg'), 'w', encoding='utf-8').write(make_motion())
-open(os.path.join(SHEETS, '09.svg'), 'w', encoding='utf-8').write(make_wiring())
+open(os.path.join(SHEETS, '07.svg'), 'w', encoding='utf-8').write(make_motion())
+open(os.path.join(SHEETS, '08.svg'), 'w', encoding='utf-8').write(make_wiring())
 open(os.path.join(OUT, 'BLUEPRINT.md'), 'w', encoding='utf-8').write(make_md(all_items))
 
 html = ['<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -800,7 +726,7 @@ meta = {
     'frameCount': frame_count, 'structCount': struct_count, 'fastenerCount': fastener_count,
     'massG': round(TOTAL_G), 'cg': [round(CG_X, 1), round(CG_Y, 1), round(CG_Z, 1)], 'floorY': 0,
     'lift': LIFT,
-    'allowedPairs': [['servo-digital', 'wheel-guide-30-servo'], ['dc-motor-130-rs', 'wheel-guide-30-nylon']] + [['s-hook-35', q] for q in ('frame-mid-pcb', 'frame-m6-pcb', 'frame-option-pcb', 'frame-s5-pcb', 'frame-s4-pcb', 'frame-s7-pcb', 'frame-m-pcb', 'frame-s12-pcb')]}
+    'allowedPairs': [['servo-digital', 'wheel-guide-30-servo']] + [['s-hook-35', q] for q in ('frame-mid-pcb', 'frame-m6-pcb', 'frame-option-pcb', 'frame-s5-pcb', 'frame-s4-pcb', 'frame-s7-pcb', 'frame-s8-pcb', 'frame-s12-pcb')]}
 os.makedirs(os.path.join(ROOT, 'src', 'robot-glove'), exist_ok=True)
 with open(os.path.join(ROOT, 'src', 'robot-glove', 'assembly.js'), 'w', encoding='utf-8') as f:
     f.write('// 손에 끼는 로봇 장갑 조립 데이터 — tools/robot_glove_blueprint.py가 자동 생성 (직접 고치지 말 것)\n')
