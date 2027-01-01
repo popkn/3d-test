@@ -16,6 +16,8 @@ https://github.com/popkn/3d-test/releases/download/android-latest/roborobo-assem
 - GitHub 쪽 캐시 때문에 올린 뒤 5분쯤 늦게 보일 수 있습니다.
 
 ## 로봇 추가하기
+제작 규칙은 `parts` 브랜치의 [README](https://github.com/popkn/3d-test/blob/parts/README.md)에 모아 두었고, 배포 전 검사는 [4단계 문서](docs/stage4-optimization.md)에 있습니다.
+
 1. `parts` 브랜치에서 로봇을 만들고 `node tools/build-robots.mjs <출력 폴더>` → 로봇 파일 + `index.json`
 2. 그 파일들을 이 브랜치의 `app/robots/`에 넣고 푸시
 3. 완성 사진 · 조립도도 새로 만들어 같이 올립니다: `node app/scripts/sheets.mjs` · `cd app && node scripts/prepare.mjs && node scripts/thumbs.cjs`
