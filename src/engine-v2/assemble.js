@@ -4,7 +4,7 @@ import { createGuideLines } from '../assembly/render.js';
 import { BOLT_PITCH } from '../assembly/solver.js';
 import { mergeStatic } from '../assembly/merge.js';
 import ASSEMBLY, { EXPERIMENT, TRACK } from './assembly.js';
-import { CHAIN, LIFT, REST, ROCKER, chainAt, chainFrame, firing, poses } from './linkage.js';
+import { CHAIN, LIFT, REST, chainAt, chainFrame, firing, poses } from './linkage.js';
 
 // 밸브가 움직이는 4기통 엔진 조립 (도면: tools/engine_v2_blueprint.py)
 // - 부품은 모두 실측 origin · xdir · up으로 놓는다 (assembly.js, 생성기가 만듦). 배치는 크랭크 0°(1번과 4번 피스톤이 맨 아래) 기준
@@ -167,11 +167,10 @@ export async function buildEngineV2(loadPart, onProgress, { merge = false } = {}
   const rubber = new THREE.Group(), rubberMat = new THREE.MeshStandardMaterial({ color: 0xd9a066, roughness: 0.6 });
   rubber.name = 'rubber-band'; root.add(rubber);
   const bands = [['FL', 'FR', -126.3], ['RL', 'RR', 126.3]].map(([l, r, z]) => { const m = new THREE.Mesh(new THREE.BufferGeometry(), rubberMat); m.castShadow = true; rubber.add(m); return { m, l, r, z }; });
-  const pad = (P, k) => { const a = P[k].a * DEG; return [-(P[k].p[0] + ROCKER.arm * Math.sin(a)), LIFT + P[k].p[1] - ROCKER.arm * Math.cos(a)]; };
   function stretch(P) {
     for (const b of bands) {
-      const p = pad(P, b.l), q = pad(P, b.r), d = Math.hypot(q[0] - p[0], q[1] - p[1]), e = [(q[0] - p[0]) / d, (q[1] - p[1]) / d], R = 3.9, pts = [];
-      for (const [c, h0] of [[q, -90], [p, 90]]) for (let i = 0; i <= 8; i++) { const h = (h0 + 22.5 * i) * DEG, u = R * Math.cos(h), v = R * Math.sin(h); pts.push(new THREE.Vector3(c[0] + u * e[0] - v * e[1], c[1] + u * e[1] + v * e[0], b.z)); }
+      const p = world(P['s' + b.l].p), q = world(P['s' + b.r].p), d = Math.hypot(q.x - p.x, q.y - p.y), e = [(q.x - p.x) / d, (q.y - p.y) / d], R = 3.9, pts = [];
+      for (const [c, h0] of [[q, -90], [p, 90]]) for (let i = 0; i <= 8; i++) { const h = (h0 + 22.5 * i) * DEG, u = R * Math.cos(h), v = R * Math.sin(h); pts.push(new THREE.Vector3(c.x + u * e[0] - v * e[1], c.y + u * e[1] + v * e[0], b.z)); }
       const path = new THREE.CurvePath(); pts.forEach((s, i) => path.add(new THREE.LineCurve3(s, pts[(i + 1) % pts.length])));
       b.m.geometry.dispose(); b.m.geometry = new THREE.TubeGeometry(path, 80, 0.7, 6, true);
     }

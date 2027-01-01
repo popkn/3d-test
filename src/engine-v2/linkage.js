@@ -7,7 +7,7 @@ export const LIFT = 30 + 1.6 - BASE;                         // 발 30 + 바닥�
 export const CRANK = { r: 10, rod: 30, arm: 40, post: -40, y: [40, 50], turn: [180, 0, 0, 180] };      // 핀, 막대, 나란한 두 팔의 길이와 축(피스톤 핀보다 10, 20 위), 기통마다 크랭크 각
 /** 사슬: 36마디를 이 18개짜리 톱니 휠 둘에 감음. 크랭크 두 바퀴 = 사슬 한 바퀴. H = 두 휠의 축 사이 */
 export const CHAIN = { n: 36, H: 89.8, mid: 31.5, lobe: 7, front: -7.5, rear: -25.5 };                 // lobe = 고무를 끼운 마디 수, front · rear = 크랭크 0에서 첫 고무 마디의 자리
-export const ROCKER = { x: 35, y: 115, arm: 20, pad: 3.3 };   // 밸브 흔들대: 축, 따라가는 기둥까지, 기둥(육각 5.5)의 반지름
+export const ROCKER = { x: 35, y: 105, arm: 20, edge: 4, half: 14.7 };   // 밸브 흔들대: 축, 신발판의 핀까지, 핀에서 신발판의 가장자리까지, 신발판이 닿는 길이의 반(끝의 모서리가 기울어 나오는 만큼 더함)
 export const FAN = { x: 5, y: 44.6 };
 /** 흔들대 넷: 누르는 사슬, 왼쪽(−1) · 오른쪽(1), 여는 밸브 [배기 기통, 흡기 기통] */
 export const ROCKERS = { FL: ['front', -1, [1, 2]], FR: ['front', 1, [3, 1]], RL: ['rear', -1, [4, 3]], RR: ['rear', 1, [2, 4]] };
@@ -27,21 +27,25 @@ export function chainFrame(u) {
   return { c: [0, (u - 27) * s], n: [-1, 0], t: [0, 1] };
 }
 export const chainAt = (which, t, i = 0) => CHAIN[which] + t / 20 + i;
-/** 흔들대가 밀려난 각: 따라가는 기둥이 마디와 고무의 겉면에 닿는 자리 (고무가 없으면 마디 위에 얹힘) */
+/** 마디 하나의 겉에서 판에 닿을 수 있는 점(신발판 끝이 마디 가운데에 걸릴 때도 있어 촘촘히 둠) [가는 쪽 q, 바깥쪽 r]: 마디 몸, 이음 고리, 고무 */
+const BODY = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map((q) => [q, 33]), RUB = [[-3.75, 35], [-3.25, 35.5], [-1.6, 35.5], [0, 35.5], [1.6, 35.5], [3.25, 35.5], [3.75, 35]];
+const KNOB = Array.from({ length: 13 }, (_, i) => { const a = (30 + i * 10) * DEG; return [4.5 - 1.8 * Math.cos(a), 31.5 + 1.8 * Math.sin(a)]; });
+/** 흔들대가 밀려난 각 a와 신발판이 기운 정도 tilt(도). 신발판은 핀에 자유롭게 걸려 마디 이음 두세 개에 함께 얹히므로, 이음이 하나씩 지나가도 밸브가 떨리지 않는다 */
 export function push(which, sx, t) {
-  const near = [];
-  for (let i = 0; i < CHAIN.n; i++) { const f = chainFrame(chainAt(which, t, i)); if (Math.abs(f.c[1] + 33 * f.n[1] - 95) < 22 && f.n[0] * sx > 0) near.push([f, i < CHAIN.lobe]); }
-  const clear = (a) => {
-    const x = sx * (ROCKER.x + ROCKER.arm * Math.sin(a * DEG)), y = ROCKER.y - ROCKER.arm * Math.cos(a * DEG);
-    return near.every(([f, rub]) => {
-      const dx = x - f.c[0], dy = y - f.c[1], r = dx * f.n[0] + dy * f.n[1], q = dx * f.t[0] + dy * f.t[1], s = Math.abs(q);
-      const far = (half, top) => Math.hypot(Math.max(0, s - half), Math.max(0, r - top)) >= ROCKER.pad;
-      return far(4, 33) && Math.hypot(s - 4.5, r - 31.5) >= ROCKER.pad + 2.7 && (!rub || far(3.75, 35.5));
-    });
-  };
-  let lo = -2, hi = 20;
-  for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (clear(m)) hi = m; else lo = m; }
-  return hi;
+  const pts = [];
+  for (let i = 0; i < CHAIN.n; i++) {
+    const f = chainFrame(chainAt(which, t, i));
+    if (f.n[0] * sx < 0.3 || f.c[1] + 33 * f.n[1] < 50) continue;
+    for (const [q, r] of [...BODY, ...KNOB, ...(i < CHAIN.lobe ? RUB : [])]) pts.push([sx * (f.c[0] + q * f.t[0] + r * f.n[0]), f.c[1] + q * f.t[1] + r * f.n[1]]);
+  }
+  let a = 0, m = 0;
+  for (let k = 0; k < 6; k++) {
+    const y = ROCKER.y - ROCKER.arm * Math.cos(a), near = pts.filter((p) => Math.abs(p[1] - y) < ROCKER.half), up = near.filter((p) => p[1] >= y), dn = near.filter((p) => p[1] < y);
+    let x = -99;
+    for (const p of up) for (const q of dn) { const s = (p[0] - q[0]) / (p[1] - q[1]), v = q[0] + s * (y - q[1]); if (v > x) { x = v; m = s; } }
+    a = Math.asin((x + ROCKER.edge * Math.hypot(1, m) - ROCKER.x) / ROCKER.arm);
+  }
+  return { a: a / DEG, tilt: Math.atan(m) / DEG };
 }
 
 export const REST = { t: 0, fan: 0 };
@@ -61,6 +65,10 @@ export function poses({ t, fan } = REST) {
     out['lo' + n] = { p: [post, y[0]], a: b / DEG };
     out['hi' + n] = { p: [post, y[1]], a: b / DEG };
   });
-  for (const k in ROCKERS) { const [c, s] = ROCKERS[k]; out[k] = { p: [s * ROCKER.x, ROCKER.y], a: s * push(c, s, t) }; }
+  for (const k in ROCKERS) {
+    const [c, s] = ROCKERS[k], { a, tilt } = push(c, s, t);
+    out[k] = { p: [s * ROCKER.x, ROCKER.y], a: s * a };
+    out['s' + k] = { p: [s * (ROCKER.x + ROCKER.arm * Math.sin(a * DEG)), ROCKER.y - ROCKER.arm * Math.cos(a * DEG)], a: -s * tilt };      // 신발판
+  }
   return out;
 }

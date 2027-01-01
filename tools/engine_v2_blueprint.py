@@ -37,6 +37,7 @@ NAMES = {
     'frame-s3-pcb': '프레임 소3 [PCB]',
     'frame-s4-pcb': '프레임 소4 [PCB]',
     'frame-s5-pcb': '프레임 소7 48mm [PCB]',
+    'frame-s7-pcb': '프레임 소7 68mm [PCB]',
     'l-frame-120-2x2': '프레임 2×2 120도 [L자 · 탭]',
     'l-frame-2x1': '프레임 2x1 [L자]',
     'l-frame-2x2': '프레임 2×2 [L자]',
@@ -437,10 +438,10 @@ for s in (1, -1):
             e['role'] = f'{w}:{i}'; e['tp'] = i
 # ═══ 09 · 10 밸브 흔들대 넷. 긴 대 하나가 한 기통의 배기와 다른 기통의 흡기를 함께 누른다
 def rocker(sheet, gn, sx, s, cyls, hi, bar_pid, bar_z, far_arm):
-    g = G(gn); Z = V(0, 0, s); I = neg(Z); kw = dict(group=gn); nm = f'{NF[s]} {NS[sx]}'; top = 24 if hi else 14; n_ = -sx      # n_ = 피스톤 쪽
+    g = G(gn); Z = V(0, 0, s); I = neg(Z); kw = dict(group=gn); nm = f'{NF[s]} {NS[sx]}'; top = 34 if hi else 24; n_ = -sx      # n_ = 피스톤 쪽
     at = lambda u, v, z: g.at(u, v, s * z)
-    for k, zp, pid, c in (('바깥', 115.6, 'frame-s5-pcb' if hi else 'frame-s4-pcb', 0 if hi else -5), ('안쪽', 55.6, 'frame-s4-pcb' if hi else 'frame-s3-pcb', 5 if hi else 0)):
-        nmp = {'frame-s5-pcb': '소7 48mm', 'frame-s4-pcb': '소4', 'frame-s3-pcb': '소3'}[pid]
+    for k, zp, pid, c in (('바깥', 115.6, 'frame-s7-pcb' if hi else 'frame-s5-pcb', 10 if hi else 0), ('안쪽', 55.6, 'frame-s4-pcb', 15 if hi else 5)):
+        nmp = {'frame-s7-pcb': '소7 68mm', 'frame-s5-pcb': '소7 48mm', 'frame-s4-pcb': '소4', 'frame-s3-pcb': '소3'}[pid]
         panel(sheet, pid, f'흔들대 {nm} 팔 {k} ({nmp} PCB)', at(0, c, zp), g.d(0, 1), Z, exp=V(0, 0, 10 * s), note='위의 축에 걸려 흔들림', **kw)
         hook(sheet, f'흔들대 {nm} 축 {k}', at(0, 0, zp - T), I, group=gn)
         l21_(sheet, f'흔들대 {nm} 꺾쇠 {k}', at(0, top, zp), I, g.d(0, -1), exp=(0, 8, 0), **kw)
@@ -451,10 +452,16 @@ def rocker(sheet, gn, sx, s, cyls, hi, bar_pid, bar_z, far_arm):
         else: fasten_bolt(sheet, at(0, top - 1 + st, zp - 14), g.d(0, 1), st, f'흔들대 {nm} 긴 대 {k} 체결', **kw)
     lx = 158 if bar_pid == 'frame-m16-pcb' else 118
     panel(sheet, bar_pid, f'흔들대 {nm} 긴 대 ({"중16" if lx > 120 else "소12"} PCB)', at(0, top, bar_z), FR, g.d(0, 1), exp=(0, 20, 0), note='두 기통의 밸브를 함께 누름', **kw)
-    add_spacer(sheet, at(0, -20, 117.2), Z, 30, f'흔들대 {nm} 따라가는 기둥', nut_face=at(0, -20, 115.6), exp=V(0, 0, 30 * s), note='사슬의 겉을 타다가 캠 고무에 밀림', **kw)
+    # 신발판: 서포트의 나사에 헐겁게 걸려 스스로 기우는 판. 가장자리가 사슬의 마디 이음 두세 개에 함께 얹힘
+    sh = G('s' + gn); ks = dict(group=sh.n)
+    panel(sheet, 'frame-s3-pcb', f'흔들대 {nm} 신발판 띄움 (소3 PCB)', at(0, -10, 117.2), g.d(0, 1), Z, exp=V(0, 0, 16 * s), **kw)
+    fasten_bolt(sheet, at(0, -20, 115.6), I, 2 * T, f'흔들대 {nm} 신발판 기둥 체결', nut=False, **kw)
+    add_spacer(sheet, at(0, -20, 128.8), I, 10, f'흔들대 {nm} 신발판 기둥', exp=V(0, 0, 24 * s), note='바깥쪽 나사가 신발판의 축', **kw)
+    for k in (0, 1): panel(sheet, 'frame-s3-pcb', f'흔들대 {nm} 신발판 (소3 PCB)', sh.at(0, 0, s * (128.8 + T * k)), sh.d(0, 1), Z, exp=V(0, 0, (32 + 6 * k) * s), note='가장자리가 사슬을 타다가 캠 고무에 밀림', **ks)
+    fasten_nut(sheet, sh.at(0, 0, s * 132.0), I, f'흔들대 {nm} 신발판 축', **kw)
     for i, (rows, zv, use) in cyls.items():
         zc = sum(rows) / 2
-        panel(sheet, 'frame-option-pcb', f'{i}번 {use} 밸브 팔 (옵션 PCB)', at(5 * n_, top + T, zc), RT if n_ > 0 else LT, g.d(0, 1), color=RED if use == '배기' else BLUE, exp=(0, 30, 0), **kw)
+        panel(sheet, 'frame-option-pcb', f'{i}번 {use} 밸브 팔 (옵션 PCB)', at(5 * n_, top + T, zc), g.d(n_, 0), g.d(0, 1), color=RED if use == '배기' else BLUE, exp=(0, 30, 0), **kw)
         for z in rows:
             if abs(z - 41.6) > .1: fasten_bolt(sheet, at(0, top + 2 * T, z), g.d(0, 1), 2 * T, f'{i}번 {use} 밸브 팔 체결', **kw)
         v = top + T; ud = g.d(0, -1)
@@ -523,10 +530,11 @@ P[:] = [q for sh in dict.fromkeys(p['sheet'] for p in P) for q in _with_fastener
 EXP = []
 
 META = {'base': BASE, 'zc': [ZC[1], ZC[-1]],
-        'allowedPairs': [['dc-motor-130-dual', 'caterpillar-wheel-guide'], ['dc-motor-130-dual', 'wheel-guide-30-nylon'], ['dc-motor-130-rs', 'wheel-guide-30-nylon'], ['caterpillar-sprocket', 'caterpillar-wheel-guide'], ['caterpillar-link', 'caterpillar-sprocket'], ['shaft-75', 'axle-guide'], ['shaft-75', 'caterpillar-wheel-guide']] + [['s-hook-35', q] for q in ('frame-s3-pcb', 'frame-m6-pcb', 'frame-s5-pcb', 'frame-s4-pcb')]}
+        'allowedPairs': [['dc-motor-130-dual', 'caterpillar-wheel-guide'], ['dc-motor-130-dual', 'wheel-guide-30-nylon'], ['dc-motor-130-rs', 'wheel-guide-30-nylon'], ['caterpillar-sprocket', 'caterpillar-wheel-guide'], ['caterpillar-link', 'caterpillar-sprocket'], ['shaft-75', 'axle-guide'], ['shaft-75', 'caterpillar-wheel-guide']] + [['s-hook-35', q] for q in ('frame-s3-pcb', 'frame-m6-pcb', 'frame-s5-pcb', 'frame-s4-pcb', 'frame-s7-pcb')]}
 # ═══════════════════════════════════════════════════════════════════════
-RNG = _link('(() => { const A = [], Y = []; for (let t = 0; t < 720; t += 2) { const p = L.poses({ t, fan: 0 }); A.push(Math.abs(p.FL.a)); Y.push(p.pis1.p[1]); } return { a: [Math.min(...A), Math.max(...A)], y: [Math.min(...Y), Math.max(...Y)] }; })()')
-VALVE = 20 * (math.sin(RNG['a'][1] * DEG) - math.sin(RNG['a'][0] * DEG))      # 밸브가 내려가는 거리 (축에서 20)
+RNG = _link('(() => { const Y = [], O = [], C = []; for (let t = 0; t < 720; t++) { Y.push(L.poses({ t, fan: 0 }).pis1.p[1]); for (const k in L.ROCKERS) { const [w, s] = L.ROCKERS[k], cam = Array.from({ length: L.CHAIN.lobe }, (_, i) => L.chainFrame(L.chainAt(w, t, i))).some((f) => f.n[0] * s > 0 && f.c[1] + 33 * f.n[1] > 62); (cam ? O : C).push(L.push(w, s, t).a); } } return { a: [Math.min(...C), Math.max(...C), Math.max(...O)], y: [Math.min(...Y), Math.max(...Y)] }; })()')
+VAL = [20 * math.sin(a * DEG) for a in RNG['a']]                          # 밸브 끝의 높이 (축에서 20)
+VALVE, SHAKE = VAL[2] - VAL[1], VAL[1] - VAL[0]
 STROKE = RNG['y'][1] - RNG['y'][0]
 # ── 자동 검증 · 무게 · 무게중심
 # ═══════════════════════════════════════════════════════════════════════
@@ -584,13 +592,14 @@ CHANGES = [
     ('크랭크 핀의 바깥쪽', '원판 59.1 ~ 97.1', '막대 z 37.2와 72.0, 바깥쪽 원판의 평평한 면 83.6'),
     ('축가이드', '축이 짧은 쪽으로', '긴 28이 축을 따라가게. 구멍이 등뼈의 10 격자에 맞고 축을 길게 받침'),
     ('머리', '하프 PCB 두 장', '가로대 넷과 나란한 등뼈 네 줄(소12). 판으로 덮으면 피스톤과 밸브가 안 보임'),
-    ('밸브 흔들대의 축', '(±38, 107)', '(±35, 115), 따라가는 기둥까지 20. 중6 받침의 구멍에 맞춤'),
-    ('흔들대가 도는 각과 밸브', '8°, 3', f'{RNG["a"][1] - RNG["a"][0]:.1f}°, {VALVE:.1f}'),
+    ('밸브 흔들대의 축', '(±38, 107)', '(±35, 105). 중6 받침의 구멍에 맞추고, 신발판의 핀이 사슬의 곧은 곳(y 85)에 오게 함'),
+    ('사슬을 따라가는 것', '서포트 20 한 개', '핀에 헐겁게 걸린 신발판(소3 두 겹). 둥근 기둥은 마디 이음마다 오르내려 닫힌 밸브가 떨림. 신발판은 스스로 기울어 이음 두세 개에 함께 얹힘'),
+    ('흔들대가 도는 각과 밸브', '8°, 3', f'{RNG["a"][2] - RNG["a"][1]:.1f}°, {VALVE:.1f}'),
     ('밸브 팔', '소4', '옵션 PCB. 두 볼트로 잡아 돌아가지 않음'),
     ('기둥', '오른쪽 중16 넷, 왼쪽 좁은 기둥 둘', '중16 여덟. 흔들대마다 안팎 두 곳에서 축으로 받침'),
     ('뒤쪽의 띄움판', '없음', '기둥 밑 두 장, 모터 3 기둥 한 장(소3). 앞뒤 바닥판의 구멍이 3.2 어긋나는 것을 메움'),
     ('점화등', '머리판 위', '기통 옆 바닥. 머리가 틀이라 보드를 세울 자리가 없고, 크랭크 옆이 더 잘 보임'),
-    ('적외선 센서', '앞 왼쪽 흔들대를 봄', '앞 사슬의 캠 고무를 봄. 흔들대는 7.7°만 움직여 구별하기 어렵고, 파란 고무와 까만 마디는 밝기가 다름'),
+    ('적외선 센서', '앞 왼쪽 흔들대를 봄', '앞 사슬의 캠 고무를 봄. 흔들대는 6°만 움직여 구별하기 어렵고, 파란 고무와 까만 마디는 밝기가 다름'),
     ('바람개비의 축', '(−5, 45)', f'({K["FAN"]["x"]}, {K["FAN"]["y"]}), 기둥 10 + 35. 날개 넷 가운데 둘은 꺾쇠를 뒤로 뒤집어 닮'),
     ('CPU · 블루투스', '바닥 윗면 오른쪽이나 밑', '바닥 밑. 발 30'),
     ('모터 드라이브 보드', 'M3, M4용', '없음. CPU의 모터 포트 넷으로 충분'),
@@ -611,6 +620,7 @@ RULES = [
     ('10.7 움직임', '크랭크 두 바퀴(720°)를 7.5°마다, 바람개비도 함께: check-overlap --sweep', True),
     ('피스톤', f'위아래 {STROKE:.1f}, 나란한 두 팔이 잡아 기울지 않음', abs(STROKE - 20) < 1),
     ('밸브', f'여덟 개가 {VALVE:.1f}씩. 크랭크 두 바퀴에 한 번', VALVE > 2),
+    ('닫힌 동안의 떨림', f'밸브 {SHAKE:.2f} (사슬의 마디 이음이 지나갈 때, 1°마다 잼)', SHAKE < 0.3),
     ('사슬', '톱니 18개, 마디 36개라 크랭크 두 바퀴에 꼭 한 바퀴', True),
     ('넘어지지 않기', f'무게중심 높이 {CG_Y:.0f}, 좌우 {CG_X:+.0f}, 앞뒤 {CG_Z:+.0f} (+ = 뒤). 옆 {TIPX:.0f}°, 앞뒤 {TIP:.0f}°까지 안 넘어짐', min(TIP, TIPX) > 20),
     ('무게', f'{TOTAL_G:.0f} g (건전지 8개 포함)', True),
@@ -700,7 +710,7 @@ def make_md(all_items):
     a('- `setAll({ t, fan })`: `t` 크랭크 각(도, 0에서 1번과 4번 피스톤이 맨 아래, 720에 한 번 되풀이), `fan` 바람개비 각(도). 늘어나는 쪽으로만 돌린다')
     a('- `src/engine-v2/linkage.js`의 `firing(t)`: 지금 터지는 기통 `n`(1 ~ 4)과 그 반 바퀴가 지난 만큼 `k`(0 ~ 1). 점화등은 이것으로 켠다')
     a('- 사슬과 흔들대, 고무줄은 `t`에 따라 스스로 움직임. 모터 몸통의 축도 함께 돎')
-    a('- 움직이는 묶음: `poses()`. crank, topF · topR(위 휠), rod1~4(막대), pis1~4(피스톤), lo1~4 · hi1~4(나란한 팔), FL · FR · RL · RR(밸브 흔들대), fan')
+    a('- 움직이는 묶음: `poses()`. crank, topF · topR(위 휠), rod1~4(막대), pis1~4(피스톤), lo1~4 · hi1~4(나란한 팔), FL · FR · RL · RR(밸브 흔들대), sFL · sFR · sRL · sRR(신발판), fan')
     a(''); a('## 4. 검증'); a('')
     a('| 항목 | 결과 | 판정 |'); a('|---|---|---|')
     for r, v, ok in RULES: a(f'| {r} | {v} | {"✔" if ok else "✘"} |')
