@@ -6,7 +6,7 @@
 - 치수는 각 부품의 `spec.js` 값입니다. "추정"이라고 표시된 부품은 상품 페이지에 크기가 없어서 사진으로 정한 값입니다.
 - 부품 수량은 제한이 없다고 봅니다. **단, 제어부(CPU) · 모터 · 모터 확장 보드는 수량이 정해져 있고 (1장 · 2장), 5×13 프레임과 경첩은 각각 보통 2~3개, 최대 4개입니다 (3.1 · 3.2). 나머지 부품은 키트 한 상자의 개수에 맞추지 않습니다 (3.4).**
 - **DC 모터는 생각보다 세지 않습니다. 로봇을 움직이는 모터는 2개 이상 씁니다 (2.6).**
-- 자동 검사: `src/assembly/rules.js`의 `checkRobot()` (0 · 1 · 2 · 3.1 · 3.2 · 3.3 · 3.5 · 7.1장 규칙). 맞물림은 `check-overlap` · `check-loose` · `check-bolts` (12장).
+- 자동 검사: `src/assembly/rules.js`의 `checkRobot()` (0 · 1 · 2 · 3.1 · 3.2 · 3.3 · 3.5 · 7.1장 규칙). 맞물림은 `check-overlap` · `check-loose` · `check-bolts` · `check-fasteners` (12장).
 - **부품은 서로 잘 맞물리고, 모두 고정되고, 움직이는 내내 걸리지 않아야 합니다 (12장).**
 - **난이도, 부품 수, 꾸밈, 이름은 13장을 지킵니다.**
 - 제작 순서는 `docs/stage-1-design.md` → `docs/stage-2-modeling.md` → `docs/stage-3-motion.md` → `main`의 `docs/stage4-optimization.md`이고, 로봇마다 나아진 점을 `docs/robot-upgrade.md`대로 이 규칙에 더합니다.

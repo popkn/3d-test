@@ -3,10 +3,10 @@ export const PROBE = async ({ cfg }) => {
   const THREE = await import('three'); const D = await import(cfg.data), M = await import(cfg.mod);
   const conn = (await import('/src/catalog/connectors.js')).default;
   const e = await M[cfg.fn]((id) => import(`/src/catalog/parts/${id}/model.js`), cfg.arg);
-  const A = [...D.default, ...(D.EXPERIMENT || []).map((x) => ({ ...x, X: 1 }))];
+  const A = [...D.default.filter((a) => a.tp === undefined), ...(D.EXPERIMENT || []).map((x) => ({ ...x, X: 1 }))];
   const V = (a) => new THREE.Vector3(...a);
   const per = {}, L = []; let ex = 0;
-  for (const a of A) { let h; if (a.X) h = e.extra?.[ex++]; else { per[a.s] ??= 0; h = e.order[a.s][per[a.s]++]; } if (!h) { L.push('no holder ' + a.n); continue; } a.h = h; if (h.userData.name !== a.n) L.push('MISMATCH ' + a.n); }
+  for (const a of A) { let h; if (a.X) h = e.extra?.[ex++]; else { per[a.s] ??= 0; do h = e.order[a.s][per[a.s]++]; while (h?.userData.id === 'caterpillar-link'); } if (!h) { L.push('no holder ' + a.n); continue; } a.h = h; if (h.userData.name !== a.n) L.push('MISMATCH ' + a.n); }
   e.reset(); if (cfg.exp) { e.setExperiment(true); } e.root.updateMatrixWorld(true);
   const P = A.filter((a) => a.h), G = (a) => a.group || '-';
   for (const a of P) { a.inv = a.h.matrixWorld.clone().invert(); const p = new THREE.Vector3().setFromMatrixPosition(a.h.matrixWorld); if (0 && a.o && p.distanceTo(V(a.o)) > 0.05 && !a.swap && !a.X) L.push(`rest≠data ${a.n} ${p.distanceTo(V(a.o)).toFixed(2)}`); }

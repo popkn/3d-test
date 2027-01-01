@@ -265,6 +265,11 @@ const ROBOTS = {
     // 움직임: 팔 한 바퀴 × 고무줄 기둥 세 자리
     poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let a=0;a<360;a+=3) for(const k of [0,1,2]) add(`팔 ${a} 세기 ${k}`,()=>{e.setArm(a); e.setBand(k);}); return P;',
   },
+  'toy-chainsaw': {
+    mod: '/src/toy-chainsaw/assemble.js', data: '/src/toy-chainsaw/assembly.js', fn: 'buildToyChainsaw',
+    // 움직임: 틀을 앞뒤 끝까지 × 사슬이 한 마디 가는 동안, 크랭크 한 바퀴, 당김 서보의 팔, 멈춤 지레와 그 서보, 두 누름 지레
+    poses: 'const P=[]; const add=(l,v)=>P.push({label:l, set:()=>{e.reset(); e.setAll(v);}}); const C=2*Math.PI*e.CHAIN.r; for(let s=-5;s<=5;s++) for(let r=0;r<4;r++) add(`틀 ${s} 사슬 ${r*2.5}`,{slide:s,run:r*2.5}); for(let i=0;i<36;i++) add(`크랭크 ${i*10}도`,{run:C*i/36}); for(let a=0;a<=180;a+=10) add(`당김 서보 ${a}도`,{pull:a,slide:5-a/36}); for(let i=0;i<=9;i++) for(const r of [0,5]) add(`멈춤 지레 ${i/2-.5}도 사슬 ${r}`,{lever:i/2-.5,hold:90+180*i/9,run:r}); for(let i=0;i<=5;i++) add(`누름 ${i}/5`,{grip:e.RUN.grip*i/5,trig:e.RUN.trig*i/5}); return P;',
+  },
   'robot-glove': {
     mod: '/src/robot-glove/assemble.js', data: '/src/robot-glove/assembly.js', fn: 'buildRobotGlove',
     // 움직임: 네 손가락 35단계(엄지는 검지를 따라감), 검지와 나머지를 따로, 물건에 닿아 손가락만 멈춘 때. 검지는 엄지와 만나는 데까지
@@ -406,8 +411,21 @@ const result = await page.evaluate(async ({ cfg, tol, sweep, bolts, noAllow, jp 
     h.traverse((o) => {
       if (!o.isMesh || !o.geometry) return;
       for (let q = o; q && q !== h; q = q.parent) if (q.visible === false || q.userData?.noBounds) return;
-      if (measured.has(o)) { if (measured.get(o)) meshes.push(measured.get(o)); return; }
-      measured.set(o, null);
+      if (measured.has(o)) { meshes.push(...measured.get(o)); return; }
+      measured.set(o, []);
+      // 단면을 돌려 만든 부품(궤도 휠가이드 등)은 층마다 지름이 다르다 → 단면의 마디마다 원판 하나로 나눠 본다 (그 마디의 큰 반지름을 쓰므로 실제보다 작게 보지 않는다)
+      const prof = o.geometry.type === 'LatheGeometry' && !(o.geometry.parameters.phiLength < 6.28) && o.geometry.parameters.points;
+      // 만든 뒤 돌리거나 옮긴 모양(rotateX 등)은 단면의 좌표가 실제 꼭짓점과 다르다 → 상자가 단면과 맞을 때만 나눠 본다
+      o.geometry.computeBoundingBox();
+      const pr = prof && Math.max(...prof.map((v) => v.x)), gb = o.geometry.boundingBox;
+      if (prof && Math.abs(gb.max.x - pr) < 0.05 * pr && Math.abs(gb.max.z - pr) < 0.05 * pr && Math.abs(gb.min.y - Math.min(...prof.map((v) => v.y))) < 0.05 && Math.abs(gb.max.y - Math.max(...prof.map((v) => v.y))) < 0.05) {
+        for (let i = 1; i < prof.length; i++) {
+          const [p, q] = [prof[i - 1], prof[i]], r = Math.max(p.x, q.x), lo = Math.min(p.y, q.y), hi = Math.max(p.y, q.y);
+          if (hi - lo > 0.05) measured.get(o).push({ o, bb: new THREE.Box3(new THREE.Vector3(-r, lo, -r), new THREE.Vector3(r, hi, r)), round: 1 });
+        }
+        meshes.push(...measured.get(o));
+        return;
+      }
       o.geometry.computeBoundingBox();
       const bb = o.geometry.boundingBox;
       const sz = bb.getSize(new THREE.Vector3());
@@ -428,8 +446,8 @@ const result = await page.evaluate(async ({ cfg, tol, sweep, bolts, noAllow, jp 
         }
         if (maxR <= hs[i] / 2 * 1.02) round = k;
       }
-      measured.set(o, { o, bb, round });
-      meshes.push(measured.get(o));
+      measured.set(o, [{ o, bb, round }]);
+      meshes.push(...measured.get(o));
     });
     return meshes;
   };
