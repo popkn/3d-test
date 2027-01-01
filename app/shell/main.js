@@ -38,9 +38,9 @@ var I = {
 var FCOLORS = [["#e8432a", "빨강"], ["#f2a516", "노랑"], ["#1f8a50", "초록"], ["#2f6fdb", "파랑"], ["#7a4cc2", "보라"], ["#63615c", "회색"]];
 
 // ───────── 저장소 (이름 · 제작자 · 폴더) ─────────
-var ROBOT_DEFS = (await initRobots()).map((r) => ({ id: r.id, name: r.name, level: r.level || 0, mods: r.mods, fnOnly: !!r.fnOnly }));
+var ROBOT_DEFS = (await initRobots()).map((r) => ({ id: r.id, name: r.name, level: r.level || 0, kind: r.kind || "", mods: r.mods, fnOnly: !!r.fnOnly }));
 var STORE_KEY = "roborobo-home-v2";
-var store = { names: {}, folders: [], inFolder: {}, active: "all", cat: "robot", level: "1" };
+var store = { names: {}, folders: [], inFolder: {}, active: "all", cat: "robot", level: "1", removed: [] };
 try {
   const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
   if (raw) store = { ...store, ...raw };
@@ -61,26 +61,46 @@ function persist() {
   }
 }
 var folderOf = (r) => store.folders.find((f) => f.id === store.inFolder[r.id]) || null;
-// 갈래: 완성 로봇(사용하는 로봇) · 메커니즘 연구(기능만 있는 메커니즘 실험판)
-var catOf = (r) => r.fnOnly ? "mech" : "robot";
-var inCat = () => robots.filter((r) => catOf(r) === store.cat);
+// 제거한 로봇: 이 기기의 목록에서만 감춘다. id를 저장하므로 앱이나 로봇이 업데이트돼도 다시 나타나지 않고,
+// 이름과 폴더는 그대로 남아서 되돌리면 제자리로 온다.
+if (!Array.isArray(store.removed)) store.removed = [];
+var isRemoved = (r) => store.removed.includes(r.id);
+var removedList = () => store.removed.map((id) => robots.find((r) => r.id === id)).filter(Boolean);
+var inFolderCount = (f) => robots.filter((r) => !isRemoved(r) && store.inFolder[r.id] === f.id).length;
+// 갈래: 완성 로봇(사용하는 로봇) · 배틀봇(index.json의 kind: "battle") · 메커니즘 연구(기능만 있는 메커니즘 실험판)
+var CATS = ["robot", "battle", "mech"];
+var catOf = (r) => r.fnOnly ? "mech" : r.kind === "battle" ? "battle" : "robot";
+var inCat = () => robots.filter((r) => catOf(r) === store.cat && !isRemoved(r));
 // 난이도 탭 (완성 로봇만): 로봇이 있는 난이도만 나온다. 난이도가 없는 로봇(level 0)은 "기타"
 var levelTabs = () => ["all", ...[...new Set(inCat().map((r) => String(r.level)))].sort((a, b) => (+a || 99) - (+b || 99))];
 var levelName = (l) => l === "all" ? "전체" : l === "0" ? "기타" : `난이도 ${l}`;
 var useLevels = () => store.cat === "robot" && levelTabs().length > 2;
 var inView = () => store.active === "all" ? inCat().filter((r) => !useLevels() || store.level === "all" || String(r.level) === store.level) : inCat().filter((r) => store.inFolder[r.id] === store.active);
 var numOf = (r) => String(inCat().indexOf(r) + 1).padStart(2, "0");
-if (store.cat !== "mech") store.cat = "robot";
-if (store.cat === "robot" && !levelTabs().includes(store.level)) store.level = "all";
+if (!CATS.includes(store.cat)) store.cat = "robot";
+// 고른 난이도에 로봇이 하나도 없으면(모두 제거했거나 옮겨짐) "전체"로
+function fixLevel() {
+  if (store.cat === "robot" && !levelTabs().includes(store.level)) store.level = "all";
+}
+fixLevel();
 if (store.active !== "all" && !store.folders.some((f) => f.id === store.active)) store.active = "all";
 
 var htT = 0;
-function htoast(t) {
+function htoast(t, act) {   // act: { label, run } → 누를 수 있는 단추가 붙고 더 오래 보인다
   const el = $("#htoast");
   el.textContent = t;
+  if (act) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pr";
+    b.textContent = act.label;
+    b.addEventListener("click", () => { buzz(); el.classList.remove("show"); act.run(); });
+    el.append(b);
+  }
+  el.classList.toggle("hasact", !!act);
   el.classList.add("show");
   clearTimeout(htT);
-  htT = setTimeout(() => el.classList.remove("show"), 1600);
+  htT = setTimeout(() => el.classList.remove("show"), act ? 6000 : 1600);
 }
 
 // ───────── 난이도 탭 ─────────
@@ -136,7 +156,7 @@ function renderFolders(levels = true) {
   movePill(false);
   for (const b of document.querySelectorAll("#cats [data-cat]")) {
     b.setAttribute("aria-selected", String(b.dataset.cat === store.cat));
-    b.querySelector("small").textContent = robots.filter((r) => catOf(r) === b.dataset.cat).length;
+    b.querySelector("small").textContent = robots.filter((r) => catOf(r) === b.dataset.cat && !isRemoved(r)).length;
   }
   $("#folderMenu").hidden = store.active === "all";
 }
@@ -164,6 +184,7 @@ $("#cats").addEventListener("click", (ev) => {
   if (!b || b.dataset.cat === store.cat) return;
   buzz();
   store.cat = b.dataset.cat;
+  fixLevel();
   persist();
   renderFolders();
   renderCards();
@@ -190,7 +211,9 @@ function renderCards() {
   const box2 = $("#cards"), empty = $("#empty");
   empty.hidden = list.length > 0;
   box2.hidden = list.length === 0;
-  if (!list.length) {
+  if (!list.length && store.active === "all") {
+    empty.innerHTML = `<div class="eic">${I.box}</div><b>여기에는 로봇이 없어요</b><p>제거한 로봇은 언제든 되돌릴 수 있어요.</p>${removedRow()}`;
+  } else if (!list.length) {
     const f = store.folders.find((x) => x.id === store.active);
     empty.innerHTML = `<div class="eic">${I.box}</div><b>‘${esc(f?.name || "")}’ 폴더가 비어 있어요</b><p>로봇을 담으면 여기에서 바로 조립을 볼 수 있어요.</p><button type="button" class="primary pr" id="fillFolder">${I.plus}로봇 담기</button>`;
   }
@@ -199,14 +222,57 @@ function renderCards() {
     <span class="cimg"><img alt="" decoding="async" loading="lazy" data-thumb="${r.id}"></span>
     <span class="names">${namesHtml(r)}</span>
   </button>
-  <button type="button" class="cmore pr" data-edit="${r.id}" aria-label="${esc(r.name)} 이름 · 폴더 · 내려받기"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
+  <button type="button" class="cmore pr" data-edit="${r.id}" aria-label="${esc(r.name)} 이름 · 폴더 · 내려받기 · 제거"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
 </article>`;
   // "전체"에서는 난이도별로 묶어서 보여 준다
   const grouped = store.active === "all" && useLevels() && store.level === "all";
   box2.innerHTML = grouped
     ? levelTabs().slice(1).map((l) => `<h2 class="clv">${levelName(l)}</h2>` + list.filter((r) => String(r.level) === l).map(card).join("")).join("")
     : list.map(card).join("");
+  if (store.active === "all") box2.insertAdjacentHTML("beforeend", removedRow());
   box2.querySelectorAll("img[data-thumb]").forEach(loadThumb);
+}
+// 목록 맨 아래의 "제거한 로봇" 줄 (제거한 로봇이 있을 때만)
+function removedRow() {
+  const n = removedList().length;
+  return n ? `<button type="button" class="rmrow pr" data-removed>제거한 로봇 ${n}대</button>` : "";
+}
+function refreshHome() {
+  fixLevel();
+  persist();
+  renderFolders();
+  renderCards();
+}
+function removeRobot(r) {
+  const level = store.level;
+  store.removed = store.removed.filter((id) => id !== r.id).concat(r.id);
+  refreshHome();
+  htoast("목록에서 제거했어요", { label: "되돌리기", run: () => { store.level = level; restoreRobots([r.id]); } });
+}
+function restoreRobots(ids) {
+  store.removed = store.removed.filter((id) => !ids.includes(id));
+  refreshHome();
+  htoast(ids.length > 1 ? `${ids.length}대를 되돌렸어요` : "목록으로 되돌렸어요");
+}
+var CAT_NAME = { robot: "완성 로봇", battle: "배틀봇", mech: "메커니즘 연구" };
+function removedSheet() {
+  const list = removedList();
+  openSheet(`<h2><span class="bar"></span>제거한 로봇</h2><p class="hint">되돌리면 원래 자리에 다시 나와요.</p>
+    <div class="opts">${list.map((r) => `<button type="button" class="opt pr" data-back="${r.id}" aria-label="${esc(r.name)} 되돌리기"><span class="oname">${esc(r.name)}<br><small>${CAT_NAME[catOf(r)]}${r.level ? ` · 난이도 ${Number(r.level)}` : ""}</small></span><span class="oback">되돌리기</span></button>`).join("")}</div>
+    <div class="two"><button type="button" class="ghost pr" data-close>닫기</button><button type="button" class="solid pr" id="backAll">모두 되돌리기</button></div>`, null);
+  $("#sheet").querySelector(".opts").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-back]");
+    if (!b) return;
+    buzz();
+    restoreRobots([b.dataset.back]);
+    b.remove();
+    if (!removedList().length) closeSheet();
+  });
+  $("#backAll").addEventListener("click", () => {
+    buzz();
+    closeSheet();
+    restoreRobots(removedList().map((r) => r.id));
+  });
 }
 // 완성 사진: 앱 안 기본본 → GitHub main. 둘 다 없으면 사진 칸을 비워 둔다
 function loadThumb(img) {
@@ -228,6 +294,9 @@ document.getElementById("home").addEventListener("click", (ev) => {
   } else if (ed) {
     buzz();
     editRobotSheet(robots.find((r) => r.id === ed.dataset.edit));
+  } else if (ev.target.closest("[data-removed]")) {
+    buzz();
+    removedSheet();
   } else if (ev.target.closest("#fillFolder")) {
     buzz();
     fillSheet(store.folders.find((f) => f.id === store.active));
@@ -242,7 +311,8 @@ function editRobotSheet(r) {
     ${field("maker", "제작자", r.maker, 20, "만든 사람 이름")}
     <div class="field">폴더<div class="fchips" role="radiogroup" aria-label="폴더">${chip("", "없음")}${store.folders.map((f) => chip(f.id, esc(f.name), f.color)).join("")}<button type="button" class="fchip add" data-newf>+ 새 폴더</button></div></div>
     <button type="button" class="ghost pr dlrow" data-dlsheet>${I.download}조립 보기 파일로 내려받기</button>
-    <div class="two"><button type="button" class="ghost pr" data-close>취소</button><button type="submit" class="solid pr" data-need="name">저장</button></div>`, (fd) => {
+    <div class="two"><button type="button" class="ghost pr" data-close>취소</button><button type="submit" class="solid pr" data-need="name">저장</button></div>
+    ${SINGLE || cur ? "" : '<button type="button" class="danger pr" data-rm>목록에서 제거</button>'}`, (fd) => {
     const before = store.inFolder[r.id] || "";
     r.name = String(fd.get("name")).trim() || r.name;
     r.maker = String(fd.get("maker")).trim();
@@ -267,6 +337,10 @@ function editRobotSheet(r) {
       buzz();
       closeSheet();
       downloadRobot(r);
+    } else if (ev.target.closest("[data-rm]")) {
+      buzz();
+      closeSheet();
+      removeRobot(r);
     } else if (ev.target.closest("[data-newf]")) {
       buzz();
       closeSheet();
@@ -417,7 +491,7 @@ function optHTML(attrs, dot, name, sub, checked) {
 }
 function moveSheet(r) {
   const curF = store.inFolder[r.id] || "";
-  const opts = [optHTML('data-to=""', I.none, "폴더 없음", "", !curF)].concat(store.folders.map((f) => optHTML(`data-to="${f.id}"`, `<i style="width:12px;height:12px;border-radius:4px;background:${f.color}"></i>`, esc(f.name), `로봇 ${robots.filter((x) => store.inFolder[x.id] === f.id).length}대`, curF === f.id)));
+  const opts = [optHTML('data-to=""', I.none, "폴더 없음", "", !curF)].concat(store.folders.map((f) => optHTML(`data-to="${f.id}"`, `<i style="width:12px;height:12px;border-radius:4px;background:${f.color}"></i>`, esc(f.name), `로봇 ${inFolderCount(f)}대`, curF === f.id)));
   openSheet(`<h2><span class="bar"></span>폴더로 옮기기</h2><p class="hint">${esc(r.name)}</p>
     <div class="opts${store.folders.length > 2 ? " grid2" : ""}" role="radiogroup">${opts.join("")}</div>
     <button type="button" class="opt add pr" id="moveNew"><span class="odot">${I.plus}</span><span class="oname">새 폴더 만들어 옮기기</span></button>`, null);
@@ -468,7 +542,7 @@ function fillSheet(f) {
   });
 }
 function folderPicker() {
-  openSheet(`<h2><span class="bar"></span>폴더</h2><div class="opts${store.folders.length > 3 ? " grid2" : ""}" role="radiogroup">${store.folders.map((f) => optHTML(`data-to="${f.id}"`, `<i style="width:12px;height:12px;border-radius:4px;background:${f.color}"></i>`, esc(f.name), `로봇 ${robots.filter((x) => store.inFolder[x.id] === f.id).length}대`, store.active === f.id)).join("")}</div>`, null);
+  openSheet(`<h2><span class="bar"></span>폴더</h2><div class="opts${store.folders.length > 3 ? " grid2" : ""}" role="radiogroup">${store.folders.map((f) => optHTML(`data-to="${f.id}"`, `<i style="width:12px;height:12px;border-radius:4px;background:${f.color}"></i>`, esc(f.name), `로봇 ${inFolderCount(f)}대`, store.active === f.id)).join("")}</div>`, null);
   $("#sheet").querySelector(".opts").addEventListener("click", (ev) => {
     const b = ev.target.closest(".opt");
     if (!b) return;

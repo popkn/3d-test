@@ -31,6 +31,8 @@ for (const r of index.robots) {
   const ver = createHash('sha1').update(code).digest('hex').slice(0, 10);
   if (r.version !== ver) fail(r.id, `version 불일치 (index ${r.version} · 실제 ${ver})`);
   if (r.level !== undefined && ![1, 2, 3, 4, 5, 6].includes(r.level)) fail(r.id, `level은 1 ~ 6여야 함 (지금 ${r.level})`);
+  if (r.kind !== undefined && r.kind !== 'battle') fail(r.id, `kind는 "battle"만 가능 (지금 ${r.kind})`);
+  if (['bot', 'hammer', 'bigbot', 'gatling', 'scorpion'].includes(r.id) && r.kind !== 'battle') fail(r.id, '배틀봇 갈래 표시(kind: "battle")가 빠짐');
   if (r.size !== code.length) fail(r.id, `size 불일치 (index ${r.size} · 실제 ${code.length})`);
 }
 if (!fails.length) console.log(`  ✓ ${index.robots.length}개 항목 일치`);
