@@ -260,6 +260,11 @@ const ROBOTS = {
     // 움직임: 바퀴 돌기 한 칸(10°)과 살 한 칸(72°), 미는 팔 끝에서 끝까지
     poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let a=0;a<72;a+=2) add(`바퀴 ${a}`,()=>e.setWheels(a)); for(let k=0;k<=20;k++) add(`밀기 ${k}/20`,()=>e.setPush(k/20)); return P;',
   },
+  'easy-formula-car': {
+    mod: '/src/easy-formula-car/assemble.js', data: '/src/easy-formula-car/assembly.js', fn: 'buildEasyFormulaCar',
+    // 움직임: 바퀴 한 바퀴 (15° 간격, 왼쪽과 오른쪽을 반대로)
+    poses: 'const P=[]; for(let a=0;a<360;a+=15) P.push({label:`바퀴 ${a}°`, set:()=>{const d=a*Math.PI/180*D.TRACK.wheelR; e.setWheels(d,-d);}}); return P;',
+  },
   'easy-plane-launcher': {
     mod: '/src/easy-plane-launcher/assemble.js', data: '/src/easy-plane-launcher/assembly.js', fn: 'buildEasyPlaneLauncher',
     // 움직임: 팔 한 바퀴 × 고무줄 기둥 세 자리
