@@ -272,8 +272,8 @@ const ROBOTS = {
   },
   'robot-glove': {
     mod: '/src/robot-glove/assemble.js', data: '/src/robot-glove/assembly.js', fn: 'buildRobotGlove',
-    // 움직임: 네 손가락 35단계(엄지는 검지를 따라감), 검지와 나머지를 따로, 물건에 닿아 손가락만 멈춘 때. 검지는 엄지와 만나는 데까지. 팔 밑의 문 셋을 함께, 하나씩
-    poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); const M=1, G=e.GRAB_AT; for(let i=0;i<=35;i++) add(`모두 ${i}/35`,()=>e.setAll({index:G*i/35,others:i/35})); for(let i=0;i<=6;i++) for(let j=0;j<=6;j++) add(`검지 ${i}/6 나머지 ${j}/6`,()=>e.setAll({index:M*i/6,others:j/6})); for(const s of [5,12,18,25]) for(let i=0;i<=9;i++) add(`${s}도에서 멈춤, 봉 ${i}/9`,()=>e.setAll({index:M*i/9,others:i/9,stop:[s,s,s,s]})); for(let i=1;i<=24;i++) add(`문 ${i}/24`,()=>e.setDoors(i/24)); for(const d of [0,1,2]) for(let i=1;i<=8;i++) add(`문 ${d} ${i}/8`,()=>e.setDoors(i/8,d)); return P;',
+    // 움직임: 네 손가락 35단계(엄지는 검지를 따라감), 검지와 나머지를 따로, 물건에 닿아 손가락만 멈춘 때. 검지는 엄지와 만나는 데까지. 팔 밑의 문 셋을 함께, 하나씩, 앱처럼 차례로
+    poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); const M=1, G=e.GRAB_AT; for(let i=0;i<=35;i++) add(`모두 ${i}/35`,()=>e.setAll({index:G*i/35,others:i/35})); for(let i=0;i<=6;i++) for(let j=0;j<=6;j++) add(`검지 ${i}/6 나머지 ${j}/6`,()=>e.setAll({index:M*i/6,others:j/6})); for(const s of [5,12,18,25]) for(let i=0;i<=9;i++) add(`${s}도에서 멈춤, 봉 ${i}/9`,()=>e.setAll({index:M*i/9,others:i/9,stop:[s,s,s,s]})); for(let i=1;i<=24;i++) add(`문 ${i}/24`,()=>e.setDoors(i/24)); for(const d of [0,1,2]) for(let i=1;i<=8;i++) add(`문 ${d} ${i}/8`,()=>e.setDoors(i/8,d)); for(let i=1;i<30;i++) add(`문 차례로 ${i}/30`,()=>e.setAll({doors:[2,1,0].map(d=>Math.max(0,Math.min(1,(i/30*1.5-0.35*d)/0.8)))})); return P;',
   },
   'hero-mask': {
     mod: '/src/hero-mask/assemble.js', data: '/src/hero-mask/assembly.js', fn: 'buildHeroMask',
