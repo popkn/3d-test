@@ -14,13 +14,13 @@ function meet(p, a, q, b, s) {
 const solve = (f, lo, hi) => { const up = f(hi) > f(lo); for (let i = 0; i < 44; i++) { const m = (lo + hi) / 2; if ((f(m) < 0) === up) lo = m; else hi = m; } return lo; };
 
 // ── 손가락 (넷이 같다): 첫 마디 50, 둘째 40, 끝 34. 막대 1은 고정 덧판 → 둘째 마디, 막대 2는 첫 마디 → 끝마디
-export const FINGER = { L1: 50, L2: 40, tip: 34, G1: [10, -10], Q1: [0, 10], C1: 45, G2: [50, 10], Q2: [-10, -10], C2: 35, open: 5, fist: 40 };
+export const FINGER = { L1: 50, L2: 40, tip: 34, G1: [10, -10], Q1: [0, 10], C1: 45, G2: [50, -10], Q2: [0, 10], C2: 45, open: 5, fist: 33, pinch: 39 };
 /** 손가락의 층: 고정 판 밑면의 z. 새끼 · 약지 · 중지 · 검지 */
 export const FZ = [-35.4, -13, 9.4, 37];
 /** 첫 마디의 각 t → 세 마디의 각 a, 관절 J2 · J3, 손끝 T, 막대의 시작점과 각 */
 export function finger(t) {
   const F = FINGER, J2 = at([0, 0], t, F.L1), e1 = meet(F.G1, F.C1, J2, len(F.Q1), 1), a1 = t + wrap(ang(J2, e1) - ang([0, 0], F.Q1) - t);
-  const J3 = at(J2, a1, F.L2), g2 = at([0, 0], t, ...F.G2), e2 = meet(g2, F.C2, J3, len(F.Q2), -1), a2 = a1 + wrap(ang(J3, e2) - ang([0, 0], F.Q2) - a1);
+  const J3 = at(J2, a1, F.L2), g2 = at([0, 0], t, ...F.G2), e2 = meet(g2, F.C2, J3, len(F.Q2), 1), a2 = a1 + wrap(ang(J3, e2) - ang([0, 0], F.Q2) - a1);
   return { a: [t, a1, a2], J2, J3, T: at(J3, a2, F.tip), g2, r1: ang(F.G1, e1), r2: ang(g2, e2) };
 }
 
@@ -42,7 +42,15 @@ export function thumb(t) {
   return { a: [x, y], J, T: at(J, y, T.tip), r1: ang(G, e), G };
 }
 
-export const REST = { f: [5, 5, 5, 5], armA: 5, armI: 5 };
+// ── 팔 밑의 문 셋 (손목, 팔 앞, 팔 뒤): u = 가운데, v = 문의 윗면, out = 엄지 쪽 옆판의 바깥 면 z(back = 새끼 쪽이 다를 때), piv = 돌림쇠 축의 u, dir = 돌림쇠를 푸는 쪽(+ 앞), open = 돌림쇠를 푸는 각(없으면 90)
+//    경첩의 축은 문 밑면에서 3 아래, 옆판 바깥 면에서 1 안쪽. 돌림쇠의 축은 옆판에서 4 바깥
+export const DOORS = [
+  { n: '손목', u: -90, v: 73.6, out: 53, back: 50.6, piv: -75, dir: 1, open: 72 },
+  { n: '팔 앞', u: -150, v: 73.6, out: 42.2, piv: -135, dir: 1 },
+  { n: '팔 뒤', u: -190, v: 83.6, out: 42.2, piv: -175, dir: 1 },
+];
+
+export const REST = { f: [5, 5, 5, 5], armA: 5, armI: 5, doors: [0, 0, 0], latches: [0, 0, 0] };
 /** 모든 묶음: 이름 → { p: 축의 자리 [u, v], a: 각 (°) }. f = 네 손가락의 첫 마디 각, armA = 세 손가락을 펴는 팔, armI = 검지와 엄지를 펴는 팔 */
 export function poses(s = {}) {
   const q = { ...REST, ...s }, out = {};
@@ -57,10 +65,15 @@ export function poses(s = {}) {
   }
   const t = thumb(q.armI);
   Object.assign(out, { ta: { p: THUMB.R, a: t.a[0] }, tb: { p: t.J, a: t.a[1] }, tr: { p: t.G, a: t.r1 } });
+  // 문은 앞뒤로 누운 축, 돌림쇠는 선 축 둘레로 돈다. a = 세계 축 둘레의 각
+  DOORS.forEach((D, i) => {
+    out[`d${i}`] = { p: [D.u, D.v + 4.6], z: 1 - (D.back || D.out), ax: 'z', a: q.doors[i] };
+    out[`l${i}`] = { p: [D.piv, D.v + 1.6], z: D.out + 4, ax: 'y', a: D.dir * q.latches[i] };
+  });
   return out;
 }
-// 집는 자리: 검지 끝마디(폭 8)의 옆면과 엄지 끝 가로 판(엄지 끝마디의 틀에서 x 46~54, y −5.6~−4)이 0.4까지 다가가는 각
-const PAD = [[46, -5.6], [54, -5.6], [54, -4], [46, -4]], TIP = [[-4, -4], [34, -4], [34, 4], [-4, 4]];
+// 집는 자리: 검지의 손끝 마개(끝마디의 x 44까지, y −15.6~4)와 엄지 끝 가로 판(엄지 끝마디의 틀에서 x 46~54, y −5.6~−4)이 0.4까지 다가가는 각
+const PAD = [[46, -5.6], [54, -5.6], [54, -4], [46, -4]], TIP = [[34, -15.6], [44, -15.6], [44, 4], [34, 4]];
 const segd = (p, a, b) => { const d = [b[0] - a[0], b[1] - a[1]], k = Math.max(0, Math.min(1, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / (d[0] * d[0] + d[1] * d[1]))); return Math.hypot(p[0] - a[0] - d[0] * k, p[1] - a[1] - d[1] * k); };
 /** 검지 각 t에서 검지 끝마디와 엄지 가로 판의 틈 (옆에서 본 두 네모의 거리) */
 export function pinchGap(t) {
@@ -68,4 +81,4 @@ export function pinchGap(t) {
   for (const [P, Q] of [[A, B], [B, A]]) for (const p of P) Q.forEach((a, i) => { g = Math.min(g, segd(p, a, Q[(i + 1) % 4])); });
   return g;
 }
-export const PINCH = (() => { let t = 15; while (t < FINGER.fist && pinchGap(t) > 0.4) t += 0.05; return { t, gap: pinchGap(t) }; })();
+export const PINCH = (() => { let t = 15; while (t < FINGER.pinch && pinchGap(t) > 0.4) t += 0.05; return { t, gap: pinchGap(t) }; })();
