@@ -117,7 +117,7 @@
 | 겹침 | `node tools/check-overlap.mjs <로봇> --sweep` | 정지 0, 동작 중 0 |
 | 허용 목록 없이 | `node tools/check-overlap.mjs <로봇> --no-allow --sweep` | 남은 곳이 모두 정말 끼워지는 짝 (규칙 12.3) |
 | 볼트 · 후크 | `node tools/check-overlap.mjs <로봇> --bolts --sweep` | 일부러 닿는 곳만 남음 (규칙 12.2) |
-| 관절 · 모터 방향 | `node tools/check-overlap.mjs <로봇> --joints` | `OFF`(움직이면 관절에서 벗어남. 미끄러지는 발은 괜찮음)와 `DRIVE`(모터와 도는 부품) 줄을 하나씩 확인 |
+| 관절 · 모터 방향 | `node tools/check-overlap.mjs <로봇> --joints` | `OFF`(움직이면 관절에서 벗어남. 미끄러지는 발은 괜찮음. **0이거나, 남은 것마다 까닭을 도면에 적는다.** `--bolts`는 구멍에 든 핀을 관절로 보고 빼므로, 움직이는 판의 나사 끝이 옆 판의 구멍에 걸린 것은 여기에서만 보인다)와 `DRIVE`(모터와 도는 부품) 줄을 하나씩 확인 |
 | 고정 | `node tools/check-loose.mjs <로봇>` | 나온 곳마다 고정된 방법을 말할 수 있음 (규칙 12.1) |
 | 다시 계산 | 모델의 무게와 자리로 힘, 무게중심, 배우는 프로그램을 다시 계산 | 설계서 맨 위 "2단계에서 바뀐 값"에 적음 |
 | 확대 사진 | 기구와 축을 옆, 위, 축 방향에서 (규칙 12.7) | 어긋남과 뜬 부품이 없음 |

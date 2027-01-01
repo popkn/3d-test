@@ -530,11 +530,11 @@
 <rect x="100.6" y="136.3" width="1.8" height="42.2" rx="1.2" fill="#f08a24" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>평행 링크 뒤 (소4 PCB) (frame-s4-pcb)</title></rect>
 <rect x="95.6" y="170.4" width="8.9" height="7.2" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>평행 링크 뒤 아래 (후크 S35) (s-hook-35)</title></rect>
 <rect x="95.6" y="137.1" width="8.9" height="7.2" rx="0" fill="#f2c21b" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>평행 링크 뒤 위 (후크 S35) (s-hook-35)</title></rect>
-<rect x="96.2" y="137.5" width="2.7" height="6.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 고무줄 걸이 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="100.6" y="137.2" width="44.4" height="7.1" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>틀 고무줄 걸이 기둥 (서포트 40) (support-spacer)</title></rect>
+<rect x="97.2" y="137.2" width="8.3" height="7.0" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 고무줄 걸이 바닥 (볼트 3×6) (bolt-m3x6)</title></rect>
+<line x1="97.2" y1="136.5" x2="97.2" y2="144.9" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="145.0" y="137.2" width="11.1" height="7.1" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>틀 고무줄 걸이 (서포트 10) (support-spacer)</title></rect>
-<rect x="149.4" y="137.2" width="8.3" height="7.0" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 고무줄 걸이 끝 (볼트 3×6) (bolt-m3x6)</title></rect>
-<line x1="157.7" y1="136.5" x2="157.7" y2="144.9" stroke="#1d2230" stroke-width="1.3"/>
+<rect x="156.1" y="137.5" width="2.7" height="6.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 고무줄 걸이 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="100.6" y="125.2" width="1.8" height="86.5" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 모터 세움판 뒤 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="97.2" y="137.2" width="8.3" height="7.0" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 세움판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="97.2" y1="136.5" x2="97.2" y2="144.9" stroke="#1d2230" stroke-width="1.3"/>
@@ -676,71 +676,71 @@
 <polyline points="101.3,140.7 66.0,110.0 63.0,110.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="101.3" cy="140.7" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="110.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="54.0" y="113.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">12</text>
+<text x="54.0" y="113.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">11</text>
 <polyline points="100.0,140.7 66.0,129.0 63.0,129.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="100.0" cy="140.7" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="129.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="54.0" y="132.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">21</text>
+<text x="54.0" y="132.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">20</text>
 <polyline points="100.0,140.7 66.0,148.0 63.0,148.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="100.0" cy="140.7" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="148.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="54.0" y="151.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">24</text>
+<text x="54.0" y="151.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">23</text>
 <polyline points="109.1,140.7 66.0,167.0 63.0,167.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="109.1" cy="140.7" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="167.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="54.0" y="170.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">30</text>
+<text x="54.0" y="170.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">29</text>
 <polyline points="123.2,140.7 66.0,186.0 63.0,186.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="123.2" cy="140.7" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="186.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="54.0" y="189.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">31</text>
+<text x="54.0" y="189.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">30</text>
 <polyline points="122.8,140.7 66.0,205.0 63.0,205.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="122.8" cy="140.7" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="205.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="54.0" y="208.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">40</text>
-<polyline points="113.5,162.9 66.0,224.0 63.0,224.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
-<circle cx="113.5" cy="162.9" r="1.7" fill="#e8432a"/>
+<text x="54.0" y="208.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">39</text>
+<polyline points="101.3,140.7 66.0,224.0 63.0,224.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="101.3" cy="140.7" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="224.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="54.0" y="227.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">15</text>
-<polyline points="124.7,162.9 66.0,243.0 63.0,243.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
-<circle cx="124.7" cy="162.9" r="1.7" fill="#e8432a"/>
+<text x="54.0" y="227.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">40</text>
+<polyline points="113.5,162.9 66.0,243.0 63.0,243.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="113.5" cy="162.9" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="243.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="54.0" y="246.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">16</text>
-<polyline points="95.9,174.0 66.0,262.0 63.0,262.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
-<circle cx="95.9" cy="174.0" r="1.7" fill="#e8432a"/>
+<text x="54.0" y="246.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">14</text>
+<polyline points="124.7,162.9 66.0,262.0 63.0,262.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="124.7" cy="162.9" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="262.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="54.0" y="265.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">4</text>
+<text x="54.0" y="265.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">15</text>
 <polyline points="95.9,174.0 66.0,281.0 63.0,281.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="95.9" cy="174.0" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="281.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="54.0" y="284.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">7</text>
-<polyline points="100.0,174.0 66.0,300.0 63.0,300.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
-<circle cx="100.0" cy="174.0" r="1.7" fill="#e8432a"/>
+<text x="54.0" y="284.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">4</text>
+<polyline points="95.9,174.0 66.0,300.0 63.0,300.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="95.9" cy="174.0" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="300.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="54.0" y="303.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">20</text>
+<text x="54.0" y="303.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">7</text>
 <polyline points="100.0,174.0 66.0,319.0 63.0,319.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="100.0" cy="174.0" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="319.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="54.0" y="322.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">23</text>
-<polyline points="145.7,135.2 191.5,121.0 194.5,121.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<text x="54.0" y="322.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">19</text>
+<polyline points="100.0,174.0 66.0,338.0 63.0,338.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="100.0" cy="174.0" r="1.7" fill="#e8432a"/>
+<circle cx="54.0" cy="338.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="54.0" y="341.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">22</text>
+<polyline points="145.7,135.2 191.5,123.8 194.5,123.8" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="145.7" cy="135.2" r="1.7" fill="#e8432a"/>
-<circle cx="203.5" cy="121.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="203.5" y="124.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">35</text>
-<polyline points="145.6,135.2 191.5,143.1 194.5,143.1" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="203.5" cy="123.8" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="203.5" y="127.4" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">34</text>
+<polyline points="145.6,135.2 191.5,151.3 194.5,151.3" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="145.6" cy="135.2" r="1.7" fill="#e8432a"/>
-<circle cx="203.5" cy="143.1" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="203.5" y="146.7" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">36</text>
-<polyline points="150.5,140.7 191.5,165.1 194.5,165.1" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="203.5" cy="151.3" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="203.5" y="154.9" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">35</text>
+<polyline points="150.5,140.7 191.5,178.9 194.5,178.9" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="150.5" cy="140.7" r="1.7" fill="#e8432a"/>
-<circle cx="203.5" cy="165.1" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="203.5" y="168.7" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">41</text>
-<polyline points="153.6,140.7 191.5,187.2 194.5,187.2" fill="none" stroke="#e8432a" stroke-width="0.7"/>
-<circle cx="153.6" cy="140.7" r="1.7" fill="#e8432a"/>
-<circle cx="203.5" cy="187.2" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="203.5" y="190.8" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">45</text>
-<polyline points="161.5,168.4 191.5,209.2 194.5,209.2" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="203.5" cy="178.9" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="203.5" y="182.5" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">41</text>
+<polyline points="161.5,168.4 191.5,206.5 194.5,206.5" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="161.5" cy="168.4" r="1.7" fill="#e8432a"/>
-<circle cx="203.5" cy="209.2" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="203.5" y="212.8" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">27</text>
+<circle cx="203.5" cy="206.5" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="203.5" y="210.1" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">26</text>
 <line x1="89.5" y1="222.2" x2="168.0" y2="222.2" stroke="#3a7bd5" stroke-width="0.8"/>
 <line x1="89.5" y1="218.2" x2="89.5" y2="226.2" stroke="#3a7bd5"/>
 <line x1="168.0" y1="218.2" x2="168.0" y2="226.2" stroke="#3a7bd5"/>
@@ -1245,8 +1245,6 @@
 <circle cx="516.1" cy="174.0" r="3.5" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>링크 받침 앞 (볼트 M3×10) (bolt-m3x10)</title></circle>
 <path d="M 514.1 174.0 H 518.0 M 516.1 172.1 V 175.9" stroke="#1d2230" stroke-width="0.6"/>
 <rect x="644.7" y="169.6" width="31.1" height="8.9" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>링크 받침 띄움판 뒤 1 (소3 PCB) (frame-s3-pcb)</title></rect>
-<polygon points="629.8,142.3 627.0,143.9 624.2,142.3 624.2,139.1 627.0,137.5 629.8,139.1" fill="#7e8694" stroke="#1d2230" stroke-width="0.65"><title>틀 고무줄 걸이 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
-<circle cx="627.0" cy="140.7" r="1.4" fill="#fff" stroke="#1d2230" stroke-width="0.45"/>
 <rect x="644.7" y="169.6" width="31.1" height="8.9" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>링크 받침 띄움판 뒤 2 (소3 PCB) (frame-s3-pcb)</title></rect>
 <rect x="500.5" y="169.6" width="31.1" height="8.9" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>링크 받침 띄움판 앞 (소3 PCB) (frame-s3-pcb)</title></rect>
 <polygon points="618.7,164.5 615.9,166.1 613.1,164.5 613.1,161.3 615.9,159.7 618.7,161.3" fill="#7e8694" stroke="#1d2230" stroke-width="0.65"><title>뒤 모터 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
@@ -1273,6 +1271,8 @@
 <path d="M 558.5 140.7 H 562.4 M 560.4 138.8 V 142.6" stroke="#1d2230" stroke-width="0.6"/>
 <circle cx="560.4" cy="196.2" r="3.5" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>틀 세움판 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <path d="M 558.5 196.2 H 562.4 M 560.4 194.3 V 198.1" stroke="#1d2230" stroke-width="0.6"/>
+<circle cx="627.0" cy="140.7" r="3.5" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>틀 고무줄 걸이 바닥 (볼트 3×6) (bolt-m3x6)</title></circle>
+<path d="M 625.1 140.7 H 628.9 M 627.0 138.8 V 142.6" stroke="#1d2230" stroke-width="0.6"/>
 <rect x="611.5" y="125.2" width="8.9" height="86.5" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 모터 세움판 뒤 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="556.0" y="125.2" width="8.9" height="86.5" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>뒤 모터 세움판 앞 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="633.7" y="136.3" width="8.9" height="42.2" rx="1.2" fill="#f08a24" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>평행 링크 뒤 (소4 PCB) (frame-s4-pcb)</title></rect>
@@ -1438,8 +1438,8 @@
 <circle cx="582.6" cy="158.8" r="1.8" fill="#6b7280"/>
 <circle cx="577.1" cy="168.4" r="5.0" fill="none" stroke="#1d2230" stroke-width="0.6"/>
 <circle cx="699.1" cy="135.2" r="3.5" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>당김 서보 고무줄 걸이 (서포트 5) (support-spacer)</title></circle>
-<circle cx="627.0" cy="140.7" r="3.5" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>틀 고무줄 걸이 끝 (볼트 3×6) (bolt-m3x6)</title></circle>
-<path d="M 625.1 140.7 H 628.9 M 627.0 138.8 V 142.6" stroke="#1d2230" stroke-width="0.6"/>
+<polygon points="629.8,142.3 627.0,143.9 624.2,142.3 624.2,139.1 627.0,137.5 629.8,139.1" fill="#7e8694" stroke="#1d2230" stroke-width="0.65"><title>틀 고무줄 걸이 고정 (M3 너트) (nut-m3)</title></polygon>
+<circle cx="627.0" cy="140.7" r="1.4" fill="#fff" stroke="#1d2230" stroke-width="0.45"/>
 <circle cx="577.1" cy="168.4" r="4.1" fill="#e6b800" stroke="#1d2230" stroke-width="0.7"><title>뒤 휠 축 (볼트 2.6×10) (bolt-m26x10)</title></circle>
 <path d="M 574.8 168.4 H 579.3 M 577.1 166.2 V 170.7" stroke="#1d2230" stroke-width="0.6"/>
 </svg>
@@ -1450,67 +1450,67 @@
 <polyline points="676.9,135.2 765.5,110.0 768.5,110.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="676.9" cy="135.2" r="1.7" fill="#e8432a"/>
 <circle cx="777.5" cy="110.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="777.5" y="113.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">33</text>
+<text x="777.5" y="113.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">32</text>
 <polyline points="676.9,135.2 765.5,129.0 768.5,129.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="676.9" cy="135.2" r="1.7" fill="#e8432a"/>
 <circle cx="777.5" cy="129.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="777.5" y="132.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">34</text>
+<text x="777.5" y="132.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">33</text>
 <polyline points="665.8,135.2 765.5,148.0 768.5,148.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="665.8" cy="135.2" r="1.7" fill="#e8432a"/>
 <circle cx="777.5" cy="148.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="777.5" y="151.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">37</text>
+<text x="777.5" y="151.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">36</text>
 <polyline points="699.1,135.2 765.5,167.0 768.5,167.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="699.1" cy="135.2" r="1.7" fill="#e8432a"/>
 <circle cx="777.5" cy="167.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="777.5" y="170.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">38</text>
+<text x="777.5" y="170.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">37</text>
 <polyline points="699.1,135.2 765.5,186.0 768.5,186.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="699.1" cy="135.2" r="1.7" fill="#e8432a"/>
 <circle cx="777.5" cy="186.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="777.5" y="189.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">39</text>
+<text x="777.5" y="189.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">38</text>
 <polyline points="588.2,140.7 765.5,205.0 768.5,205.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="588.2" cy="140.7" r="1.7" fill="#e8432a"/>
 <circle cx="777.5" cy="205.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
 <text x="777.5" y="208.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">8</text>
-<polyline points="627.0,140.7 765.5,224.0 768.5,224.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
-<circle cx="627.0" cy="140.7" r="1.7" fill="#e8432a"/>
-<circle cx="777.5" cy="224.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="777.5" y="227.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">9</text>
-<polyline points="615.9,140.7 765.5,243.0 768.5,243.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<polyline points="615.9,140.7 765.5,224.0 768.5,224.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="615.9" cy="140.7" r="1.7" fill="#e8432a"/>
-<circle cx="777.5" cy="243.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="777.5" y="246.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">13</text>
-<polyline points="715.7,140.7 765.5,262.0 768.5,262.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="777.5" cy="224.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="777.5" y="227.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">12</text>
+<polyline points="715.7,140.7 765.5,243.0 768.5,243.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="715.7" cy="140.7" r="1.7" fill="#e8432a"/>
+<circle cx="777.5" cy="243.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
+<text x="777.5" y="246.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">44</text>
+<polyline points="627.0,140.7 765.5,262.0 768.5,262.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
+<circle cx="627.0" cy="140.7" r="1.7" fill="#e8432a"/>
 <circle cx="777.5" cy="262.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="777.5" y="265.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">44</text>
+<text x="777.5" y="265.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">45</text>
 <polyline points="638.1,157.3 765.5,281.0 768.5,281.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="638.1" cy="157.3" r="1.7" fill="#e8432a"/>
 <circle cx="777.5" cy="281.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="777.5" y="284.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">19</text>
+<text x="777.5" y="284.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">18</text>
 <polyline points="538.2,157.3 765.5,300.0 768.5,300.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="538.2" cy="157.3" r="1.7" fill="#e8432a"/>
 <circle cx="777.5" cy="300.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="777.5" y="303.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">22</text>
+<text x="777.5" y="303.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">21</text>
 <polyline points="615.9,162.9 765.5,319.0 768.5,319.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="615.9" cy="162.9" r="1.7" fill="#e8432a"/>
 <circle cx="777.5" cy="319.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="777.5" y="322.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">14</text>
+<text x="777.5" y="322.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">13</text>
 <polyline points="615.9,168.4 765.5,338.0 768.5,338.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="615.9" cy="168.4" r="1.7" fill="#e8432a"/>
 <circle cx="777.5" cy="338.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="777.5" y="341.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">11</text>
+<text x="777.5" y="341.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">10</text>
 <polyline points="560.4,168.4 765.5,357.0 768.5,357.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="560.4" cy="168.4" r="1.7" fill="#e8432a"/>
 <circle cx="777.5" cy="357.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="777.5" y="360.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">17</text>
+<text x="777.5" y="360.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">16</text>
 <polyline points="577.1,168.4 765.5,376.0 768.5,376.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="577.1" cy="168.4" r="1.7" fill="#e8432a"/>
 <circle cx="777.5" cy="376.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="777.5" y="379.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">25</text>
+<text x="777.5" y="379.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">24</text>
 <polyline points="577.1,168.4 765.5,395.0 768.5,395.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="577.1" cy="168.4" r="1.7" fill="#e8432a"/>
 <circle cx="777.5" cy="395.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="777.5" y="398.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">26</text>
+<text x="777.5" y="398.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">25</text>
 <polyline points="660.3,174.0 765.5,414.0 768.5,414.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="660.3" cy="174.0" r="1.7" fill="#e8432a"/>
 <circle cx="777.5" cy="414.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
@@ -1538,7 +1538,7 @@
 <polyline points="588.2,196.2 765.5,528.0 768.5,528.0" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="588.2" cy="196.2" r="1.7" fill="#e8432a"/>
 <circle cx="777.5" cy="528.0" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="777.5" y="531.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">10</text>
+<text x="777.5" y="531.6" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">9</text>
 <line x1="315.8" y1="222.2" x2="719.3" y2="222.2" stroke="#3a7bd5" stroke-width="0.8"/>
 <line x1="315.8" y1="218.2" x2="315.8" y2="226.2" stroke="#3a7bd5"/>
 <line x1="719.3" y1="218.2" x2="719.3" y2="226.2" stroke="#3a7bd5"/>
@@ -2125,7 +2125,6 @@
 <rect x="140.5" y="631.5" width="20.0" height="7.0" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>톱니 고무 (caterpillar-rubber)</title></rect>
 <rect x="138.3" y="353.4" width="24.4" height="10.5" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>사슬 마디 (caterpillar-link)</title></rect>
 <rect x="98.8" y="549.4" width="1.8" height="130.9" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>움직이는 틀 위 (소12 PCB) (frame-s12-pcb)</title></rect>
-<rect x="96.2" y="650.5" width="2.7" height="6.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 고무줄 걸이 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="97.2" y="639.1" width="8.3" height="7.0" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 세움판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="97.2" y1="638.4" x2="97.2" y2="646.8" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="102.4" y="639.4" width="2.7" height="6.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 세움판 체결 (M3 너트) (nut-m3)</title></rect>
@@ -2138,10 +2137,11 @@
 <rect x="119.0" y="738.9" width="8.3" height="7.0" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>당김 서보 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <line x1="127.3" y1="738.2" x2="127.3" y2="746.6" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="100.6" y="650.1" width="44.4" height="7.1" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>틀 고무줄 걸이 기둥 (서포트 40) (support-spacer)</title></rect>
+<rect x="97.2" y="650.2" width="8.3" height="7.0" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 고무줄 걸이 바닥 (볼트 3×6) (bolt-m3x6)</title></rect>
+<line x1="97.2" y1="649.5" x2="97.2" y2="657.9" stroke="#1d2230" stroke-width="1.3"/>
 <rect x="145.0" y="650.1" width="11.1" height="7.1" rx="0" fill="#c9ccd1" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>틀 고무줄 걸이 (서포트 10) (support-spacer)</title></rect>
 <rect x="90.8" y="739.2" width="2.7" height="6.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>당김 서보 기둥 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="149.4" y="650.2" width="8.3" height="7.0" rx="0.5" fill="#e6b800" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 고무줄 걸이 끝 (볼트 3×6) (bolt-m3x6)</title></rect>
-<line x1="157.7" y1="649.5" x2="157.7" y2="657.9" stroke="#1d2230" stroke-width="1.3"/>
+<rect x="156.1" y="650.5" width="2.7" height="6.4" rx="0.5" fill="#7e8694" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 고무줄 걸이 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="138.3" y="619.3" width="24.4" height="10.9" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>사슬 마디 (caterpillar-link)</title></rect>
 <rect x="140.5" y="352.6" width="20.0" height="8.1" rx="1.2" fill="#2f7fe8" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>톱니 고무 (caterpillar-rubber)</title></rect>
 <rect x="138.3" y="362.3" width="24.4" height="11.5" rx="1.2" fill="#2b2c30" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.5"><title>사슬 마디 (caterpillar-link)</title></rect>
@@ -2204,19 +2204,19 @@
 <polyline points="118.9,614.9 66.0,530.2 63.0,530.2" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="118.9" cy="614.9" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="530.2" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="54.0" y="533.8" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">18</text>
+<text x="54.0" y="533.8" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">17</text>
 <polyline points="117.3,714.7 66.0,558.2 63.0,558.2" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="117.3" cy="714.7" r="1.7" fill="#e8432a"/>
 <circle cx="54.0" cy="558.2" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="54.0" y="561.8" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">32</text>
+<text x="54.0" y="561.8" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">31</text>
 <polyline points="150.5,603.8 191.5,530.2 194.5,530.2" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="150.5" cy="603.8" r="1.7" fill="#e8432a"/>
 <circle cx="203.5" cy="530.2" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="203.5" y="533.8" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">28</text>
+<text x="203.5" y="533.8" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">27</text>
 <polyline points="150.5,603.8 191.5,558.2 194.5,558.2" fill="none" stroke="#e8432a" stroke-width="0.7"/>
 <circle cx="150.5" cy="603.8" r="1.7" fill="#e8432a"/>
 <circle cx="203.5" cy="558.2" r="9" fill="#fff" stroke="#e8432a" stroke-width="1.1"/>
-<text x="203.5" y="561.8" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">29</text>
+<text x="203.5" y="561.8" font-size="9.5" fill="#e8432a" font-weight="700" text-anchor="middle">28</text>
 <line x1="89.5" y1="778.2" x2="168.0" y2="778.2" stroke="#3a7bd5" stroke-width="0.8"/>
 <line x1="89.5" y1="774.2" x2="89.5" y2="782.2" stroke="#3a7bd5"/>
 <line x1="168.0" y1="774.2" x2="168.0" y2="782.2" stroke="#3a7bd5"/>
@@ -2277,179 +2277,179 @@
 <text x="1142.0" y="451.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <circle cx="269.536034447818" cy="464.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="467.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">9</text>
-<text x="285.5" y="467.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">틀 고무줄 걸이 기둥 고정</text>
-<text x="792.2" y="467.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">nut-m3</text>
+<text x="285.5" y="467.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">움직이는 틀 아래</text>
+<text x="792.2" y="467.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">frame-s12-pcb</text>
 <text x="1142.0" y="467.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <rect x="255.536034447818" y="472.2291934126654" width="894.463965552182" height="16" fill="#eef2f7"/>
 <circle cx="269.536034447818" cy="480.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="483.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">10</text>
-<text x="285.5" y="483.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">움직이는 틀 아래</text>
-<text x="792.2" y="483.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">frame-s12-pcb</text>
+<text x="285.5" y="483.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 모터 세움판 뒤</text>
+<text x="792.2" y="483.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">frame-s8-pcb</text>
 <text x="1142.0" y="483.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <circle cx="269.536034447818" cy="496.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="499.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">11</text>
-<text x="285.5" y="499.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 모터 세움판 뒤</text>
-<text x="792.2" y="499.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">frame-s8-pcb</text>
-<text x="1142.0" y="499.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
+<text x="285.5" y="499.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">틀 세움판 체결</text>
+<text x="792.2" y="499.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">bolt-m3x6</text>
+<text x="1142.0" y="499.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">4</text>
 <rect x="255.536034447818" y="504.2291934126654" width="894.463965552182" height="16" fill="#eef2f7"/>
 <circle cx="269.536034447818" cy="512.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="515.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">12</text>
 <text x="285.5" y="515.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">틀 세움판 체결</text>
-<text x="792.2" y="515.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">bolt-m3x6</text>
+<text x="792.2" y="515.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">nut-m3</text>
 <text x="1142.0" y="515.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">4</text>
 <circle cx="269.536034447818" cy="528.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="531.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">13</text>
-<text x="285.5" y="531.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">틀 세움판 체결</text>
+<text x="285.5" y="531.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 모터 기둥 고정</text>
 <text x="792.2" y="531.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">nut-m3</text>
 <text x="1142.0" y="531.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">4</text>
 <rect x="255.536034447818" y="536.2291934126654" width="894.463965552182" height="16" fill="#eef2f7"/>
 <circle cx="269.536034447818" cy="544.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="547.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">14</text>
-<text x="285.5" y="547.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 모터 기둥 고정</text>
-<text x="792.2" y="547.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">nut-m3</text>
+<text x="285.5" y="547.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 모터 기둥</text>
+<text x="792.2" y="547.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">support-spacer</text>
 <text x="1142.0" y="547.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">4</text>
 <circle cx="269.536034447818" cy="560.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="563.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">15</text>
-<text x="285.5" y="563.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 모터 기둥</text>
-<text x="792.2" y="563.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">support-spacer</text>
+<text x="285.5" y="563.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 모터 체결</text>
+<text x="792.2" y="563.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">bolt-m3x6</text>
 <text x="1142.0" y="563.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">4</text>
 <rect x="255.536034447818" y="568.2291934126654" width="894.463965552182" height="16" fill="#eef2f7"/>
 <circle cx="269.536034447818" cy="576.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="579.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">16</text>
-<text x="285.5" y="579.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 모터 체결</text>
-<text x="792.2" y="579.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">bolt-m3x6</text>
-<text x="1142.0" y="579.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">4</text>
+<text x="285.5" y="579.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 모터 세움판 앞</text>
+<text x="792.2" y="579.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">frame-s8-pcb</text>
+<text x="1142.0" y="579.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <circle cx="269.536034447818" cy="592.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="595.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">17</text>
-<text x="285.5" y="595.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 모터 세움판 앞</text>
-<text x="792.2" y="595.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">frame-s8-pcb</text>
+<text x="285.5" y="595.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 사슬 모터</text>
+<text x="792.2" y="595.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">dc-motor-130-dual</text>
 <text x="1142.0" y="595.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <rect x="255.536034447818" y="600.2291934126654" width="894.463965552182" height="16" fill="#eef2f7"/>
 <circle cx="269.536034447818" cy="608.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="611.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">18</text>
-<text x="285.5" y="611.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 사슬 모터</text>
-<text x="792.2" y="611.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">dc-motor-130-dual</text>
+<text x="285.5" y="611.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">평행 링크 뒤</text>
+<text x="792.2" y="611.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">frame-s4-pcb</text>
 <text x="1142.0" y="611.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <circle cx="269.536034447818" cy="624.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="627.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">19</text>
-<text x="285.5" y="627.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">평행 링크 뒤</text>
-<text x="792.2" y="627.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">frame-s4-pcb</text>
+<text x="285.5" y="627.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">평행 링크 뒤 아래</text>
+<text x="792.2" y="627.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">s-hook-35</text>
 <text x="1142.0" y="627.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <rect x="255.536034447818" y="632.2291934126654" width="894.463965552182" height="16" fill="#eef2f7"/>
 <circle cx="269.536034447818" cy="640.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="643.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">20</text>
-<text x="285.5" y="643.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">평행 링크 뒤 아래</text>
+<text x="285.5" y="643.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">평행 링크 뒤 위</text>
 <text x="792.2" y="643.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">s-hook-35</text>
 <text x="1142.0" y="643.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <circle cx="269.536034447818" cy="656.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="659.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">21</text>
-<text x="285.5" y="659.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">평행 링크 뒤 위</text>
-<text x="792.2" y="659.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">s-hook-35</text>
+<text x="285.5" y="659.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">평행 링크 앞</text>
+<text x="792.2" y="659.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">frame-s4-pcb</text>
 <text x="1142.0" y="659.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <rect x="255.536034447818" y="664.2291934126654" width="894.463965552182" height="16" fill="#eef2f7"/>
 <circle cx="269.536034447818" cy="672.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="675.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">22</text>
-<text x="285.5" y="675.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">평행 링크 앞</text>
-<text x="792.2" y="675.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">frame-s4-pcb</text>
+<text x="285.5" y="675.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">평행 링크 앞 아래</text>
+<text x="792.2" y="675.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">s-hook-35</text>
 <text x="1142.0" y="675.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <circle cx="269.536034447818" cy="688.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="691.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">23</text>
-<text x="285.5" y="691.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">평행 링크 앞 아래</text>
+<text x="285.5" y="691.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">평행 링크 앞 위</text>
 <text x="792.2" y="691.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">s-hook-35</text>
 <text x="1142.0" y="691.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <rect x="255.536034447818" y="696.2291934126654" width="894.463965552182" height="16" fill="#eef2f7"/>
 <circle cx="269.536034447818" cy="704.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="707.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">24</text>
-<text x="285.5" y="707.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">평행 링크 앞 위</text>
-<text x="792.2" y="707.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">s-hook-35</text>
+<text x="285.5" y="707.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 휠가이드</text>
+<text x="792.2" y="707.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">caterpillar-wheel-guide</text>
 <text x="1142.0" y="707.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <circle cx="269.536034447818" cy="720.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="723.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">25</text>
-<text x="285.5" y="723.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 휠가이드</text>
-<text x="792.2" y="723.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">caterpillar-wheel-guide</text>
+<text x="285.5" y="723.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 톱니 휠</text>
+<text x="792.2" y="723.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">caterpillar-sprocket</text>
 <text x="1142.0" y="723.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <rect x="255.536034447818" y="728.2291934126654" width="894.463965552182" height="16" fill="#eef2f7"/>
 <circle cx="269.536034447818" cy="736.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="739.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">26</text>
-<text x="285.5" y="739.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 톱니 휠</text>
-<text x="792.2" y="739.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">caterpillar-sprocket</text>
+<text x="285.5" y="739.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 휠 축</text>
+<text x="792.2" y="739.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">bolt-m26x10</text>
 <text x="1142.0" y="739.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <circle cx="269.536034447818" cy="752.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="755.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">27</text>
-<text x="285.5" y="755.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">뒤 휠 축</text>
-<text x="792.2" y="755.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">bolt-m26x10</text>
-<text x="1142.0" y="755.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
+<text x="285.5" y="755.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">사슬 마디</text>
+<text x="792.2" y="755.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">caterpillar-link</text>
+<text x="1142.0" y="755.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">59</text>
 <rect x="255.536034447818" y="760.2291934126654" width="894.463965552182" height="16" fill="#eef2f7"/>
 <circle cx="269.536034447818" cy="768.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="771.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">28</text>
-<text x="285.5" y="771.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">사슬 마디</text>
-<text x="792.2" y="771.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">caterpillar-link</text>
-<text x="1142.0" y="771.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">59</text>
+<text x="285.5" y="771.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">톱니 고무</text>
+<text x="792.2" y="771.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">caterpillar-rubber</text>
+<text x="1142.0" y="771.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">29</text>
 <circle cx="269.536034447818" cy="784.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="787.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">29</text>
-<text x="285.5" y="787.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">톱니 고무</text>
-<text x="792.2" y="787.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">caterpillar-rubber</text>
-<text x="1142.0" y="787.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">29</text>
+<text x="285.5" y="787.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">당김 서보 기둥</text>
+<text x="792.2" y="787.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">support-spacer</text>
+<text x="1142.0" y="787.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">3</text>
 <rect x="255.536034447818" y="792.2291934126654" width="894.463965552182" height="16" fill="#eef2f7"/>
 <circle cx="269.536034447818" cy="800.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="803.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">30</text>
-<text x="285.5" y="803.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">당김 서보 기둥</text>
-<text x="792.2" y="803.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">support-spacer</text>
+<text x="285.5" y="803.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">당김 서보 체결</text>
+<text x="792.2" y="803.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">bolt-m3x6</text>
 <text x="1142.0" y="803.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">3</text>
 <circle cx="269.536034447818" cy="816.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="819.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">31</text>
-<text x="285.5" y="819.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">당김 서보 체결</text>
-<text x="792.2" y="819.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">bolt-m3x6</text>
-<text x="1142.0" y="819.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">3</text>
+<text x="285.5" y="819.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">사슬 당기는 서보</text>
+<text x="792.2" y="819.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">servo-digital</text>
+<text x="1142.0" y="819.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <rect x="255.536034447818" y="824.2291934126654" width="894.463965552182" height="16" fill="#eef2f7"/>
 <circle cx="269.536034447818" cy="832.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="835.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">32</text>
-<text x="285.5" y="835.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">사슬 당기는 서보</text>
-<text x="792.2" y="835.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">servo-digital</text>
+<text x="285.5" y="835.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">당김 서보 허브</text>
+<text x="792.2" y="835.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">wheel-guide-30-servo</text>
 <text x="1142.0" y="835.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <circle cx="269.536034447818" cy="848.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="851.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">33</text>
-<text x="285.5" y="851.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">당김 서보 허브</text>
-<text x="792.2" y="851.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">wheel-guide-30-servo</text>
+<text x="285.5" y="851.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">당김 서보 팔</text>
+<text x="792.2" y="851.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">frame-s5-pcb</text>
 <text x="1142.0" y="851.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <rect x="255.536034447818" y="856.2291934126654" width="894.463965552182" height="16" fill="#eef2f7"/>
 <circle cx="269.536034447818" cy="864.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="867.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">34</text>
-<text x="285.5" y="867.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">당김 서보 팔</text>
-<text x="792.2" y="867.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">frame-s5-pcb</text>
+<text x="285.5" y="867.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">당김 서보 허브 축</text>
+<text x="792.2" y="867.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">bolt-m26x10</text>
 <text x="1142.0" y="867.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <circle cx="269.536034447818" cy="880.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="883.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">35</text>
-<text x="285.5" y="883.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">당김 서보 허브 축</text>
-<text x="792.2" y="883.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">bolt-m26x10</text>
-<text x="1142.0" y="883.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
+<text x="285.5" y="883.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">당김 서보 팔 체결</text>
+<text x="792.2" y="883.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">bolt-m3x10</text>
+<text x="1142.0" y="883.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">2</text>
 <rect x="255.536034447818" y="888.2291934126654" width="894.463965552182" height="16" fill="#eef2f7"/>
 <circle cx="269.536034447818" cy="896.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="899.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">36</text>
 <text x="285.5" y="899.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">당김 서보 팔 체결</text>
-<text x="792.2" y="899.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">bolt-m3x10</text>
+<text x="792.2" y="899.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">nut-m3</text>
 <text x="1142.0" y="899.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">2</text>
 <circle cx="269.536034447818" cy="912.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="915.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">37</text>
-<text x="285.5" y="915.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">당김 서보 팔 체결</text>
+<text x="285.5" y="915.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">당김 서보 고무줄 걸이 고정</text>
 <text x="792.2" y="915.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">nut-m3</text>
-<text x="1142.0" y="915.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">2</text>
+<text x="1142.0" y="915.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <rect x="255.536034447818" y="920.2291934126654" width="894.463965552182" height="16" fill="#eef2f7"/>
 <circle cx="269.536034447818" cy="928.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="931.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">38</text>
-<text x="285.5" y="931.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">당김 서보 고무줄 걸이 고정</text>
-<text x="792.2" y="931.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">nut-m3</text>
+<text x="285.5" y="931.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">당김 서보 고무줄 걸이</text>
+<text x="792.2" y="931.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">support-spacer</text>
 <text x="1142.0" y="931.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <circle cx="269.536034447818" cy="944.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="947.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">39</text>
-<text x="285.5" y="947.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">당김 서보 고무줄 걸이</text>
+<text x="285.5" y="947.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">틀 고무줄 걸이 기둥</text>
 <text x="792.2" y="947.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">support-spacer</text>
 <text x="1142.0" y="947.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <rect x="255.536034447818" y="952.2291934126654" width="894.463965552182" height="16" fill="#eef2f7"/>
 <circle cx="269.536034447818" cy="960.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="963.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">40</text>
-<text x="285.5" y="963.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">틀 고무줄 걸이 기둥</text>
-<text x="792.2" y="963.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">support-spacer</text>
+<text x="285.5" y="963.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">틀 고무줄 걸이 바닥</text>
+<text x="792.2" y="963.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">bolt-m3x6</text>
 <text x="1142.0" y="963.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <circle cx="269.536034447818" cy="976.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="979.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">41</text>
@@ -2475,9 +2475,9 @@
 <text x="1142.0" y="1027.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">3</text>
 <circle cx="269.536034447818" cy="1040.2291934126654" r="6.5" fill="#fff" stroke="#e8432a"/>
 <text x="269.5" y="1043.2" font-size="8" fill="#e8432a" font-weight="700" text-anchor="middle">45</text>
-<text x="285.5" y="1043.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">틀 고무줄 걸이 끝</text>
-<text x="792.2" y="1043.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">bolt-m3x6</text>
+<text x="285.5" y="1043.7" font-size="9.5" fill="#1d2230" font-weight="400" text-anchor="start">틀 고무줄 걸이 고정</text>
+<text x="792.2" y="1043.7" font-size="8.5" fill="#5a6070" font-weight="400" text-anchor="start">nut-m3</text>
 <text x="1142.0" y="1043.7" font-size="9.5" fill="#1d2230" font-weight="700" text-anchor="end">1</text>
 <text x="255.5" y="1074.2" font-size="12" fill="#1d2230" font-weight="700" text-anchor="start">조립 순서</text>
 <text x="255.5" y="1091.2" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">• 뒤 모터의 틀과 사슬 당기기: 구조 부품 119개를 놓고 구멍마다 볼트 · 너트</text>
-<text x="255.5" y="1108.2" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">• 이 도면의 볼트 · 너트: 볼트 M3×10 × 6, M3 너트 × 19, 볼트 3×6 × 12, 볼트 2.6×10 와셔붙이 × 2</text></svg>
+<text x="255.5" y="1108.2" font-size="9.5" fill="#3a4050" font-weight="400" text-anchor="start">• 이 도면의 볼트 · 너트: 볼트 M3×10 × 6, 볼트 3×6 × 12, M3 너트 × 19, 볼트 2.6×10 와셔붙이 × 2</text></svg>

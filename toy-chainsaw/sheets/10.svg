@@ -50,83 +50,86 @@
 <text x="60.0" y="507.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게</text>
 <text x="350.0" y="507.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">1195 g (건전지 4개 포함). 1단계 어림 1,060 g보다 무거움</text>
 <rect x="50" y="517" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
-<text x="60.0" y="534.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게중심</text>
-<text x="350.0" y="534.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">뒤 휠에서 앞으로 19, 위로 15, 오른쪽으로 13. 앞손이 90%를 듦</text>
+<text x="60.0" y="534.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 앞뒤로 움직이는 틀</text>
+<text x="350.0" y="534.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">나사 머리와 너트, 후크가 등뼈의 구멍 앞을 지나지만 구멍에 들어가지 않음 (--joints의 OFF 7개. 가장 안쪽인 모터 기둥의 나사 끝도 등뼈에서 0.38 떨어짐)</text>
 <rect x="50" y="544" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
-<text x="60.0" y="561.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 구조 부품</text>
-<text x="350.0" y="561.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">201개 + 사슬 88개, 후크 관절 13개</text>
+<text x="60.0" y="561.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게중심</text>
+<text x="350.0" y="561.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">뒤 휠에서 앞으로 19, 위로 15, 오른쪽으로 13. 앞손이 90%를 듦 (실물에서 팔이 힘들지 않은지 볼 것)</text>
 <rect x="50" y="571" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
-<text x="60.0" y="588.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
-<text x="350.0" y="588.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선과 사람 손 없음. 고무줄은 소모품으로 그리고 부품표에 넣지 않음</text>
-<text x="50.0" y="620.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
-<rect x="50" y="634" width="1160" height="22" fill="#1d2230"/>
-<text x="60.0" y="649.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
-<text x="160.0" y="649.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
-<text x="520.0" y="649.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
-<rect x="50" y="656" width="1160" height="24" fill="#eef2f7"/>
-<rect x="58" y="660" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="671.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
-<text x="160.0" y="671.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">뒤 사슬 모터 (DC 130rpm 양축)</text>
-<text x="520.0" y="671.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">앞쪽 축은 사슬, 반대쪽 축은 피스톤</text>
-<rect x="58" y="684" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="695.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT2</text>
-<text x="160.0" y="695.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">앞 사슬 모터 (DC 130rpm)</text>
-<text x="520.0" y="695.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">같은 사슬을 같은 빠르기로 함께 돌림</text>
-<rect x="50" y="704" width="1160" height="24" fill="#eef2f7"/>
-<rect x="58" y="708" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="719.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT3</text>
-<text x="160.0" y="719.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">멈춤 푸는 서보 1 (Digital)</text>
-<text x="520.0" y="719.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">90° = 멈춤, 270° = 고무줄로 지레를 들어 줌</text>
-<rect x="58" y="732" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="743.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT4</text>
-<text x="160.0" y="743.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">사슬 당기는 서보 2 (Digital)</text>
-<text x="520.0" y="743.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">180° = 당김, 0° = 사슬을 끼우고 뺄 때</text>
-<rect x="50" y="752" width="1160" height="24" fill="#eef2f7"/>
-<rect x="58" y="756" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="767.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN1</text>
-<text x="160.0" y="767.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">방아쇠 (접촉 센서)</text>
-<text x="520.0" y="767.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">당기는 동안만 사슬을 돌린다</text>
-<rect x="58" y="780" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="791.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN2</text>
-<text x="160.0" y="791.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">앞 손잡이 (접촉 센서)</text>
-<text x="520.0" y="791.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">앞 손잡이로 톱을 들고 있을 때만 눌림</text>
-<rect x="50" y="800" width="1160" height="24" fill="#eef2f7"/>
-<rect x="58" y="804" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="815.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN3</text>
-<text x="160.0" y="815.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">손 보호판 (접촉 센서)</text>
-<text x="520.0" y="815.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">지레가 들리면 눌림. 밀려 내려가면 떨어져 사슬을 멈춤</text>
-<rect x="58" y="828" width="58" height="16" rx="3" fill="#f2c21b"/>
-<text x="87.0" y="839.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
-<text x="160.0" y="839.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 1</text>
-<text x="520.0" y="839.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">등뼈 왼쪽 뒤 (전압 스위치 6V)</text>
-<text x="50.0" y="872.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
-<rect x="50" y="888" width="1160" height="36" fill="#eef2f7"/>
-<text x="60.0" y="903.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">사슬의 고무 (톱날) · 59개, 마디마다</text>
-<text x="60.0" y="918.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">29개. 한 마디 걸러 하나라 검은 사슬 위에 파란 톱니가 20 mm마다 2.5씩 솟는다 (SU 의견)</text>
-<text x="60.0" y="941.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">톱날 막대 세움판 · x 35 · 75 · 115 · 155, 바깥만</text>
-<text x="60.0" y="956.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">x 65 · 95 · 145, 안팎에 한 장씩. 등뼈와 잇는 기둥은 x 55 · 135 넷</text>
-<rect x="50" y="964" width="1160" height="36" fill="#eef2f7"/>
-<text x="60.0" y="979.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">톱날 막대 가운데 · 비움</text>
-<text x="60.0" y="994.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">배틀무기 G가 세움판 셋을 잇는다</text>
-<text x="60.0" y="1017.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">평행 링크 · 소7이나 소8</text>
-<text x="60.0" y="1032.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">소4, 길이 30. 링크 받침은 등뼈에서 3.2 띄움 (후크 꼬리 자리)</text>
-<rect x="50" y="1040" width="1160" height="36" fill="#eef2f7"/>
-<text x="60.0" y="1055.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">사슬 당기는 서보 · 축 (−100, 30), 팔 15</text>
-<text x="60.0" y="1070.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">축 (−90, 30), 팔 20. 기둥 셋 (넷째 구멍은 움직이는 틀이 지나는 자리)</text>
-<text x="60.0" y="1093.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">피스톤 · 위와 뒤, 90° 어긋남</text>
-<text x="60.0" y="1108.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">위와 아래에서 마주 봄 (축 (−45, ±45), 팔 45, 막대 40). 뒤에는 건전지와 기둥이 있음. 움직임 20은 같음</text>
-<rect x="50" y="1116" width="1160" height="36" fill="#eef2f7"/>
-<text x="60.0" y="1131.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">멈춤 지레의 축 · (111, 52)</text>
-<text x="60.0" y="1146.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">(115, 45). 들림 4°, 누름 −0.5°</text>
-<text x="60.0" y="1169.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">멈춤 신발 · 길이 28, 밑에 고무</text>
-<text x="60.0" y="1184.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">발 둘(L자 2×2), 길이 38. 늘 톱니 하나나 둘을 누른다. 고무는 사슬 쪽에 있음</text>
-<rect x="50" y="1192" width="1160" height="36" fill="#eef2f7"/>
-<text x="60.0" y="1207.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">손 보호판 · 창살 셋</text>
-<text x="60.0" y="1222.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">5×13 프레임 한 장. 손등 앞을 넓게 막음</text>
-<text x="60.0" y="1245.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">앞 손잡이 · 기둥 L자 2×6, 누름판의 축이 왼쪽 끝</text>
-<text x="60.0" y="1260.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">기둥 중6. 누름 띠가 막대와 나란히 좌우 두 지레로 올라감. 어느 손가락으로 쥐어도 눌림</text>
-<rect x="50" y="1268" width="1160" height="36" fill="#eef2f7"/>
-<text x="60.0" y="1283.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">뒤 손잡이 · 기울기 20°, 팔 네 장이 소12</text>
-<text x="60.0" y="1298.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">기울기 23.7°, 위 팔 소7(68 mm), 아래 팔 소12. 길이가 실제 구멍 사이와 꼭 맞는 각</text>
-<text x="60.0" y="1321.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">방아쇠 · 센서가 위쪽 팔 근처</text>
-<text x="60.0" y="1336.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">위 팔에 걸린 지레. 아래를 당기면 위쪽 끝이 센서를 누름 (손가락 끝에서 약 5)</text></svg>
+<text x="60.0" y="588.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 구조 부품</text>
+<text x="350.0" y="588.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">201개 + 사슬 88개, 후크 관절 13개</text>
+<rect x="50" y="598" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="615.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
+<text x="350.0" y="615.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선과 사람 손 없음. 고무줄은 소모품으로 그리고 부품표에 넣지 않음</text>
+<text x="50.0" y="647.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="661" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="676.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="676.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="676.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="683" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="687" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="698.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="698.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">뒤 사슬 모터 (DC 130rpm 양축)</text>
+<text x="520.0" y="698.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">앞쪽 축은 사슬, 반대쪽 축은 피스톤</text>
+<rect x="58" y="711" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="722.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT2</text>
+<text x="160.0" y="722.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">앞 사슬 모터 (DC 130rpm)</text>
+<text x="520.0" y="722.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">같은 사슬을 같은 빠르기로 함께 돌림</text>
+<rect x="50" y="731" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="735" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="746.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT3</text>
+<text x="160.0" y="746.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">멈춤 푸는 서보 1 (Digital)</text>
+<text x="520.0" y="746.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">90° = 멈춤, 270° = 고무줄로 지레를 들어 줌</text>
+<rect x="58" y="759" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="770.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT4</text>
+<text x="160.0" y="770.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">사슬 당기는 서보 2 (Digital)</text>
+<text x="520.0" y="770.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">180° = 당김, 0° = 사슬을 끼우고 뺄 때</text>
+<rect x="50" y="779" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="783" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="794.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN1</text>
+<text x="160.0" y="794.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">방아쇠 (접촉 센서)</text>
+<text x="520.0" y="794.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">당기는 동안만 사슬을 돌린다</text>
+<rect x="58" y="807" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="818.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN2</text>
+<text x="160.0" y="818.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">앞 손잡이 (접촉 센서)</text>
+<text x="520.0" y="818.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">앞 손잡이로 톱을 들고 있을 때만 눌림</text>
+<rect x="50" y="827" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="831" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="842.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN3</text>
+<text x="160.0" y="842.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">손 보호판 (접촉 센서)</text>
+<text x="520.0" y="842.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">지레가 들리면 눌림. 밀려 내려가면 떨어져 사슬을 멈춤</text>
+<rect x="58" y="855" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="866.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="866.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 1</text>
+<text x="520.0" y="866.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">등뼈 왼쪽 뒤 (전압 스위치 6V)</text>
+<text x="50.0" y="899.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="915" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="930.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">사슬의 고무 (톱날) · 59개, 마디마다</text>
+<text x="60.0" y="945.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">29개. 한 마디 걸러 하나라 검은 사슬 위에 파란 톱니가 20 mm마다 2.5씩 솟는다 (SU 의견)</text>
+<text x="60.0" y="968.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">톱날 막대 세움판 · x 35 · 75 · 115 · 155, 바깥만</text>
+<text x="60.0" y="983.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">x 65 · 95 · 145, 안팎에 한 장씩. 등뼈와 잇는 기둥은 x 55 · 135 넷</text>
+<rect x="50" y="991" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1006.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">톱날 막대 가운데 · 비움</text>
+<text x="60.0" y="1021.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">배틀무기 G가 세움판 셋을 잇는다</text>
+<text x="60.0" y="1044.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">평행 링크 · 소7이나 소8</text>
+<text x="60.0" y="1059.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">소4, 길이 30. 링크 받침은 등뼈에서 3.2 띄움 (후크 꼬리 자리)</text>
+<rect x="50" y="1067" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1082.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">사슬 당기는 서보 · 축 (−100, 30), 팔 15</text>
+<text x="60.0" y="1097.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">축 (−90, 30), 팔 20. 기둥 셋 (넷째 구멍은 움직이는 틀이 지나는 자리)</text>
+<text x="60.0" y="1120.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">피스톤 · 위와 뒤, 90° 어긋남</text>
+<text x="60.0" y="1135.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">위와 아래에서 마주 봄 (축 (−45, ±45), 팔 45, 막대 40). 뒤에는 건전지와 기둥이 있음. 움직임 20은 같음</text>
+<rect x="50" y="1143" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1158.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">멈춤 지레의 축 · (111, 52)</text>
+<text x="60.0" y="1173.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">(115, 45). 들림 4°, 누름 −0.5°</text>
+<text x="60.0" y="1196.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">멈춤 신발 · 길이 28, 밑에 고무</text>
+<text x="60.0" y="1211.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">발 둘(L자 2×2), 길이 38. 늘 톱니 하나나 둘을 누른다. 고무는 사슬 쪽에 있음</text>
+<rect x="50" y="1219" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1234.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">손 보호판 · 창살 셋</text>
+<text x="60.0" y="1249.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">5×13 프레임 한 장. 손등 앞을 넓게 막음</text>
+<text x="60.0" y="1272.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">앞 손잡이 · 기둥 L자 2×6, 누름판의 축이 왼쪽 끝</text>
+<text x="60.0" y="1287.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">기둥 중6. 누름 띠가 막대와 나란히 좌우 두 지레로 올라감. 어느 손가락으로 쥐어도 눌림</text>
+<rect x="50" y="1295" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1310.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">뒤 손잡이 · 기울기 20°, 팔 네 장이 소12</text>
+<text x="60.0" y="1325.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">기울기 23.7°, 위 팔 소7(68 mm), 아래 팔 소12. 길이가 실제 구멍 사이와 꼭 맞는 각</text>
+<text x="60.0" y="1348.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">방아쇠 · 센서가 위쪽 팔 근처</text>
+<text x="60.0" y="1363.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">위 팔에 걸린 지레. 아래를 당기면 위쪽 끝이 센서를 누름 (손가락 끝에서 약 5)</text></svg>

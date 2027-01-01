@@ -415,7 +415,10 @@ const result = await page.evaluate(async ({ cfg, tol, sweep, bolts, noAllow, jp 
       measured.set(o, []);
       // 단면을 돌려 만든 부품(궤도 휠가이드 등)은 층마다 지름이 다르다 → 단면의 마디마다 원판 하나로 나눠 본다 (그 마디의 큰 반지름을 쓰므로 실제보다 작게 보지 않는다)
       const prof = o.geometry.type === 'LatheGeometry' && !(o.geometry.parameters.phiLength < 6.28) && o.geometry.parameters.points;
-      if (prof) {
+      // 만든 뒤 돌리거나 옮긴 모양(rotateX 등)은 단면의 좌표가 실제 꼭짓점과 다르다 → 상자가 단면과 맞을 때만 나눠 본다
+      o.geometry.computeBoundingBox();
+      const pr = prof && Math.max(...prof.map((v) => v.x)), gb = o.geometry.boundingBox;
+      if (prof && Math.abs(gb.max.x - pr) < 0.05 * pr && Math.abs(gb.max.z - pr) < 0.05 * pr && Math.abs(gb.min.y - Math.min(...prof.map((v) => v.y))) < 0.05 && Math.abs(gb.max.y - Math.max(...prof.map((v) => v.y))) < 0.05) {
         for (let i = 1; i < prof.length; i++) {
           const [p, q] = [prof[i - 1], prof[i]], r = Math.max(p.x, q.x), lo = Math.min(p.y, q.y), hi = Math.max(p.y, q.y);
           if (hi - lo > 0.05) measured.get(o).push({ o, bb: new THREE.Box3(new THREE.Vector3(-r, lo, -r), new THREE.Vector3(r, hi, r)), round: 1 });

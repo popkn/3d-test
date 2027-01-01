@@ -129,10 +129,10 @@
 <rect x="97.4" y="222.7" width="14.5" height="9.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>CPU 기둥 (서포트 10) (support-spacer)</title></rect>
 <rect x="91.6" y="223.1" width="3.5" height="8.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="105.5" y="222.8" width="10.9" height="9.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>CPU 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
-<rect x="98.5" y="136.0" width="3.5" height="8.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 고무줄 걸이 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="104.3" y="135.6" width="58.1" height="9.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>틀 고무줄 걸이 기둥 (서포트 40) (support-spacer)</title></rect>
+<rect x="99.8" y="135.7" width="10.9" height="9.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 고무줄 걸이 바닥 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="162.4" y="135.6" width="14.5" height="9.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>틀 고무줄 걸이 (서포트 10) (support-spacer)</title></rect>
-<rect x="168.2" y="135.7" width="10.9" height="9.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 고무줄 걸이 끝 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="176.9" y="136.0" width="3.5" height="8.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 고무줄 걸이 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="84.9" y="150.1" width="10.2" height="9.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>위 피스톤 받침 기둥 (서포트 7) (support-spacer)</title></rect>
 <rect x="88.7" y="150.2" width="10.9" height="9.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>위 피스톤 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="84.9" y="121.1" width="10.2" height="9.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>위 피스톤 받침 기둥 (서포트 7) (support-spacer)</title></rect>
@@ -923,7 +923,6 @@
 <polygon points="341.8,185.9 338.2,188.0 334.5,185.9 334.5,181.7 338.2,179.6 341.8,181.7" fill="none" stroke="#1d2230" stroke-width="0.65"><title>멈춤 서보 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="269.2,171.4 265.6,173.5 261.9,171.4 261.9,167.2 265.6,165.1 269.2,167.2" fill="none" stroke="#1d2230" stroke-width="0.65"><title>멈춤 서보 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="269.2,185.9 265.6,188.0 261.9,185.9 261.9,181.7 265.6,179.6 269.2,181.7" fill="none" stroke="#1d2230" stroke-width="0.65"><title>멈춤 서보 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
-<polygon points="516.0,142.4 512.3,144.5 508.7,142.4 508.7,138.1 512.3,136.0 516.0,138.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>틀 고무줄 걸이 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
 <rect x="535.6" y="178.0" width="40.6" height="11.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>링크 받침 띄움판 뒤 2 (소3 PCB) (frame-s3-pcb)</title></rect>
 <rect x="346.9" y="178.0" width="40.6" height="11.6" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>링크 받침 띄움판 앞 (소3 PCB) (frame-s3-pcb)</title></rect>
 <circle cx="643.0" cy="125.7" r="4.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤 손잡이 위 팔 기둥 (서포트 5) (support-spacer)</title></circle>
@@ -950,6 +949,7 @@
 <circle cx="497.8" cy="212.8" r="4.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>틀 세움판 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="425.3" cy="140.2" r="4.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>틀 세움판 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="425.3" cy="212.8" r="4.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>틀 세움판 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<circle cx="512.3" cy="140.2" r="4.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>틀 고무줄 걸이 바닥 (볼트 3×6) (bolt-m3x6)</title></circle>
 <rect x="492.0" y="119.9" width="11.6" height="113.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤 모터 세움판 뒤 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="419.5" y="119.9" width="11.6" height="113.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤 모터 세움판 앞 (소7 78mm PCB) (frame-s8-pcb)</title></rect>
 <rect x="521.1" y="134.4" width="11.6" height="55.2" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>평행 링크 뒤 (소4 PCB) (frame-s4-pcb)</title></rect>
@@ -999,11 +999,11 @@
 <rect x="377.1" y="43.6" width="9.3" height="8.7" rx="1.4" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 손잡이 막대 기둥 (캡너트) (cap-nut-m3)</title></rect>
 <rect x="377.1" y="26.7" width="9.3" height="14.5" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 손잡이 막대 기둥 (서포트 10) (support-spacer)</title></rect>
 <rect x="377.1" y="22.2" width="9.1" height="10.9" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>앞 손잡이 윗판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
+<circle cx="512.3" cy="140.2" r="4.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>틀 고무줄 걸이 기둥 (서포트 40) (support-spacer)</title></circle>
 <polygon points="211.2,171.4 207.5,173.5 203.9,171.4 203.9,167.2 207.5,165.1 211.2,167.2" fill="none" stroke="#1d2230" stroke-width="0.65"><title>앞 모터 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="211.2,185.9 207.5,188.0 203.9,185.9 203.9,181.7 207.5,179.6 211.2,181.7" fill="none" stroke="#1d2230" stroke-width="0.65"><title>앞 모터 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="138.6,171.4 135.0,173.5 131.3,171.4 131.3,167.2 135.0,165.1 138.6,167.2" fill="none" stroke="#1d2230" stroke-width="0.65"><title>앞 모터 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="138.6,185.9 135.0,188.0 131.3,185.9 131.3,181.7 135.0,179.6 138.6,181.7" fill="none" stroke="#1d2230" stroke-width="0.65"><title>앞 모터 기둥 고정 (M3 너트) (nut-m3)</title></polygon>
-<circle cx="512.3" cy="140.2" r="4.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>틀 고무줄 걸이 기둥 (서포트 40) (support-spacer)</title></circle>
 <circle cx="628.5" cy="140.2" r="4.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>당김 서보 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="628.5" cy="125.7" r="4.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>당김 서보 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="555.9" cy="125.7" r="4.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>당김 서보 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
@@ -1205,7 +1205,6 @@
 <circle cx="156.7" cy="176.5" r="21.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>앞 휠가이드 (caterpillar-wheel-guide)</title></circle>
 <circle cx="447.0" cy="176.5" r="21.8" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>뒤 휠가이드 (caterpillar-wheel-guide)</title></circle>
 <circle cx="606.7" cy="133.0" r="4.6" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>당김 서보 고무줄 걸이 (서포트 5) (support-spacer)</title></circle>
-<circle cx="512.3" cy="140.2" r="4.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>틀 고무줄 걸이 끝 (볼트 3×6) (bolt-m3x6)</title></circle>
 <polygon points="356.3,171.4 352.7,173.5 349.0,171.4 349.0,167.2 352.7,165.1 356.3,167.2" fill="none" stroke="#1d2230" stroke-width="0.65"><title>막대 가운데 판 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="356.3,185.9 352.7,188.0 349.0,185.9 349.0,181.7 352.7,179.6 356.3,181.7" fill="none" stroke="#1d2230" stroke-width="0.65"><title>막대 가운데 판 체결 (M3 너트) (nut-m3)</title></polygon>
 <polygon points="312.8,171.4 309.1,173.5 305.5,171.4 305.5,167.2 309.1,165.1 312.8,167.2" fill="none" stroke="#1d2230" stroke-width="0.65"><title>막대 가운데 판 체결 (M3 너트) (nut-m3)</title></polygon>
@@ -1229,6 +1228,7 @@
 <circle cx="309.1" cy="183.8" r="4.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>막대 가운데 판 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="236.6" cy="169.3" r="4.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>막대 가운데 판 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
 <circle cx="236.6" cy="183.8" r="4.6" fill="none" stroke="#1d2230" stroke-width="0.7"><title>막대 가운데 판 체결 (볼트 3×6) (bolt-m3x6)</title></circle>
+<polygon points="516.0,142.4 512.3,144.5 508.7,142.4 508.7,138.1 512.3,136.0 516.0,138.1" fill="none" stroke="#1d2230" stroke-width="0.65"><title>틀 고무줄 걸이 고정 (M3 너트) (nut-m3)</title></polygon>
 <rect x="230.8" y="162.0" width="142.2" height="29.0" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>톱날 막대 가운데 판 (배틀무기 G) (battle-g)</title></rect>
 <rect x="187.2" y="134.4" width="229.3" height="26.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>톱날 막대 바깥쪽 위 (중16 PCB) (frame-m16-pcb)</title></rect>
 <rect x="187.2" y="192.5" width="229.3" height="26.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>톱날 막대 바깥쪽 아래 (중16 PCB) (frame-m16-pcb)</title></rect>
@@ -1878,7 +1878,6 @@
 <rect x="81.0" y="821.8" width="10.9" height="9.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>방아쇠 손가락 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="86.9" y="822.2" width="3.5" height="8.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>방아쇠 손가락 받침 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="102.0" y="495.9" width="2.3" height="171.3" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>움직이는 틀 위 (소12 PCB) (frame-s12-pcb)</title></rect>
-<rect x="98.5" y="628.2" width="3.5" height="8.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 고무줄 걸이 기둥 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="99.8" y="613.3" width="10.9" height="9.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 세움판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="106.7" y="613.7" width="3.5" height="8.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 세움판 체결 (M3 너트) (nut-m3)</title></rect>
 <rect x="99.8" y="540.7" width="10.9" height="9.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 세움판 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
@@ -1888,9 +1887,10 @@
 <rect x="97.4" y="743.9" width="36.3" height="9.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>당김 서보 기둥 (서포트 25) (support-spacer)</title></rect>
 <rect x="128.4" y="743.9" width="10.9" height="9.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>당김 서보 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="104.3" y="627.7" width="58.1" height="9.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>틀 고무줄 걸이 기둥 (서포트 40) (support-spacer)</title></rect>
+<rect x="99.8" y="627.8" width="10.9" height="9.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 고무줄 걸이 바닥 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="162.4" y="627.7" width="14.5" height="9.3" rx="0" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>틀 고무줄 걸이 (서포트 10) (support-spacer)</title></rect>
 <rect x="91.6" y="744.3" width="3.5" height="8.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>당김 서보 기둥 고정 (M3 너트) (nut-m3)</title></rect>
-<rect x="168.2" y="627.8" width="10.9" height="9.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 고무줄 걸이 끝 (볼트 3×6) (bolt-m3x6)</title></rect>
+<rect x="176.9" y="628.2" width="3.5" height="8.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>틀 고무줄 걸이 고정 (M3 너트) (nut-m3)</title></rect>
 <rect x="10.9" y="365.3" width="84.2" height="26.1" rx="1.2" fill="none" fill-opacity="0.93" stroke="#b9c2cf" stroke-width="0.5"><title>보호판 센서 받침 (L자 2×6) (l-frame-2x6)</title></rect>
 <rect x="88.7" y="381.1" width="10.9" height="9.1" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>보호판 센서 받침 체결 (볼트 3×6) (bolt-m3x6)</title></rect>
 <rect x="90.1" y="381.4" width="3.5" height="8.4" rx="0.5" fill="none" fill-opacity="0.93" stroke="#1d2230" stroke-width="0.55"><title>보호판 센서 받침 체결 (M3 너트) (nut-m3)</title></rect>
