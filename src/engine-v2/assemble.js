@@ -194,6 +194,10 @@ export async function buildEngineV2(loadPart, onProgress, { merge = false } = {}
   }
   /** t = 크랭크 각(도, 720에 한 번 되풀이), fan = 바람개비 각(도) */
   const setAll = (o) => { Object.assign(now, o); place(); };
+  // 점화등 1~4번 (실제 LED처럼 밝기만 바꿈)
+  const lamps = [1, 2, 3, 4].map((n) => items.find((it) => it.a.id === 'led-board-red-s' && it.a.n.startsWith(`${n}번 점화등`))?.handles?.led?.userData);
+  /** n번 점화등만 켠다. 0이면 모두 끔 */
+  const setLamp = (n) => lamps.forEach((l, i) => l?.setLevel(i + 1 === n ? 1 : 0));
   const shown = () => true;
 
   function applyPose() {
@@ -232,12 +236,12 @@ export async function buildEngineV2(loadPart, onProgress, { merge = false } = {}
   function showBolts(on) { boltsPref = !!on; applyPose(); }
   function setGuides(on) { guidesOn = !!on; applyPose(); }
   function setHidden(sheet, hide) { hidden[sheet] = !!hide; applyPose(); }
-  function reset() { explode = 0; Object.assign(now, REST); rubber.visible = true; place(); applyPose(); }
+  function reset() { explode = 0; Object.assign(now, REST); rubber.visible = true; setLamp(0); place(); applyPose(); }
 
   reset();
   return {
     root, groups, order, extra, pivots,
-    setAll, firing, setExplode, showBolts, setGuides, setHidden, reset,
+    setAll, firing, setLamp, setExplode, showBolts, setGuides, setHidden, reset,
     LIFT, get: () => ({ ...now }),
     count: ASSEMBLY.length,
   };
