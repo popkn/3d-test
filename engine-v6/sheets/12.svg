@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1560" width="1260" height="1560" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="1532" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">덮개가 열리는 6기통 엔진 · 도면 12</text>
+<text x="327.6" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 4 · 서보 1 · 센서 1 · 1687 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0장 기본 차체</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">빅메인 2장을 이음판 3장으로 묶음</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2 모터</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">DC 130 양축 4개 · 서보 1개</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.6 한 기구에 모터 여럿</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">모터 넷이 한 크랭크축의 네 곳을 나눠 돌림. 핀마다 양 끝이 잡혀 서로 어긋나지 않음</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.7 축</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">축 75 한 개. 축가이드 두 개에만 끼움</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임 · 3.2 경첩</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">0개 · 0개</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">적외선 1개. 사슬의 파란 고무를 보고 점화등의 차례를 맞춤</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">크랭크 한 바퀴를 7.5°마다, 덮개를 여닫으며 함께: check-overlap --sweep</text>
+<rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 피스톤</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">여섯이 위아래 19.9, 나란한 두 팔이 잡아 기울지 않음. 쌍마다 120° 차이</text>
+<rect x="50" y="355" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 덮개</text>
+<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">50° 열림. 좌우의 차이는 가장 클 때 5.0°, 다 열었을 때 2.0°</text>
+<rect x="50" y="382" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="399.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 사슬</text>
+<text x="350.0" y="399.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">톱니 18개, 마디 36개. 고무 두 묶음이 18마디 떨어져 크랭크 한 바퀴에 한 번씩 지나감</text>
+<rect x="50" y="409" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="426.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 좌우 대칭</text>
+<text x="350.0" y="426.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">벽, 기통, 난간, 덮개가 모두 짝을 이룸. 한쪽에만 있는 것은 센서와 덮개 서보</text>
+<rect x="50" y="436" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="453.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 넘어지지 않기</text>
+<text x="350.0" y="453.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">무게중심 높이 85, 좌우 +1, 앞뒤 -5 (+ = 뒤). 옆 33°, 앞뒤 61°까지 안 넘어짐</text>
+<rect x="50" y="463" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="480.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게</text>
+<text x="350.0" y="480.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">1687 g (건전지 8개 포함)</text>
+<rect x="50" y="490" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="507.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 구조 부품</text>
+<text x="350.0" y="507.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">346개 (사슬 마디 36과 표시 고무 6 포함)</text>
+<rect x="50" y="517" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="534.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8</text>
+<text x="350.0" y="534.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선 없음</text>
+<text x="50.0" y="566.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="580" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="595.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="595.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="595.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="602" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="606" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="617.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
+<text x="160.0" y="617.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">모터 1 (DC 130 양축)</text>
+<text x="520.0" y="617.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">크랭크축 맨 앞. 바깥쪽 축은 사슬의 톱니 휠</text>
+<rect x="58" y="630" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="641.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M2</text>
+<text x="160.0" y="641.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">모터 2 (DC 130 양축)</text>
+<text x="520.0" y="641.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">크랭크축 앞 마디와 가운데 마디 사이</text>
+<rect x="50" y="650" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="654" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="665.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M3</text>
+<text x="160.0" y="665.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">모터 3 (DC 130 양축)</text>
+<text x="520.0" y="665.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">가운데 마디와 뒤 마디 사이. 앞뒤를 뒤집어 달아 반대로 돌림</text>
+<rect x="58" y="678" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="689.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M4</text>
+<text x="160.0" y="689.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">모터 4 (DC 130 양축)</text>
+<text x="520.0" y="689.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">크랭크축 맨 뒤. 앞뒤를 뒤집어 달아 반대로 돌림</text>
+<rect x="50" y="698" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="702" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="713.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1~3</text>
+<text x="160.0" y="713.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">LED 보드 빨강 × 3</text>
+<text x="520.0" y="713.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">점화등 앞(1 · 2번), 가운데(3 · 4번), 뒤(5 · 6번)</text>
+<rect x="58" y="726" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="737.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT4</text>
+<text x="160.0" y="737.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">덮개 서보</text>
+<text x="520.0" y="737.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">덮개 둘을 함께 엶</text>
+<rect x="50" y="746" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="750" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="761.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">IN1</text>
+<text x="160.0" y="761.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">적외선 센서 보드</text>
+<text x="520.0" y="761.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">사슬의 파란 고무가 크랭크 한 바퀴에 한 번 지나가는 때를 봄</text>
+<rect x="58" y="774" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="785.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="785.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="785.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">바닥 밑 뒤쪽 · 앱으로 시동, 빠르기, 덮개</text>
+<rect x="50" y="794" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="798" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="809.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="809.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 2</text>
+<text x="520.0" y="809.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">바닥 밑 앞뒤</text>
+<text x="50.0" y="842.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 1단계 설계에서 바뀐 점</text>
+<rect x="50" y="858" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="873.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">마디 사이 간격 · 89.4</text>
+<text x="60.0" y="888.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">90. 벽, 난간, 등뼈가 모두 10 격자의 구멍에 맞음. 모터 가운데는 46, 136 근처</text>
+<text x="60.0" y="911.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">크랭크 핀 · 서포트 7과 7</text>
+<text x="60.0" y="926.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">서포트 5와 10, 그 사이 2.2에 막대(두께 1.6)가 헐겁게 돎. 기통 받침의 꺾쇠가 바닥판의 구멍 줄과 맞음</text>
+<rect x="50" y="934" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="949.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">모터를 다는 가로판 · 벽마다 셋(y 40, −20, 110)</text>
+<text x="60.0" y="964.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">둘(y 40, −20). 기둥의 바깥쪽에 대고, 모터의 귀와의 사이 1.6은 옵션 PCB와 소3으로 메움. 꼭대기는 등뼈를 받치는 판이 묶음</text>
+<text x="60.0" y="987.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">기통 줄의 자리 · 크랭크축을 지나는 30° 선</text>
+<text x="60.0" y="1002.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">줄 전체를 안쪽으로 0.7, 아래로 0.3 옮김. 120도 꺾쇠가 바닥판 구멍(±35, ±25)에 꼭 맞고, 피스톤이 줄의 한가운데를 오르내림</text>
+<rect x="50" y="1010" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1025.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">줄 아래쪽 난간 · 소12 두 장</text>
+<text x="60.0" y="1040.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">기통마다 중 PCB 한 장. 구멍 줄이 둘이라 위 줄은 기통 받침, 아래 줄은 120도 꺾쇠가 잡음. 꺾쇠는 줄마다 넷에서 여섯으로</text>
+<text x="60.0" y="1063.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">등뼈 · 소12 네 장</text>
+<text x="60.0" y="1078.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">중16 두 장(앞뒤가 겹쳐 이어짐). 가운데 구멍에 점화등을 바로 세움</text>
+<rect x="50" y="1086" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1101.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">위아래 톱니 휠의 축 사이 · 89.8</text>
+<text x="60.0" y="1116.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">89. 축가이드를 서포트 25로 등뼈에서 내려 단 높이. 사슬이 1만큼 느슨함</text>
+<text x="60.0" y="1139.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">바람개비 · 날개 여섯</text>
+<text x="60.0" y="1154.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">날개 넷. 휠가이드의 구멍이 십자 넷뿐이라 여섯을 단단히 달 수 없음. 살 넷을 우물 정(井) 자로 엇갈려 날개가 저마다 가운데를 지나게 해 갈고리 십자로 보이지 않음. 반지름 57</text>
+<rect x="50" y="1162" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1177.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">덮개의 축 · (±15, 115)</text>
+<text x="60.0" y="1192.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">(±15, 95). 꼭대기 판에 닿지 않고 피스톤 머리에 더 가까이 덮음</text>
+<text x="60.0" y="1215.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">덮개 팔 · 소7, 길이 60</text>
+<text x="60.0" y="1230.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">소7 48mm, 길이 40. 판 밖으로 나오지 않음</text>
+<rect x="50" y="1238" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1253.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">덮개 밀대 · 핀 하나에 두 층, 길이 60</text>
+<text x="60.0" y="1268.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">서보 팔의 핀 둘(축에서 35와 45), 길이 50. 좌우가 가장 많이 다를 때 5°, 다 열면 2°</text>
+<text x="60.0" y="1291.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">덮개 서보 · 축 (−29, 66)</text>
+<text x="60.0" y="1306.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">축 (−40, 50). 뒤 벽에서 서포트 35로 띄운 중 PCB에 아래 귀를 달았음</text>
+<rect x="50" y="1314" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="1329.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">적외선 센서 · 왼쪽 (−46, 35)</text>
+<text x="60.0" y="1344.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">오른쪽 (43, 35). 뒤 왼쪽의 서보와 무게를 나눔</text></svg>
