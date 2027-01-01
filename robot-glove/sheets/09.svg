@@ -2,7 +2,7 @@
 <rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
 <text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">손에 끼는 로봇 장갑 · 도면 09</text>
 <text x="287.0" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
-<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 1 · 서보 2 · 센서 3 · 1070 g</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 1 · 서보 2 · 센서 3 · 1049 g</text>
 <text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
 <rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0장 기본 차체</text>
@@ -45,13 +45,13 @@
 <text x="350.0" y="453.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">기둥 사이 103.6, 안 높이 71.6, 뒤는 열림. 움직이는 부품은 모두 상자 밖</text>
 <rect x="50" y="463" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="480.0" font-size="10.2" fill="#c8202b" font-weight="700" text-anchor="start">✘ 무게</text>
-<text x="350.0" y="480.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">장갑 1070 g (건전지 4개 포함). 목표 900 g보다 170 g 무거움. 받침대 84 g은 따로</text>
+<text x="350.0" y="480.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">장갑 1049 g (건전지 4개 포함). 목표 900 g보다 149 g 무거움. 받침대 84 g은 따로</text>
 <rect x="50" y="490" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="507.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게중심</text>
-<text x="350.0" y="507.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">손잡이(u −65)보다 11 앞, 옆으로 3. 받침 기둥 네 개 안쪽</text>
+<text x="350.0" y="507.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">손잡이(u −65)보다 12 앞, 옆으로 4. 받침 기둥 네 개 안쪽</text>
 <rect x="50" y="517" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="534.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 구조 부품</text>
-<text x="350.0" y="534.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">254개, 후크 관절 40개</text>
+<text x="350.0" y="534.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">252개, 후크 관절 40개</text>
 <rect x="50" y="544" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
 <text x="60.0" y="561.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
 <text x="350.0" y="561.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선과 사람 손 없음. 고무줄은 소모품으로 그리고 부품표에 넣지 않음</text>
@@ -115,18 +115,20 @@
 <rect x="50" y="1089" width="1160" height="36" fill="#eef2f7"/>
 <text x="60.0" y="1104.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">멈춤턱 · 둘</text>
 <text x="60.0" y="1119.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">판 한 장의 윗변이 두 끝에서 모두 핀을 받음. 죽은점에서 약 10° · 20° 지난 곳</text>
-<text x="60.0" y="1142.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">검지와 나머지 단추 · 손잡이 앞에 세움</text>
-<text x="60.0" y="1157.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">손잡이 앞에 눕혀 손가락을 뻗어 아래로 누름. 세우면 센서 보드가 손가락 길을 막음</text>
+<text x="60.0" y="1142.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">검지와 중지 단추 · 손잡이 앞</text>
+<text x="60.0" y="1157.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">앞벽 안쪽에 세로로 붙여 손가락을 앞으로 밀어 누름. 손잡이 앞은 단추까지 27, 밑은 바닥까지 비어 손가락이 감김. 핀은 단추 밑으로 나옴</text>
 <rect x="50" y="1165" width="1160" height="36" fill="#eef2f7"/>
-<text x="60.0" y="1180.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">엄지 단추 · 엄지 쪽</text>
-<text x="60.0" y="1195.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">엄지 쪽 벽 안쪽. 엄지를 바깥으로 밀어 누름</text>
-<text x="60.0" y="1218.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">앞벽 · 절반 판 둘</text>
-<text x="60.0" y="1233.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">같음. 아래 꺾쇠 밑에 판 두 장을 깔아 구멍 높이를 맞춤</text>
+<text x="60.0" y="1180.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">안 폭 · 약 110</text>
+<text x="60.0" y="1195.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">기둥 사이 103.6, 손잡이 봉의 길이 99. 110은 기둥 가운데 사이의 값</text>
+<text x="60.0" y="1218.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">엄지 단추 · 엄지 쪽</text>
+<text x="60.0" y="1233.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">엄지 쪽 벽 안쪽. 엄지를 바깥으로 밀어 누름</text>
 <rect x="50" y="1241" width="1160" height="36" fill="#eef2f7"/>
-<text x="60.0" y="1256.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">받침대 · 90 기둥</text>
-<text x="60.0" y="1271.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">장갑 기둥의 수나사 끝이 받침 기둥의 암나사 구멍에 얹혀 자리를 잡음</text>
-<text x="60.0" y="1294.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">모터 드라이브 · 1</text>
-<text x="60.0" y="1309.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">없음. DC 모터가 하나라 CPU에 바로 꽂음</text>
+<text x="60.0" y="1256.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">앞벽 · 절반 판 둘</text>
+<text x="60.0" y="1271.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">같음. 아래 꺾쇠 밑에 판 두 장을 깔아 구멍 높이를 맞춤</text>
+<text x="60.0" y="1294.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">받침대 · 90 기둥</text>
+<text x="60.0" y="1309.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">장갑 기둥의 수나사 끝이 받침 기둥의 암나사 구멍에 얹혀 자리를 잡음</text>
 <rect x="50" y="1317" width="1160" height="36" fill="#eef2f7"/>
-<text x="60.0" y="1332.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">무게 · 990 g</text>
-<text x="60.0" y="1347.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">1070 g. 서포트와 볼트의 무게가 종이 값보다 큼. 받침대 84 g은 따로</text></svg>
+<text x="60.0" y="1332.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">모터 드라이브 · 1</text>
+<text x="60.0" y="1347.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">없음. DC 모터가 하나라 CPU에 바로 꽂음</text>
+<text x="60.0" y="1370.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">무게 · 990 g</text>
+<text x="60.0" y="1385.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">1049 g. 서포트와 볼트의 무게가 종이 값보다 큼. 받침대 84 g은 따로</text></svg>
