@@ -286,7 +286,11 @@ export function checkDynamicCollisions(poses, margin = 0.2) {
 
 // 모터 · 서보의 출력축과 거기 끼운 허브(휠가이드 · 바퀴)의 중심이 한 줄인지. 몸통을 반대로 놓아도 귀 구멍은 맞아서 구멍 검사로는 걸리지 않는다
 const SHAFT_X = -10, SHAFT_TOP = 37, HUB_IDS = /^wheel-(guide-|50-|80-|set-)/;      // 모델 좌표의 출력축 자리 (src/kit/motorCase.js)
-export function checkShaftAlignment(placements, tol = 1) {
+// 바퀴는 데이터에 적힌 중심(c)이 아니라 실제로 그려지는 모델의 중심(기준점 o에서 up으로 h)을 잰다. c만 보면 기준점을 잘못 놓은 바퀴를 놓친다
+// seat = 가운데 볼트의 머리가 앉는 자리 (바퀴 가운데에서 바깥쪽으로)
+const WHEEL_HUB = { 'wheel-80-buggy-set': { h: 40, seat: -5 }, 'wheel-buggy-80': { h: 40, seat: -5 }, 'wheel-50-set': { h: 25, seat: 7 }, 'wheel-50-v2': { h: 25, seat: 7 } };
+const hubCenter = (a) => (WHEEL_HUB[a.id] && a.o && a.up ? a.o.map((v, i) => v + WHEEL_HUB[a.id].h * a.up[i]) : a.c);
+export function checkShaftAlignment(placements, tol = 0.5) {
   const errors = [], sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
   const hubs = placements.filter((a) => HUB_IDS.test(a.id) && a.c);
   for (const m of placements) {
@@ -294,12 +298,31 @@ export function checkShaftAlignment(placements, tol = 1) {
     const top = m.o.map((v, i) => v + SHAFT_X * m.xdir[i] + SHAFT_TOP * m.up[i]);
     let near = null;
     for (const h of hubs) {
-      const d = sub(h.c, top), along = dot(d, m.up), off = Math.sqrt(Math.max(0, dot(d, d) - along * along));
+      const d = sub(hubCenter(h), top), along = dot(d, m.up), off = Math.sqrt(Math.max(0, dot(d, d) - along * along));
       if (Math.abs(along) < 15 && off < 30 && (!near || off < near.off)) near = { off, name: h.n };
     }
     if (near && near.off > tol) errors.push(`출력축 어긋남: '${m.n}'(${m.id})의 축이 '${near.name}'의 중심에서 ${near.off.toFixed(1)} mm 떨어짐 (몸통을 반대로 놓았는지 확인)`);
   }
   return { errors, ok: errors.length === 0 };
+}
+
+// 규칙 5.3.2: 바퀴의 가운데 볼트(2.6×10)가 바퀴와 한 줄이고 머리가 허브에 앉는지. 떠 있는 볼트를 찾는다
+export function checkWheelBolt(placements) {
+  const warnings = [], sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+  const bolts = placements.filter((a) => a.id === 'bolt-m26x10' && a.o && a.up);
+  for (const w of placements) {
+    const hub = WHEEL_HUB[w.id];
+    if (!hub || !w.o || !w.up) continue;
+    const c = hubCenter(w);
+    for (const b of bolts) {
+      if (Math.abs(dot(b.up, w.up)) > 0.1) continue;                  // 바퀴 축과 나란한 볼트만
+      const d = sub(b.o.map((v, i) => v + 10 * b.up[i]), c), along = dot(d, b.up), off = Math.sqrt(Math.max(0, dot(d, d) - along * along));
+      if (off > 12 || Math.abs(along) > 25) continue;
+      if (off > 0.5) warnings.push(`'${b.n}'이(가) '${w.n}'의 가운데에서 ${off.toFixed(1)} mm 벗어남 (규칙 5.3.2)`);
+      if (Math.abs(along - hub.seat) > 0.6) warnings.push(`'${b.n}'의 머리가 '${w.n}'의 허브에서 ${Math.abs(along - hub.seat).toFixed(1)} mm 떠 있음 (규칙 5.3.2)`);
+    }
+  }
+  return { warnings, ok: warnings.length === 0 };
 }
 
 // 규칙 2.7: 축(shaft-75)은 프레임 구멍에 들어가지 않는다. 축이 판 · L자 · 모터프레임을 지나면 알린다

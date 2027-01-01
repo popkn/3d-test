@@ -2,12 +2,13 @@ import * as THREE from 'three';
 import { mesh } from '../../../kit/materials.js';
 import { makeRim } from '../../../kit/wheelRim.js';
 
+// 허브 속은 추정: 볼트 2.6×10이 모터 축에 물리려면 머리가 허브 바깥 끝(z 10)이 아니라 안쪽(z −5)에 앉아야 한다
 export function build() {
   const root = new THREE.Group();
   const spin = new THREE.Group();
   spin.position.y = 40;
   root.add(spin);
-  const rim = makeRim({ seatR: 28, flangeR: 30, width: 33, hubR: 5, hubLen: 20, spokes: 5, color: 0xf08a24, double: true, ySpoke: true, ribs: 4 });
+  const rim = makeRim({ seatR: 28, flangeR: 30, width: 33, hubR: 5, hubLen: 20, boltSeat: -5, spokes: 5, color: 0xf08a24, double: true, ySpoke: true, ribs: 4 });
   spin.add(rim);
   // 인너 스폰지 + 버기 타이어 미리보기 (치수에서 뺀다)
   const tire = new THREE.Group();
