@@ -12,7 +12,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..'), [robot, she
 if (!robot || !sheets) { console.error('사용법: node tools/assembly-order.mjs <로봇> <도면 차례> [--list]'); process.exit(2); }
 const mod = await import(pathToFileURL(resolve(root, `src/${robot}/assembly.js`)).href), A = mod.default;
 // 나사 구멍을 계산으로 알 수 없는 부품 [이름의 앞부분, 놓이는 곳의 앞부분]
-const LINKS = { 'formula-car': [['건전지 위 (', '건전지 위 기둥'], ['건전지 밑 (', '차대 앞'], ['조향 서보 (', '서보 맞춤 띠'], ['옆 날개 모터 M4', '옆 날개 모터 받침'], ['앞 날개 모터 M3', '앞 날개 모터 받침'], ['뒤 날개 서보 (', '뒤 날개 서보 받침판']] }[robot] || [];
+const LINKS = { 'formula-car': [['건전지 위 (', '건전지 위 기둥'], ['건전지 밑 (', '차대 앞'], ['조향 서보 (', '서보 맞춤 띠'], ['옆 날개 모터 M4', '옆 날개 모터 받침'], ['앞 날개 모터 M3', '앞 날개 모터 받침'], ['뒤 날개 서보 (', '뒤 날개 서보 받침판']],
+  'engine-v6': [['뒤 톱니 휠 (', '모터 4 ('], ['뒤 휠가이드 (', '뒤 톱니 휠 ('], ['앞 아래 톱니 휠 (', '모터 1 ('], ['앞 아래 휠가이드 (', '앞 아래 톱니 휠 ('], ['위 축 (', '축가이드 앞 ('], ['앞 위 톱니 휠 (', '위 축 ('], ['앞 위 휠가이드 (', '앞 위 톱니 휠 ('],
+    ['사슬 마디 (', '앞 아래 톱니 휠 ('], ['사슬 마디 (', '앞 위 톱니 휠 ('], ['사슬 표시 고무 (', '사슬 마디 ('], ['바람개비 원판 (', '위 축 (']] }[robot] || [];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => a.map((v, i) => v - b[i]);
 const unit = (a) => a.map((v) => v / Math.hypot(...a)), cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const basis = (a) => { const u = unit(a.up); let x = a.xdir || (Math.abs(u[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0]); x = unit(sub(x, u.map((v) => v * dot(x, u)))); return [x, u, cross(x, u)]; };
