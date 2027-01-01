@@ -175,6 +175,8 @@ export async function buildToyChainsaw(loadPart, onProgress, { merge = false } =
     m.geometry.dispose(); m.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true, 'centripetal'), 90, 0.9, 8, true);
   }
   const pullBand = newBand(), stopBand = newBand(), freeBand = newBand();
+  /** 걸린 자리가 그대로면 다시 만들지 않는다 (사슬만 도는 동안은 셋 다 그대로) */
+  const hang = (m, ...at) => { const key = JSON.stringify(at); if (m.userData.key !== key) { m.userData.key = key; ring(m, ...at); } };
 
   const guide = createGuideLines(items.length, 0xef4444, 0.55);
   root.add(guide.object);
@@ -207,10 +209,10 @@ export async function buildToyChainsaw(loadPart, onProgress, { merge = false } =
     for (const m of motors) m.spin.rotation.y = P.wheelF.a * DEG * m.x;      // 모든 사슬 모터가 같은 쪽으로 돈다
     if (servos.pull?.hub?.userData?.spin) servos.pull.hub.userData.spin.rotation.y = turn(P, 'pull') * DEG;
     const a = P.pull.a * DEG;
-    ring(pullBand, [PULL.x + PULL.arm * Math.cos(a), PULL.y + PULL.arm * Math.sin(a)], [PULL.peg + now.slide, PULL.pegY - f.drop], 52, 3.9, 45);
+    hang(pullBand, [PULL.x + PULL.arm * Math.cos(a), PULL.y + PULL.arm * Math.sin(a)], [PULL.peg + now.slide, PULL.pegY - f.drop], 52, 3.9, 45);
     const on = (k, x, y) => { const q = P[k].a * DEG, [u, v] = P[k].p; return [u + x * Math.cos(q) - y * Math.sin(q), v + x * Math.sin(q) + y * Math.cos(q)]; };
-    ring(stopBand, LEVER.post, on('lever', LEVER.tail, LEVER.tailY), -52.5, 3.9);
-    ring(freeBand, on('hold', HOLD.arm, 0), on('lever', -LEVER.tail, LEVER.tailY), -54.5, 3.9, 45);
+    hang(stopBand, LEVER.post, on('lever', LEVER.tail, LEVER.tailY), -52.5, 3.9);
+    hang(freeBand, on('hold', HOLD.arm, 0), on('lever', -LEVER.tail, LEVER.tailY), -54.5, 3.9, 45);
     if (servos.hold?.hub?.userData?.spin) servos.hold.hub.userData.spin.rotation.y = -turn(P, 'hold') * DEG;
     props.visible = propsOn && explode < 0.0001;
     moved();

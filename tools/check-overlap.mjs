@@ -267,8 +267,8 @@ const ROBOTS = {
   },
   'toy-chainsaw': {
     mod: '/src/toy-chainsaw/assemble.js', data: '/src/toy-chainsaw/assembly.js', fn: 'buildToyChainsaw',
-    // 움직임: 틀을 앞뒤 끝까지 × 사슬이 한 마디 가는 동안, 크랭크 한 바퀴, 당김 서보의 팔, 멈춤 지레와 그 서보, 두 누름 지레
-    poses: 'const P=[]; const add=(l,v)=>P.push({label:l, set:()=>{e.reset(); e.setAll(v);}}); const C=2*Math.PI*e.CHAIN.r; for(let s=-5;s<=5;s++) for(let r=0;r<4;r++) add(`틀 ${s} 사슬 ${r*2.5}`,{slide:s,run:r*2.5}); for(let i=0;i<36;i++) add(`크랭크 ${i*10}도`,{run:C*i/36}); for(let a=0;a<=180;a+=10) add(`당김 서보 ${a}도`,{pull:a,slide:5-a/36}); for(let i=0;i<=9;i++) for(const r of [0,5]) add(`멈춤 지레 ${i/2-.5}도 사슬 ${r}`,{lever:i/2-.5,hold:90+180*i/9,run:r}); for(let i=0;i<=5;i++) add(`누름 ${i}/5`,{grip:e.RUN.grip*i/5,trig:e.RUN.trig*i/5}); return P;',
+    // 움직임: 틀을 앞뒤 끝까지 × 사슬이 한 마디 가는 동안, 크랭크 한 바퀴, 당김 서보의 팔, 멈춤 지레와 그 서보, 보호판을 밀어 멈춘 채 서보가 돌아오는 동안, 두 누름 지레
+    poses: 'const P=[]; const add=(l,v)=>P.push({label:l, set:()=>{e.reset(); e.setAll(v);}}); const C=2*Math.PI*e.CHAIN.r; for(let s=-5;s<=5;s++) for(let r=0;r<4;r++) add(`틀 ${s} 사슬 ${r*2.5}`,{slide:s,run:r*2.5}); for(let i=0;i<36;i++) add(`크랭크 ${i*10}도`,{run:C*i/36}); for(let a=0;a<=180;a+=10) add(`당김 서보 ${a}도`,{pull:a,slide:5-a/36}); for(let i=0;i<=9;i++) for(const r of [0,5]) add(`멈춤 지레 ${i/2-.5}도 사슬 ${r}`,{lever:i/2-.5,hold:90+180*i/9,run:r}); for(let i=0;i<=6;i++) add(`보호판을 밀어 멈춤, 서보 ${90+30*i}도`,{lever:e.STOP.lever,hold:90+30*i}); for(let i=0;i<=5;i++) add(`누름 ${i}/5`,{grip:e.RUN.grip*i/5,trig:e.RUN.trig*i/5}); return P;',
   },
   'robot-glove': {
     mod: '/src/robot-glove/assemble.js', data: '/src/robot-glove/assembly.js', fn: 'buildRobotGlove',
