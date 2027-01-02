@@ -275,6 +275,11 @@ const ROBOTS = {
     // 움직임: 빛 가리개 한 바퀴 (5° 간격)
     poses: 'const P=[]; for(let a=0;a<360;a+=5) P.push({label:`가리개 ${a}°`, set:()=>e.setRotor("shade",a)}); return P;',
   },
+  snowflake: {
+    mod: '/src/snowflake/assemble.js', data: '/src/snowflake/assembly.js', fn: 'buildSnowflake',
+    // 움직임: 앞뒤 눈꽃을 서로 반대로 한 바퀴 (5° 간격)
+    poses: 'const P=[]; for(let a=0;a<360;a+=5) P.push({label:`눈꽃 ${a}°`, set:()=>{e.setRotor("front",a); e.setRotor("rear",-a);}}); return P;',
+  },
   'easy-formula-car': {
     mod: '/src/easy-formula-car/assemble.js', data: '/src/easy-formula-car/assembly.js', fn: 'buildEasyFormulaCar',
     // 움직임: 바퀴 한 바퀴 (15° 간격, 왼쪽과 오른쪽을 반대로)
