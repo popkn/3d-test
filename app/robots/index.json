@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T14:49:08.000Z",
+  "updated": "2027-01-02T14:49:34.000Z",
   "robots": [
     {
       "id": "bot",
@@ -210,6 +210,16 @@
       "version": "0b8b79dc50",
       "size": 133125,
       "parts": 28
+    },
+    {
+      "id": "shark",
+      "name": "상어 로봇",
+      "level": 1,
+      "mods": 6,
+      "file": "shark.js",
+      "version": "cb3f5ff9dc",
+      "size": 137645,
+      "parts": 32
     },
     {
       "id": "fire-truck",
