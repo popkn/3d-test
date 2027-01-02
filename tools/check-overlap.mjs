@@ -270,6 +270,11 @@ const ROBOTS = {
     // 움직임: 바퀴 한 바퀴(왼쪽과 오른쪽을 반대로)와 솔 한 바퀴를 함께 (5° 간격)
     poses: 'const P=[]; for(let a=0;a<360;a+=5) P.push({label:`바퀴와 솔 ${a}°`, set:()=>{const r=a*Math.PI/180, d=r*D.TRACK.wheelR; e.setWheels(d,-d); e.setBrush(r);}}); return P;',
   },
+  'buggy-monster': {
+    mod: '/src/buggy-monster/assemble.js', data: '/src/buggy-monster/assembly.js', fn: 'buildBuggyMonster',
+    // 움직임: 입 0 ~ 30° (1.5° 간격, 바퀴도 함께 한 바퀴. 왼쪽과 오른쪽을 반대로)
+    poses: 'const P=[]; for(let i=0;i<=20;i++) P.push({label:`입 ${i*1.5}° 바퀴 ${i*18}°`, set:()=>{const d=i*18*Math.PI/180*D.TRACK.wheelR; e.setTurn("jaw",i*1.5); e.setWheels(d,-d);}}); return P;',
+  },
   'easy-plane-launcher': {
     mod: '/src/easy-plane-launcher/assemble.js', data: '/src/easy-plane-launcher/assembly.js', fn: 'buildEasyPlaneLauncher',
     // 움직임: 팔 한 바퀴 × 고무줄 기둥 세 자리
