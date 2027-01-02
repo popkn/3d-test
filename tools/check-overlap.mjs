@@ -29,6 +29,11 @@ const bolts = args.includes('--bolts'), joints = args.includes('--joints'), noAl
 const tol = args.includes('--tol') ? Number(args[args.indexOf('--tol') + 1]) : 0.5;
 
 const ROBOTS = {
+  'pinwheel-garden': {
+    mod: '/src/pinwheel-garden/assemble.js', data: '/src/pinwheel-garden/assembly.js', fn: 'buildPinwheelGarden',
+    // 움직임: 꽃 셋을 저마다 다른 빠르기로 한 바퀴 넘게 (가운데 7.5° 간격, 왼쪽은 반대로 2배, 오른쪽은 3배)
+    poses: 'const P=[]; for(let a=0; a<360; a+=7.5) P.push({label:`꽃 ${a}°`, set:()=>e.setFlowers(a, -2*a, 3*a)}); return P;',
+  },
   battlebot: {
     mod: '/src/battlebot/assemble.js', data: '/src/battlebot/assembly.js', fn: 'buildBattlebot',
     // 움직임: 웨지 0°~최대, 스피너 0°~360°
@@ -260,6 +265,11 @@ const ROBOTS = {
     // 움직임: 바퀴 돌기 한 칸(10°)과 살 한 칸(72°), 미는 팔 끝에서 끝까지
     poses: 'const P=[]; const add=(l,f)=>P.push({label:l, set:()=>{e.reset(); f();}}); for(let a=0;a<72;a+=2) add(`바퀴 ${a}`,()=>e.setWheels(a)); for(let k=0;k<=20;k++) add(`밀기 ${k}/20`,()=>e.setPush(k/20)); return P;',
   },
+  shark: {
+    mod: '/src/shark/assemble.js', data: '/src/shark/assembly.js', fn: 'buildShark',
+    // 움직임: 윗턱 전 범위(2° 간격, 바퀴도 함께 돌림) × 꼬리 가운데, 꼬리 전 범위(4° 간격) × 입 다묾 · 벌림
+    poses: 'const P=[], J=D.TRACK.jaw, T=D.TRACK.tail; for(let a=J.minDeg; a<=J.maxDeg; a+=2) P.push({label:`입 ${a}°`, set:()=>{ e.setTail(0); e.setJaw(a); e.setWheels(a*3, -a*3); }}); for(const j of [J.minDeg,J.maxDeg]) for(let a=T.minDeg; a<=T.maxDeg; a+=4) P.push({label:`입 ${j}° 꼬리 ${a}°`, set:()=>{ e.setJaw(j); e.setTail(a); }}); return P;',
+  },
   lighthouse: {
     mod: '/src/lighthouse/assemble.js', data: '/src/lighthouse/assembly.js', fn: 'buildLighthouse',
     // 움직임: 빛 가리개 한 바퀴 (5° 간격)
@@ -274,6 +284,16 @@ const ROBOTS = {
     mod: '/src/street-sweeper/assemble.js', data: '/src/street-sweeper/assembly.js', fn: 'buildStreetSweeper',
     // 움직임: 바퀴 한 바퀴(왼쪽과 오른쪽을 반대로)와 솔 한 바퀴를 함께 (5° 간격)
     poses: 'const P=[]; for(let a=0;a<360;a+=5) P.push({label:`바퀴와 솔 ${a}°`, set:()=>{const r=a*Math.PI/180, d=r*D.TRACK.wheelR; e.setWheels(d,-d); e.setBrush(r);}}); return P;',
+  },
+  'ice-cream-truck': {
+    mod: '/src/ice-cream-truck/assemble.js', data: '/src/ice-cream-truck/assembly.js', fn: 'buildIceCreamTruck',
+    // 움직임: 아이스크림 한 바퀴 (10° 간격, 바퀴도 함께 한 바퀴. 왼쪽과 오른쪽을 반대로)
+    poses: 'const P=[]; for(let a=0;a<360;a+=10) P.push({label:`아이스크림 ${a}°`, set:()=>{const d=a*Math.PI/180*D.TRACK.wheelR; e.setTurn("ice",a); e.setWheels(d,-d);}}); return P;',
+  },
+  'buggy-monster': {
+    mod: '/src/buggy-monster/assemble.js', data: '/src/buggy-monster/assembly.js', fn: 'buildBuggyMonster',
+    // 움직임: 입 0 ~ 30° (1.5° 간격, 바퀴도 함께 한 바퀴. 왼쪽과 오른쪽을 반대로)
+    poses: 'const P=[]; for(let i=0;i<=20;i++) P.push({label:`입 ${i*1.5}° 바퀴 ${i*18}°`, set:()=>{const d=i*18*Math.PI/180*D.TRACK.wheelR; e.setTurn("jaw",i*1.5); e.setWheels(d,-d);}}); return P;',
   },
   'easy-plane-launcher': {
     mod: '/src/easy-plane-launcher/assemble.js', data: '/src/easy-plane-launcher/assembly.js', fn: 'buildEasyPlaneLauncher',
