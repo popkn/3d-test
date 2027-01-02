@@ -80,6 +80,7 @@ const ROBOTS = {
   'robot-glove': async () => (await imp('src/robot-glove/assembly.js')).default.map((a) => a.id),
   'hero-mask': async () => (await imp('src/hero-mask/assembly.js')).default.map((a) => a.id),
   'toy-chainsaw': async () => (await imp('src/toy-chainsaw/assembly.js')).default.map((a) => a.id),
+  owl: async () => (await imp('src/owl/assembly.js')).default.map((a) => a.id),
   'street-sweeper': async () => (await imp('src/street-sweeper/assembly.js')).default.map((a) => a.id),
   'ice-cream-truck': async () => (await imp('src/ice-cream-truck/assembly.js')).default.map((a) => a.id),
   'buggy-monster': async () => (await imp('src/buggy-monster/assembly.js')).default.map((a) => a.id),
