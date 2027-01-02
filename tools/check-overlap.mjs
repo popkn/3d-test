@@ -270,6 +270,11 @@ const ROBOTS = {
     // 움직임: 윗턱 전 범위(2° 간격, 바퀴도 함께 돌림) × 꼬리 가운데, 꼬리 전 범위(4° 간격) × 입 다묾 · 벌림
     poses: 'const P=[], J=D.TRACK.jaw, T=D.TRACK.tail; for(let a=J.minDeg; a<=J.maxDeg; a+=2) P.push({label:`입 ${a}°`, set:()=>{ e.setTail(0); e.setJaw(a); e.setWheels(a*3, -a*3); }}); for(const j of [J.minDeg,J.maxDeg]) for(let a=T.minDeg; a<=T.maxDeg; a+=4) P.push({label:`입 ${j}° 꼬리 ${a}°`, set:()=>{ e.setJaw(j); e.setTail(a); }}); return P;',
   },
+  lighthouse: {
+    mod: '/src/lighthouse/assemble.js', data: '/src/lighthouse/assembly.js', fn: 'buildLighthouse',
+    // 움직임: 빛 가리개 한 바퀴 (5° 간격)
+    poses: 'const P=[]; for(let a=0;a<360;a+=5) P.push({label:`가리개 ${a}°`, set:()=>e.setRotor("shade",a)}); return P;',
+  },
   'easy-formula-car': {
     mod: '/src/easy-formula-car/assemble.js', data: '/src/easy-formula-car/assembly.js', fn: 'buildEasyFormulaCar',
     // 움직임: 바퀴 한 바퀴 (15° 간격, 왼쪽과 오른쪽을 반대로)
