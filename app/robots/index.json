@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T14:49:34.000Z",
+  "updated": "2027-01-02T14:55:21.000Z",
   "robots": [
     {
       "id": "bot",
@@ -190,6 +190,16 @@
       "version": "d365da8cf3",
       "size": 140129,
       "parts": 28
+    },
+    {
+      "id": "lighthouse",
+      "name": "빛이 도는 등대",
+      "level": 1,
+      "mods": 5,
+      "file": "lighthouse.js",
+      "version": "1f56150ba4",
+      "size": 120691,
+      "parts": 22
     },
     {
       "id": "buggy-monster",
