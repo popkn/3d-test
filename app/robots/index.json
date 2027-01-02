@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T13:47:04.000Z",
+  "updated": "2027-01-02T14:45:44.000Z",
   "robots": [
     {
       "id": "bot",
@@ -179,6 +179,16 @@
       "file": "easy-formula-car.js",
       "version": "eea0eafbff",
       "size": 139213,
+      "parts": 28
+    },
+    {
+      "id": "street-sweeper",
+      "name": "거리 청소차",
+      "level": 1,
+      "mods": 5,
+      "file": "street-sweeper.js",
+      "version": "d365da8cf3",
+      "size": 140129,
       "parts": 28
     },
     {
