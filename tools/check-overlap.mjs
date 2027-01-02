@@ -270,6 +270,11 @@ const ROBOTS = {
     // 움직임: 바퀴 한 바퀴(왼쪽과 오른쪽을 반대로)와 솔 한 바퀴를 함께 (5° 간격)
     poses: 'const P=[]; for(let a=0;a<360;a+=5) P.push({label:`바퀴와 솔 ${a}°`, set:()=>{const r=a*Math.PI/180, d=r*D.TRACK.wheelR; e.setWheels(d,-d); e.setBrush(r);}}); return P;',
   },
+  'ice-cream-truck': {
+    mod: '/src/ice-cream-truck/assemble.js', data: '/src/ice-cream-truck/assembly.js', fn: 'buildIceCreamTruck',
+    // 움직임: 아이스크림 한 바퀴 (10° 간격, 바퀴도 함께 한 바퀴. 왼쪽과 오른쪽을 반대로)
+    poses: 'const P=[]; for(let a=0;a<360;a+=10) P.push({label:`아이스크림 ${a}°`, set:()=>{const d=a*Math.PI/180*D.TRACK.wheelR; e.setTurn("ice",a); e.setWheels(d,-d);}}); return P;',
+  },
   'buggy-monster': {
     mod: '/src/buggy-monster/assemble.js', data: '/src/buggy-monster/assembly.js', fn: 'buildBuggyMonster',
     // 움직임: 입 0 ~ 30° (1.5° 간격, 바퀴도 함께 한 바퀴. 왼쪽과 오른쪽을 반대로)
