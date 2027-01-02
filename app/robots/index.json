@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T14:49:34.000Z",
+  "updated": "2027-01-02T14:55:30.000Z",
   "robots": [
     {
       "id": "bot",
@@ -220,6 +220,16 @@
       "version": "cb3f5ff9dc",
       "size": 137645,
       "parts": 32
+    },
+    {
+      "id": "owl",
+      "name": "부엉이 로봇",
+      "level": 1,
+      "mods": 5,
+      "file": "owl.js",
+      "version": "86a9bd620e",
+      "size": 124651,
+      "parts": 23
     },
     {
       "id": "fire-truck",
