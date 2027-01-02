@@ -24,7 +24,7 @@ for(const b of P){const L={'bolt-m3x6':6,'bolt-m3x10':10,'bolt-m3x15':15}[b.id];
    if(s.id.startsWith('battery')&&Math.abs(t[1])>31.5)continue;let w=face==='y'?[d.size[0]/2,d.size[2]/2]:[0,0],o=face==='y'?[d.off[0],d.off[2]]:[0,0];
    if(/^l-/.test(s.id)){const len=face==='y'?[-18,0]:[0,s.id==='l-frame-2x1'?8:s.id==='l-frame-2x6'?58:18];if(t[0]<len[0]-1||t[0]>len[1]+1||Math.abs(t[1])>5)continue}
    else if(Math.abs(t[0]-o[0])>w[0]+1||Math.abs(t[1]-o[1])>w[1]+1)continue;
-   if(/^l-/.test(s.id)){const H=face==='y'?[-4,-14]:(s.id==='l-frame-2x1'?[4]:s.id==='l-frame-2x6'?[4,14,24,34,44,54]:[4,14]);const e=Math.min(...H.map(h=>Math.hypot(t[0]-h,t[1])));if(e>.8){bad++;console.log('✘',b.n,'↔',s.n,e.toFixed(1))}continue}
+   if(/^l-/.test(s.id)){const H=face==='y'?[-4,-14]:(s.id==='l-frame-2x1'?[4]:s.id==='l-frame-2x6'?[4,14,24,34,44,54]:[4,14]);const W=s.id==='l-frame-6x6'?[-5,0,5]:[0],e=Math.min(...H.flatMap(h=>W.map(w=>Math.hypot(t[0]-h,t[1]-w))));if(e>.8){bad++;console.log('✘',b.n,'↔',s.n,e.toFixed(1))}continue}
    const e=Math.min(...hs.map(h=>Math.hypot(t[0]-h.p[0]+(s.id.startsWith('battery')?d.off[0]:0),t[1]-h.p[2]-(s.id.startsWith('battery')?21.4:s.id==='battle-u-set'?3.1:0))));
    if(e>(s.id.startsWith('battery')?1.2:.8)){if(s.id==='frame-m-pcb'&&Math.abs(t[0])<33&&Math.abs(t[1])<13)continue;bad++;console.log('✘',b.n,'↔',s.n,e.toFixed(1))}
  }}}
