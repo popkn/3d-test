@@ -81,6 +81,7 @@ const ROBOTS = {
   'toy-chainsaw': async () => (await imp('src/toy-chainsaw/assembly.js')).default.map((a) => a.id),
   'street-sweeper': async () => (await imp('src/street-sweeper/assembly.js')).default.map((a) => a.id),
   'easy-formula-car': async () => (await imp('src/easy-formula-car/assembly.js')).default.map((a) => a.id),
+  lighthouse: async () => (await imp('src/lighthouse/assembly.js')).default.map((a) => a.id),
   'cube-solver-v2': async () => (await imp('src/cube-solver-v2/assembly.js')).default.map((a) => a.id),
   'engine-v2': async () => (await imp('src/engine-v2/assembly.js')).default.map((a) => a.id),
   'engine-v6': async () => (await imp('src/engine-v6/assembly.js')).default.map((a) => a.id),
