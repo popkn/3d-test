@@ -77,6 +77,7 @@ const ROBOTS = {
   'robot-glove': async () => (await imp('src/robot-glove/assembly.js')).default.map((a) => a.id),
   'hero-mask': async () => (await imp('src/hero-mask/assembly.js')).default.map((a) => a.id),
   'toy-chainsaw': async () => (await imp('src/toy-chainsaw/assembly.js')).default.map((a) => a.id),
+  'buggy-monster': async () => (await imp('src/buggy-monster/assembly.js')).default.map((a) => a.id),
   'easy-formula-car': async () => (await imp('src/easy-formula-car/assembly.js')).default.map((a) => a.id),
   'cube-solver-v2': async () => (await imp('src/cube-solver-v2/assembly.js')).default.map((a) => a.id),
   'engine-v2': async () => (await imp('src/engine-v2/assembly.js')).default.map((a) => a.id),
@@ -124,12 +125,14 @@ rmSync(gen, { recursive: true, force: true });
 mkdirSync(gen, { recursive: true });
 mkdirSync(out, { recursive: true });
 const index = { updated: new Date().toISOString(), robots: [] };
+const ONLY = process.env.ONLY?.split(',');   // 한두 대만 만들어 볼 때: ONLY=buggy-monster node tools/build-robots.mjs
 for (const [id, partsOf] of Object.entries(ROBOTS)) {
+  if (ONLY && !ONLY.includes(id)) continue;
   const ids = [...new Set(await partsOf())].sort();
   // 쓰인 부품만 정적으로 불러오는 loadPart
   writeFileSync(resolve(gen, `${id}.parts.js`), ids.map((p, i) => `import { build as b${i} } from '../../src/catalog/parts/${p}/model.js';`).join('\n')
     + `\nconst P = { ${ids.map((p, i) => `'${p}': { build: b${i} }`).join(', ')} };\nexport async function loadPart(id) { if (!P[id]) throw new Error('로봇 파일에 없는 부품: ' + id); return P[id]; }\n`);
-  writeFileSync(resolve(gen, `${id}.entry.js`), readFileSync(resolve(root, `robots/${id}.js`), 'utf8').replaceAll("'virtual:parts'", `'./${id}.parts.js'`).replaceAll("'./lib.js'", "'../lib.js'").replaceAll("'../src/", "'../../src/"));
+  writeFileSync(resolve(gen, `${id}.entry.js`), readFileSync(resolve(root, `robots/${id}.js`), 'utf8').replaceAll("'virtual:parts'", `'./${id}.parts.js'`).replaceAll("'./lib.js'", "'../lib.js'").replaceAll("'./small-car.js'", "'../small-car.js'").replaceAll("'../src/", "'../../src/"));
   const file = resolve(out, `${id}.js`);
   execFileSync('npx', ['--yes', 'esbuild@0.25.0', resolve(gen, `${id}.entry.js`), '--bundle', '--format=esm', '--minify', '--charset=utf8', '--external:three', '--external:three/addons/*', '--log-level=warning', `--outfile=${file}`], { cwd: root, stdio: 'inherit' });
   let code = readFileSync(file, 'utf8');
