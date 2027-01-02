@@ -1,6 +1,6 @@
 // 완성 로봇 파일 만들기 (parts 브랜치 → main 브랜치 app/robots/)
 // 로봇마다 JS 파일 하나: 그 로봇의 조립 데이터 + 쓰인 부품 모델만 (부품 87개 전체가 아님) + 앱 재생기용 어댑터.
-// 사용법: node tools/build-robots.mjs [출력 폴더=dist-robots] [로봇 id ...]   (id를 주면 그 로봇만)
+// 사용법: node tools/build-robots.mjs [출력 폴더=dist-robots] [--only=<id>,<id>]   (--only: 그 로봇만 만든다)
 // 새 로봇: robots/<id>.js (meta · makeAdapter) 를 만들고 아래 ROBOTS에 부품 목록 함수를 추가한다.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
@@ -9,8 +9,9 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const out = resolve(process.argv[2] || resolve(root, 'dist-robots'));
-const only = process.argv.slice(3);
+const args = process.argv.slice(2);
+const only = args.filter((a) => a.startsWith('--only=')).flatMap((a) => a.slice(7).split(','));
+const out = resolve(args.find((a) => !a.startsWith('--')) || resolve(root, 'dist-robots'));
 const gen = resolve(root, 'robots/.gen');
 const imp = (p) => import(pathToFileURL(resolve(root, p)).href);
 
@@ -26,6 +27,7 @@ const ROBOTS = {
   windmill: async () => (await imp('src/windmill/assembly.js')).default.map((a) => a.id),
   helicopter: async () => (await imp('src/helicopter/assembly.js')).default.map((a) => a.id),
   puppy: async () => (await imp('src/puppy/assembly.js')).default.map((a) => a.id),
+  shark: async () => (await imp('src/shark/assembly.js')).default.map((a) => a.id),
   ladybug: async () => (await imp('src/ladybug/assembly.js')).default.map((a) => a.id),
   orca: async () => (await imp('src/orca/assembly.js')).default.map((a) => a.id),
   butterfly: async () => (await imp('src/butterfly/assembly.js')).default.map((a) => a.id),
@@ -78,7 +80,9 @@ const ROBOTS = {
   'robot-glove': async () => (await imp('src/robot-glove/assembly.js')).default.map((a) => a.id),
   'hero-mask': async () => (await imp('src/hero-mask/assembly.js')).default.map((a) => a.id),
   'toy-chainsaw': async () => (await imp('src/toy-chainsaw/assembly.js')).default.map((a) => a.id),
-  shark: async () => (await imp('src/shark/assembly.js')).default.map((a) => a.id),
+  'street-sweeper': async () => (await imp('src/street-sweeper/assembly.js')).default.map((a) => a.id),
+  'ice-cream-truck': async () => (await imp('src/ice-cream-truck/assembly.js')).default.map((a) => a.id),
+  'buggy-monster': async () => (await imp('src/buggy-monster/assembly.js')).default.map((a) => a.id),
   'easy-formula-car': async () => (await imp('src/easy-formula-car/assembly.js')).default.map((a) => a.id),
   'cube-solver-v2': async () => (await imp('src/cube-solver-v2/assembly.js')).default.map((a) => a.id),
   'engine-v2': async () => (await imp('src/engine-v2/assembly.js')).default.map((a) => a.id),
@@ -132,7 +136,7 @@ for (const [id, partsOf] of Object.entries(ROBOTS)) {
   // 쓰인 부품만 정적으로 불러오는 loadPart
   writeFileSync(resolve(gen, `${id}.parts.js`), ids.map((p, i) => `import { build as b${i} } from '../../src/catalog/parts/${p}/model.js';`).join('\n')
     + `\nconst P = { ${ids.map((p, i) => `'${p}': { build: b${i} }`).join(', ')} };\nexport async function loadPart(id) { if (!P[id]) throw new Error('로봇 파일에 없는 부품: ' + id); return P[id]; }\n`);
-  writeFileSync(resolve(gen, `${id}.entry.js`), readFileSync(resolve(root, `robots/${id}.js`), 'utf8').replaceAll("'virtual:parts'", `'./${id}.parts.js'`).replaceAll("'./lib.js'", "'../lib.js'").replaceAll("'./driver.js'", "'../driver.js'").replaceAll("'../src/", "'../../src/"));
+  writeFileSync(resolve(gen, `${id}.entry.js`), readFileSync(resolve(root, `robots/${id}.js`), 'utf8').replaceAll("'virtual:parts'", `'./${id}.parts.js'`).replaceAll(/'\.\/(lib|drive|driver|small-car)\.js'/g, "'../$1.js'").replaceAll("'../src/", "'../../src/"));
   const file = resolve(out, `${id}.js`);
   execFileSync('npx', ['--yes', 'esbuild@0.25.0', resolve(gen, `${id}.entry.js`), '--bundle', '--format=esm', '--minify', '--charset=utf8', '--external:three', '--external:three/addons/*', '--log-level=warning', `--outfile=${file}`], { cwd: root, stdio: 'inherit' });
   let code = readFileSync(file, 'utf8');
