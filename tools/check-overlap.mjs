@@ -265,6 +265,11 @@ const ROBOTS = {
     // 움직임: 바퀴 한 바퀴 (15° 간격, 왼쪽과 오른쪽을 반대로)
     poses: 'const P=[]; for(let a=0;a<360;a+=15) P.push({label:`바퀴 ${a}°`, set:()=>{const d=a*Math.PI/180*D.TRACK.wheelR; e.setWheels(d,-d);}}); return P;',
   },
+  'street-sweeper': {
+    mod: '/src/street-sweeper/assemble.js', data: '/src/street-sweeper/assembly.js', fn: 'buildStreetSweeper',
+    // 움직임: 바퀴 한 바퀴(왼쪽과 오른쪽을 반대로)와 솔 한 바퀴를 함께 (5° 간격)
+    poses: 'const P=[]; for(let a=0;a<360;a+=5) P.push({label:`바퀴와 솔 ${a}°`, set:()=>{const r=a*Math.PI/180, d=r*D.TRACK.wheelR; e.setWheels(d,-d); e.setBrush(r);}}); return P;',
+  },
   'easy-plane-launcher': {
     mod: '/src/easy-plane-launcher/assemble.js', data: '/src/easy-plane-launcher/assembly.js', fn: 'buildEasyPlaneLauncher',
     // 움직임: 팔 한 바퀴 × 고무줄 기둥 세 자리
