@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T14:45:44.000Z",
+  "updated": "2027-01-02T14:48:59.000Z",
   "robots": [
     {
       "id": "bot",
@@ -190,6 +190,16 @@
       "version": "d365da8cf3",
       "size": 140129,
       "parts": 28
+    },
+    {
+      "id": "buggy-monster",
+      "name": "몬스터 버기카",
+      "level": 1,
+      "mods": 6,
+      "file": "buggy-monster.js",
+      "version": "1aab64e940",
+      "size": 115941,
+      "parts": 27
     },
     {
       "id": "fire-truck",
