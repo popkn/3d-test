@@ -29,6 +29,11 @@ const bolts = args.includes('--bolts'), joints = args.includes('--joints'), noAl
 const tol = args.includes('--tol') ? Number(args[args.indexOf('--tol') + 1]) : 0.5;
 
 const ROBOTS = {
+  'pinwheel-garden': {
+    mod: '/src/pinwheel-garden/assemble.js', data: '/src/pinwheel-garden/assembly.js', fn: 'buildPinwheelGarden',
+    // 움직임: 꽃 셋을 저마다 다른 빠르기로 한 바퀴 넘게 (가운데 7.5° 간격, 왼쪽은 반대로 2배, 오른쪽은 3배)
+    poses: 'const P=[]; for(let a=0; a<360; a+=7.5) P.push({label:`꽃 ${a}°`, set:()=>e.setFlowers(a, -2*a, 3*a)}); return P;',
+  },
   battlebot: {
     mod: '/src/battlebot/assemble.js', data: '/src/battlebot/assembly.js', fn: 'buildBattlebot',
     // 움직임: 웨지 0°~최대, 스피너 0°~360°
