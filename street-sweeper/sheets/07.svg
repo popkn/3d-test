@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 928" width="1260" height="928" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="900" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">거리 청소차 · 도면 07</text>
+<text x="222.2" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 6 · 서보 0 · 1302 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU · 2 모터</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개 · DC 6개 · 서보 0개</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임 · 3.2 경첩</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">2개 · 0개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0장 기본 차체</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">메인 프레임 2장을 앞뒤로 이음</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.5 바퀴</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">버기 바퀴 넷 모두 모터 축에 바로 끼움</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">없음. LED는 솔이 도는 동안 알리는 불</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 앞으로 넘어지지 않기</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">앞바퀴 축에서 무게중심까지 38. 38°까지 안 넘어짐</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 바닥과의 틈</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">솔 10.0 (볼트 머리까지 8.4), 건전지 9.0</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">바퀴와 솔 한 바퀴: check-overlap --sweep</text>
+<rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">1302 g (건전지 포함). 무게중심 높이 49, 앞으로 22</text>
+<rect x="50" y="355" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
+<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선 없음. 로봇 부품만</text>
+<text x="50.0" y="404.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="418" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="433.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="433.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="433.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="440" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="444" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="455.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
+<text x="160.0" y="455.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">왼쪽 모터 둘 (DC 130)</text>
+<text x="520.0" y="455.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">왼 앞과 왼 뒤 바퀴. 한 포트에 함께 이음</text>
+<rect x="58" y="468" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="479.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M2</text>
+<text x="160.0" y="479.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">오른쪽 모터 둘 (DC 130)</text>
+<text x="520.0" y="479.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">오른 앞과 오른 뒤 바퀴. 마주 보므로 앞으로 갈 때 도는 쪽은 왼쪽과 반대</text>
+<rect x="50" y="488" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="492" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="503.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M3</text>
+<text x="160.0" y="503.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">왼 솔 모터 (DC 400)</text>
+<text x="520.0" y="503.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">왼쪽 둥근 솔</text>
+<rect x="58" y="516" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="527.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M4</text>
+<text x="160.0" y="527.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">오른 솔 모터 (DC 400)</text>
+<text x="520.0" y="527.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">오른쪽 둥근 솔. M3과 반대로 돎</text>
+<rect x="50" y="536" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="540" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="551.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="551.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">LED 보드 (주황)</text>
+<text x="520.0" y="551.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">솔이 도는 동안 깜빡임</text>
+<rect x="58" y="564" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="575.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="575.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="575.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">솔 팔 위 · 스마트폰 조종</text>
+<rect x="50" y="584" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="588" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="599.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="599.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 2</text>
+<text x="520.0" y="599.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">차대 밑 앞뒤</text>
+<text x="50.0" y="632.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 설계하며 고친 점</text>
+<rect x="50" y="648" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="663.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">둥근 솔 · 휠가이드와 막대 여섯</text>
+<text x="60.0" y="678.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">배틀무기 U 세 장. 부품은 줄고 크기는 Ø97로 커짐</text>
+<text x="60.0" y="701.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">솔 팔 · 모터마다 따로 선 꺾쇠</text>
+<text x="60.0" y="716.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">중16 판 둘과 소12 판 둘. 두 모터가 한 받침을 함께 씀</text>
+<rect x="50" y="724" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="739.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">앞등의 볼트 · (55, 45)</text>
+<text x="60.0" y="754.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">(45, 55). 모터 귀의 볼트와 부딪혀 옮김</text>
+<text x="60.0" y="777.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">앞판 · 꺾쇠에 바로 붙임</text>
+<text x="60.0" y="792.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">너트 하나만큼 띄움. CPU와 앞등의 너트 사이가 생김</text>
+<rect x="50" y="800" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="815.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">앞 유리 · 세워서 닫음</text>
+<text x="60.0" y="830.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">120° 꺾쇠로 기울임. 꺾쇠에 나사산이 있어 너트가 없음</text></svg>
