@@ -275,6 +275,11 @@ const ROBOTS = {
     // 움직임: 입 0 ~ 30° (1.5° 간격, 바퀴도 함께 한 바퀴. 왼쪽과 오른쪽을 반대로)
     poses: 'const P=[]; for(let i=0;i<=20;i++) P.push({label:`입 ${i*1.5}° 바퀴 ${i*18}°`, set:()=>{const d=i*18*Math.PI/180*D.TRACK.wheelR; e.setTurn("jaw",i*1.5); e.setWheels(d,-d);}}); return P;',
   },
+  owl: {
+    mod: '/src/owl/assemble.js', data: '/src/owl/assembly.js', fn: 'buildOwl',
+    // 움직임: 머리 전 범위 (3° 간격) × 눈 돌리기, 머리 세 자리 × 눈 한 바퀴 (15° 간격)
+    poses: 'const P=[]; const M=D.TRACK.head.max; const add=(h,a)=>P.push({label:`머리 ${h}° · 눈 ${a}°`, set:()=>{e.setHead(h); e.setEyes(a*Math.PI/180,-a*Math.PI/180);}}); for(let h=-M;h<=M;h+=3) add(h,0); for(const h of [-M,0,M]) for(let a=0;a<360;a+=15) add(h,a); return P;',
+  },
   'easy-plane-launcher': {
     mod: '/src/easy-plane-launcher/assemble.js', data: '/src/easy-plane-launcher/assembly.js', fn: 'buildEasyPlaneLauncher',
     // 움직임: 팔 한 바퀴 × 고무줄 기둥 세 자리

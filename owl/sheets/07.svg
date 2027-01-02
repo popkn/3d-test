@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 907" width="1260" height="907" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="1232" height="879" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="1232" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">부엉이 로봇 · 도면 07</text>
+<text x="222.2" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">포트 배정 · 검증표</text>
+<text x="1232.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">CPU 1 · DC 2 · 서보 1 · 1026 g</text>
+<text x="50.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 자동 검증</text>
+<rect x="50" y="112" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="129.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 1.1 CPU · 2 모터</text>
+<text x="350.0" y="129.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">CPU 보드 1개 · DC 2개 · 서보 1개</text>
+<rect x="50" y="139" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="156.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 3.1 5×13 프레임 · 3.2 경첩</text>
+<text x="350.0" y="156.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">2개 · 0개</text>
+<rect x="50" y="166" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="183.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 0장 기본 차체</text>
+<text x="350.0" y="183.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">메인 프레임 2장을 앞뒤로 이음</text>
+<rect x="50" y="193" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="210.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 2.5 바퀴</text>
+<text x="350.0" y="210.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">눈 바퀴 둘 모두 모터 축에 바로 끼움</text>
+<rect x="50" y="220" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="237.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 7.1 센서</text>
+<text x="350.0" y="237.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">없음</text>
+<rect x="50" y="247" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="264.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 머리의 균형</text>
+<text x="350.0" y="264.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">머리 416 g. 무게중심이 목 축에서 앞으로 1</text>
+<rect x="50" y="274" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="291.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 넘어지지 않기</text>
+<text x="350.0" y="291.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">발 기둥 안에서 27°까지 안 넘어짐</text>
+<rect x="50" y="301" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="318.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 눈과 어깨의 틈</text>
+<text x="350.0" y="318.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">12.6</text>
+<rect x="50" y="328" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="345.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.7 움직임</text>
+<text x="350.0" y="345.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">머리 ±80° × 눈 한 바퀴: check-overlap --sweep</text>
+<rect x="50" y="355" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="372.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 무게</text>
+<text x="350.0" y="372.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">1026 g (건전지 포함). 무게중심 높이 88, 앞으로 3</text>
+<rect x="50" y="382" width="1160" height="25" fill="#f7f9fc" stroke="#d5dde8"/>
+<text x="60.0" y="399.0" font-size="10.2" fill="#2fae67" font-weight="700" text-anchor="start">✔ 10.8 · 10.9</text>
+<text x="350.0" y="399.0" font-size="9.8" fill="#1d2230" font-weight="400" text-anchor="start">3D에 전선 없음. 로봇 부품만</text>
+<text x="50.0" y="431.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② CPU 포트 (규칙 10.8: 3D 전선 없음)</text>
+<rect x="50" y="445" width="1160" height="22" fill="#1d2230"/>
+<text x="60.0" y="460.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">포트</text>
+<text x="160.0" y="460.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">부품</text>
+<text x="520.0" y="460.0" font-size="10" fill="#fff" font-weight="700" text-anchor="start">자리 · 역할</text>
+<rect x="50" y="467" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="471" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="482.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M1</text>
+<text x="160.0" y="482.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">왼 눈 모터 (DC 130)</text>
+<text x="520.0" y="482.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">왼쪽 눈 바퀴를 돌림</text>
+<rect x="58" y="495" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="506.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">M2</text>
+<text x="160.0" y="506.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">오른 눈 모터 (DC 130)</text>
+<text x="520.0" y="506.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">오른쪽 눈 바퀴를 돌림</text>
+<rect x="50" y="515" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="519" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="530.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">OUT1</text>
+<text x="160.0" y="530.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">목 서보 (Digital)</text>
+<text x="520.0" y="530.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">머리를 좌우 80°까지 돌림</text>
+<rect x="58" y="543" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="554.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">UART</text>
+<text x="160.0" y="554.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">블루투스 모듈</text>
+<text x="520.0" y="554.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">등 · 스마트폰 조종</text>
+<rect x="50" y="563" width="1160" height="24" fill="#eef2f7"/>
+<rect x="58" y="567" width="58" height="16" rx="3" fill="#f2c21b"/>
+<text x="87.0" y="578.0" font-size="9.0" fill="#1d2230" font-weight="700" text-anchor="middle">BATT</text>
+<text x="160.0" y="578.0" font-size="10.0" fill="#1d2230" font-weight="700" text-anchor="start">AA 배터리케이스 × 1</text>
+<text x="520.0" y="578.0" font-size="9.6" fill="#1d2230" font-weight="400" text-anchor="start">몸통 바닥 가운데</text>
+<text x="50.0" y="611.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 설계하며 고친 점</text>
+<rect x="50" y="627" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="642.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">몸통 · 폭 158, 높이 118</text>
+<text x="60.0" y="657.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">폭 118, 높이 78. 머리와 눈이 더 커 보이고 판이 줄어듦</text>
+<text x="60.0" y="680.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">목 서보 · 어깨판 위에 세움</text>
+<text x="60.0" y="695.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">어깨판 두 장 사이에 매달음. 목이 짧아지고 서보가 안 보임</text>
+<rect x="50" y="703" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="718.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">부리 · 노란 판을 비스듬히</text>
+<text x="60.0" y="733.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">배틀무기 U를 뾰족한 쪽이 아래로</text>
+<text x="60.0" y="756.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">가슴판의 위 꺾쇠 · 가운데 하나</text>
+<text x="60.0" y="771.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">양옆 둘. 가운데 깃털의 기둥과 겹침</text>
+<rect x="50" y="779" width="1160" height="36" fill="#eef2f7"/>
+<text x="60.0" y="794.0" font-size="9.8" fill="#1d2230" font-weight="700" text-anchor="start">옆머리 · 꺾쇠에 바로 붙임</text>
+<text x="60.0" y="809.0" font-size="8.9" fill="#2fae67" font-weight="600" text-anchor="start">너트 하나만큼 바깥에. 눈 모터가 벽 자리까지 나옴</text></svg>

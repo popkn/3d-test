@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 428" width="1000" height="428" font-family="JetBrains Mono, 'Noto Sans KR', sans-serif"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e8ef" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="#f6f8fb"/><rect x="14" y="14" width="972" height="400" fill="none" stroke="#1d2230" stroke-width="1.2"/>
+<rect x="14" y="14" width="972" height="46" fill="#1d2230"/>
+<text x="28.0" y="44.0" font-size="13" fill="#9fb3d1" font-weight="700" text-anchor="start">부엉이 로봇 · 도면 06</text>
+<text x="222.2" y="44.0" font-size="17" fill="#ffffff" font-weight="700" text-anchor="start">움직임 · 프로그램</text>
+<text x="972.0" y="44.0" font-size="10.5" fill="#c8d3e6" font-weight="400" text-anchor="end">서보는 정한 각도에 서고, 모터는 계속 돈다</text>
+<text x="40.0" y="96.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">① 단추</text>
+<text x="52.0" y="120.0" font-size="10.4" fill="#1d2230" font-weight="400" text-anchor="start">머리 조절바: 서보가 그 각도로 가서 섬</text>
+<text x="52.0" y="141.0" font-size="10.4" fill="#1d2230" font-weight="400" text-anchor="start">두리번두리번: 왼쪽, 오른쪽을 차례로 보고 가운데로</text>
+<text x="52.0" y="162.0" font-size="10.4" fill="#1d2230" font-weight="400" text-anchor="start">눈 돌리기: 두 눈이 서로 반대로 빙글빙글</text>
+<text x="52.0" y="183.0" font-size="10.4" fill="#1d2230" font-weight="400" text-anchor="start">깜짝 놀라기: 눈을 빠르게 돌리며 머리를 좌우로 빨리 흔듦</text>
+<text x="40.0" y="226.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">② 서보와 모터의 다른 점</text>
+<text x="52.0" y="250.0" font-size="10.4" fill="#1d2230" font-weight="400" text-anchor="start">서보는 몇 도인지 알아서 정한 자리에 멈춘다</text>
+<text x="52.0" y="271.0" font-size="10.4" fill="#1d2230" font-weight="400" text-anchor="start">DC 모터는 자기 각도를 모르는 대신 끝없이 돈다</text>
+<text x="40.0" y="314.0" font-size="12.2" fill="#1d2230" font-weight="700" text-anchor="start">③ 꼭 지킬 것</text>
+<text x="52.0" y="338.0" font-size="10.4" fill="#1d2230" font-weight="400" text-anchor="start">머리 전선은 80°까지 돌 수 있게 넉넉히 둔다</text>
+<text x="52.0" y="359.0" font-size="10.4" fill="#1d2230" font-weight="400" text-anchor="start">머리를 손으로 억지로 돌리지 않는다</text></svg>
